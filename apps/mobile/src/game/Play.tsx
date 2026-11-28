@@ -9,6 +9,7 @@ import { api } from '../api';
 import { Avatar, Banner, Button, Card, Gap, Gradient, IconButton, IconPlate, ltr, Pulse, Row, Txt, useReducedMotion, CountUp } from '../ui';
 import type { ActResult, ActionInput, LiveView } from '../useGame';
 import { Board } from './Board';
+import { LeaderModal } from './Leaderboard';
 import { CountdownBar, CountdownPill } from './Countdown';
 import { useCountdownSound, useSoundSetting } from './sound';
 import { has3D, Icon3D } from '../icons3d';
@@ -185,7 +186,9 @@ export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: Li
   const r = view.round!;
   const st = catStyle(r.categoryId);
   const me = view.me ? view.leaderboard.find((x) => x.id === view.me!.playerId) : null;
+  const [board, setBoard] = useState(false);
   return (
+    <>
     <CategoryPhoto category={r.categoryId} radius={radius.xl} faded style={{ borderWidth: 1, borderColor: st.tint + '55', backgroundColor: color.surface }}>
       <View style={{ padding: space(4) }}>
         <Row style={{ justifyContent: 'space-between' }}>
@@ -203,6 +206,7 @@ export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: Li
               <Txt v="number" color={color.accent}>{me.score}</Txt>
             </View>
           ) : null}
+          <IconButton icon="trophy" label={t('game.leaderboard')} onPress={() => setBoard(true)} tint={color.gold} bg={color.bg + 'AA'} />
           {sound ? <IconButton icon={sound.on ? 'volume-high' : 'volume-off'} label={sound.on ? t('game.soundOff') : t('game.soundOn')} onPress={sound.toggle} tint={sound.on ? color.accent : color.textFaint} bg={color.bg + 'AA'} /> : null}
           {onMenu ? <IconButton icon="more-vertical" label={t('game.menu')} onPress={onMenu} /> : null}
         </Row>
@@ -220,6 +224,8 @@ export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: Li
         </Row>
       </View>
     </CategoryPhoto>
+    <LeaderModal view={view} open={board} onClose={() => setBoard(false)} />
+    </>
   );
 }
 

@@ -196,7 +196,9 @@
     "openTitle": "Open to all",
     "openPickHint": "Tap the answer someone said, then tap who said it first on the circle.",
     "openPicked": "Answer #{{rank}}: now tap who said it first on the circle.",
-    "openPlayerHint": "Open to everyone: first to say an answer gets it."
+    "openPlayerHint": "Open to everyone: first to say an answer gets it.",
+    "fromAnswers": "{{pts}} pts from {{n}} answers",
+    "fromAnswer1": "{{pts}} pts from 1 answer"
   },
   "cards": {
     "wild": "Wild",

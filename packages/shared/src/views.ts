@@ -32,6 +32,7 @@ export interface LeaderRow {
   streak: Player['streak'];
   zip: 'available' | 'used';
   zipped: boolean;          // already silenced once in this game
+  answers: number;          // answers that count towards the score, whole game
 }
 
 export interface AnswerSlot {
@@ -103,13 +104,18 @@ export function leaderboard(s: GameState): LeaderRow[] {
       delta.set(a.playerId, (delta.get(a.playerId) ?? 0) + v);
     }
   }
+  const answers = new Map<string, number>();
+  for (const a of s.attempts) {
+    if (a.outcome !== 'correct' || a.voided || a.cancelledByStreak) continue;
+    answers.set(a.playerId, (answers.get(a.playerId) ?? 0) + 1);
+  }
   const sorted = [...s.players].sort((a, b) => b.score - a.score || s.players.indexOf(a) - s.players.indexOf(b));
   let position = 0;
   let prev: number | null = null;
   return sorted.map((p, i) => {
     if (prev === null || p.score !== prev) position = i + 1;
     prev = p.score;
-    return { id: p.id, name: p.name, color: p.color ?? null, emoji: p.emoji ?? null, score: p.score, position, lastDelta: delta.get(p.id) ?? 0, wild: p.wild, streak: p.streak, zip: p.zip ?? 'available', zipped: !!p.zipped };
+    return { id: p.id, name: p.name, color: p.color ?? null, emoji: p.emoji ?? null, score: p.score, position, lastDelta: delta.get(p.id) ?? 0, wild: p.wild, streak: p.streak, zip: p.zip ?? 'available', zipped: !!p.zipped, answers: answers.get(p.id) ?? 0 };
   });
 }
 

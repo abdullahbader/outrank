@@ -131,3 +131,18 @@ test('target score sets the Wild multiplier', () => {
   g.answer(5);
   assert.equal(g.score('A'), 15);
 });
+
+test('leaderboard counts each player\'s scoring answers for the whole game', () => {
+  const g = newGame(['A', 'B']);
+  g.answer(3);  // A
+  g.answer(null); // B wrong
+  g.answer(5);  // A
+  g.endQ();
+  g.next();
+  const v = buildView(g.state, content(), HOST);
+  const a = v.leaderboard.find((r) => r.id === 'A')!;
+  const b = v.leaderboard.find((r) => r.id === 'B')!;
+  assert.equal(a.answers, 2);
+  assert.equal(a.score, 8);
+  assert.equal(b.answers, 0);
+});

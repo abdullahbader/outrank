@@ -54,12 +54,14 @@ export function LeaderTable({ view }: { view: LiveView }) {
               <Txt numberOfLines={1} style={{ flex: 1 }}>{r.name}{r.id === view.me?.playerId ? ` · ${t('common.you')}` : ''}</Txt>
               <CountUp value={r.score} style={{ fontSize: 18 }} />
             </Row>
+            <Txt v="small" faint style={{ marginTop: -4 }}>{t(r.answers === 1 ? 'game.fromAnswer1' : 'game.fromAnswers', { pts: r.score, n: r.answers })}</Txt>
             <View style={styles.track}>
               <View style={[styles.fill, { width: `${Math.max(0, Math.min(100, (r.score / max) * 100))}%`, backgroundColor: r.score >= target ? color.gold : color.accent }]} />
             </View>
             <Row gap={2}>
               <CardDot label={t('cards.wild')} tint={color.wild} used={r.wild === 'used'} armed={r.wild === 'armed'} />
               <CardDot label={t('cards.streak')} tint={color.streak} used={r.streak === 'used'} />
+              <CardDot label={t('cards.zip')} tint={color.text} used={r.zip === 'used'} />
               {r.lastDelta ? <Txt v="small" color={r.lastDelta > 0 ? color.good : color.bad}>{ltr(r.lastDelta > 0 ? `+${r.lastDelta}` : r.lastDelta)}</Txt> : null}
               {view.online[r.id] === false ? <Txt v="small" faint>· {t('game.offline')}</Txt> : null}
             </Row>
@@ -79,7 +81,7 @@ function CardDot({ label, tint, used, armed }: { label: string; tint: string; us
   );
 }
 
-function LeaderModal({ view, open, onClose }: { view: LiveView; open: boolean; onClose: () => void }) {
+export function LeaderModal({ view, open, onClose }: { view: LiveView; open: boolean; onClose: () => void }) {
   const { t } = useApp();
   const insets = useSafeAreaInsets();
   return (
@@ -91,7 +93,7 @@ function LeaderModal({ view, open, onClose }: { view: LiveView; open: boolean; o
             <Txt v="h2">{t('game.leaderboard')}</Txt>
             <IconButton icon="x" label={t('common.close')} onPress={onClose} />
           </Row>
-          <ScrollView><LeaderTable view={view} /></ScrollView>
+          <ScrollView contentContainerStyle={{ paddingEnd: space(3) }}><LeaderTable view={view} /></ScrollView>
         </View>
       </DirectionRoot>
     </Modal>
