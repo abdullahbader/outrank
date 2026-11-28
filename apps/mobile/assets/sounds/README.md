@@ -18,9 +18,9 @@ Played on the host's phone only (one phone makes the noise in a room); the mute 
 
 ## Game moments
 
-- `wild.wav` — fun power-up (whoosh, bouncy rising notes, sparkle) when a Wild card is played
+- `wild.wav` — cartoon raspberry, a zoom up and a sparkle when a Wild card is played (owner's pick)
 - `suspense.wav` — the same build-up for answers #10, #11 and #12, so the room has to guess: cartoon tiptoe, sneaky plucks walking up and getting faster (3 s, owner's pick)
-- `win.wav` — happy "ta-da" after the build-up when the answer is positive (#10, or the 11 + 12 combo)
+- `win.wav` — kazoo "yaaay!" with a whistle and squeaks after the build-up when the answer is positive (#10, or the 11 + 12 combo) (owner's pick)
 - `fail.wav` — sad trombone "wah-wah-wah-waaah" after the build-up when it is negative (#11, #12) (owner's pick)
 
 Played on the host's phone and on the phone of the player concerned.
