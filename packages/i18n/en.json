@@ -194,8 +194,8 @@
     "passCost": "Pass (−1)",
     "openToAll": "Open to everyone",
     "openTitle": "Open to all",
-    "openPickHint": "Tap who said it first on the circle, then tap the answer.",
-    "openPicked": "{{name}} said it first: tap the answer.",
+    "openPickHint": "Tap the answer someone said, then tap who said it first on the circle.",
+    "openPicked": "Answer #{{rank}}: now tap who said it first on the circle.",
     "openPlayerHint": "Open to everyone: first to say an answer gets it."
   },
   "cards": {

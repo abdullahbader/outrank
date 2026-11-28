@@ -13,7 +13,7 @@ const pts = (n: number) => ltr(n > 0 ? `+${n}` : `${n}`);
  * without scrolling. Host: every answer visible, unclaimed ones are one-tap buttons (no
  * confirmation dialog, brief §10F). Players: only claimed answers are visible.
  */
-export function Board({ view, onPick, disabled }: { view: LiveView; onPick?: (rank: number) => void; disabled?: boolean }) {
+export function Board({ view, onPick, disabled, selectedRank }: { view: LiveView; onPick?: (rank: number) => void; disabled?: boolean; selectedRank?: number | null }) {
   const { t } = useApp();
   const L = useLocalized();
   const p = people(view);
@@ -26,7 +26,8 @@ export function Board({ view, onPick, disabled }: { view: LiveView; onPick?: (ra
         const tappable = host && !claimed && !!onPick && !disabled && !round.finished;
         const tint = rankColor(s.rank);
         const text = s.text ? L(s.text) : null;
-        const suggested = host && round.suggestedRank === s.rank && !round.finished;
+        // Gold outline: the likely match for a typed answer, or (open question) the answer the host picked.
+        const suggested = host && !round.finished && (selectedRank != null ? selectedRank === s.rank : round.suggestedRank === s.rank);
         return (
           <Pressable
             key={s.rank}

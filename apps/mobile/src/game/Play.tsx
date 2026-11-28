@@ -33,10 +33,10 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
   const [busy, setBusy] = useState(false);
   // Zip It: choosing who to silence. Open question (host): who said the answer first.
   const [zipping, setZipping] = useState(false);
-  const [openFor, setOpenFor] = useState<string | null>(null);
+  const [openRank, setOpenRank] = useState<number | null>(null); // open question: the answer the host picked
   const isOpen = !!view.round?.open;
   useEffect(() => { setZipping(false); }, [view.turnSerial]);
-  useEffect(() => { if (!isOpen) setOpenFor(null); }, [isOpen]);
+  useEffect(() => { if (!isOpen) setOpenRank(null); }, [isOpen]);
   const sound = useSoundSetting();
   useCountdownSound(view, sound.on);
 
@@ -70,16 +70,17 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
         <View style={styles.max}>
           <QuestionHeader view={view} categoryName={categoryName} onMenu={host ? () => setMenu(true) : undefined} sound={sound} />
           <Gap h={4} />
-          <TurnCircle view={view} run={run} busy={busy} zipping={zipping} setZipping={setZipping} openFor={openFor} setOpenFor={setOpenFor} />
+          <TurnCircle view={view} run={run} busy={busy} zipping={zipping} setZipping={setZipping} openRank={openRank} setOpenRank={setOpenRank} />
           <Gap h={3} />
-          {host ? <HostControls view={view} run={run} busy={busy} openFor={openFor} /> : <PlayerPanel view={view} run={run} busy={busy} onZip={() => setZipping(true)} />}
+          {host ? <HostControls view={view} run={run} busy={busy} openRank={openRank} /> : <PlayerPanel view={view} run={run} busy={busy} onZip={() => setZipping(true)} />}
           <Gap h={3} />
           <Board
             view={view}
             onPick={host ? (rank) => (isOpen
-              ? openFor && (run({ type: 'claim_open', playerId: openFor, rank }), setOpenFor(null))
+              ? setOpenRank(openRank === rank ? null : rank)
               : run({ type: 'confirm', rank, turnSerial: view.turnSerial })) : undefined}
-            disabled={busy || !view.round?.turn || view.round.turn.awaitingStreakDecision || view.paused || (isOpen && !openFor)}
+            disabled={busy || !view.round?.turn || view.round.turn.awaitingStreakDecision || view.paused}
+            selectedRank={isOpen ? openRank : null}
           />
           <Gap h={5} />
           <AnswerFeed view={view} run={run} />
@@ -313,9 +314,9 @@ function CircleCard({ icon, label, tint, onPress, busy, on }: { icon: string; la
  * the cards (Wild, Streak, Zip It) are buttons in the middle. Taps on the seats pick who to silence
  * (Zip It) or, on an open question, who said the answer first (host).
  */
-function TurnCircle({ view, run, busy, zipping, setZipping, openFor, setOpenFor }: {
+function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRank }: {
   view: LiveView; run: (a: ActionInput) => void; busy: boolean;
-  zipping: boolean; setZipping: (v: boolean) => void; openFor: string | null; setOpenFor: (id: string | null) => void;
+  zipping: boolean; setZipping: (v: boolean) => void; openRank: number | null; setOpenRank: (rank: number | null) => void;
 }) {
   const { t } = useApp();
   const p = people(view);
@@ -337,7 +338,7 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openFor, setOpenFor 
   const canWild = playing && cards?.wild === 'available' && !turn!.awaitingStreakDecision;
   const canStreak = playing && cards?.streak === 'available' && turn!.awaitingStreakDecision;
   const canZip = playing && cards?.zip === 'available' && zipTargets.length > 0;
-  const picking = (zipping && canZip) || (host && r.open && !r.finished);
+  const picking = (zipping && canZip) || (host && r.open && !r.finished && openRank !== null);
 
   const W = Math.min(width - space(8), 420);
   const n = Math.max(seats.length, 1);
@@ -347,7 +348,7 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openFor, setOpenFor 
 
   const onSeat = (id: string) => {
     if (zipping && canZip && zipTargets.includes(id)) { run({ type: 'zip_it', targetId: id, turnSerial: view.turnSerial }); setZipping(false); }
-    else if (host && r.open && !zipped.has(id)) setOpenFor(openFor === id ? null : id);
+    else if (host && r.open && openRank !== null && !zipped.has(id)) { run({ type: 'claim_open', playerId: id, rank: openRank }); setOpenRank(null); }
   };
 
   let centre: React.ReactNode;
@@ -358,7 +359,7 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openFor, setOpenFor 
       <>
         <Feather name="account-group" size={30} color={color.accent} />
         <Txt v="h2" center color={color.accent}>{t('game.openTitle')}</Txt>
-        <Txt v="small" dim center numberOfLines={3}>{host ? (openFor ? t('game.openPicked', { name: p.name(openFor) }) : t('game.openPickHint')) : t('game.openPlayerHint')}</Txt>
+        <Txt v="small" dim center numberOfLines={3}>{host ? (openRank !== null ? t('game.openPicked', { rank: openRank }) : t('game.openPickHint')) : t('game.openPlayerHint')}</Txt>
       </>
     );
   } else if (zipping && canZip) {
@@ -416,7 +417,7 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openFor, setOpenFor 
           return (
             <View key={id} style={{ position: 'absolute', left: x, top: y }}>
               <Seat view={view} id={id} size={avatar} status={states.get(id) ?? 'waiting'} current={id === current && !r.open}
-                zipped={isZipped} pickable={pickable} picked={openFor === id} onPress={pickable ? () => onSeat(id) : undefined} />
+                zipped={isZipped} pickable={pickable} picked={false} onPress={pickable ? () => onSeat(id) : undefined} />
             </View>
           );
         })}
@@ -430,7 +431,7 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openFor, setOpenFor 
   );
 }
 
-function HostControls({ view, run, busy, openFor }: { view: LiveView; run: (a: ActionInput) => void; busy: boolean; openFor: string | null }) {
+function HostControls({ view, run, busy, openRank }: { view: LiveView; run: (a: ActionInput) => void; busy: boolean; openRank: number | null }) {
   const { t } = useApp();
   const p = people(view);
   const turn = view.round?.turn;
@@ -442,7 +443,7 @@ function HostControls({ view, run, busy, openFor }: { view: LiveView; run: (a: A
   if (r.open) {
     return (
       <View>
-        <Banner tone="info" icon="account-group" text={openFor ? t('game.openPicked', { name: p.name(openFor) }) : t('game.openPickHint')} />
+        <Banner tone="info" icon="account-group" text={openRank !== null ? t('game.openPicked', { rank: openRank }) : t('game.openPickHint')} />
         <Gap h={2} />
         <EndQuestion run={run} busy={busy} />
       </View>
