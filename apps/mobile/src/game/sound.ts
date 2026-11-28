@@ -43,7 +43,7 @@ const SFX = {
   fail: require('../../assets/sounds/fail.wav'),
 };
 /** How long the suspense sound lasts before the ending plays. */
-export const SUSPENSE_MS = 1800;
+export const SUSPENSE_MS = 3000;
 const sfxPlayers: Partial<Record<keyof typeof SFX, AudioPlayer>> = {};
 export function sfx(name: keyof typeof SFX, volume = 0.7) {
   try {
