@@ -450,5 +450,12 @@
     "homeNew": "A new question every day. Play on your own.",
     "play": "Play",
     "see": "See"
+  },
+  "suspense": {
+    "answer": "{{name}}'s answer is…",
+    "question": "+20 or a trap?",
+    "good": "#{{rank}}: great answer!",
+    "bad": "#{{rank}}: it's a trap!",
+    "combo": "11 + 12 combo!"
   }
 }

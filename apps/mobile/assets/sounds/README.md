@@ -15,3 +15,12 @@ Played only on the host's phone and the answering player's phone; every phone ha
 - `crash.wav` — bigger hit with a cymbal-like wash for the #1 answer
 
 Played on the host's phone only (one phone makes the noise in a room); the mute button turns them off.
+
+## Game moments
+
+- `wild.wav` — fun power-up (whoosh, bouncy rising notes, sparkle) when a Wild card is played
+- `suspense.wav` — the same tense drum build-up for answers #10, #11 and #12, so the room has to guess
+- `win.wav` — happy "ta-da" after the build-up when the answer is positive (#10, or the 11 + 12 combo)
+- `fail.wav` — sad "wah-wah-wah-waaah" after the build-up when it is negative (#11, #12)
+
+Played on the host's phone and on the phone of the player concerned.

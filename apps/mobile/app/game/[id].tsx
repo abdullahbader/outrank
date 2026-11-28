@@ -13,6 +13,8 @@ import { buzz, Play } from '@/game/Play';
 import { Final, Results } from '@/game/Results';
 import { PowerUp, type Burst } from '@/game/PowerUp';
 import { Social } from '@/game/Social';
+import { isSoundOn, sfx, SUSPENSE_MS } from '@/game/sound';
+import { startSuspense, Suspense, type SuspenseMoment } from '@/game/Suspense';
 import { color, inkOn, radius, space } from '@/theme';
 import { Button, Gap, Loading, ltr, Screen, Txt, useReducedMotion } from '@/ui';
 import { useGame, type LiveView } from '@/useGame';
@@ -28,6 +30,9 @@ export default function GameScreen() {
   const toastId = useRef(0);
   const [burst, setBurst] = useState<Burst | null>(null);
   const burstKey = useRef(0);
+  const [suspense, setSuspense] = useState<SuspenseMoment | null>(null);
+  /** Toast held back until the suspense moment has shown the result. */
+  const heldToast = useRef<{ text: string; tone: string } | null>(null);
 
   useEffect(() => { loadCategories().then(setCats); }, []);
   // Rematch: everyone moves to the new game.
@@ -41,12 +46,30 @@ export default function GameScreen() {
     if (!view || !lastEvents.events.length) return;
     // Wild or Streak played: the super-power burst on every phone (host included).
     const played = lastEvents.events.find((e) => e.type === 'card_activated') as (GameEvent & { card?: string; playerId?: string }) | undefined;
+    // Sounds play on the host's phone and on the phone of the player concerned (not every phone in the room).
+    const loud = (playerId?: string) => isSoundOn() && (view.role === 'host' || (!!playerId && view.me?.playerId === playerId));
     if (played && (played.card === 'wild' || played.card === 'streak')) {
+      if (played.card === 'wild' && loud(played.playerId)) sfx('wild', 0.85);
       burstKey.current += 1;
       setBurst({ key: burstKey.current, card: played.card, name: people(view).name(played.playerId), mult: view.wildMultiplier });
       buzz('good');
     }
     const msg = describe(lastEvents.events, view, t, L);
+    // Answers #10, #11, #12: the same tense build-up, then +20 (happy) or a trap (sad).
+    const high = lastEvents.events.find((e) => e.type === 'answer_confirmed' && (e as { rank?: number }).rank! >= 10) as (GameEvent & { rank: number; points: number; playerId: string }) | undefined;
+    if (high) {
+      const combo = lastEvents.events.find((e) => e.type === 'combo_11_12') as (GameEvent & { points: number }) | undefined;
+      const p = people(view);
+      const positive = !!combo || high.points > 0;
+      if (loud(high.playerId)) {
+        sfx('suspense', 0.85);
+        setTimeout(() => sfx(positive ? 'win' : 'fail', 0.85), SUSPENSE_MS);
+      }
+      startSuspense();
+      heldToast.current = msg;
+      setSuspense({ key: lastEvents.id, playerId: high.playerId, name: p.name(high.playerId), tint: p.tint(high.playerId), emoji: p.emoji(high.playerId) ?? undefined, rank: high.rank, points: combo ? combo.points : high.points, positive, combo: !!combo });
+      return;
+    }
     if (msg) {
       show(msg.text, msg.tone);
       if (msg.tone === color.good && view.me) buzz('good');
@@ -82,6 +105,13 @@ export default function GameScreen() {
       {!connected ? <Offline text={t('common.offline')} /> : null}
       {toast ? <Toast key={toast.id} text={toast.text} tone={toast.tone} onDone={() => setToast(null)} /> : null}
       {burst ? <PowerUp key={burst.key} burst={burst} onDone={() => setBurst(null)} /> : null}
+      {suspense ? <Suspense key={suspense.key} moment={suspense} onDone={() => {
+        setSuspense(null);
+        const held = heldToast.current;
+        heldToast.current = null;
+        if (held) show(held.text, held.tone);
+        if (suspense.positive && view.me?.playerId === suspense.playerId) buzz('good');
+      }} /> : null}
     </View>
   );
 }

@@ -8,6 +8,7 @@ import { Avatar, Button, ltr, Txt, useReducedMotion } from '../ui';
 import type { LiveView } from '../useGame';
 import { people } from './helpers';
 import { sfx, stopSfx, useSoundSetting } from './sound';
+import { suspenseUntil } from './Suspense';
 
 const native = Platform.OS !== 'web';
 /** Each question's reveal plays once per phone, even if the screen is opened again. */
@@ -37,8 +38,11 @@ export function Reveal({ view }: { view: LiveView }) {
     if (!open) return;
     played.add(key);
     let i = 0;
+    let id: ReturnType<typeof setInterval> | undefined;
+    // If the last answer had its suspense moment (#10–#12), the reveal starts after it.
+    const wait = setTimeout(() => {
     if (loud && sound.on) sfx('roll', 0.55);
-    const id = setInterval(() => {
+    id = setInterval(() => {
       i += 1;
       setFlipped(i);
       const last = i >= hidden.length;
@@ -48,7 +52,8 @@ export function Reveal({ view }: { view: LiveView }) {
       }
       if (last) clearInterval(id);
     }, REVEAL_STEP_MS);
-    return () => { clearInterval(id); stopSfx(); };
+    }, Math.max(0, suspenseUntil - Date.now()));
+    return () => { clearTimeout(wait); clearInterval(id); stopSfx(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 

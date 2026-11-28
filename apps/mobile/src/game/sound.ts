@@ -13,11 +13,19 @@ type Name = keyof typeof SOURCES;
 
 const KEY = 'outrank.sound';
 
-/** The phone's sound switch (on by default), remembered between games. */
+/** The phone's sound switch (on by default), remembered between games, shared by every screen. */
+let soundOn = true;
+const soundListeners = new Set<(on: boolean) => void>();
+storage.get(KEY).then((v) => { soundOn = v !== 'off'; soundListeners.forEach((l) => l(soundOn)); });
+export const isSoundOn = () => soundOn;
 export function useSoundSetting() {
-  const [on, setOn] = useState(true);
-  useEffect(() => { storage.get(KEY).then((v) => setOn(v !== 'off')); }, []);
-  const toggle = () => setOn((v) => { storage.set(KEY, v ? 'off' : 'on'); return !v; });
+  const [on, setOn] = useState(soundOn);
+  useEffect(() => { soundListeners.add(setOn); setOn(soundOn); return () => { soundListeners.delete(setOn); }; }, []);
+  const toggle = () => {
+    soundOn = !soundOn;
+    storage.set(KEY, soundOn ? 'on' : 'off');
+    soundListeners.forEach((l) => l(soundOn));
+  };
   return { on, toggle };
 }
 
@@ -28,7 +36,14 @@ const SFX = {
   roll: require('../../assets/sounds/roll.wav'),
   hit: require('../../assets/sounds/hit.wav'),
   crash: require('../../assets/sounds/crash.wav'),
+  // game moments: Wild played; answers #10–#12 (same suspense, then happy or sad ending)
+  wild: require('../../assets/sounds/wild.wav'),
+  suspense: require('../../assets/sounds/suspense.wav'),
+  win: require('../../assets/sounds/win.wav'),
+  fail: require('../../assets/sounds/fail.wav'),
 };
+/** How long the suspense sound lasts before the ending plays. */
+export const SUSPENSE_MS = 1800;
 const sfxPlayers: Partial<Record<keyof typeof SFX, AudioPlayer>> = {};
 export function sfx(name: keyof typeof SFX, volume = 0.7) {
   try {
