@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import { io, type Socket } from 'socket.io-client';
 import { getApiToken } from './api';
 import { API_URL } from './config';
+import { actLocal, isLocalGame, subscribeLocal } from './offline';
 
 /** What the server sends: the engine view for this phone, plus who is online. */
 export type LiveView = GameView & { gameId: string; code: string; version: number; hostOnline: boolean; online: Record<string, boolean>; practice?: boolean; serverNow?: number; clockOffset?: number };
@@ -41,8 +42,17 @@ export function useGame(gameId: string | undefined) {
     if (events.length) setLastEvents((old) => ({ id: old.id + 1, events }));
   }, []);
 
+  const local = isLocalGame(gameId);
+
+  // One-phone game on this phone: no server, the engine runs here (see offline.ts).
   useEffect(() => {
-    if (!gameId) return;
+    if (!gameId || !local) return;
+    setConnected(true);
+    return subscribeLocal(gameId, (v, events) => accept(v, events), () => setError('GAME_NOT_FOUND'));
+  }, [gameId, local, accept]);
+
+  useEffect(() => {
+    if (!gameId || local) return;
     const socket = io(API_URL, { auth: { token: getApiToken() }, transports: ['websocket'], reconnectionDelay: 500, reconnectionDelayMax: 4000 });
     socketRef.current = socket;
     const subscribe = () => {
@@ -71,9 +81,10 @@ export function useGame(gameId: string | undefined) {
     });
     const sub = AppState.addEventListener('change', (s) => { if (s === 'active' && socket.connected) subscribe(); });
     return () => { sub.remove(); socket.disconnect(); socketRef.current = null; };
-  }, [gameId, accept]);
+  }, [gameId, local, accept]);
 
   const act = useCallback((action: ActionInput): Promise<ActResult> => {
+    if (local && gameId) return Promise.resolve(actLocal(gameId, action as unknown as Parameters<typeof actLocal>[1]));
     const socket = socketRef.current;
     if (!socket || !socket.connected || !gameId) return Promise.resolve({ ok: false, error: 'OFFLINE' });
     return new Promise((resolve) => {
@@ -81,7 +92,7 @@ export function useGame(gameId: string | undefined) {
         resolve(err ? { ok: false, error: 'OFFLINE' } : res);
       });
     });
-  }, [gameId]);
+  }, [gameId, local]);
 
   const emit = useCallback(<T,>(event: string, body: Record<string, unknown>): Promise<T | { ok: false; error: string }> => {
     const socket = socketRef.current;

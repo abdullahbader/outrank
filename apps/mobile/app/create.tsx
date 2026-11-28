@@ -5,6 +5,7 @@ import { wildForTarget } from '@outrank/shared';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { api, type Category } from '@/api';
 import { recoveryKey, useApp, useLocalized } from '@/app-context';
+import { createLocalGame, localCategories } from '@/offline';
 import { CategoryPhoto } from '@/photos';
 import { storage } from '@/storage';
 import { catStyle, color, radius, space } from '@/theme';
@@ -13,29 +14,32 @@ import { Avatar, Banner, Button, Chip, FadeIn, Gap, IconPlate, Row, Screen, Sect
 const MIN_QUESTIONS = 15;
 
 export default function CreateGame() {
-  const { t, profile, saveProfile, errorText, locale } = useApp();
+  const { t, profile, saveProfile, errorText, locale, online } = useApp();
   const L = useLocalized();
   const router = useRouter();
   const params = useLocalSearchParams<{ category?: string }>();
-  const [cats, setCats] = useState<Category[] | null>(null);
+  const [serverCats, setServerCats] = useState<Category[] | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
   const [name, setName] = useState(profile.name);
   const [busy, setBusy] = useState(false);
   const [seconds, setSeconds] = useState(30);
-  const [hostOnly, setHostOnly] = useState(false);
+  // No internet: only a one-phone game is possible (it runs on this phone).
+  const [hostOnly, setHostOnly] = useState(!online);
   const [target, setTarget] = useState(100);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    api<Category[]>('GET', '/categories')
-      .then((c) => {
-        setCats(c);
-        const ready = c.filter((x) => x.ready > 0).map((x) => x.id);
-        // Coming from a category tile: start with that one, the host adds more if needed.
-        setPicked(params.category && ready.includes(params.category) ? [params.category] : ready);
-      })
-      .catch((e) => setError(errorText(e)));
-  }, [errorText, params.category]);
+    if (online) api<Category[]>('GET', '/categories').then(setServerCats).catch(() => setServerCats(localCategories));
+  }, [online]);
+  // A one-phone game uses the questions built into the app; a game with phones uses the server's.
+  const cats = hostOnly || !online ? localCategories : serverCats;
+
+  useEffect(() => {
+    if (!cats) return;
+    const ready = cats.filter((x) => x.ready > 0).map((x) => x.id);
+    // Coming from a category tile: start with that one, the host adds more if needed.
+    setPicked((old) => (old.length ? old.filter((id) => ready.includes(id)) : params.category && ready.includes(params.category) ? [params.category] : ready));
+  }, [cats, params.category]);
 
   const total = useMemo(() => (cats ?? []).filter((c) => picked.includes(c.id)).reduce((n, c) => n + c.ready, 0), [cats, picked]);
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
@@ -47,6 +51,10 @@ export default function CreateGame() {
     setError(null);
     try {
       if (name.trim() && name.trim() !== profile.name) await saveProfile({ name: name.trim() });
+      if (hostOnly) {
+        router.replace(`/game/${createLocalGame({ categories: picked, answerSeconds: seconds, targetScore: target })}`);
+        return;
+      }
       const g = await api<{ gameId: string; code: string; hostRecoveryCode: string }>('POST', '/games', { categories: picked, answerSeconds: seconds, hostOnly, targetScore: target });
       await storage.set(recoveryKey(g.gameId), g.hostRecoveryCode);
       router.replace(`/game/${g.gameId}`);
@@ -89,15 +97,17 @@ export default function CreateGame() {
       <View style={{ gap: space(2) }}>
         {([false, true] as const).map((one) => {
           const on = hostOnly === one;
+          const off = !one && !online; // phones need the internet
           return (
-            <Pressable key={String(one)} onPress={() => setHostOnly(one)} accessibilityRole="radio" accessibilityState={{ checked: on }}
-              style={({ pressed }) => [styles.mode, on ? { borderColor: color.accent, backgroundColor: color.accent + '12' } : null, { opacity: pressed ? 0.85 : 1 }]}>
+            <Pressable key={String(one)} disabled={off} onPress={() => setHostOnly(one)} accessibilityRole="radio" accessibilityState={{ checked: on, disabled: off }}
+              style={({ pressed }) => [styles.mode, on ? { borderColor: color.accent, backgroundColor: color.accent + '12' } : null, { opacity: off ? 0.45 : pressed ? 0.85 : 1 }]}>
               <View style={[styles.modeIcon, { backgroundColor: on ? color.accent : color.surface2 }]}>
                 <Feather name={one ? 'cellphone' : 'account-group'} size={22} color={on ? '#FFFFFF' : color.textDim} />
               </View>
               <View style={{ flex: 1 }}>
                 <Txt>{one ? t('create.modeOne') : t('create.modePhones')}</Txt>
-                <Txt v="small" dim>{one ? t('create.modeOneHint') : t('create.modePhonesHint')}</Txt>
+                <Txt v="small" dim>{one ? t('create.modeOneHint') : off ? t('create.modePhonesOffline') : t('create.modePhonesHint')}</Txt>
+                {one ? <Row gap={1} style={{ marginTop: 2 }}><Feather name="wifi-off" size={12} color={color.secondary} /><Txt v="small" color={color.secondary}>{t('create.modeOneOffline')}</Txt></Row> : null}
               </View>
               <View style={[styles.check, { borderRadius: 12 }, on ? { backgroundColor: color.accent, borderColor: color.accent } : null]}>
                 {on ? <Feather name="check" size={14} color="#FFFFFF" /> : null}

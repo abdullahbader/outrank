@@ -5,6 +5,7 @@ import { Pressable, Share, TextInput, View } from 'react-native';
 import { api, ApiError, type Category } from '../api';
 import { recoveryKey, useApp, useLocalized } from '../app-context';
 import { joinLink } from '../config';
+import { addLocalPlayer, isLocalGame, loadCategories } from '../offline';
 import { storage } from '../storage';
 import { catStyle, color, font, radius, space } from '../theme';
 import { Avatar, Banner, Button, Card, Chip, FadeIn, Gap, Gradient, ltr, Pop, QR, Row, Screen, TopBar, Txt } from '../ui';
@@ -26,8 +27,8 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
   const one = !!view.hostOnly; // one-phone game: the host adds names, nobody joins with a code
 
   useEffect(() => {
-    api<Category[]>('GET', '/categories').then(setCats).catch(() => {});
-    if (host) {
+    loadCategories().then(setCats);
+    if (host && !isLocalGame(view.gameId)) {
       storage.get(recoveryKey(view.gameId)).then(setRecovery);
       api<{ devTools: boolean }>('GET', '/health').then((h) => setDevTools(!!h.devTools)).catch(() => {});
     }
@@ -49,6 +50,12 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
     const name = newName.trim();
     if (!name) return;
     setBusy(true);
+    if (isLocalGame(view.gameId)) {
+      const r = addLocalPlayer(view.gameId, name);
+      if (r.ok) setNewName(''); else onError(r.error);
+      setBusy(false);
+      return;
+    }
     try {
       await api('POST', `/games/${view.gameId}/players`, { name });
       setNewName('');

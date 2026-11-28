@@ -6,8 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider, DirectionRoot, useApp } from '@/app-context';
 import { color } from '@/theme';
-import { Button, Gap, Loading, Txt } from '@/ui';
-import { View } from 'react-native';
+import { Loading } from '@/ui';
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -25,17 +24,9 @@ export default function RootLayout() {
 }
 
 function Root() {
-  const { ready, online, t, retry } = useApp();
+  const { ready } = useApp();
+  // No internet is fine: Home says so, and one-phone games run on the phone (src/offline.ts).
   if (!ready) return <Loading />;
-  if (!online) {
-    return (
-      <View style={{ flex: 1, backgroundColor: color.bg, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-        <Txt v="h2" center>{t('common.offline')}</Txt>
-        <Gap />
-        <Button label={t('common.retry')} icon="refresh-cw" onPress={retry} />
-      </View>
-    );
-  }
   return (
     <DirectionRoot>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg }, animation: 'fade' }} />

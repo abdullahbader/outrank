@@ -7,8 +7,9 @@ import { useApp, useLocalized } from '@/app-context';
 import { Icon3D } from '@/icons3d';
 import { CategoryPhoto } from '@/photos';
 import { HeroVideo } from '@/HeroVideo';
+import { loadCategories, savedLocalGame } from '@/offline';
 import { catStyle, color, radius, rankColor, space } from '@/theme';
-import { Avatar, Card, FadeIn, Gap, Gradient, IconButton, IconPlate, ltr, Row, Screen, SectionTitle, Txt, type IconName, useReducedMotion } from '@/ui';
+import { Avatar, Banner, Button, Card, FadeIn, Gap, Gradient, IconButton, IconPlate, ltr, Row, Screen, SectionTitle, Txt, type IconName, useReducedMotion } from '@/ui';
 
 const HOW: { key: string; icon: IconName; tint: string; img?: string }[] = [
   { key: 's1', icon: 'list', tint: color.accent },
@@ -19,7 +20,7 @@ const HOW: { key: string; icon: IconName; tint: string; img?: string }[] = [
 ];
 
 export default function Home() {
-  const { t, locale, profile, rtl } = useApp();
+  const { t, locale, profile, rtl, online, retry } = useApp();
   const L = useLocalized();
   const router = useRouter();
   const [active, setActive] = useState<ActiveGame[]>([]);
@@ -31,8 +32,12 @@ export default function Home() {
   const cardW = Math.min(Dimensions.get('window').width, 560) - space(8) - 24;
 
   useFocusEffect(useCallback(() => {
-    api<ActiveGame[]>('GET', '/devices/me/active-games').then(setActive).catch(() => setActive([]));
-    api<Category[]>('GET', '/categories').then(setCats).catch(() => {});
+    // Games on the server, plus an unfinished one-phone game saved on this phone.
+    Promise.all([
+      api<ActiveGame[]>('GET', '/devices/me/active-games').catch(() => [] as ActiveGame[]),
+      savedLocalGame(),
+    ]).then(([server, local]) => setActive(local ? [{ gameId: local.gameId, code: '', status: local.status, role: 'host' }, ...server] : server));
+    loadCategories().then(setCats);
     api<Stats>('GET', '/devices/me/stats').then(setStats).catch(() => {});
     api<{ devTools: boolean }>('GET', '/health').then((h) => setDevTools(!!h.devTools)).catch(() => {});
   }, []));
@@ -95,6 +100,15 @@ export default function Home() {
         </HeroVideo>
       </FadeIn>
 
+      {!online ? (
+        <FadeIn index={2}>
+          <Gap h={4} />
+          <Banner tone="warn" text={t('home2.offlineBanner')} />
+          <Gap h={2} />
+          <Button label={t('common.retry')} icon="refresh-cw" kind="ghost" onPress={retry} />
+        </FadeIn>
+      ) : null}
+
       {devTools ? (
         <FadeIn index={2}>
           <Pressable onPress={practise} disabled={practising} accessibilityRole="button" style={({ pressed }) => ({ marginTop: space(4), opacity: practising ? 0.6 : pressed ? 0.85 : 1 })}>
@@ -124,7 +138,7 @@ export default function Home() {
                   <Row gap={3}>
                     <IconPlate icon={g.role === 'host' ? 'mic' : 'user'} tint={color.accent} solid />
                     <View style={{ flex: 1 }}>
-                      <Txt v="h2">{ltr(g.code)}</Txt>
+                      <Txt v="h2">{g.code ? ltr(g.code) : t('create.modeOne')}</Txt>
                       <Txt v="small" dim>{g.role === 'host' ? t('common.host') : t('common.you')} · {g.status === 'lobby' ? t('home2.lobby') : t('home2.playing')}</Txt>
                     </View>
                     <View style={styles.openPill}><Txt v="small" color={color.accentInk}>{t('home2.open')}</Txt></View>

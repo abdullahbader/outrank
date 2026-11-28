@@ -55,7 +55,9 @@
     "modeOneHint": "Everyone in one room. You add the names and handle answers, Wild and Streak.",
     "target": "Score to win",
     "targetHint": "The Wild card multiplies by ×{{n}} for this target.",
-    "points": "{{n}} pts"
+    "points": "{{n}} pts",
+    "modeOneOffline": "Works without internet",
+    "modePhonesOffline": "Needs the internet. You are offline now."
   },
   "join": {
     "title": "Join a game",
@@ -341,7 +343,8 @@
     "activeTitle": "Your games",
     "open": "Open",
     "lobby": "In the lobby",
-    "playing": "Playing now"
+    "playing": "Playing now",
+    "offlineBanner": "No internet. You can still host a one-phone game: it runs on this phone."
   },
   "how": {
     "s1t": "12 ranked answers",

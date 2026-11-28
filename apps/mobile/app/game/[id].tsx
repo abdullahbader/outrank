@@ -4,9 +4,10 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { api, type Category } from '@/api';
+import type { Category } from '@/api';
 import { useApp, useLocalized } from '@/app-context';
 import { people } from '@/game/helpers';
+import { isLocalGame, loadCategories } from '@/offline';
 import { Lobby } from '@/game/Lobby';
 import { buzz, Play } from '@/game/Play';
 import { Final, Results } from '@/game/Results';
@@ -28,7 +29,7 @@ export default function GameScreen() {
   const [burst, setBurst] = useState<Burst | null>(null);
   const burstKey = useRef(0);
 
-  useEffect(() => { api<Category[]>('GET', '/categories').then(setCats).catch(() => {}); }, []);
+  useEffect(() => { loadCategories().then(setCats); }, []);
 
   const show = (text: string, tone: string) => { toastId.current += 1; setToast({ id: toastId.current, text, tone }); };
   const onError = (code: string) => show(errorText(code), color.bad);
@@ -74,7 +75,7 @@ export default function GameScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: color.bg }}>
       {body}
-      <Social view={view} chat={chat} onError={onError} lift={view.phase === 'question' ? 0 : -4} />
+      {isLocalGame(id) ? null : <Social view={view} chat={chat} onError={onError} lift={view.phase === 'question' ? 0 : -4} />}
       {view.paused && view.phase !== 'finished' ? <PausedOverlay view={view} onResume={() => act({ type: 'resume' }).then((r) => { if (!r.ok) onError(r.error); })} /> : null}
       {!connected ? <Offline text={t('common.offline')} /> : null}
       {toast ? <Toast key={toast.id} text={toast.text} tone={toast.tone} onDone={() => setToast(null)} /> : null}
