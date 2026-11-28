@@ -22,7 +22,7 @@ export default function GameScreen() {
   const { t, errorText } = useApp();
   const L = useLocalized();
   const router = useRouter();
-  const { view, connected, error, act, lastEvents, chat } = useGame(id);
+  const { view, connected, error, act, lastEvents, chat, movedTo } = useGame(id);
   const [cats, setCats] = useState<Category[]>([]);
   const [toast, setToast] = useState<{ id: number; text: string; tone: string } | null>(null);
   const toastId = useRef(0);
@@ -30,6 +30,8 @@ export default function GameScreen() {
   const burstKey = useRef(0);
 
   useEffect(() => { loadCategories().then(setCats); }, []);
+  // Rematch: everyone moves to the new game.
+  useEffect(() => { if (movedTo) router.replace(`/game/${movedTo}`); }, [movedTo, router]);
 
   const show = (text: string, tone: string) => { toastId.current += 1; setToast({ id: toastId.current, text, tone }); };
   const onError = (code: string) => show(errorText(code), color.bad);

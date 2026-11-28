@@ -2,7 +2,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { HttpStatus, Injectable, Logger, type OnModuleInit } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import {
-  apply, buildView, createGame, finalSummary, selectQuestions, shuffle, wildForTarget,
+  apply, buildView, createGame, finalSummary, freshFirst, selectQuestions, shuffle, wildForTarget,
   type Action, type Actor, type GameEvent, type GameState, type Viewer,
 } from '@outrank/shared';
 import { GameError, hashToken, newToken } from './auth';
@@ -26,6 +26,8 @@ export class GamesService implements OnModuleInit {
   private joinAttempts = new Map<string, number[]>();
   /** One countdown alarm per game (server clock). */
   private alarms = new Map<string, NodeJS.Timeout>();
+  /** Finished game → the rematch made from it (a second tap returns the same one). */
+  private rematches = new Map<string, string>();
   /** Dev-only practice games: the phone practising as a player, and the autopilot timer. */
   private practice = new Map<string, { playerDeviceId: string; timer?: NodeJS.Timeout }>();
 
@@ -156,6 +158,33 @@ export class GamesService implements OnModuleInit {
     return { playerId };
   }
 
+  /**
+   * Quick rematch (host, after the final scores): a new game with the same players in the same
+   * seating order and the same settings, started straight away. Every phone still on the old game
+   * is told to move to the new one.
+   */
+  async rematch(gameId: string, deviceId: string) {
+    const old = await this.prisma.game.findUnique({ where: { id: gameId } });
+    if (!old) throw new GameError('GAME_NOT_FOUND', HttpStatus.NOT_FOUND);
+    if (old.hostDeviceId !== deviceId) throw new GameError('NOT_HOST', HttpStatus.FORBIDDEN);
+    const s = old.state as unknown as GameState;
+    if (s.phase !== 'finished') throw new GameError('GAME_NOT_FINISHED');
+    const done = this.rematches.get(gameId);
+    if (done) return { gameId: done, code: '', hostRecoveryCode: '' };
+    const created = await this.create(deviceId, s.categories, s.config.answerSeconds, !!s.config.hostOnly, s.config.targetScore);
+    const parts = await this.prisma.gameParticipant.findMany({ where: { gameId, removedAt: null } });
+    const byPlayer = new Map(parts.map((p) => [p.playerId, p]));
+    for (const pl of s.players) {
+      const part = byPlayer.get(pl.id);
+      if (part) await this.join(created.gameId, part.deviceId, pl.name, part.isBot, part.isBot ? pl.color : undefined);
+    }
+    const r = await this.runAction(created.gameId, { role: 'host' }, { type: 'start', questionIds: [] }, null);
+    if (!r.ok) throw new GameError(r.error);
+    this.rematches.set(gameId, created.gameId);
+    for (const { socket } of await this.realtime.socketsIn(gameId)) socket.emit('game:moved', { gameId: created.gameId });
+    return created;
+  }
+
   async recoverHost(gameId: string, deviceId: string, code: string) {
     const game = await this.prisma.game.findUnique({ where: { id: gameId } });
     if (!game || game.status === 'finished' || game.status === 'abandoned') throw new GameError('GAME_NOT_FOUND', HttpStatus.NOT_FOUND);
@@ -281,10 +310,26 @@ export class GamesService implements OnModuleInit {
     const rng = () => randomInt(0, 2 ** 31) / 2 ** 31;
     const picked = selectQuestions(pool, s.categories, config.questionsPerGame, rng);
     if (picked.length < s.config.minQuestions) return { ok: false, error: 'NOT_ENOUGH_QUESTIONS' };
-    const ids = shuffle(picked, rng);
+    const ids = freshFirst(shuffle(picked, rng), await this.playedBefore(tx, gameId));
     await tx.gameQuestion.deleteMany({ where: { gameId } });
     await tx.gameQuestion.createMany({ data: ids.map((questionId, position) => ({ gameId, position, questionId })) });
     return { ok: true, ids };
+  }
+
+  /** Questions the host of this game already played in their earlier games (id → when). */
+  private async playedBefore(tx: Tx, gameId: string): Promise<Record<string, number>> {
+    const game = await tx.game.findUnique({ where: { id: gameId }, select: { hostDeviceId: true } });
+    if (!game) return {};
+    const earlier = await tx.game.findMany({
+      where: { hostDeviceId: game.hostDeviceId, id: { not: gameId } },
+      orderBy: { createdAt: 'desc' }, take: 60, select: { state: true, createdAt: true },
+    });
+    const out: Record<string, number> = {};
+    for (const g of earlier) {
+      const at = g.createdAt.getTime();
+      for (const r of (g.state as unknown as GameState).rounds ?? []) out[r.questionId] = Math.max(out[r.questionId] ?? 0, at);
+    }
+    return out;
   }
 
   private async writeResults(tx: Tx, gameId: string, s: GameState) {

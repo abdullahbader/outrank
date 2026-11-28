@@ -1,4 +1,8 @@
 import { useRouter } from 'expo-router';
+import { api, ApiError } from '../api';
+import { recoveryKey } from '../app-context';
+import { isLocalGame, rematchLocal } from '../offline';
+import { storage } from '../storage';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +15,7 @@ import { CountdownPill } from './Countdown';
 import { Icon3D } from '../icons3d';
 import { people } from './helpers';
 import { LeaderTable } from './Leaderboard';
+import { Reveal } from './Reveal';
 import { AnswerFeed, QuestionHeader } from './Play';
 
 type Act = (a: ActionInput) => Promise<ActResult>;
@@ -89,14 +94,32 @@ export function Results({ view, act, onError, categoryName }: { view: LiveView; 
           ? <Button label={label} icon={view.nextStep === 'finished' ? 'award' : 'arrow-right'} size="lg" kind={view.nextStep === 'finished' ? 'gold' : 'primary'} busy={busy} disabled={view.paused} onPress={next} />
           : <Txt center dim>{t('results.waitHost')}</Txt>}
       </View>
+      <Reveal view={view} />
     </View>
   );
 }
 
 /** Final Results (brief §10I): winner, rankings, per-player numbers, celebration. */
 export function Final({ view }: { view: LiveView }) {
-  const { t } = useApp();
+  const { t, errorText } = useApp();
   const router = useRouter();
+  const [again, setAgain] = useState<{ busy: boolean; error: string | null }>({ busy: false, error: null });
+  /** Quick rematch: same players and settings, straight into the first question. */
+  const rematch = async () => {
+    if (isLocalGame(view.gameId)) {
+      const r = rematchLocal(view.gameId);
+      if (r.ok) router.replace(`/game/${r.gameId}`); else setAgain({ busy: false, error: errorText(r.error) });
+      return;
+    }
+    setAgain({ busy: true, error: null });
+    try {
+      const g = await api<{ gameId: string; hostRecoveryCode: string }>('POST', `/games/${view.gameId}/rematch`);
+      if (g.hostRecoveryCode) await storage.set(recoveryKey(g.gameId), g.hostRecoveryCode);
+      router.replace(`/game/${g.gameId}`);
+    } catch (e) {
+      setAgain({ busy: false, error: errorText(e instanceof ApiError ? e.code : e) });
+    }
+  };
   const insets = useSafeAreaInsets();
   const p = people(view);
   const s = view.summary;
@@ -150,7 +173,15 @@ export function Final({ view }: { view: LiveView }) {
             </Card>
           ))}
           <Gap h={4} />
-          {view.role === 'host' ? <Button label={t('final.newGame')} icon="refresh-cw" size="lg" onPress={() => router.replace('/create')} /> : null}
+          {view.role === 'host' ? (
+            <>
+              <Button label={t('final.playAgain')} icon="refresh-cw" size="lg" kind="gold" busy={again.busy} onPress={rematch} />
+              <Txt v="small" dim center style={{ marginTop: space(1.5) }}>{t('final.playAgainHint')}</Txt>
+              {again.error ? <><Gap h={2} /><Banner tone="bad" text={again.error} /></> : null}
+              <Gap h={3} />
+              <Button label={t('final.newGame')} icon="plus" kind="ghost" onPress={() => router.replace('/create')} />
+            </>
+          ) : <Txt v="small" dim center>{t('final.waitRematch')}</Txt>}
           <Gap h={2} />
           <Button label={t('final.home')} icon="home" kind="ghost" onPress={() => router.replace('/')} />
         </View>

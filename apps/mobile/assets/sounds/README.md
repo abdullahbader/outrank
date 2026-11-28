@@ -7,3 +7,11 @@ Composed for Outrank in code (no samples, nothing downloaded), mono 22 kHz WAV. 
 - `buzzer.wav` — gentle two-note "time's up" tone
 
 Played only on the host's phone and the answering player's phone; every phone has a mute button.
+
+## Reveal sounds (results screen)
+
+- `roll.wav` — 1 s snare drumroll that grows, before each answer flips
+- `hit.wav` — drum hit with a bright ding when an answer flips
+- `crash.wav` — bigger hit with a cymbal-like wash for the #1 answer
+
+Played on the host's phone only (one phone makes the noise in a room); the mute button turns them off.

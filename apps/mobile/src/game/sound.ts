@@ -23,6 +23,26 @@ export function useSoundSetting() {
 
 let modeSet = false;
 
+/** Reveal sounds (results screen): drumroll before each answer flips, a hit when it does. */
+const SFX = {
+  roll: require('../../assets/sounds/roll.wav'),
+  hit: require('../../assets/sounds/hit.wav'),
+  crash: require('../../assets/sounds/crash.wav'),
+};
+const sfxPlayers: Partial<Record<keyof typeof SFX, AudioPlayer>> = {};
+export function sfx(name: keyof typeof SFX, volume = 0.7) {
+  try {
+    if (!modeSet) { modeSet = true; setAudioModeAsync({ playsInSilentMode: true }).catch(() => {}); }
+    const p = (sfxPlayers[name] ??= createAudioPlayer(SFX[name]));
+    p.volume = volume;
+    p.seekTo(0);
+    p.play();
+  } catch {}
+}
+export function stopSfx() {
+  for (const p of Object.values(sfxPlayers)) { try { p?.pause(); } catch {} }
+}
+
 /**
  * While someone is answering, the host's phone and the answering player's phone play a soft
  * clock tick each second, a short beep for each of the last 5 seconds, and a gentle tone at

@@ -13,6 +13,13 @@ import { Avatar, Banner, Button, Chip, FadeIn, Gap, IconPlate, Row, Screen, Sect
 
 const MIN_QUESTIONS = 15;
 
+/** Game length presets: score to win and seconds per answer in one tap. */
+const LENGTHS = [
+  { id: 'quick', target: 25, seconds: 15, icon: 'lightning-bolt' },
+  { id: 'normal', target: 100, seconds: 30, icon: 'timer-outline' },
+  { id: 'long', target: 150, seconds: 45, icon: 'trophy' },
+] as const;
+
 export default function CreateGame() {
   const { t, profile, saveProfile, errorText, locale, online } = useApp();
   const L = useLocalized();
@@ -26,6 +33,8 @@ export default function CreateGame() {
   // No internet: only a one-phone game is possible (it runs on this phone).
   const [hostOnly, setHostOnly] = useState(!online);
   const [target, setTarget] = useState(100);
+  const [custom, setCustom] = useState(false);
+  const length = custom ? null : LENGTHS.find((l) => l.target === target && l.seconds === seconds)?.id ?? null;
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -118,6 +127,29 @@ export default function CreateGame() {
       </View>
 
       <Gap h={6} />
+      <SectionTitle title={t('create.length')} />
+      <Row gap={2}>
+        {LENGTHS.map((l) => {
+          const on = length === l.id;
+          return (
+            <Pressable key={l.id} onPress={() => { setCustom(false); setTarget(l.target); setSeconds(l.seconds); }} accessibilityRole="radio" accessibilityState={{ checked: on }}
+              style={({ pressed }) => [styles.length, on ? { borderColor: color.accent, backgroundColor: color.accent + '12' } : null, { opacity: pressed ? 0.85 : 1 }]}>
+              <Feather name={l.icon} size={20} color={on ? color.accent : color.textDim} />
+              <Txt style={{ marginTop: 4 }} color={on ? color.accent : color.text}>{t(`create.len_${l.id}`)}</Txt>
+              <Txt v="small" dim>{t('create.lenDetail', { target: l.target, n: l.seconds })}</Txt>
+            </Pressable>
+          );
+        })}
+      </Row>
+      <Pressable onPress={() => setCustom((c) => !c)} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'flex-start', marginTop: space(2.5) }}>
+        <Row gap={1}>
+          <Feather name={custom || !length ? 'chevron-up' : 'tune-variant'} size={16} color={color.accent} />
+          <Txt v="small" color={color.accent}>{custom || !length ? t('create.lenCustomOn') : t('create.lenCustom')}</Txt>
+        </Row>
+      </Pressable>
+
+      {custom || !length ? (<>
+      <Gap h={6} />
       <SectionTitle title={t('create.timer')} />
       <Txt v="small" dim style={{ marginTop: -space(2), marginBottom: space(3) }}>{t('create.timerHint')}</Txt>
       <Row gap={2} wrap>
@@ -134,6 +166,7 @@ export default function CreateGame() {
           <Chip key={n} label={t('create.points', { n })} icon="flag-checkered" selected={target === n} onPress={() => setTarget(n)} />
         ))}
       </Row>
+      </>) : null}
 
       <Gap h={6} />
       <SectionTitle title={t('create.categories')} />
@@ -180,6 +213,7 @@ const styles = StyleSheet.create({
   tile: { padding: space(3.5), minHeight: 150 },
   check: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, borderColor: color.line, alignItems: 'center', justifyContent: 'center' },
   mode: { flexDirection: 'row', alignItems: 'center', gap: space(3), padding: space(3), borderRadius: radius.md, borderWidth: 1.5, borderColor: color.line, backgroundColor: color.surface },
+  length: { flex: 1, alignItems: 'center', paddingVertical: space(3), paddingHorizontal: space(1), borderRadius: radius.md, borderWidth: 1.5, borderColor: color.line, backgroundColor: color.surface },
   modeIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   track: { height: 6, borderRadius: 3, backgroundColor: color.surface2, overflow: 'hidden' },
   fill: { height: 6, borderRadius: 3 },

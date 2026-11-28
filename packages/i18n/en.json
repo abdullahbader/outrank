@@ -57,7 +57,14 @@
     "targetHint": "The Wild card multiplies by ×{{n}} for this target.",
     "points": "{{n}} pts",
     "modeOneOffline": "Works without internet",
-    "modePhonesOffline": "Needs the internet. You are offline now."
+    "modePhonesOffline": "Needs the internet. You are offline now.",
+    "length": "Game length",
+    "len_quick": "Quick",
+    "len_normal": "Normal",
+    "len_long": "Long",
+    "lenDetail": "{{target}} pts · {{n}} s",
+    "lenCustom": "Custom time and score",
+    "lenCustomOn": "Choose time and score yourself"
   },
   "join": {
     "title": "Join a game",
@@ -262,7 +269,10 @@
     "home": "Home",
     "reason_out_of_questions": "No more questions — current scores decide.",
     "reason_ended_by_host": "The host ended the game.",
-    "reason_shared_win": "Tied at the top with no questions left."
+    "reason_shared_win": "Tied at the top with no questions left.",
+    "playAgain": "Play again",
+    "playAgainHint": "Same players and settings. Starts straight away.",
+    "waitRematch": "The host can start a rematch. You'll move to it automatically."
   },
   "errors": {
     "NOT_HOST": "Only the host can do that",
@@ -300,7 +310,8 @@
     "BAD_ORDER": "That order does not match the players.",
     "ALREADY_ZIPPED": "This player has already been silenced once this game.",
     "PLAYER_ZIPPED": "This player is silenced for this question.",
-    "NOT_OPEN": "The question is not open to everyone."
+    "NOT_OPEN": "The question is not open to everyone.",
+    "GAME_NOT_FINISHED": "The game is not over yet."
   },
   "categories": {},
   "chat": {
@@ -411,5 +422,33 @@
     "matchClaimed": "#{{rank}} is already claimed",
     "noMatch": "No exact match on the list — tap the right answer below, or Wrong.",
     "toast": "{{name}} answered: “{{text}}”"
+  },
+  "reveal": {
+    "title": "The answers",
+    "skip": "Skip",
+    "close": "Done"
+  },
+  "daily": {
+    "title": "Daily question",
+    "placeholder": "Type an answer",
+    "guess": "Guess",
+    "strikes": "{{n}} left",
+    "giveUp": "Show answers",
+    "dayN": "Today · {{n}}",
+    "how": "Find as many answers as you can. #11 and #12 are traps that cost points. 3 strikes and it ends.",
+    "found": "#{{rank}}: +{{n}} points!",
+    "trap": "#{{rank}} is a trap: {{n}} points and a strike.",
+    "again": "You already found #{{rank}}.",
+    "miss": "Not on the list. Strike!",
+    "todayScore": "Today's score",
+    "streakLine": "🔥 {{n}}-day streak · best {{best}}",
+    "tomorrow": "A new question comes tomorrow.",
+    "share": "Share my score",
+    "shareText": "Outrank daily #{{n}}: {{score}} points\n{{squares}}\n🔥 {{streak}}-day streak",
+    "homeDone": "Today: {{n}} pts · 🔥 {{streak}}",
+    "homeStreak": "🔥 {{streak}}-day streak. Keep it going!",
+    "homeNew": "A new question every day. Play on your own.",
+    "play": "Play",
+    "see": "See"
   }
 }

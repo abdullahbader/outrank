@@ -31,6 +31,8 @@ export function useGame(gameId: string | undefined) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [muted, setMuted] = useState<string[]>([]);
   const [reactions, setReactions] = useState<Reaction[]>([]);
+  /** The host started a rematch: the new game's id (every phone follows). */
+  const [movedTo, setMovedTo] = useState<string | null>(null);
   const reactionKey = useRef(0);
   const socketRef = useRef<Socket | null>(null);
   const versionRef = useRef(0);
@@ -69,6 +71,7 @@ export function useGame(gameId: string | undefined) {
     };
     socket.on('connect', () => { setConnected(true); subscribe(); });
     socket.on('disconnect', () => setConnected(false));
+    socket.on('game:moved', (m: { gameId: string }) => setMovedTo(m.gameId));
     socket.on('game:state', (m: { view: LiveView; events: GameEvent[] }) => accept(m.view, m.events));
     socket.on('chat:message', (m: ChatMessage) => setMessages((list) => (list.some((x) => x.id === m.id) ? list : [...list, m].slice(-150))));
     socket.on('chat:deleted', (m: { id: number }) => setMessages((list) => list.filter((x) => x.id !== m.id)));
@@ -110,5 +113,5 @@ export function useGame(gameId: string | undefined) {
     react: (emoji: string) => emit<{ ok: boolean; error?: string }>('react', { emoji }),
   };
 
-  return { view, connected, error, act, lastEvents, chat };
+  return { view, connected, error, act, lastEvents, chat, movedTo };
 }

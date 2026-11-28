@@ -112,11 +112,21 @@ export function apply(state: GameState, actor: Actor, action: Action, now: numbe
 
 // ───────────────────────────────────────────── timers
 
+/**
+ * Results screen: the answers nobody got flip over one by one (#12 up to #1), one every
+ * REVEAL_STEP_MS, then a short pause. The next-question countdown waits for it.
+ */
+export const REVEAL_STEP_MS = 1100;
+export const revealMs = (hidden: number) => (hidden > 0 ? hidden * REVEAL_STEP_MS + 600 : 0);
+
 /** What should be counting down right now, if anything. */
 function wantedTimer(s: GameState): { kind: 'answer' | 'streak' | 'next'; seconds: number } | null {
   if (!s.config.answerSeconds) return null; // the host chose no timers
   const round = currentRound(s);
-  if (s.phase === 'results') return { kind: 'next', seconds: s.config.nextSeconds };
+  if (s.phase === 'results') {
+    const hidden = round ? 12 - Object.keys(round.claimed).length : 0;
+    return { kind: 'next', seconds: s.config.nextSeconds + revealMs(hidden) / 1000 };
+  }
   if (s.phase !== 'question' || !round?.turn || round.open) return null; // open question: no countdown
   if (round.turn.awaitingStreakDecision) return { kind: 'streak', seconds: s.config.streakSeconds };
   return { kind: 'answer', seconds: s.config.answerSeconds };

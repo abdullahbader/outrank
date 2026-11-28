@@ -2,7 +2,7 @@
 // server uses (@outrank/shared) applies every action here, and the questions come from the list
 // built into the app (content/questions-main.json, the same file the server imports).
 import {
-  apply, buildView, createGame, selectQuestions, shuffle, wildForTarget,
+  apply, buildView, createGame, freshFirst, selectQuestions, shuffle, wildForTarget,
   type Action, type Actor, type GameEvent, type GameState, type QuestionContent,
 } from '@outrank/shared';
 import { AppState } from 'react-native';
@@ -20,6 +20,7 @@ if (typeof globalThis.structuredClone !== 'function') {
 
 const PREFIX = 'local-';
 const SAVE_KEY = 'outrank.localGame';
+const PLAYED_KEY = 'outrank.playedQuestions';
 const QUESTIONS_PER_GAME = 60;
 const MIN_QUESTIONS = 15;
 const MAX_PLAYERS = 16;
@@ -51,6 +52,9 @@ const content: Record<string, QuestionContent> = Object.fromEntries(ready.map((q
   }),
 } satisfies QuestionContent]));
 
+/** Every question built into the app, in a fixed order (daily question). */
+export const builtInQuestions = () => Object.values(content).sort((a, b) => (a.id < b.id ? -1 : 1));
+
 /** Categories with how many built-in questions each has. */
 export const localCategories: Category[] = (categoryFile as { id: string; en: string; ar: string; icon?: string; sort?: number; active?: boolean }[])
   .filter((c) => c.active !== false)
@@ -64,6 +68,18 @@ export async function loadCategories(): Promise<Category[]> {
   } catch {
     return localCategories;
   }
+}
+
+// ───────────── questions this phone already played (they go to the back of the next game)
+
+let playedOnPhone: Record<string, number> = {};
+storage.getLarge(PLAYED_KEY).then((raw) => { try { playedOnPhone = { ...JSON.parse(raw ?? '{}'), ...playedOnPhone }; } catch {} });
+
+function notePlayed(s: GameState) {
+  const round = s.rounds[s.rounds.length - 1];
+  if (!round || playedOnPhone[round.questionId] === round.startedAt) return;
+  playedOnPhone[round.questionId] = round.startedAt;
+  storage.setLarge(PLAYED_KEY, JSON.stringify(playedOnPhone));
 }
 
 // ───────────── the game on this phone
@@ -85,8 +101,8 @@ function viewOf(g: Local): LiveView {
 function save(g: Local) {
   if (g.saveTimer) clearTimeout(g.saveTimer);
   g.saveTimer = setTimeout(() => {
-    if (g.state.phase === 'finished') storage.remove(SAVE_KEY);
-    else storage.set(SAVE_KEY, JSON.stringify({ id: g.id, state: g.state, version: g.version }));
+    if (g.state.phase === 'finished') storage.removeLarge(SAVE_KEY);
+    else storage.setLarge(SAVE_KEY, JSON.stringify({ id: g.id, state: g.state, version: g.version }));
   }, 400);
 }
 
@@ -109,12 +125,13 @@ function run(g: Local, actor: Actor, action: Action): { ok: true; version: numbe
     const pool = ready.map((q) => ({ id: q.id, categoryId: q.category }));
     const picked = selectQuestions(pool, g.state.categories, QUESTIONS_PER_GAME, rnd);
     if (picked.length < g.state.config.minQuestions) return { ok: false, error: 'NOT_ENOUGH_QUESTIONS' };
-    act = { type: 'start', questionIds: shuffle(picked, rnd), seed: Math.floor(Math.random() * 2 ** 31) };
+    act = { type: 'start', questionIds: freshFirst(shuffle(picked, rnd), playedOnPhone), seed: Math.floor(Math.random() * 2 ** 31) };
   }
   const r = apply(g.state, actor, act, Date.now());
   if (!r.ok) return { ok: false, error: r.error };
   g.state = r.state;
   g.version += 1;
+  notePlayed(g.state);
   schedule(g);
   save(g);
   const view = viewOf(g);
@@ -145,7 +162,7 @@ export function createLocalGame(opts: { categories: string[]; answerSeconds: num
 export async function savedLocalGame(): Promise<{ gameId: string; status: 'lobby' | 'playing' } | null> {
   const status = (s: GameState) => (s.phase === 'lobby' ? 'lobby' as const : 'playing' as const);
   if (game && game.state.phase !== 'finished') return { gameId: game.id, status: status(game.state) };
-  const raw = await storage.get(SAVE_KEY);
+  const raw = await storage.getLarge(SAVE_KEY);
   if (!raw) return null;
   try {
     const s = JSON.parse(raw) as { id: string; state: GameState; version: number };
@@ -157,7 +174,7 @@ export async function savedLocalGame(): Promise<{ gameId: string; status: 'lobby
 
 async function load(id: string): Promise<Local | null> {
   if (game?.id === id) return game;
-  const raw = await storage.get(SAVE_KEY);
+  const raw = await storage.getLarge(SAVE_KEY);
   if (!raw) return null;
   try {
     const s = JSON.parse(raw) as { id: string; state: GameState; version: number };
@@ -193,10 +210,21 @@ export function addLocalPlayer(id: string, name: string) {
   return run(game, { role: 'system' }, { type: 'join', playerId: newId('p_'), name: clean, color: COLORS[game.state.players.length % COLORS.length] });
 }
 
+/** Quick rematch: same players in the same seats, same settings, straight into the first question. */
+export function rematchLocal(id: string): { ok: true; gameId: string } | { ok: false; error: string } {
+  if (!game || game.id !== id) return { ok: false, error: 'GAME_NOT_FOUND' };
+  const old = game.state;
+  const { seed: _seed, ...config } = old.config;
+  const g = open(newId(PREFIX), createGame({ now: Date.now(), categories: old.categories, config }), 1);
+  for (const p of old.players) run(g, { role: 'system' }, { type: 'join', playerId: newId('p_'), name: p.name, color: p.color, emoji: p.emoji });
+  const r = run(g, { role: 'host' }, { type: 'start', questionIds: [] });
+  return r.ok ? { ok: true, gameId: g.id } : r;
+}
+
 /** Forget the game on this phone (host left or ended it). */
 export function forgetLocalGame(id: string) {
   if (game?.id !== id) return;
   if (game.alarm) clearTimeout(game.alarm);
   game = null;
-  storage.remove(SAVE_KEY);
+  storage.removeLarge(SAVE_KEY);
 }

@@ -107,6 +107,13 @@ export class HttpController {
     return this.games.join(id, dev.id, parse(joinBody, body).name);
   }
 
+  @Post('games/:id/rematch')
+  @UseGuards(DeviceGuard)
+  @HttpCode(200)
+  rematch(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string) {
+    return this.games.rematch(id, dev.id);
+  }
+
   @Post('games/:id/host/recover')
   @UseGuards(DeviceGuard)
   @HttpCode(200)

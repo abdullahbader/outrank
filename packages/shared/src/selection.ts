@@ -65,3 +65,14 @@ export function countAvailable(pool: readonly SelectableQuestion[], categories: 
   const wanted = new Set(categories);
   return new Set(pool.filter((q) => wanted.has(q.categoryId)).map((q) => q.id)).size;
 }
+
+/**
+ * Questions this host has not played come first (in the order given); questions already played
+ * go to the back, the longest ago first. A game only reaches them when everything else is used.
+ * `lastPlayed`: question id → when it was last played (any number that grows with time).
+ */
+export function freshFirst(ids: readonly string[], lastPlayed: Readonly<Record<string, number>>): string[] {
+  const fresh = ids.filter((id) => lastPlayed[id] === undefined);
+  const old = ids.filter((id) => lastPlayed[id] !== undefined).sort((a, b) => lastPlayed[a] - lastPlayed[b]);
+  return [...fresh, ...old];
+}

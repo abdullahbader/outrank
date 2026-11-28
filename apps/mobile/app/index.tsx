@@ -7,6 +7,7 @@ import { useApp, useLocalized } from '@/app-context';
 import { Icon3D } from '@/icons3d';
 import { CategoryPhoto } from '@/photos';
 import { HeroVideo } from '@/HeroVideo';
+import { dayKey, liveStreak, loadDaily, runScore, type DailyStore } from '@/daily';
 import { loadCategories, savedLocalGame } from '@/offline';
 import { catStyle, color, radius, rankColor, space } from '@/theme';
 import { Avatar, Banner, Button, Card, FadeIn, Gap, Gradient, IconButton, IconPlate, ltr, Row, Screen, SectionTitle, Txt, type IconName, useReducedMotion } from '@/ui';
@@ -26,6 +27,7 @@ export default function Home() {
   const [active, setActive] = useState<ActiveGame[]>([]);
   const [cats, setCats] = useState<Category[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
+  const [daily, setDaily] = useState<DailyStore | null>(null);
   const [page, setPage] = useState(0);
   const [devTools, setDevTools] = useState(false);
   const [practising, setPractising] = useState(false);
@@ -38,6 +40,7 @@ export default function Home() {
       savedLocalGame(),
     ]).then(([server, local]) => setActive(local ? [{ gameId: local.gameId, code: '', status: local.status, role: 'host' }, ...server] : server));
     loadCategories().then(setCats);
+    loadDaily().then(setDaily);
     api<Stats>('GET', '/devices/me/stats').then(setStats).catch(() => {});
     api<{ devTools: boolean }>('GET', '/health').then((h) => setDevTools(!!h.devTools)).catch(() => {});
   }, []));
@@ -98,6 +101,26 @@ export default function Home() {
             <Txt v="small" color="#ffffffcc">{t('home2.heroSub')}</Txt>
           </View>
         </HeroVideo>
+      </FadeIn>
+
+      {/* daily question: one a day, played alone */}
+      <FadeIn index={2}>
+        <Pressable onPress={() => router.push('/daily')} accessibilityRole="button" style={({ pressed }) => ({ marginTop: space(4), transform: [{ scale: pressed ? 0.98 : 1 }] })}>
+          <Card glow={color.gold} style={{ padding: space(3.5) }}>
+            <Row gap={3}>
+              <IconPlate icon="calendar" img="sparkles" tint={color.gold} />
+              <View style={{ flex: 1 }}>
+                <Txt v="h2" style={{ fontSize: 16 }}>{t('daily.title')}</Txt>
+                <Txt v="small" dim>
+                  {daily?.run?.date === dayKey() && daily.run.done
+                    ? t('daily.homeDone', { n: runScore(daily.run), streak: liveStreak(daily) })
+                    : daily && liveStreak(daily) ? t('daily.homeStreak', { streak: liveStreak(daily) }) : t('daily.homeNew')}
+                </Txt>
+              </View>
+              <View style={[styles.openPill, { backgroundColor: color.gold }]}><Txt v="small" color={color.text}>{daily?.run?.date === dayKey() && daily.run.done ? t('daily.see') : t('daily.play')}</Txt></View>
+            </Row>
+          </Card>
+        </Pressable>
       </FadeIn>
 
       {!online ? (
