@@ -1,6 +1,7 @@
 import { Icon as Feather } from '@/icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
+import { wildForTarget } from '@outrank/shared';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { api, type Category } from '@/api';
 import { recoveryKey, useApp, useLocalized } from '@/app-context';
@@ -22,6 +23,7 @@ export default function CreateGame() {
   const [busy, setBusy] = useState(false);
   const [seconds, setSeconds] = useState(30);
   const [hostOnly, setHostOnly] = useState(false);
+  const [target, setTarget] = useState(100);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export default function CreateGame() {
     setError(null);
     try {
       if (name.trim() && name.trim() !== profile.name) await saveProfile({ name: name.trim() });
-      const g = await api<{ gameId: string; code: string; hostRecoveryCode: string }>('POST', '/games', { categories: picked, answerSeconds: seconds, hostOnly });
+      const g = await api<{ gameId: string; code: string; hostRecoveryCode: string }>('POST', '/games', { categories: picked, answerSeconds: seconds, hostOnly, targetScore: target });
       await storage.set(recoveryKey(g.gameId), g.hostRecoveryCode);
       router.replace(`/game/${g.gameId}`);
     } catch (e) {
@@ -59,7 +61,7 @@ export default function CreateGame() {
       <View>
         <Row style={{ justifyContent: 'space-between', marginBottom: space(2) }}>
           <Txt v="small" color={total >= MIN_QUESTIONS ? color.good : color.warn}>{t('create.totalReady', { n: total })}</Txt>
-          <Txt v="small" faint>{t('create.rules', { target: 100, wild: 5 })}</Txt>
+          <Txt v="small" faint>{t('create.rules', { target, wild: wildForTarget(target) })}</Txt>
         </Row>
         <View style={styles.track}><View style={[styles.fill, { width: `${pct * 100}%`, backgroundColor: total >= MIN_QUESTIONS ? color.good : color.warn }]} /></View>
         <Gap h={3} />
@@ -111,6 +113,15 @@ export default function CreateGame() {
       <Row gap={2} wrap>
         {[0, 15, 30, 45, 60].map((n) => (
           <Chip key={n} label={n ? t('create.seconds', { n }) : t('create.noTimer')} icon={n ? 'timer-outline' : 'timer-off-outline'} selected={seconds === n} onPress={() => setSeconds(n)} />
+        ))}
+      </Row>
+
+      <Gap h={6} />
+      <SectionTitle title={t('create.target')} />
+      <Txt v="small" dim style={{ marginTop: -space(2), marginBottom: space(3) }}>{t('create.targetHint', { n: wildForTarget(target) })}</Txt>
+      <Row gap={2} wrap>
+        {[25, 50, 75, 100, 150].map((n) => (
+          <Chip key={n} label={t('create.points', { n })} icon="flag-checkered" selected={target === n} onPress={() => setTarget(n)} />
         ))}
       </Row>
 

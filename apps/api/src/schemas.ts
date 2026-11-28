@@ -6,6 +6,7 @@ const serial = z.number().int().nonnegative();
 export const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('leave') }),
   z.object({ type: z.literal('remove_player'), playerId: z.string().min(1).max(64) }),
+  z.object({ type: z.literal('reorder_players'), playerIds: z.array(z.string().min(1).max(64)).min(1).max(16) }),
   z.object({ type: z.literal('set_categories'), categories: z.array(z.string().min(1).max(40)).min(1).max(30) }),
   z.object({ type: z.literal('start') }),
   z.object({ type: z.literal('confirm'), rank: z.number().int(), turnSerial: serial }),
@@ -14,6 +15,9 @@ export const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('end_turn'), turnSerial: serial }),
   z.object({ type: z.literal('activate_wild'), turnSerial: serial }),
   z.object({ type: z.literal('activate_streak'), turnSerial: serial }),
+  z.object({ type: z.literal('zip_it'), targetId: z.string().min(1).max(64), turnSerial: serial }),
+  z.object({ type: z.literal('open_floor'), turnSerial: serial }),
+  z.object({ type: z.literal('claim_open'), playerId: z.string().min(1).max(64), rank: z.number().int() }),
   z.object({ type: z.literal('void_attempt'), attemptId: z.string().min(1).max(64), replayTurn: z.boolean() }),
   z.object({ type: z.literal('end_question') }),
   z.object({ type: z.literal('submit_answer'), text: z.string().max(200), turnSerial: serial }),
@@ -30,11 +34,14 @@ export const actionMessage = z.object({
 });
 
 export const ANSWER_SECONDS = [0, 15, 30, 45, 60] as const;
+/** Scores to win the host can pick (the Wild multiplier follows: 25 → ×2 … 150 → ×7). */
+export const TARGET_SCORES = [25, 50, 75, 100, 150] as const;
 export const createGameBody = z.object({
   categories: z.array(z.string().min(1).max(40)).max(30).default([]),
   answerSeconds: z.number().int().refine((n) => (ANSWER_SECONDS as readonly number[]).includes(n)).optional(),
   /** One-phone game: no one joins with a code; the host adds players by name and runs everything. */
   hostOnly: z.boolean().optional(),
+  targetScore: z.number().int().refine((n) => (TARGET_SCORES as readonly number[]).includes(n)).optional(),
 });
 export const joinBody = z.object({ name: z.string().min(1).max(40) });
 export const recoverBody = z.object({ recoveryCode: z.string().min(4).max(20) });

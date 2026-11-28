@@ -3,7 +3,7 @@
 
 import type { Attempt, GameState, Player, Round } from './types.ts';
 import { basePoints, RANKS } from './scoring.ts';
-import { currentRound, effectivePoints, playerAt, positivesLeft } from './engine.ts';
+import { currentRound, effectivePoints, nextTurnIndex, playerAt, positivesLeft } from './engine.ts';
 
 export interface Localized { en: string; ar?: string }
 
@@ -30,6 +30,8 @@ export interface LeaderRow {
   lastDelta: number;     // points gained/lost in the most recent question
   wild: Player['wild'];
   streak: Player['streak'];
+  zip: 'available' | 'used';
+  zipped: boolean;          // already silenced once in this game
 }
 
 export interface AnswerSlot {
@@ -57,6 +59,7 @@ export interface AttemptView {
   cancelledByStreak: boolean;
   voided: boolean;
   combo: boolean;          // part of an 11 + 12 combo (worth +20 together)
+  open: boolean;           // given while the question was open to everyone
 }
 
 /** Loose comparison for typed answers: case, accents, punctuation, Arabic letter forms, leading "the"/"ال". */
@@ -106,7 +109,7 @@ export function leaderboard(s: GameState): LeaderRow[] {
   return sorted.map((p, i) => {
     if (prev === null || p.score !== prev) position = i + 1;
     prev = p.score;
-    return { id: p.id, name: p.name, color: p.color ?? null, emoji: p.emoji ?? null, score: p.score, position, lastDelta: delta.get(p.id) ?? 0, wild: p.wild, streak: p.streak };
+    return { id: p.id, name: p.name, color: p.color ?? null, emoji: p.emoji ?? null, score: p.score, position, lastDelta: delta.get(p.id) ?? 0, wild: p.wild, streak: p.streak, zip: p.zip ?? 'available', zipped: !!p.zipped };
   });
 }
 
@@ -155,6 +158,7 @@ function attemptsFor(round: Round, q: QuestionContent | undefined, s: GameState,
         usedStreak: a.usedStreak,
         cancelledByStreak: a.cancelledByStreak,
         voided: a.voided,
+        open: !!a.open,
       };
     });
 }
@@ -164,7 +168,7 @@ export function buildView(s: GameState, questions: Record<string, QuestionConten
   const q = round ? questions[round.questionId] : undefined;
   const me = viewer.role === 'player' ? s.players.find((p) => p.id === viewer.playerId) ?? null : null;
   const turn = round?.turn ?? null;
-  const myTurn = !!me && !!turn && turn.playerId === me.id && s.phase === 'question' && !s.paused;
+  const myTurn = !!me && !!turn && turn.playerId === me.id && s.phase === 'question' && !s.paused && !round?.open;
 
   const roundView = round && q
     ? {
@@ -184,7 +188,9 @@ export function buildView(s: GameState, questions: Record<string, QuestionConten
         claimedCount: Object.keys(round.claimed).length,
         suggestedRank: viewer.role === 'host' ? suggestRank(q, round.turn?.typed) : null,
         positivesLeft: positivesLeft(round),
-        nextPlayerId: round.turn ? playerAt(round, round.turnIndex + 1) : null,
+        nextPlayerId: round.turn && !round.open ? playerAt(round, nextTurnIndex(round, round.turnIndex + 1)) : null,
+        open: !!round.open,
+        zipped: round.zipped ?? [],
         lap: Math.floor(round.turnIndex / round.participants.length) + 1,
         slots: slotsFor(round, q, s, viewer),
         attempts: attemptsFor(round, q, s, viewer),
@@ -223,6 +229,8 @@ export function buildView(s: GameState, questions: Record<string, QuestionConten
           canActivateWild: myTurn && me.wild === 'available' && !turn!.awaitingStreakDecision,
           canActivateStreak: myTurn && me.streak === 'available' && turn!.awaitingStreakDecision,
           canEndTurn: myTurn && turn!.awaitingStreakDecision,
+          zip: me.zip ?? 'available',
+          canZip: myTurn && (me.zip ?? 'available') === 'available',
         }
       : null,
     summary: s.phase === 'finished' ? finalSummary(s) : null,
@@ -252,7 +260,8 @@ export function finalSummary(s: GameState) {
         answersClaimed: mine.filter((a) => a.outcome === 'correct').length,
         pointsGained: scored.filter((a) => a.points > 0).reduce((n, a) => n + a.points, 0),
         pointsLost: -scored.filter((a) => a.points < 0).reduce((n, a) => n + a.points, 0)
-          + mine.filter((a) => a.cancelledByStreak && a.points > 0).reduce((n, a) => n + a.points, 0),
+          + mine.filter((a) => a.cancelledByStreak && a.points > 0).reduce((n, a) => n + a.points, 0)
+          - mine.filter((a) => a.outcome === 'passed' && a.points < 0).reduce((n, a) => n + a.points, 0),
         cardsUsed: s.cardLog.filter((c) => c.playerId === row.id).map((c) => c.card),
       };
     }),

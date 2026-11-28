@@ -44,7 +44,7 @@ export default function Rules() {
         <SectionTitle title={t('rules.cards')} />
         <Row gap={3} style={{ alignItems: 'stretch' }}>
           {[
-            { title: t('cards.wild'), body: t('cards.wildEffect'), tint: color.wild, icon: 'cards-playing', img: 'wild' },
+            { title: t('cards.wild'), body: t('cards.wildEffect', { n: 5 }), tint: color.wild, icon: 'cards-playing', img: 'wild' },
             { title: t('cards.streak'), body: t('cards.streakEffect'), tint: color.streak, icon: 'fire', img: 'streak' },
           ].map((c) => (
             <Card key={c.title} style={{ flex: 1, borderColor: c.tint, backgroundColor: c.tint + '14' }}>

@@ -40,7 +40,7 @@ export default function GameScreen() {
     const played = lastEvents.events.find((e) => e.type === 'card_activated') as (GameEvent & { card?: string; playerId?: string }) | undefined;
     if (played && (played.card === 'wild' || played.card === 'streak')) {
       burstKey.current += 1;
-      setBurst({ key: burstKey.current, card: played.card, name: people(view).name(played.playerId) });
+      setBurst({ key: burstKey.current, card: played.card, name: people(view).name(played.playerId), mult: view.wildMultiplier });
       buzz('good');
     }
     const msg = describe(lastEvents.events, view, t, L);
@@ -104,7 +104,12 @@ function describe(events: GameEvent[], view: LiveView, t: (k: string, v?: Record
   const bad = ev('answer_rejected');
   if (bad) return { text: t(bad.outcome === 'already_claimed' ? 'feed.claimed' : 'feed.wrong', { name: p.name(bad.playerId) }), tone: color.bad };
   const passed = ev('turn_passed');
-  if (passed) return { text: t('feed.passed', { name: p.name(passed.playerId) }), tone: color.streak };
+  if (passed) return passed.points < 0
+    ? { text: t('feed.passedCost', { name: p.name(passed.playerId) }), tone: color.bad }
+    : { text: t('feed.passed', { name: p.name(passed.playerId) }), tone: color.streak };
+  const zip = events.find((e) => e.type === 'card_activated' && e.card === 'zip') as (GameEvent & Record<string, any>) | undefined;
+  if (zip) return { text: t('feed.zipped', { name: p.name(zip.playerId), target: p.name(zip.targetId) }), tone: color.text };
+  if (ev('question_opened')) return { text: t('game.openPlayerHint'), tone: color.secondary };
   const timeUp = ev('time_up');
   if (timeUp) return { text: t('feed.timeUp', { name: p.name(timeUp.playerId) }), tone: color.bad };
   const skipped = ev('turn_skipped');

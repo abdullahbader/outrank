@@ -85,7 +85,7 @@ export class HttpController {
   @UseGuards(DeviceGuard)
   create(@CurrentDevice() dev: AuthedDevice, @Body() body: unknown) {
     const b = parse(createGameBody, body);
-    return this.games.create(dev.id, b.categories ?? [], b.answerSeconds, !!b.hostOnly);
+    return this.games.create(dev.id, b.categories ?? [], b.answerSeconds, !!b.hostOnly, b.targetScore);
   }
 
   /** One-phone game: the host adds a player by name (that player has no phone of their own). */

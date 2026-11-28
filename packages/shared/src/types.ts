@@ -2,6 +2,7 @@
 
 export type WildState = 'available' | 'armed' | 'used';
 export type StreakState = 'available' | 'used';
+export type ZipState = 'available' | 'used';
 
 export interface GameConfig {
   targetScore: number;      // 100
@@ -14,6 +15,8 @@ export interface GameConfig {
   nextSeconds: number;      // results screen before the next question starts
   /** One-phone game: the host adds players by name and does everything for them (Wild, Streak). */
   hostOnly?: boolean;
+  /** Random number fixed when the game starts: decides which player starts each question (engine stays pure). */
+  seed?: number;
 }
 
 export interface Player {
@@ -24,6 +27,10 @@ export interface Player {
   score: number;            // derived from attempts — never set directly
   wild: WildState;
   streak: StreakState;
+  /** Zip It card (missing on games saved before it existed = available). */
+  zip?: ZipState;
+  /** Already silenced by someone's Zip It in this game: cannot be silenced again. */
+  zipped?: boolean;
 }
 
 export type AttemptOutcome = 'correct' | 'incorrect' | 'already_claimed' | 'passed' | 'skipped' | 'timed_out';
@@ -43,6 +50,8 @@ export interface Attempt {
   usedStreak: boolean;      // this was the Streak second attempt
   cancelledByStreak: boolean; // first-attempt points cancelled because the Streak attempt failed
   voided: boolean;
+  /** Claimed while the question was open to everyone (no turns, no cards). */
+  open?: boolean;
   at: number;
 }
 
@@ -66,6 +75,10 @@ export interface Round {
   rotationBefore: string[]; // game rotation when this question started (restored if a turn is replayed after it ended)
   finished: boolean;
   startedAt: number;
+  /** Players silenced by Zip It for the rest of this question (their turns are skipped). */
+  zipped?: string[];
+  /** The host opened the question to everyone: first to say an answer gets it. */
+  open?: boolean;
 }
 
 export type Phase = 'lobby' | 'question' | 'results' | 'finished';
@@ -74,7 +87,8 @@ export type FinishReason = 'winner' | 'out_of_questions' | 'ended_by_host' | 'sh
 
 export interface CardUse {
   playerId: string;
-  card: 'wild' | 'streak';
+  card: 'wild' | 'streak' | 'zip';
+  targetId?: string;        // Zip It: who was silenced
   roundIndex: number;
   attemptId: string | null; // filled when the card takes effect
   at: number;
@@ -112,14 +126,18 @@ export type Action =
   | { type: 'join'; playerId: string; name: string; color?: string; emoji?: string }
   | { type: 'leave' }
   | { type: 'remove_player'; playerId: string }
+  | { type: 'reorder_players'; playerIds: string[] }
   | { type: 'set_categories'; categories: string[] }
-  | { type: 'start'; questionIds: string[] }
+  | { type: 'start'; questionIds: string[]; seed?: number }
   | { type: 'confirm'; rank: number; turnSerial: number }
   | { type: 'reject'; reason: 'incorrect' | 'already_claimed' | 'pass'; turnSerial: number }
   | { type: 'skip_turn'; turnSerial: number }
   | { type: 'end_turn'; turnSerial: number }
   | { type: 'activate_wild'; turnSerial: number }
   | { type: 'activate_streak'; turnSerial: number }
+  | { type: 'zip_it'; targetId: string; turnSerial: number }
+  | { type: 'open_floor'; turnSerial: number }
+  | { type: 'claim_open'; playerId: string; rank: number }
   | { type: 'void_attempt'; attemptId: string; replayTurn: boolean }
   | { type: 'end_question' }
   | { type: 'submit_answer'; text: string; turnSerial: number }
@@ -134,7 +152,8 @@ export type ErrorCode =
   | 'ALREADY_CLAIMED' | 'INVALID_RANK' | 'CARD_USED' | 'CARD_NOT_ALLOWED_NOW'
   | 'NAME_TAKEN' | 'NAME_INVALID' | 'GAME_FULL' | 'ALREADY_JOINED' | 'NOT_ENOUGH_PLAYERS'
   | 'NOT_ENOUGH_QUESTIONS' | 'NO_CATEGORIES' | 'UNKNOWN_PLAYER' | 'UNKNOWN_ATTEMPT'
-  | 'CANNOT_REPLAY' | 'ANSWER_INVALID' | 'TOO_EARLY' | 'NO_TIMER' | 'NOTHING_CLAIMED' | 'ALREADY_VOIDED' | 'NOT_CURRENT_QUESTION' | 'GAME_FINISHED' | 'NOT_PAUSED' | 'UNKNOWN_ACTION';
+  | 'CANNOT_REPLAY' | 'ANSWER_INVALID' | 'TOO_EARLY' | 'NO_TIMER' | 'NOTHING_CLAIMED' | 'ALREADY_VOIDED' | 'NOT_CURRENT_QUESTION' | 'GAME_FINISHED' | 'NOT_PAUSED' | 'UNKNOWN_ACTION'
+  | 'BAD_ORDER' | 'ALREADY_ZIPPED' | 'PLAYER_ZIPPED' | 'NOT_OPEN';
 
 export interface GameEvent {
   type: string;

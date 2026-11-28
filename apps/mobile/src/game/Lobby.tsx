@@ -60,6 +60,20 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
 
   const catName = (id: string) => L(cats.find((c) => c.id === id)?.name) || id;
   const enough = view.players.length >= 2;
+  const ids = view.players.map((x) => x.id);
+  // Seating order: turns go round the table in this order (the starter of each question is random).
+  const move = (i: number, d: -1 | 1) => {
+    const j = i + d;
+    if (j < 0 || j >= ids.length) return;
+    const next = [...ids];
+    [next[i], next[j]] = [next[j], next[i]];
+    run({ type: 'reorder_players', playerIds: next });
+  };
+  const shuffleSeats = () => {
+    const next = [...ids];
+    for (let i = next.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [next[i], next[j]] = [next[j], next[i]]; }
+    run({ type: 'reorder_players', playerIds: next });
+  };
 
   const playersSection = (
     <>
@@ -68,6 +82,12 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
         <Txt v="label" faint>{t('lobby.players', { n: view.players.length })}</Txt>
         {host && devTools ? <Pressable onPress={() => api('POST', `/dev/games/${view.gameId}/bots`, { count: 9 }).catch((e) => onError(errorText(e)))} accessibilityRole="button"><Txt v="small" color={color.streak}>{t('lobby.addBots')}</Txt></Pressable> : null}
       </Row>
+      {host && view.players.length > 1 ? (
+        <Row style={{ justifyContent: 'space-between', marginTop: space(1) }}>
+          <Txt v="small" dim style={{ flex: 1 }}>{t('lobby.seatsHint')}</Txt>
+          <Button label={t('lobby.shuffle')} icon="shuffle-variant" kind="secondary" size="sm" disabled={busy} onPress={shuffleSeats} />
+        </Row>
+      ) : null}
       <Gap h={2} />
       {!view.players.length ? <Card><Txt dim center>{one ? t('lobby.noPlayersYet') : t('lobby.waiting')}</Txt></Card> : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space(3) }}>
@@ -81,6 +101,23 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
               <Gap h={2} />
               <Txt v="small" numberOfLines={1}>{pl.name}</Txt>
               {pl.id === view.me?.playerId ? <Txt v="small" color={color.accent} style={{ fontSize: 11 }}>{t('common.you')}</Txt> : null}
+              {host && ids.length > 1 ? (
+                <Row gap={2} style={{ marginTop: space(2) }}>
+                  <Pressable disabled={i === 0 || busy} onPress={() => move(i, -1)} accessibilityRole="button" accessibilityLabel={`${t('lobby.moveEarlier')} ${pl.name}`} hitSlop={6}
+                    style={{ padding: 4, borderRadius: radius.pill, backgroundColor: color.surface2, opacity: i === 0 ? 0.3 : 1 }}>
+                    <Feather name={locale === 'ar' ? 'chevron-right' : 'chevron-left'} size={18} color={color.text} />
+                  </Pressable>
+                  <Pressable disabled={i === ids.length - 1 || busy} onPress={() => move(i, 1)} accessibilityRole="button" accessibilityLabel={`${t('lobby.moveLater')} ${pl.name}`} hitSlop={6}
+                    style={{ padding: 4, borderRadius: radius.pill, backgroundColor: color.surface2, opacity: i === ids.length - 1 ? 0.3 : 1 }}>
+                    <Feather name={locale === 'ar' ? 'chevron-left' : 'chevron-right'} size={18} color={color.text} />
+                  </Pressable>
+                </Row>
+              ) : null}
+              {host && ids.length > 1 ? (
+                <View style={{ position: 'absolute', top: 6, start: 6, minWidth: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: color.accent }}>
+                  <Txt v="number" color="#FFFFFF" style={{ fontSize: 11, lineHeight: 14 }}>{i + 1}</Txt>
+                </View>
+              ) : null}
               {host ? (
                 <Pressable onPress={() => run({ type: 'remove_player', playerId: pl.id })} accessibilityRole="button" accessibilityLabel={`${t('lobby.remove')} ${pl.name}`} hitSlop={8}
                   style={{ position: 'absolute', top: 6, end: 6, padding: 4, borderRadius: radius.pill, backgroundColor: color.surface2 }}>

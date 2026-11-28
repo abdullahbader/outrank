@@ -2,7 +2,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { HttpStatus, Injectable, Logger, type OnModuleInit } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import {
-  apply, buildView, createGame, finalSummary, selectQuestions, shuffle,
+  apply, buildView, createGame, finalSummary, selectQuestions, shuffle, wildForTarget,
   type Action, type Actor, type GameEvent, type GameState, type Viewer,
 } from '@outrank/shared';
 import { GameError, hashToken, newToken } from './auth';
@@ -43,13 +43,14 @@ export class GamesService implements OnModuleInit {
     for (const g of games) this.scheduleTimer(g.id, g.state as unknown as GameState);
   }
 
-  async create(deviceId: string, categories: string[], answerSeconds = 30, hostOnly = false) {
+  async create(deviceId: string, categories: string[], answerSeconds = 30, hostOnly = false, targetScore?: number) {
+    const target = targetScore ?? config.targetScore;
     const t = config.timerTestSeconds;
     const state = createGame({
       now: Date.now(),
       categories,
       config: {
-        minQuestions: config.minQuestions, maxPlayers: config.maxPlayers, targetScore: config.targetScore,
+        minQuestions: config.minQuestions, maxPlayers: config.maxPlayers, targetScore: target, wildMultiplier: wildForTarget(target),
         answerSeconds: t && answerSeconds ? t : answerSeconds,
         ...(t ? { streakSeconds: t, nextSeconds: t } : {}),
         ...(hostOnly ? { hostOnly: true } : {}),
@@ -214,7 +215,8 @@ export class GamesService implements OnModuleInit {
       if (action.type === 'start') {
         const prepared = await this.prepareQuestions(tx, gameId, row.state);
         if (!prepared.ok) return { result: prepared as ActionResult, events: [] };
-        act = { type: 'start', questionIds: prepared.ids };
+        // The seed decides which player starts each question (random, fair; see starterFor).
+        act = { type: 'start', questionIds: prepared.ids, seed: Math.floor(Math.random() * 2 ** 31) };
       }
 
       const r = apply(row.state, actor, act, Date.now());

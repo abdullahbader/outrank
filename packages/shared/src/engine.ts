@@ -20,6 +20,63 @@ export const DEFAULT_CONFIG: GameConfig = {
 
 export const MAX_NAME_LENGTH = 20;
 
+/** The Wild multiplier that suits a target score (owner, 2026-11-28): 25 → ×2, 50 → ×3, 75 → ×4, 100 → ×5, 150 → ×7. */
+export function wildForTarget(target: number): number {
+  return Math.max(2, Math.round(target / 25) + 1);
+}
+
+/** Points for passing again in the same question (the first pass in a question is free). */
+export const EXTRA_PASS_POINTS = -1;
+
+// ───────────────────────────────────────────── who starts each question
+
+function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Who starts question number n (0-based), from a seed fixed when the game starts. Random, but every
+ * player starts once before anyone starts twice, and nobody starts two questions in a row.
+ */
+export function starterFor(seating: string[], seed: number, n: number): string {
+  const k = seating.length;
+  if (k === 0) return '';
+  const cycle = Math.floor(n / k);
+  let prevLast: string | null = null;
+  let order: string[] = [];
+  for (let c = 0; c <= cycle; c++) {
+    const r = rng(seed + c * 7919);
+    order = [...seating];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    if (k > 1 && prevLast !== null && order[0] === prevLast) [order[0], order[1]] = [order[1], order[0]];
+    prevLast = order[k - 1];
+  }
+  return order[n % k];
+}
+
+/** The seating order (the lobby list), starting from the given player. */
+function seatsFrom(s: GameState, starter: string): string[] {
+  const ids = s.players.map((p) => p.id);
+  const i = Math.max(0, ids.indexOf(starter));
+  return [...ids.slice(i), ...ids.slice(0, i)];
+}
+
+/** The turn order for question number n (games without a seed keep the old simple rotation). */
+function orderFor(s: GameState, n: number, fallback: string[]): string[] {
+  if (typeof s.config.seed !== 'number') return fallback;
+  return seatsFrom(s, starterFor(s.players.map((p) => p.id), s.config.seed, n));
+}
+
 export function createGame(opts: { now: number; categories?: string[]; config?: Partial<GameConfig> }): GameState {
   return {
     v: 1,
@@ -60,7 +117,7 @@ function wantedTimer(s: GameState): { kind: 'answer' | 'streak' | 'next'; second
   if (!s.config.answerSeconds) return null; // the host chose no timers
   const round = currentRound(s);
   if (s.phase === 'results') return { kind: 'next', seconds: s.config.nextSeconds };
-  if (s.phase !== 'question' || !round?.turn) return null;
+  if (s.phase !== 'question' || !round?.turn || round.open) return null; // open question: no countdown
   if (round.turn.awaitingStreakDecision) return { kind: 'streak', seconds: s.config.streakSeconds };
   return { kind: 'answer', seconds: s.config.answerSeconds };
 }
@@ -110,6 +167,13 @@ export function positivesLeft(r: Round): number {
 /** Whose turn a running turn index points at: turns keep cycling through the participants. */
 export const playerAt = (r: Round, turnIndex: number) => r.participants[turnIndex % r.participants.length];
 
+/** The first turn index from `from` on whose player has not been silenced by Zip It. */
+export function nextTurnIndex(r: Round, from: number): number {
+  let i = from;
+  for (let g = 0; g < r.participants.length && r.zipped?.includes(playerAt(r, i)); g++) i++;
+  return i;
+}
+
 function newTurn(playerId: string): Turn {
   return { playerId, attemptNo: 1, awaitingStreakDecision: false, firstAttemptId: null };
 }
@@ -143,7 +207,9 @@ export function effectivePoints(s: GameState): Map<string, number> {
   const out = new Map<string, number>();
   const pairs = new Map<string, Attempt[]>();
   for (const a of s.attempts) {
-    if (a.voided || a.cancelledByStreak || a.outcome !== 'correct') continue;
+    if (a.voided || a.cancelledByStreak) continue;
+    if (a.outcome === 'passed' && a.points !== 0) { out.set(a.id, a.points); continue; } // extra pass
+    if (a.outcome !== 'correct') continue;
     out.set(a.id, a.points);
     if (a.rank === 11 || a.rank === 12) {
       const key = `${a.roundIndex}:${a.playerId}`;
@@ -224,7 +290,7 @@ function finishRound(s: GameState, events: GameEvent[]): void {
   round.finished = true;
   round.turn = null;
   s.turnSerial += 1;
-  s.rotation = rotate(round.rotationBefore);
+  s.rotation = orderFor(s, s.rounds.length, rotate(round.rotationBefore));
   s.phase = 'results';
   const d = decide(s);
   s.nextStep = d.nextStep;
@@ -234,7 +300,7 @@ function finishRound(s: GameState, events: GameEvent[]): void {
 
 function endTurn(s: GameState, events: GameEvent[]): void {
   const round = currentRound(s)!;
-  round.turnIndex += 1;
+  round.turnIndex = nextTurnIndex(round, round.turnIndex + 1); // silenced players are skipped
   // The question keeps going round the table until every positive answer is claimed
   // (or the host ends it). Ranks 11 and 12 may stay unclaimed.
   if (positivesLeft(round) === 0) {
@@ -247,13 +313,16 @@ function endTurn(s: GameState, events: GameEvent[]): void {
   events.push({ type: 'turn_started', roundIndex: round.index, playerId: pid, attemptNo: 1 });
 }
 
-function record(s: GameState, round: Round, outcome: AttemptOutcome, rank: number | null, now: number): Attempt {
-  const turn = round.turn!;
+/** Records an answer for whoever's turn it is, or (open question) for the player the host named. */
+function record(s: GameState, round: Round, outcome: AttemptOutcome, rank: number | null, now: number, openFor?: string): Attempt {
+  const turn = openFor ? { playerId: openFor, attemptNo: 1 as const } : round.turn!;
   const p = player(s, turn.playerId)!;
-  const wildArmed = p.wild === 'armed';
+  const wildArmed = !openFor && p.wild === 'armed';
   const correct = outcome === 'correct';
   const multiplier = correct && wildArmed ? s.config.wildMultiplier : 1;
-  const base = correct && rank !== null ? basePoints(rank) : 0;
+  // Passing is free once per question; every further pass in the same question costs a point.
+  const extraPass = outcome === 'passed' && s.attempts.some((x) => x.roundIndex === round.index && x.playerId === p.id && x.outcome === 'passed' && !x.voided);
+  const base = correct && rank !== null ? basePoints(rank) : extraPass ? EXTRA_PASS_POINTS : 0;
   const attempt: Attempt = {
     id: nextId(s, 'att'),
     roundIndex: round.index,
@@ -269,6 +338,7 @@ function record(s: GameState, round: Round, outcome: AttemptOutcome, rank: numbe
     usedStreak: turn.attemptNo === 2,
     cancelledByStreak: false,
     voided: false,
+    ...(openFor ? { open: true } : {}),
     at: now,
   };
   if (wildArmed) {
@@ -348,7 +418,7 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
       if (s.players.length >= s.config.maxPlayers) return 'GAME_FULL';
       const color = typeof action.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(action.color) ? action.color : undefined;
       const emoji = typeof action.emoji === 'string' && action.emoji.length > 0 && action.emoji.length <= 16 ? action.emoji : undefined;
-      s.players.push({ id: action.playerId, name, ...(color ? { color } : {}), ...(emoji ? { emoji } : {}), score: 0, wild: 'available', streak: 'available' });
+      s.players.push({ id: action.playerId, name, ...(color ? { color } : {}), ...(emoji ? { emoji } : {}), score: 0, wild: 'available', streak: 'available', zip: 'available' });
       events.push({ type: 'player_joined', playerId: action.playerId, name });
       return null;
     }
@@ -368,6 +438,16 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
       events.push({ type: 'player_removed', playerId: action.playerId });
       return null;
     }
+    case 'reorder_players': {
+      // The host matches the list to where people sit; turns go round in this order.
+      if (!isHost(actor)) return 'NOT_HOST';
+      if (s.phase !== 'lobby') return 'WRONG_PHASE';
+      const ids = action.playerIds ?? [];
+      if (ids.length !== s.players.length || new Set(ids).size !== ids.length || !ids.every((id) => player(s, id))) return 'BAD_ORDER';
+      s.players = ids.map((id) => player(s, id)!);
+      events.push({ type: 'players_reordered', playerIds: ids });
+      return null;
+    }
     case 'set_categories': {
       if (!isHost(actor)) return 'NOT_HOST';
       if (s.phase !== 'lobby') return 'WRONG_PHASE';
@@ -384,7 +464,8 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
       if (s.players.length < s.config.minPlayers) return 'NOT_ENOUGH_PLAYERS';
       const ids = [...new Set(action.questionIds ?? [])];
       if (ids.length < s.config.minQuestions || ids.length !== (action.questionIds ?? []).length) return 'NOT_ENOUGH_QUESTIONS';
-      s.rotation = s.players.map((p) => p.id); // fixed from now on
+      if (typeof action.seed === 'number' && Number.isFinite(action.seed)) s.config.seed = action.seed >>> 0;
+      s.rotation = orderFor(s, 0, s.players.map((p) => p.id));
       s.queue = ids;
       events.push({ type: 'game_started', players: s.rotation, questionCount: ids.length });
       startRound(s, false, s.rotation, now, events);
@@ -431,7 +512,7 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
     case 'reject':
     case 'skip_turn': {
       if (!isHost(actor)) return 'NOT_HOST';
-      if (s.phase !== 'question' || !round.turn) return 'WRONG_PHASE';
+      if (s.phase !== 'question' || !round.turn || round.open) return 'WRONG_PHASE';
       if (action.turnSerial !== s.turnSerial || round.turn.awaitingStreakDecision) return 'STALE_TURN';
       const attemptNo = round.turn.attemptNo;
 
@@ -469,7 +550,7 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
     }
 
     case 'end_turn': {
-      if (s.phase !== 'question' || !round.turn) return 'WRONG_PHASE';
+      if (s.phase !== 'question' || !round.turn || round.open) return 'WRONG_PHASE';
       const mine = actor.role === 'player' && actor.playerId === round.turn.playerId;
       if (!isHost(actor) && !mine) return actor.role === 'player' ? 'NOT_YOUR_TURN' : 'NOT_HOST';
       if (action.turnSerial !== s.turnSerial || !round.turn.awaitingStreakDecision) return 'STALE_TURN';
@@ -484,7 +565,7 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
       // card for whoever's turn it is (the players have no phones of their own).
       const forTurn = isHost(actor) && !!s.config.hostOnly;
       if (actor.role !== 'player' && !forTurn) return 'NOT_PLAYER';
-      if (s.phase !== 'question' || !round.turn) return 'CARD_NOT_ALLOWED_NOW';
+      if (s.phase !== 'question' || !round.turn || round.open) return 'CARD_NOT_ALLOWED_NOW';
       const p = player(s, actor.role === 'player' ? actor.playerId : round.turn.playerId);
       if (!p) return 'UNKNOWN_PLAYER';
       if (round.turn.playerId !== p.id) return 'NOT_YOUR_TURN';
@@ -508,6 +589,65 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
       s.cardLog.push({ playerId: p.id, card: 'streak', roundIndex: round.index, attemptId: null, at: now });
       events.push({ type: 'card_activated', card: 'streak', playerId: p.id });
       events.push({ type: 'turn_started', roundIndex: round.index, playerId: p.id, attemptNo: 2 });
+      return null;
+    }
+
+    case 'zip_it': {
+      // Zip It: on your own turn, silence one other player for the rest of this question. One per
+      // player per game; a player can only be silenced once per game.
+      const forTurn = isHost(actor) && !!s.config.hostOnly;
+      if (actor.role !== 'player' && !forTurn) return 'NOT_PLAYER';
+      if (s.phase !== 'question' || !round.turn || round.open) return 'CARD_NOT_ALLOWED_NOW';
+      const p = player(s, actor.role === 'player' ? actor.playerId : round.turn.playerId);
+      if (!p) return 'UNKNOWN_PLAYER';
+      if (round.turn.playerId !== p.id) return 'NOT_YOUR_TURN';
+      if (p.zip === 'used') return 'CARD_USED';
+      if (action.turnSerial !== s.turnSerial) return 'STALE_TURN';
+      const target = player(s, action.targetId);
+      if (!target || target.id === p.id || !round.participants.includes(target.id)) return 'UNKNOWN_PLAYER';
+      if (target.zipped) return 'ALREADY_ZIPPED';
+      p.zip = 'used';
+      target.zipped = true;
+      round.zipped = [...(round.zipped ?? []), target.id];
+      s.cardLog.push({ playerId: p.id, card: 'zip', targetId: target.id, roundIndex: round.index, attemptId: null, at: now });
+      events.push({ type: 'card_activated', card: 'zip', playerId: p.id, targetId: target.id });
+      return null;
+    }
+
+    case 'open_floor': {
+      // Everyone is stuck: the host opens the question to all. No turns, no timer, no cards; the
+      // host gives each answer to whoever said it first (claim_open).
+      if (!isHost(actor)) return 'NOT_HOST';
+      if (s.phase !== 'question' || !round.turn) return 'WRONG_PHASE';
+      if (round.open) return null;
+      if (action.turnSerial !== s.turnSerial || round.turn.awaitingStreakDecision) return 'STALE_TURN';
+      const p = player(s, round.turn.playerId);
+      if (p && p.wild === 'armed') { p.wild = 'available'; removeCardLog(s, p.id, 'wild', null); }
+      if (p && round.turn.attemptNo === 2 && p.streak === 'used') { p.streak = 'available'; removeCardLog(s, p.id, 'streak', null); }
+      round.open = true;
+      round.turn.typed = null;
+      s.turnSerial += 1;
+      events.push({ type: 'question_opened', roundIndex: round.index });
+      return null;
+    }
+
+    case 'claim_open': {
+      if (!isHost(actor)) return 'NOT_HOST';
+      if (s.phase !== 'question' || !round.turn) return 'WRONG_PHASE';
+      if (!round.open) return 'NOT_OPEN';
+      const p = player(s, action.playerId);
+      if (!p || !round.participants.includes(p.id)) return 'UNKNOWN_PLAYER';
+      if (round.zipped?.includes(p.id)) return 'PLAYER_ZIPPED';
+      if (!isValidRank(action.rank)) return 'INVALID_RANK';
+      if (round.claimed[String(action.rank)]) return 'ALREADY_CLAIMED';
+      const a = record(s, round, 'correct', action.rank, now, p.id);
+      recomputeScores(s);
+      events.push(attemptEvent(s, a));
+      if ((a.rank === 11 || a.rank === 12) && effectivePoints(s).get(a.id) === COMBO_POINTS) {
+        events.push({ type: 'combo_11_12', playerId: a.playerId, points: COMBO_POINTS, total: p.score });
+      }
+      checkTrigger(s, a.id, events);
+      if (positivesLeft(round) === 0) finishRound(s, events);
       return null;
     }
 
@@ -544,7 +684,7 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
     case 'submit_answer': {
       // The player types the answer they are giving; the host still decides. Can be changed until ruled.
       if (actor.role !== 'player') return 'NOT_PLAYER';
-      if (s.phase !== 'question' || !round.turn) return 'WRONG_PHASE';
+      if (s.phase !== 'question' || !round.turn || round.open) return 'WRONG_PHASE';
       if (round.turn.playerId !== actor.playerId) return 'NOT_YOUR_TURN';
       if (action.turnSerial !== s.turnSerial || round.turn.awaitingStreakDecision) return 'STALE_TURN';
       const text = String(action.text ?? '').replace(/\s+/g, ' ').trim();
@@ -603,9 +743,10 @@ function voidAttempt(s: GameState, actor: Actor, attemptId: string, replayTurn: 
 
   const roundAttempts = s.attempts.filter((x) => x.roundIndex === round.index && !x.voided);
   const isLatest = roundAttempts[roundAttempts.length - 1]?.id === a.id;
-  const inCurrentTurn = !!round.turn && round.turnIndex === a.turnIndex; // turn still running (Streak pending)
+  const inCurrentTurn = !a.open && !round.open && !!round.turn && round.turnIndex === a.turnIndex; // turn still running (Streak pending)
   const p = player(s, a.playerId)!;
 
+  if (replayTurn && a.open) return 'CANNOT_REPLAY'; // open-question answers have no turn to replay
   if (replayTurn && !inCurrentTurn) {
     const previousTurn = a.turnIndex === round.turnIndex - 1;
     if (!isLatest || !previousTurn) return 'CANNOT_REPLAY';

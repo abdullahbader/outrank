@@ -5,7 +5,7 @@ import { Icon3D } from '../icons3d';
 import { color, radius, space } from '../theme';
 import { Txt, useReducedMotion } from '../ui';
 
-export interface Burst { key: number; card: 'wild' | 'streak'; name: string }
+export interface Burst { key: number; card: 'wild' | 'streak'; name: string; mult?: number }
 
 const native = Platform.OS !== 'web';
 const RAYS = 10;
@@ -69,7 +69,7 @@ export function PowerUp({ burst, onDone }: { burst: Burst; onDone: () => void })
       <Animated.View style={[styles.card, { borderColor: tint, shadowColor: tint, transform: [{ scale }, { rotate }] }]}>
         <Icon3D name={burst.card} size={120} />
         <Txt v="hero" color={tint} center style={{ fontSize: 34, lineHeight: 42 }}>
-          {burst.card === 'wild' ? t('power.wildTitle') : t('power.streakTitle')}
+          {burst.card === 'wild' ? t('power.wildTitle', { n: burst.mult ?? 5 }) : t('power.streakTitle')}
         </Txt>
         <Txt dim center>{burst.card === 'wild' ? t('power.wildSub', { name: burst.name }) : t('power.streakSub', { name: burst.name })}</Txt>
       </Animated.View>

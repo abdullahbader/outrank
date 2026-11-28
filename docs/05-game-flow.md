@@ -72,3 +72,12 @@ phone is used.
   (`config.hostOnly`), and always for whoever is on turn.
 - Everything else is the normal game: scoring, laps, tie-breaks, corrections, timers.
 - These players are kept out of personal stats (they have no phone of their own).
+
+## Owner's rules from play-testing (2026-11-28)
+
+- **Seating and who starts:** in the lobby the host puts players in the order they sit (arrows, or Shuffle). Turns go round in that order. Each question starts with a random player: everyone starts once before anyone starts again, and nobody starts two questions in a row (`starterFor`, seeded when the game starts).
+- **Pass:** the first pass in a question is free; every further pass by the same player in that question costs −1.
+- **Zip It (third card):** one per player per game, used on your own turn. The chosen player sits out the rest of that question (their turns are skipped). A player can only be silenced once per game. In a one-phone game the host plays it for the player on turn.
+- **Open to everyone:** when everyone is stuck the host opens the question. No turns, no timer, no cards: the host taps who said an answer first on the circle, then taps the answer. Silenced players can't claim.
+- **Score to win:** the host picks 25, 50, 75, 100 or 150. The Wild multiplier follows: ×2, ×3, ×4, ×5, ×7 (`wildForTarget`).
+- **Play screen:** players sit round a big circle in seating order; the player on turn is highlighted and the card buttons (Wild, Streak, Zip It) are in the middle. The 12 answers show in two columns (1–6, 7–12).
