@@ -146,3 +146,15 @@ test('leaderboard counts each player\'s scoring answers for the whole game', () 
   assert.equal(a.score, 8);
   assert.equal(b.answers, 0);
 });
+
+test('countdowns wait for the big moments: answers #10-#12 (7 s) and Wild (3 s)', async () => {
+  const { BIG_ANSWER_MS, WILD_MS } = await import('../src/engine.ts');
+  const g = newGame(['A', 'B']);
+  const before = g.state.timer!.deadline!;
+  g.wild('A');
+  assert.equal(g.state.timer!.deadline, before + WILD_MS);
+  g.confirm(10); // A: #10 → Streak decision countdown waits for the 7-second moment
+  const tm = g.state.timer!;
+  assert.equal(tm.kind, 'streak');
+  assert.equal(tm.totalMs, g.state.config.streakSeconds * 1000 + BIG_ANSWER_MS);
+});

@@ -13,6 +13,27 @@ import { actionMessage } from './schemas';
 
 type Ack = (r: unknown) => void;
 
+/**
+ * TV screen relay. The host's phone opens a TV session and gets a short code; a TV (any browser)
+ * watches that code. The phone sends the public picture of the game (no host-only answers) after
+ * every change, and the server passes it on. Kept in memory only; works for online and one-phone
+ * games alike, because the phone does the sending.
+ */
+const TV_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const TV_IDLE_MS = 12 * 60 * 60 * 1000;
+const tvSessions = new Map<string, { deviceId: string; last: unknown; at: number }>();
+const tvRoom = (code: string) => `tv:${code}`;
+function newTvCode() {
+  for (;;) {
+    const c = Array.from({ length: 5 }, () => TV_ALPHABET[Math.floor(Math.random() * TV_ALPHABET.length)]).join('');
+    if (!tvSessions.has(c)) return c;
+  }
+}
+function sweepTv() {
+  const now = Date.now();
+  for (const [c, v] of tvSessions) if (now - v.at > TV_IDLE_MS) tvSessions.delete(c);
+}
+
 @WebSocketGateway({ cors: { origin: true }, pingInterval: 10_000, pingTimeout: 8_000 })
 export class GameGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
   private readonly log = new Logger('Gateway');
@@ -106,6 +127,44 @@ export class GameGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
   @SubscribeMessage('react')
   async react(@ConnectedSocket() socket: Socket, @MessageBody() body: { gameId?: string; emoji?: unknown }) {
     try { await this.chat.react(identOf(socket, body?.gameId), body?.emoji); return { ok: true }; } catch (e) { return { ok: false, error: errorCode(e) }; }
+  }
+
+  // ───────────── TV screen (see tvSessions above)
+
+  /** Host phone: start (or keep) a TV session. Returns its code. */
+  @SubscribeMessage('tv:open')
+  async tvOpen(@ConnectedSocket() socket: Socket, @MessageBody() body: { code?: unknown }) {
+    const deviceId = await this.deviceOf(socket);
+    if (!deviceId) return { ok: false, error: 'UNKNOWN_DEVICE' };
+    sweepTv();
+    const old = typeof body?.code === 'string' ? tvSessions.get(body.code) : undefined;
+    if (old && old.deviceId === deviceId) { old.at = Date.now(); return { ok: true, code: body.code }; }
+    const code = newTvCode();
+    tvSessions.set(code, { deviceId, last: null, at: Date.now() });
+    return { ok: true, code };
+  }
+
+  /** Host phone: the newest public picture of the game, plus what just happened (for animations). */
+  @SubscribeMessage('tv:push')
+  async tvPush(@ConnectedSocket() socket: Socket, @MessageBody() body: { code?: unknown; view?: unknown; events?: unknown }) {
+    const deviceId = await this.deviceOf(socket);
+    const s = typeof body?.code === 'string' ? tvSessions.get(body.code) : undefined;
+    if (!s || s.deviceId !== deviceId) return { ok: false, error: 'TV_NOT_FOUND' };
+    s.last = body.view ?? null;
+    s.at = Date.now();
+    this.realtime.server?.to(tvRoom(body.code as string)).emit('tv:view', { view: body.view, events: Array.isArray(body.events) ? body.events : [] });
+    const watching = (await this.realtime.server?.in(tvRoom(body.code as string)).fetchSockets())?.length ?? 0;
+    return { ok: true, watching };
+  }
+
+  /** TV: watch a code. Gets the latest picture straight away. */
+  @SubscribeMessage('tv:watch')
+  async tvWatch(@ConnectedSocket() socket: Socket, @MessageBody() body: { code?: unknown }) {
+    const code = typeof body?.code === 'string' ? body.code.trim().toUpperCase() : '';
+    const s = tvSessions.get(code);
+    if (!s) return { ok: false, error: 'TV_NOT_FOUND' };
+    await socket.join(tvRoom(code));
+    return { ok: true, view: s.last };
   }
 
   @SubscribeMessage('game:action')

@@ -119,6 +119,13 @@ export function apply(state: GameState, actor: Actor, action: Action, now: numbe
 export const REVEAL_STEP_MS = 1100;
 export const revealMs = (hidden: number) => (hidden > 0 ? hidden * REVEAL_STEP_MS + 600 : 0);
 
+/**
+ * Moments every screen shows full-size; the countdown waits for them so nobody loses time:
+ * answers #10-#12 (5 s build-up + 2 s result) and a Wild card being played.
+ */
+export const BIG_ANSWER_MS = 7000;
+export const WILD_MS = 3000;
+
 /** What should be counting down right now, if anything. */
 function wantedTimer(s: GameState): { kind: 'answer' | 'streak' | 'next'; seconds: number } | null {
   if (!s.config.answerSeconds) return null; // the host chose no timers
@@ -142,7 +149,9 @@ export function syncTimer(s: GameState, now: number): void {
   if (!want) { s.timer = null; return; }
   const key = `${want.kind}:${s.turnSerial}:${s.rounds.length}`;
   if (!s.timer || s.timer.key !== key) {
-    const totalMs = want.seconds * 1000;
+    const last = s.attempts[s.attempts.length - 1];
+    const bigAnswer = !!last && last.at === now && !last.voided && last.outcome === 'correct' && (last.rank ?? 0) >= 10;
+    const totalMs = want.seconds * 1000 + (bigAnswer ? BIG_ANSWER_MS : 0);
     s.timer = { key, kind: want.kind, deadline: now + totalMs, remainingMs: null, totalMs };
   }
   if (s.paused && s.timer.deadline !== null) {
@@ -584,6 +593,8 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
         if (action.turnSerial !== s.turnSerial) return 'STALE_TURN';
         if (round.turn.awaitingStreakDecision) return 'CARD_NOT_ALLOWED_NOW';
         p.wild = 'armed';
+        // The Wild animation plays on every screen: the turn's countdown waits for it.
+        if (s.timer?.deadline != null) { s.timer.deadline += WILD_MS; s.timer.totalMs += WILD_MS; }
         s.cardLog.push({ playerId: p.id, card: 'wild', roundIndex: round.index, attemptId: null, at: now });
         events.push({ type: 'card_activated', card: 'wild', playerId: p.id, attemptNo: round.turn.attemptNo });
         return null;

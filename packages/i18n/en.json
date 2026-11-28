@@ -311,7 +311,8 @@
     "ALREADY_ZIPPED": "This player has already been silenced once this game.",
     "PLAYER_ZIPPED": "This player is silenced for this question.",
     "NOT_OPEN": "The question is not open to everyone.",
-    "GAME_NOT_FINISHED": "The game is not over yet."
+    "GAME_NOT_FINISHED": "The game is not over yet.",
+    "TV_NOT_FOUND": "That TV code doesn't exist."
   },
   "categories": {},
   "chat": {
@@ -457,5 +458,26 @@
     "good": "#{{rank}}: great answer!",
     "bad": "#{{rank}}: it's a trap!",
     "combo": "11 + 12 combo!"
+  },
+  "tv": {
+    "show": "Show on TV",
+    "onTv": "On the TV",
+    "title": "Show the game on a TV",
+    "how": "Open this address on the TV's browser (or a laptop plugged into the TV, or a Chrome tab cast to the TV) and type the code. The TV shows the question, the answers found and the turns, never your host screen.",
+    "open": "On the TV, open",
+    "code": "TV code",
+    "connected": "TV connected",
+    "waiting": "Waiting for the TV to connect…",
+    "private": "Answers nobody has found yet stay on your phone only. While the TV is on, it plays the sounds and your phone stays quiet.",
+    "stop": "Stop showing on TV",
+    "pageTitle": "Outrank on TV",
+    "pageHint": "Type the TV code from the host's phone.",
+    "waitingPhone": "Connected. Waiting for the host's phone…",
+    "connect": "Show the game",
+    "notFound": "That TV code doesn't exist. Check the host's phone.",
+    "target": "first to {{n}}",
+    "getReady": "Get ready!",
+    "joinWith": "Join on your phone with the code",
+    "waitingStart": "Waiting for the host to start…"
   }
 }

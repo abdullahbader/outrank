@@ -46,7 +46,7 @@ const SFX = {
   wrong: require('../../assets/sounds/wrong.wav'),
 };
 /** How long the suspense sound lasts before the ending plays. */
-export const SUSPENSE_MS = 3000;
+export const SUSPENSE_MS = 5000;
 const sfxPlayers: Partial<Record<keyof typeof SFX, AudioPlayer>> = {};
 export function sfx(name: keyof typeof SFX, volume = 0.7) {
   try {
@@ -66,13 +66,13 @@ export function stopSfx() {
  * clock tick each second, a short beep for each of the last 5 seconds, and a gentle tone at
  * zero. Every other phone stays quiet.
  */
-export function useCountdownSound(view: LiveView, enabled: boolean) {
+export function useCountdownSound(view: LiveView, enabled: boolean, always = false) {
   const players = useRef<Partial<Record<Name, AudioPlayer>>>({});
   const lastSec = useRef<number | null>(null);
   const buzzed = useRef<string | null>(null);
 
   const tm = view.timer;
-  const listener = view.role === 'host' || !!view.me?.isMyTurn;
+  const listener = always || view.role === 'host' || !!view.me?.isMyTurn;
   const active = enabled && listener && view.phase === 'question' && !view.paused && tm?.kind === 'answer' && tm.deadline != null;
   const key = `${view.turnSerial}`;
 

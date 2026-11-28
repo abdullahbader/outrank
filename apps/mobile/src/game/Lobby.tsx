@@ -11,6 +11,7 @@ import { catStyle, color, font, radius, space } from '../theme';
 import { Avatar, Banner, Button, Card, Chip, FadeIn, Gap, Gradient, ltr, Pop, QR, Row, Screen, TopBar, Txt } from '../ui';
 import type { ActResult, ActionInput, LiveView } from '../useGame';
 import { people } from './helpers';
+import { TvButton } from './TvButton';
 
 export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionInput) => Promise<ActResult>; onError: (code: string) => void }) {
   const { t, errorText, locale } = useApp();
@@ -148,7 +149,7 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
     ) : (
       <Button label={t('lobby.leave')} kind="ghost" icon="log-out" onPress={async () => { const r = await act({ type: 'leave' }); if (r.ok) router.replace('/'); else onError(r.error); }} />
     )}>
-      <TopBar title={t('lobby.title')} onBack={() => router.replace('/')} />
+      <TopBar title={t('lobby.title')} onBack={() => router.replace('/')} right={host ? <TvButton view={view} /> : undefined} />
 
       {one ? (
         <Gradient from={color.accent + '1F'} to={color.surface} style={{ borderWidth: 1, borderColor: color.accent + '44' }}>

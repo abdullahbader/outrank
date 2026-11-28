@@ -13,7 +13,9 @@ import { buzz, Play } from '@/game/Play';
 import { Final, Results } from '@/game/Results';
 import { PowerUp, type Burst } from '@/game/PowerUp';
 import { Social } from '@/game/Social';
-import { isSoundOn, sfx, SUSPENSE_MS } from '@/game/sound';
+import { playMoments, readMoments } from '@/game/moments';
+import { isSoundOn } from '@/game/sound';
+import { isTvOn, pushTv } from '@/tv';
 import { startSuspense, Suspense, type SuspenseMoment } from '@/game/Suspense';
 import { color, inkOn, radius, space } from '@/theme';
 import { Button, Gap, Loading, ltr, Screen, Txt, useReducedMotion } from '@/ui';
@@ -41,40 +43,36 @@ export default function GameScreen() {
   const show = (text: string, tone: string) => { toastId.current += 1; setToast({ id: toastId.current, text, tone }); };
   const onError = (code: string) => show(errorText(code), color.bad);
 
+  // Show on TV: the host's phone sends every new picture (and what just happened) to the TV.
+  const pushedEvents = useRef(0);
+  useEffect(() => {
+    if (!view || view.role !== 'host' || !isTvOn()) return;
+    const fresh = lastEvents.id !== pushedEvents.current;
+    pushedEvents.current = lastEvents.id;
+    pushTv(view, fresh ? lastEvents.events : []);
+  }, [view, lastEvents]);
+
   // What just happened, for everyone (brief §8: who answered, answer, rank, points, multiplier).
   useEffect(() => {
     if (!view || !lastEvents.events.length) return;
+    const m = readMoments(lastEvents.events, view);
+    // Sounds play on the host's phone and on the phone of the player concerned (not every phone in
+    // the room). With the TV on, the TV is the room's speaker and the host's phone stays quiet.
+    playMoments(m, (playerId) => isSoundOn() && ((view.role === 'host' && !isTvOn()) || (!!playerId && view.me?.playerId === playerId)));
     // Wild or Streak played: the super-power burst on every phone (host included).
-    const played = lastEvents.events.find((e) => e.type === 'card_activated') as (GameEvent & { card?: string; playerId?: string }) | undefined;
-    // Sounds play on the host's phone and on the phone of the player concerned (not every phone in the room).
-    const loud = (playerId?: string) => isSoundOn() && (view.role === 'host' || (!!playerId && view.me?.playerId === playerId));
-    if (played && (played.card === 'wild' || played.card === 'streak')) {
-      if (played.card === 'wild' && loud(played.playerId)) sfx('wild', 0.85);
+    if (m.burst) {
       burstKey.current += 1;
-      setBurst({ key: burstKey.current, card: played.card, name: people(view).name(played.playerId), mult: view.wildMultiplier });
+      setBurst({ key: burstKey.current, card: m.burst.card, name: m.burst.name, mult: m.burst.mult });
       buzz('good');
     }
     const msg = describe(lastEvents.events, view, t, L);
-    // Answers #10, #11, #12: the same tense build-up, then +20 (happy) or a trap (sad).
-    const high = lastEvents.events.find((e) => e.type === 'answer_confirmed' && (e as { rank?: number }).rank! >= 10) as (GameEvent & { rank: number; points: number; playerId: string }) | undefined;
-    if (high) {
-      const combo = lastEvents.events.find((e) => e.type === 'combo_11_12') as (GameEvent & { points: number }) | undefined;
-      const p = people(view);
-      const positive = !!combo || high.points > 0;
-      if (loud(high.playerId)) {
-        sfx('suspense', 0.85);
-        setTimeout(() => sfx(positive ? 'win' : 'fail', 0.85), SUSPENSE_MS);
-      }
+    // Answers #10, #11, #12: the same 5-second build-up, then +20 (happy) or a trap (sad): 7 seconds.
+    if (m.high) {
       startSuspense();
       heldToast.current = msg;
-      setSuspense({ key: lastEvents.id, playerId: high.playerId, name: p.name(high.playerId), tint: p.tint(high.playerId), emoji: p.emoji(high.playerId) ?? undefined, rank: high.rank, points: combo ? combo.points : high.points, positive, combo: !!combo });
+      setSuspense({ key: lastEvents.id, ...m.high });
       return;
     }
-    // #1–#9 correct: a quick xylophone ding; wrong answer: a kazoo "uh-oh".
-    const okLow = lastEvents.events.find((e) => e.type === 'answer_confirmed') as (GameEvent & { playerId: string }) | undefined;
-    const wrong = lastEvents.events.find((e) => e.type === 'answer_rejected') as (GameEvent & { playerId: string }) | undefined;
-    if (okLow && loud(okLow.playerId)) sfx('correct', 0.8);
-    else if (wrong && loud(wrong.playerId)) sfx('wrong', 0.8);
     if (msg) {
       show(msg.text, msg.tone);
       if (msg.tone === color.good && view.me) buzz('good');

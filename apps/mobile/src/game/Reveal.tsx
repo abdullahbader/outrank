@@ -9,6 +9,7 @@ import type { LiveView } from '../useGame';
 import { people } from './helpers';
 import { sfx, stopSfx, useSoundSetting } from './sound';
 import { suspenseUntil } from './Suspense';
+import { isTvOn } from '../tv';
 
 const native = Platform.OS !== 'web';
 /** Each question's reveal plays once per phone, even if the screen is opened again. */
@@ -20,7 +21,7 @@ const played = new Set<string>();
  * around to the room. Timing matches the engine (REVEAL_STEP_MS), so the next-question countdown
  * starts after it.
  */
-export function Reveal({ view }: { view: LiveView }) {
+export function Reveal({ view, big = false, loud: loudProp }: { view: LiveView; big?: boolean; loud?: boolean }) {
   const { t } = useApp();
   const L = useLocalized();
   const insets = useSafeAreaInsets();
@@ -31,7 +32,9 @@ export function Reveal({ view }: { view: LiveView }) {
   const hidden = round.slots.filter((s) => !s.claimedBy).map((s) => s.rank).sort((a, b) => b - a); // 12 → 1
   const [open, setOpen] = useState(() => hidden.length > 0 && !played.has(key));
   const [flipped, setFlipped] = useState(0);
-  const loud = view.role === 'host'; // one phone makes the noise: the host's
+  // One screen makes the noise: the host's phone, or the TV when it is on.
+  const loud = loudProp ?? (view.role === 'host' && !isTvOn());
+  const k = big ? 1.5 : 1;
   const done = flipped >= hidden.length;
 
   useEffect(() => {
@@ -70,9 +73,9 @@ export function Reveal({ view }: { view: LiveView }) {
 
   return (
     <View style={[styles.overlay, { paddingTop: insets.top + space(3), paddingBottom: insets.bottom + space(3) }]}>
-      <View style={{ width: '100%', maxWidth: 560, alignSelf: 'center', flex: 1 }}>
+      <View style={{ width: '100%', maxWidth: 560 * k, alignSelf: 'center', flex: 1 }}>
         <Txt v="label" color={color.gold} center>{t('reveal.title')}</Txt>
-        <Txt v="h2" center numberOfLines={2} style={{ marginTop: 2 }}>{L(round.title)}</Txt>
+        <Txt v="h2" center numberOfLines={2} style={{ marginTop: 2, fontSize: 22 * k, lineHeight: 28 * k }}>{L(round.title)}</Txt>
         <View style={{ flex: 1, justifyContent: 'center', gap: space(1.5), marginTop: space(3) }}>
           {round.slots.map((s) => {
             const tint = rankColor(s.rank);
@@ -80,21 +83,21 @@ export function Reveal({ view }: { view: LiveView }) {
             const visible = claimed || shown.has(s.rank);
             const drum = !done && s.rank === next;
             return (
-              <View key={s.rank} style={[styles.row, claimed ? styles.rowClaimed : null, drum ? { borderColor: color.gold, borderWidth: 2 } : null]}>
-                <View style={[styles.rank, { backgroundColor: tint }]}>
-                  <Txt v="number" color={inkOn(tint)} style={{ fontSize: 14, lineHeight: 17 }}>{s.rank}</Txt>
+              <View key={s.rank} style={[styles.row, { minHeight: 44 * k }, claimed ? styles.rowClaimed : null, drum ? { borderColor: color.gold, borderWidth: 2 } : null]}>
+                <View style={[styles.rank, { backgroundColor: tint, width: 28 * k, height: 28 * k, borderRadius: 14 * k }]}>
+                  <Txt v="number" color={inkOn(tint)} style={{ fontSize: 14 * k, lineHeight: 17 * k }}>{s.rank}</Txt>
                 </View>
                 {visible ? (
                   <Flip on={!claimed}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2) }}>
-                      <Txt numberOfLines={1} style={{ flex: 1, fontSize: 16 }} color={claimed ? color.textDim : color.text}>{L(s.text)}</Txt>
+                      <Txt numberOfLines={1} style={{ flex: 1, fontSize: 16 * k, lineHeight: 22 * k }} color={claimed ? color.textDim : color.text}>{L(s.text)}</Txt>
                       {claimed ? <Avatar name={p.name(s.claimedBy)} tint={p.tint(s.claimedBy!)} emoji={p.emoji(s.claimedBy)} size={22} /> : null}
                     </View>
                   </Flip>
                 ) : (
-                  <Txt style={{ flex: 1, fontSize: 16, letterSpacing: 4 }} color={drum ? color.gold : color.textFaint}>{drum ? '• • •' : '?'}</Txt>
+                  <Txt style={{ flex: 1, fontSize: 16 * k, lineHeight: 22 * k, letterSpacing: 4 }} color={drum ? color.gold : color.textFaint}>{drum ? '• • •' : '?'}</Txt>
                 )}
-                <Txt v="number" color={tint} style={{ fontSize: 14 }}>{ltr(s.points > 0 ? `+${s.points}` : `${s.points}`)}</Txt>
+                <Txt v="number" color={tint} style={{ fontSize: 14 * k, lineHeight: 18 * k }}>{ltr(s.points > 0 ? `+${s.points}` : `${s.points}`)}</Txt>
               </View>
             );
           })}

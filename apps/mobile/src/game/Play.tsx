@@ -12,6 +12,8 @@ import { Board } from './Board';
 import { LeaderModal } from './Leaderboard';
 import { CountdownBar, CountdownPill } from './Countdown';
 import { useCountdownSound, useSoundSetting } from './sound';
+import { useTv } from '../tv';
+import { TvButton } from './TvButton';
 import { has3D, Icon3D } from '../icons3d';
 import { CategoryPhoto } from '../photos';
 import { people, turnStates } from './helpers';
@@ -39,7 +41,9 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
   useEffect(() => { setZipping(false); }, [view.turnSerial]);
   useEffect(() => { if (!isOpen) setOpenRank(null); }, [isOpen]);
   const sound = useSoundSetting();
-  useCountdownSound(view, sound.on);
+  const tv = useTv();
+  // With the TV on, the TV ticks for the room; the host's phone stays quiet.
+  useCountdownSound(view, sound.on && !(view.role === 'host' && tv.code));
 
   const run = async (a: ActionInput) => {
     if (busy) return;
@@ -206,6 +210,7 @@ export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: Li
               <Txt v="number" color={color.accent}>{me.score}</Txt>
             </View>
           ) : null}
+          <TvButton view={view} />
           <IconButton icon="trophy" label={t('game.leaderboard')} onPress={() => setBoard(true)} tint={color.gold} bg={color.bg + 'AA'} />
           {sound ? <IconButton icon={sound.on ? 'volume-high' : 'volume-off'} label={sound.on ? t('game.soundOff') : t('game.soundOn')} onPress={sound.toggle} tint={sound.on ? color.accent : color.textFaint} bg={color.bg + 'AA'} /> : null}
           {onMenu ? <IconButton icon="more-vertical" label={t('game.menu')} onPress={onMenu} /> : null}
