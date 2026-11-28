@@ -27,7 +27,12 @@ export class HttpController {
   /** Settings the apps read at start: support contacts (shown only when set). */
   @Get('app-config')
   appConfig() {
-    return { support: { whatsapp: process.env.SUPPORT_WHATSAPP || null, email: process.env.SUPPORT_EMAIL || null } };
+    const host = process.env.WEB_HOST;
+    return {
+      support: { whatsapp: process.env.SUPPORT_WHATSAPP || null, email: process.env.SUPPORT_EMAIL || null },
+      // The web version (TV page). Render fills WEB_HOST in from the static site.
+      webUrl: host ? (host.startsWith('http') ? host : `https://${host}`) : null,
+    };
   }
 
   // ── devices (guest identity)

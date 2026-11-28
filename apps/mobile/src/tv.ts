@@ -5,13 +5,20 @@ import type { GameEvent } from '@outrank/shared';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { io, type Socket } from 'socket.io-client';
-import { getApiToken } from './api';
+import { api, getApiToken } from './api';
 import { API_URL } from './config';
 import type { LiveView } from './useGame';
 
-/** Address of the TV page. EXPO_PUBLIC_WEB_URL once the web version is online. */
+/** The web version's address, as the server reports it (Render fills it in). */
+let webUrl: string | null = null;
+export async function loadWebUrl() {
+  try { webUrl = (await api<{ webUrl?: string | null }>('GET', '/app-config')).webUrl ?? null; } catch {}
+  return webUrl;
+}
+
+/** Address of the TV page. */
 export function tvLink(): string {
-  const set = process.env.EXPO_PUBLIC_WEB_URL;
+  const set = webUrl ?? process.env.EXPO_PUBLIC_WEB_URL;
   if (set) return `${set.replace(/\/$/, '')}/tv`;
   if (Platform.OS === 'web' && typeof window !== 'undefined') return `${window.location.origin}/tv`;
   return `${API_URL.replace(/:\d+$/, '')}:8091/tv`; // development: the computer running the web app

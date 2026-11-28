@@ -28,7 +28,7 @@ export function Reveal({ view, big = false, loud: loudProp }: { view: LiveView; 
   const sound = useSoundSetting();
   const p = people(view);
   const round = view.round!;
-  const key = `${view.gameId}:${round.questionId}`;
+  const key = `${big ? 'tv:' : ''}${view.gameId}:${round.questionId}`; // the phone and a cast TV each play it
   const hidden = round.slots.filter((s) => !s.claimedBy).map((s) => s.rank).sort((a, b) => b - a); // 12 → 1
   const [open, setOpen] = useState(() => hidden.length > 0 && !played.has(key));
   const [flipped, setFlipped] = useState(0);

@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DirectionRoot, useApp } from '../app-context';
 import { color, radius, space } from '../theme';
-import { startTv, stopTv, tvLink, useTv } from '../tv';
+import { loadWebUrl, startTv, stopTv, tvLink, useTv } from '../tv';
 import { Banner, Button, Gap, IconButton, ltr, Row, Txt } from '../ui';
 import type { LiveView } from '../useGame';
 
@@ -13,6 +13,8 @@ export function TvButton({ view, label = false }: { view: LiveView; label?: bool
   const insets = useSafeAreaInsets();
   const tv = useTv();
   const [open, setOpen] = useState(false);
+  const [, setLink] = useState<string | null>(null);
+  useEffect(() => { if (open) loadWebUrl().then(setLink); }, [open]);
   if (view.role !== 'host') return null;
   const onPress = () => { setOpen(true); if (!tv.code) startTv(view); };
   const link = tvLink();

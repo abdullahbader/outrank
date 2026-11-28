@@ -20,3 +20,25 @@ services:
         value: "true"
       - key: DATABASE_URL
         sync: false
+      # Address of the web version (TV page); the apps read it from /app-config.
+      - key: WEB_HOST
+        fromService:
+          type: web
+          name: outrank-web
+          property: host
+
+  # The web version of the app: the TV page (Show on TV) and the full game in a browser.
+  - type: web
+    name: outrank-web
+    runtime: static
+    buildCommand: npm ci --include=dev && npm run build -w @outrank/shared && cd apps/mobile && npx expo export --platform web
+    staticPublishPath: apps/mobile/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: EXPO_PUBLIC_API_URL
+        value: https://outrank-g6mn.onrender.com

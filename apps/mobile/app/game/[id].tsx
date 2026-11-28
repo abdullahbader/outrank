@@ -13,6 +13,7 @@ import { buzz, Play } from '@/game/Play';
 import { Final, Results } from '@/game/Results';
 import { PowerUp, type Burst } from '@/game/PowerUp';
 import { Social } from '@/game/Social';
+import { Cast } from '@/game/Cast';
 import { playMoments, readMoments } from '@/game/moments';
 import { isSoundOn } from '@/game/sound';
 import { isTvOn, pushTv } from '@/tv';
@@ -108,6 +109,7 @@ export default function GameScreen() {
       {!connected ? <Offline text={t('common.offline')} /> : null}
       {toast ? <Toast key={toast.id} text={toast.text} tone={toast.tone} onDone={() => setToast(null)} /> : null}
       {burst ? <PowerUp key={burst.key} burst={burst} onDone={() => setBurst(null)} /> : null}
+      <Cast view={view} events={lastEvents} />
       {suspense ? <Suspense key={suspense.key} moment={suspense} onDone={() => {
         setSuspense(null);
         const held = heldToast.current;

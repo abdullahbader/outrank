@@ -22,11 +22,12 @@ import { startSuspense, Suspense, type SuspenseMoment } from './Suspense';
  * is with the countdown, the seats and the scores. Big moments play full-screen, and the TV is the
  * room's speaker (the host's phone goes quiet while it is on).
  */
-export function TvScreen({ view, events }: { view: LiveView; events: { id: number; events: GameEvent[] } }) {
+export function TvScreen({ view, events, size, silent = false }: { view: LiveView; events: { id: number; events: GameEvent[] }; size?: { width: number; height: number }; silent?: boolean }) {
   const { t } = useApp();
   const L = useLocalized();
   const sound = useSoundSetting();
-  const { width, height } = useWindowDimensions();
+  const win = useWindowDimensions();
+  const { width, height } = size ?? win; // a cast screen has its own size
   const wide = width > height;
   const k = Math.max(1, Math.min(width / 1280, height / 720) * 1.15); // scale everything with the screen
   const [cats, setCats] = useState<Category[]>([]);
@@ -34,12 +35,12 @@ export function TvScreen({ view, events }: { view: LiveView; events: { id: numbe
   const [suspense, setSuspense] = useState<SuspenseMoment | null>(null);
   const burstKey = useRef(0);
   useEffect(() => { loadCategories().then(setCats); }, []);
-  useCountdownSound(view, sound.on && view.phase === 'question', true);
+  useCountdownSound(view, !silent && sound.on && view.phase === 'question', true);
 
   useEffect(() => {
     if (!events.events.length) return;
     const m = readMoments(events.events, view);
-    playMoments(m, () => isSoundOn());
+    playMoments(m, () => !silent && isSoundOn());
     if (m.burst) { burstKey.current += 1; setBurst({ key: burstKey.current, card: m.burst.card, name: m.burst.name, mult: m.burst.mult }); }
     if (m.high) { startSuspense(); setSuspense({ key: events.id, ...m.high }); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -63,12 +64,12 @@ export function TvScreen({ view, events }: { view: LiveView; events: { id: numbe
   return (
     <View style={{ flex: 1, backgroundColor: color.bg }}>
       {body}
-      {view.phase === 'results' ? <Reveal view={view} big loud={sound.on} /> : null}
+      {view.phase === 'results' ? <Reveal view={view} big loud={!silent && sound.on} /> : null}
       {burst ? <PowerUp key={burst.key} burst={burst} big onDone={() => setBurst(null)} /> : null}
       {suspense ? <Suspense key={suspense.key} moment={suspense} big onDone={() => setSuspense(null)} /> : null}
-      <Pressable onPress={sound.toggle} accessibilityRole="button" accessibilityLabel={sound.on ? t('game.soundOff') : t('game.soundOn')} style={styles.mute}>
+      {silent ? null : <Pressable onPress={sound.toggle} accessibilityRole="button" accessibilityLabel={sound.on ? t('game.soundOff') : t('game.soundOn')} style={styles.mute}>
         <Icon name={sound.on ? 'volume-high' : 'volume-off'} size={22} color={sound.on ? color.accent : color.textFaint} />
-      </Pressable>
+      </Pressable>}
     </View>
   );
 }
