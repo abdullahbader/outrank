@@ -6,7 +6,7 @@ import { api, ApiError, type Category } from '../api';
 import { recoveryKey, useApp, useLocalized } from '../app-context';
 import { joinLink } from '../config';
 import { storage } from '../storage';
-import { catStyle, color, radius, space } from '../theme';
+import { catStyle, color, font, radius, space } from '../theme';
 import { Avatar, Banner, Button, Card, Chip, FadeIn, Gap, Gradient, ltr, Pop, QR, Row, Screen, TopBar, Txt } from '../ui';
 import type { ActResult, ActionInput, LiveView } from '../useGame';
 import { people } from './helpers';
@@ -127,7 +127,7 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
       <Gradient from={color.accent + '1F'} to={color.surface} style={{ borderWidth: 1, borderColor: color.accent + '44' }}>
         <View style={{ alignItems: 'center', padding: space(5) }}>
           <Txt v="label" faint>{t('lobby.code')}</Txt>
-          <Txt v="hero" style={{ letterSpacing: 6, fontFamily: 'Sora_700Bold' }}>{ltr(view.code)}</Txt>
+          <Txt v="hero" style={{ letterSpacing: 6, fontFamily: font.display }}>{ltr(view.code)}</Txt>
           <Gap h={3} />
           <QR value={joinLink(view.code)} size={host ? 180 : 120} />
           <Gap h={3} />

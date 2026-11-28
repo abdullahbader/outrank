@@ -3,7 +3,7 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useReducedMotion } from './ui';
-import { radius } from './theme';
+import { color, radius } from './theme';
 
 const SOURCE = require('../assets/video/hero.mp4');
 
@@ -36,7 +36,7 @@ export function HeroVideo({ children, style }: { children: ReactNode; style?: St
   }, [player, reduced]));
 
   return (
-    <View style={[{ borderRadius: radius.xl, overflow: 'hidden', backgroundColor: '#2F7A55' }, style]}>
+    <View style={[{ borderRadius: radius.xl, overflow: 'hidden', backgroundColor: color.accent }, style]}>
       {/* textureView: on Android the default surface can be drawn behind the rounded card and vanish */}
       <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} allowsPictureInPicture={false} surfaceType="textureView" />
       {/* see-through brand wash (plain rgba: reliable on Android, unlike 8-digit hex inside SVG) */}

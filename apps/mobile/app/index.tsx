@@ -51,7 +51,7 @@ export default function Home() {
   // the two main actions, always at the bottom of Home as two equal squares: Join a game · Host a game
   const actions = (
     <View style={{ flexDirection: 'row', gap: space(3) }}>
-      <ActionSquare index={0} bg="#294638" ink="#FFFFFF" title={t('home.join')} hint={t('home.joinHint')} onPress={() => router.push('/join')}
+      <ActionSquare index={0} bg="#193B2A" ink="#FFFFFF" title={t('home.join')} hint={t('home.joinHint')} onPress={() => router.push('/join')}
         art={<JoinArt size={56} ring="#FFFFFF1F" />}
         corner={
           <Pressable onPress={() => router.push('/scan')} accessibilityRole="button" accessibilityLabel={t('home2.scan')} hitSlop={8}

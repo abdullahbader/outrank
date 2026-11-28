@@ -4,7 +4,7 @@ import { Pressable, TextInput, View } from 'react-native';
 import { api } from '@/api';
 import { recoveryKey, useApp } from '@/app-context';
 import { storage } from '@/storage';
-import { color, radius, space } from '@/theme';
+import { color, font, radius, space } from '@/theme';
 import { Banner, Button, Card, Gap, ltr, Row, Screen, TopBar, Txt } from '@/ui';
 
 interface Preview { gameId: string; code: string; status: string; hostName: string | null; playerCount: number; maxPlayers: number }
@@ -72,7 +72,7 @@ export default function JoinGame() {
         onChangeText={(s) => setCode(s.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6))}
         autoCapitalize="characters" autoCorrect={false} placeholder="ABC123" placeholderTextColor={color.textFaint}
         accessibilityLabel={t('join.code')}
-        style={[input, { fontSize: 30, letterSpacing: 8, textAlign: 'center', fontFamily: 'Sora_700Bold', writingDirection: 'ltr' }]}
+        style={[input, { fontSize: 30, letterSpacing: 8, textAlign: 'center', fontFamily: font.display, writingDirection: 'ltr' }]}
       />
       <Gap h={2} />
       <Txt v="small" faint center>{t('join.codeHint')}</Txt>

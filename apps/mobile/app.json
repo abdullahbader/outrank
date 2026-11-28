@@ -6,7 +6,7 @@
     "version": "0.2.1",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#F3F6EF",
+    "backgroundColor": "#F5FAF6",
     "ios": {
       "bundleIdentifier": "com.outrank.app",
       "supportsTablet": false,
@@ -25,15 +25,15 @@
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#F3F6EF"
+        "backgroundColor": "#F5FAF6"
       },
       "versionCode": 3
     },
     "web": {
       "bundler": "metro",
       "output": "single",
-      "themeColor": "#3F8F65",
-      "backgroundColor": "#F5F8F3",
+      "themeColor": "#237A50",
+      "backgroundColor": "#F5FAF6",
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
@@ -54,7 +54,7 @@
         {
           "image": "./assets/splash.png",
           "imageWidth": 260,
-          "backgroundColor": "#F3F6EF",
+          "backgroundColor": "#F5FAF6",
           "resizeMode": "contain"
         }
       ],

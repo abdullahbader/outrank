@@ -2,22 +2,23 @@
 // Change the brand here; every screen reads these tokens.
 
 export const color = {
-  // "Modern Fresh" palette (owner, 2026-11-21)
-  bg: '#F5F8F3',          // background
+  // Owner's palette (2026-11-28)
+  bg: '#F5FAF6',          // background
   bgRaised: '#FFFFFF',
   surface: '#FFFFFF',     // cards
-  surface2: '#DCEBDD',    // soft green: quiet fills, secondary buttons, empty slots
-  line: '#E3E9E1',        // borders
-  text: '#294638',
-  textDim: '#5C7568',
-  textFaint: '#93A79B',
+  surface2: '#A8DDBB',    // accent: quiet fills, secondary buttons, empty slots
+  line: '#DDEBE1',        // borders (derived)
+  text: '#193B2A',
+  textDim: '#718477',     // secondary text
+  textFaint: '#9DAEA3',   // hints, placeholders (derived)
 
-  accent: '#3F8F65',      // primary green: main actions, current turn
+  accent: '#237A50',      // primary green: main actions, current turn
+  secondary: '#36A66A',   // secondary green
   accentInk: '#FFFFFF',   // text on the primary green and other strong fills
   gold: '#E8C66A',        // muted gold: rank 10, winner
   streak: '#75AFC5',      // muted blue: Streak card
   wild: '#D4876F',        // muted coral (chosen to match): Wild card
-  good: '#3F8F65',        // correct
+  good: '#36A66A',        // correct (secondary green)
   bad: '#C8614F',         // muted red (chosen to match): wrong, ranks 11–12
   warn: '#D9A441',
 } as const;
@@ -51,7 +52,7 @@ export function rankColor(rank: number): string {
   return color.accent;
 }
 
-export const avatarColors = ['#3F8F65', '#75AFC5', '#E8C66A', '#D4876F', '#8E7CC3', '#5E9E8F', '#C8614F', '#6F8FB8', '#B5A04A', '#A0789A'];
+export const avatarColors = ['#237A50', '#75AFC5', '#E8C66A', '#D4876F', '#8E7CC3', '#5E9E8F', '#C8614F', '#6F8FB8', '#B5A04A', '#A0789A'];
 
 export function avatarColor(seed: string): string {
   let h = 0;
@@ -63,7 +64,7 @@ export function avatarColor(seed: string): string {
 export const categoryStyle: Record<string, { tint: string; icon: string }> = {
   geography: { tint: '#75AFC5', icon: 'earth' },
   history: { tint: '#C9A24D', icon: 'pillar' },
-  sports: { tint: '#3F8F65', icon: 'soccer' },
+  sports: { tint: '#36A66A', icon: 'soccer' },
   science: { tint: '#8E7CC3', icon: 'flask' },
   technology: { tint: '#6F8FB8', icon: 'laptop' },
   entertainment: { tint: '#D4876F', icon: 'movie-open' },
@@ -79,7 +80,7 @@ export const categoryStyle: Record<string, { tint: string; icon: string }> = {
 export const catStyle = (id: string) => categoryStyle[id] ?? { tint: color.accent, icon: 'star' };
 
 export const shadow = {
-  soft: { shadowColor: '#294638', shadowOpacity: 0.12, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 5 },
+  soft: { shadowColor: '#193B2A', shadowOpacity: 0.12, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 5 },
   glow: (c: string) => ({ shadowColor: c, shadowOpacity: 0.3, shadowRadius: 22, shadowOffset: { width: 0, height: 6 }, elevation: 8 }),
 } as const;
 
@@ -87,8 +88,8 @@ export const radius = { sm: 10, md: 16, lg: 22, xl: 28, pill: 999 } as const;
 export const space = (n: number) => n * 4;
 
 export const font = {
-  display: 'Sora_700Bold',
-  displaySemi: 'Sora_600SemiBold',
+  display: 'Manrope_800ExtraBold',
+  displaySemi: 'Manrope_700Bold',
   body: 'Manrope_600SemiBold',
   bodyMedium: 'Manrope_500Medium',
   bodyBold: 'Manrope_700Bold',
