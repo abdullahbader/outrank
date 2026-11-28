@@ -41,6 +41,9 @@ const SFX = {
   suspense: require('../../assets/sounds/suspense.wav'),
   win: require('../../assets/sounds/win.wav'),
   fail: require('../../assets/sounds/fail.wav'),
+  // every other answer: #1–#9 correct, or wrong (not on the list / already taken)
+  correct: require('../../assets/sounds/correct.wav'),
+  wrong: require('../../assets/sounds/wrong.wav'),
 };
 /** How long the suspense sound lasts before the ending plays. */
 export const SUSPENSE_MS = 3000;

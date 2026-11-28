@@ -70,6 +70,11 @@ export default function GameScreen() {
       setSuspense({ key: lastEvents.id, playerId: high.playerId, name: p.name(high.playerId), tint: p.tint(high.playerId), emoji: p.emoji(high.playerId) ?? undefined, rank: high.rank, points: combo ? combo.points : high.points, positive, combo: !!combo });
       return;
     }
+    // #1–#9 correct: a quick xylophone ding; wrong answer: a kazoo "uh-oh".
+    const okLow = lastEvents.events.find((e) => e.type === 'answer_confirmed') as (GameEvent & { playerId: string }) | undefined;
+    const wrong = lastEvents.events.find((e) => e.type === 'answer_rejected') as (GameEvent & { playerId: string }) | undefined;
+    if (okLow && loud(okLow.playerId)) sfx('correct', 0.8);
+    else if (wrong && loud(wrong.playerId)) sfx('wrong', 0.8);
     if (msg) {
       show(msg.text, msg.tone);
       if (msg.tone === color.good && view.me) buzz('good');

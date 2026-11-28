@@ -23,4 +23,7 @@ Played on the host's phone only (one phone makes the noise in a room); the mute 
 - `win.wav` — kazoo "yaaay!" with a whistle and squeaks after the build-up when the answer is positive (#10, or the 11 + 12 combo) (owner's pick)
 - `fail.wav` — sad trombone "wah-wah-wah-waaah" after the build-up when it is negative (#11, #12) (owner's pick)
 
+- `correct.wav` — quick xylophone "ding-DING" for a correct answer #1–#9 (owner's pick)
+- `wrong.wav` — kazoo "uh-oh" for a wrong answer (owner's pick)
+
 Played on the host's phone and on the phone of the player concerned.
