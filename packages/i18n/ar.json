@@ -477,7 +477,15 @@
     "homeStreak": "🔥 {{streak}} يوم متتالي. استمر!",
     "homeNew": "سؤال جديد كل يوم. العب وحدك.",
     "play": "العب",
-    "see": "عرض"
+    "see": "عرض",
+    "oneForAll": "سؤال واحد للجميع كل يوم",
+    "yourScore": "نقاطك",
+    "strikesLabel": "الأخطاء",
+    "endsAfter": "{{n}} أخطاء وتنتهي الجولة",
+    "giveUpLong": "استسلم واعرض الإجابات",
+    "streakN": "{{n}} يوم متتالي",
+    "bestN": "الأفضل {{n}}",
+    "summary": "وجدت {{n}} · فخاخ {{traps}}"
   },
   "suspense": {
     "answer": "إجابة {{name}} هي…",

@@ -477,7 +477,15 @@
     "homeStreak": "🔥 {{streak}}-day streak. Keep it going!",
     "homeNew": "A new question every day. Play on your own.",
     "play": "Play",
-    "see": "See"
+    "see": "See",
+    "oneForAll": "One question for everyone, every day",
+    "yourScore": "Your score",
+    "strikesLabel": "Strikes",
+    "endsAfter": "{{n}} strikes and the round ends",
+    "giveUpLong": "Give up and show answers",
+    "streakN": "{{n}}-day streak",
+    "bestN": "Best {{n}}",
+    "summary": "{{n}} found · {{traps}} traps"
   },
   "suspense": {
     "answer": "{{name}}'s answer is…",
