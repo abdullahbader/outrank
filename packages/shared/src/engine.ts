@@ -116,7 +116,7 @@ export function apply(state: GameState, actor: Actor, action: Action, now: numbe
  * Results screen: the answers nobody got flip over one by one (#12 up to #1), one every
  * REVEAL_STEP_MS, then a short pause. The next-question countdown waits for it.
  */
-export const REVEAL_STEP_MS = 1100;
+export const REVEAL_STEP_MS = 900;
 export const revealMs = (hidden: number) => (hidden > 0 ? hidden * REVEAL_STEP_MS + 600 : 0);
 
 /**

@@ -286,7 +286,10 @@
     "reason_shared_win": "Tied at the top with no questions left.",
     "playAgain": "Play again",
     "playAgainHint": "Same players and settings. Starts straight away.",
-    "waitRematch": "The host can start a rematch. You'll move to it automatically."
+    "waitRematch": "The host can start a rematch. You'll move to it automatically.",
+    "wins": "{{name}} wins!",
+    "sharedWins": "{{names}} win!",
+    "over": "Game over · first to {{n}}"
   },
   "errors": {
     "NOT_HOST": "Only the host can do that",
@@ -442,7 +445,12 @@
   "reveal": {
     "title": "The answers",
     "skip": "Skip",
-    "close": "Done"
+    "close": "Done",
+    "header": "End of question · the answers",
+    "revealing": "Revealing what nobody found…",
+    "done": "All the answers",
+    "order": "From 12 up to 1",
+    "nobody": "Nobody found it"
   },
   "daily": {
     "title": "Daily question",

@@ -4,11 +4,11 @@ import { recoveryKey } from '../app-context';
 import { isLocalGame, rematchLocal } from '../offline';
 import { storage } from '../storage';
 import { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp, useLocalized } from '../app-context';
-import { color, space } from '../theme';
-import { Avatar, Banner, Button, Card, Confetti, FadeIn, Gap, ltr, Pop, Row, Txt } from '../ui';
+import { color, shadow, space } from '../theme';
+import { Avatar, Banner, Button, Card, Confetti, FadeIn, Gap, IconButton, ltr, Pop, Row, Txt } from '../ui';
 import type { ActResult, ActionInput, LiveView } from '../useGame';
 import { Board } from './Board';
 import { CountdownPill } from './Countdown';
@@ -99,10 +99,12 @@ export function Results({ view, act, onError, categoryName }: { view: LiveView; 
   );
 }
 
-/** Final Results (brief §10I): winner, rankings, per-player numbers, celebration. */
+/** Final Results (brief §10I, design 2.0): crown, the winner, a podium, the ranking, Play again. */
 export function Final({ view }: { view: LiveView }) {
   const { t, errorText } = useApp();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const p = people(view);
   const [again, setAgain] = useState<{ busy: boolean; error: string | null }>({ busy: false, error: null });
   /** Quick rematch: same players and settings, straight into the first question. */
   const rematch = async () => {
@@ -120,98 +122,97 @@ export function Final({ view }: { view: LiveView }) {
       setAgain({ busy: false, error: errorText(e instanceof ApiError ? e.code : e) });
     }
   };
-  const insets = useSafeAreaInsets();
-  const p = people(view);
   const s = view.summary;
   if (!s) return null;
   const winners = s.players.filter((x) => x.won);
-  const shared = winners.length > 1;
+  const host = view.role === 'host';
+  const title = winners.length > 1 ? t('final.sharedWins', { names: winners.map((w) => w.name).join(' · ') }) : winners.length ? t('final.wins', { name: winners[0].name }) : t('final.title');
   return (
     <View style={{ flex: 1, backgroundColor: color.bg }}>
-      <ScrollView contentContainerStyle={{ padding: space(4), paddingTop: insets.top + space(6), paddingBottom: space(8) }}>
+      {winners.length ? <Confetti /> : null}
+      <ScrollView contentContainerStyle={{ paddingHorizontal: space(5), paddingTop: insets.top + space(3), paddingBottom: host ? 230 : 160 }}>
         <View style={{ width: '100%', maxWidth: 560, alignSelf: 'center' }}>
-          <Txt v="label" faint center>{t('final.title')}</Txt>
-          <Gap h={4} />
-          {winners.length ? (
-            <Pop trigger={winners.map((w) => w.id).join()}>
-              <Card glow={color.gold} style={{ alignItems: 'center', paddingVertical: space(6) }}>
-                <Icon3D name="trophy" size={72} />
-                <Gap h={2} />
-                <Txt v="label" color={color.gold}>{shared ? t('final.sharedWin') : t('final.winner')}</Txt>
-                <Gap h={3} />
-                <Row gap={3} style={{ justifyContent: 'center' }}>
-                  {winners.map((w) => <Avatar key={w.id} name={w.name} tint={p.tint(w.id)} size={84} ring={color.gold} />)}
-                </Row>
-                <Gap h={3} />
-                <Txt v="hero" center>{winners.map((w) => w.name).join(' · ')}</Txt>
-                <Txt v="title" color={color.gold}>{winners[0].score}</Txt>
-              </Card>
-            </Pop>
-          ) : null}
-          {s.players.length >= 2 ? <><Gap h={5} /><Podium players={s.players.slice(0, 3)} tint={p.tint} /></> : null}
-          <Gap h={4} />
-          <Txt v="small" dim center>{t('final.questions', { n: s.questionsPlayed })}</Txt>
-          {s.reason && s.reason !== 'winner' ? <Txt v="small" faint center>{t(`final.reason_${s.reason}`)}</Txt> : null}
-
-          <Gap h={6} />
-          {s.players.map((pl) => (
-            <Card key={pl.id} style={{ marginBottom: space(3), padding: space(3) }} glow={pl.won ? color.gold : undefined}>
-              <Row gap={3}>
-                <Txt v="number" faint style={{ width: 28 }}>{pl.position}</Txt>
-                <Avatar name={pl.name} tint={p.tint(pl.id)} emoji={p.emoji(pl.id)} size={40} />
-                <View style={{ flex: 1 }}>
-                  <Txt numberOfLines={1}>{pl.name}{pl.id === view.me?.playerId ? ` · ${t('common.you')}` : ''}</Txt>
-                  <Txt v="small" dim>
-                    {[t('final.claimedN', { n: pl.answersClaimed }), pl.pointsGained ? t('final.gained', { n: ltr(`+${pl.pointsGained}`) }) : null, pl.pointsLost ? t('final.lost', { n: ltr(`−${pl.pointsLost}`) }) : null].filter(Boolean).join(' · ')}
+          <Row style={{ justifyContent: 'space-between' }}>
+            <IconButton icon="home" label={t('final.home')} onPress={() => router.replace('/')} />
+          </Row>
+          <View style={{ alignItems: 'center', marginTop: space(1) }}>
+            <Pop trigger={title}><Icon3D name="crown" size={72} /></Pop>
+            <Txt v="small" dim style={{ fontWeight: '700', marginTop: space(1) }}>{t('final.over', { n: view.targetScore })}</Txt>
+            <Txt v="hero" center style={{ fontSize: 36, lineHeight: 44, marginTop: space(1) }}>{title}</Txt>
+          </View>
+          {s.players.length >= 2 ? <Podium players={s.players.slice(0, 3)} tint={p.tint} emoji={p.emoji} /> : null}
+          <View style={{ gap: 8, marginTop: space(5) }}>
+            {s.players.map((pl) => (
+              <View key={pl.id} style={[styles.rankRow, pl.won ? { backgroundColor: color.goldSoft, borderColor: color.gold } : null]}>
+                <Txt v="number" color={pl.won ? color.goldInk : color.textDim} style={{ width: 18, fontSize: 16 }}>{pl.position}</Txt>
+                <Avatar name={pl.name} tint={p.tint(pl.id)} emoji={p.emoji(pl.id)} size={36} />
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Txt numberOfLines={1} style={{ fontSize: 15, fontWeight: '700' }}>{pl.name}{pl.id === view.me?.playerId ? ` · ${t('common.you')}` : ''}</Txt>
+                  <Txt v="small" dim numberOfLines={1} style={{ fontSize: 12 }}>
+                    {[t('final.claimedN', { n: pl.answersClaimed }), pl.pointsLost ? t('final.lost', { n: ltr(`−${pl.pointsLost}`) }) : null].filter(Boolean).join(' · ')}
                   </Txt>
-                  {pl.cardsUsed.length ? (
-                    <Row gap={2}>{pl.cardsUsed.map((c, i) => <Txt key={i} v="small" color={c === 'wild' ? color.wild : color.streak}>{t(`cards.${c}`)}</Txt>)}</Row>
-                  ) : null}
                 </View>
-                <Txt v="title" color={pl.won ? color.gold : color.text}>{pl.score}</Txt>
-              </Row>
-            </Card>
-          ))}
-          <Gap h={4} />
-          {view.role === 'host' ? (
-            <>
-              <Button label={t('final.playAgain')} icon="refresh-cw" size="lg" kind="gold" busy={again.busy} onPress={rematch} />
-              <Txt v="small" dim center style={{ marginTop: space(1.5) }}>{t('final.playAgainHint')}</Txt>
-              {again.error ? <><Gap h={2} /><Banner tone="bad" text={again.error} /></> : null}
-              <Gap h={3} />
-              <Button label={t('final.newGame')} icon="plus" kind="ghost" onPress={() => router.replace('/create')} />
-            </>
-          ) : <Txt v="small" dim center>{t('final.waitRematch')}</Txt>}
-          <Gap h={2} />
-          <Button label={t('final.home')} icon="home" kind="ghost" onPress={() => router.replace('/')} />
+                <Txt v="number" color={pl.won ? color.goldInk : color.text} style={{ fontSize: 22, lineHeight: 26 }}>{pl.score}</Txt>
+              </View>
+            ))}
+          </View>
+          <Txt v="small" dim center style={{ marginTop: space(4) }}>{t('final.questions', { n: s.questionsPlayed })}</Txt>
+          {s.reason && s.reason !== 'winner' ? <Txt v="small" faint center>{t(`final.reason_${s.reason}`)}</Txt> : null}
         </View>
       </ScrollView>
-      {winners.length ? <Confetti /> : null}
+      <View style={[styles.dock, { paddingBottom: insets.bottom + space(4) }]}>
+        <View style={{ width: '100%', maxWidth: 560, alignSelf: 'center', gap: space(3) }}>
+          {host ? (
+            <>
+              <Button label={t('final.playAgain')} icon="e:popper" size="lg" kind="gold" busy={again.busy} onPress={rematch} />
+              <Txt v="small" dim center style={{ marginTop: -space(1) }}>{t('final.playAgainHint')}</Txt>
+              {again.error ? <Banner tone="bad" text={again.error} /> : null}
+              <Row gap={2.5}>
+                <Button label={t('final.newGame')} icon="plus" kind="ghost" style={{ flex: 1 }} onPress={() => router.replace('/create')} />
+                <Button label={t('final.home')} icon="home" kind="ghost" style={{ flex: 1 }} onPress={() => router.replace('/')} />
+              </Row>
+            </>
+          ) : (
+            <>
+              <Txt v="small" dim center>{t('final.waitRematch')}</Txt>
+              <Button label={t('final.home')} icon="home" kind="ghost" onPress={() => router.replace('/')} />
+            </>
+          )}
+        </View>
+      </View>
     </View>
   );
 }
 
-
-/** Top three on steps: 2nd, 1st, 3rd. */
-function Podium({ players, tint }: { players: { id: string; name: string; score: number; position: number }[]; tint: (id: string) => string }) {
+/** Top three on rounded bars (2nd, 1st, 3rd): gold for the winner, with medals. */
+function Podium({ players, tint, emoji }: { players: { id: string; name: string; score: number; position: number }[]; tint: (id: string) => string; emoji: (id: string) => string | null }) {
   const order = [players[1], players[0], players[2]].filter(Boolean);
-  const heights: Record<number, number> = { 1: 110, 2: 82, 3: 62 };
-  const medal: Record<number, string> = { 1: color.gold, 2: '#9DB0A6', 3: '#C9875C' };
+  const look: Record<number, { h: number; bg: string; lip: string; ink: string; medal: 'medal1' | 'medal2' | 'medal3' }> = {
+    1: { h: 150, bg: color.gold, lip: color.goldDeep, ink: color.goldInk, medal: 'medal1' },
+    2: { h: 112, bg: color.secondary, lip: color.accent, ink: '#FFFFFF', medal: 'medal2' },
+    3: { h: 84, bg: color.surface2, lip: '#9FD3B3', ink: color.accentDeep, medal: 'medal3' },
+  };
   return (
-    <Row gap={2} style={{ alignItems: 'flex-end', justifyContent: 'center' }}>
+    <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 10, marginTop: space(5), direction: 'ltr' }}>
       {order.map((pl, i) => {
         const pos = Math.min(pl.position, 3);
+        const l = look[pos];
         return (
-          <FadeIn key={pl.id} index={i} style={{ flex: 1, alignItems: 'center', maxWidth: 140 }}>
-            <Avatar name={pl.name} tint={tint(pl.id)} size={pos === 1 ? 60 : 48} ring={medal[pos]} />
-            <Txt v="small" numberOfLines={1} style={{ marginTop: 4 }}>{pl.name}</Txt>
-            <Txt v="number" color={medal[pos]}>{pl.score}</Txt>
-            <View style={{ width: '100%', height: heights[pos], marginTop: 6, borderTopLeftRadius: 14, borderTopRightRadius: 14, backgroundColor: medal[pos] + '33', borderWidth: 1, borderColor: medal[pos] + '88', alignItems: 'center', justifyContent: 'center' }}>
-              <Txt v="title" color={medal[pos]}>{pl.position}</Txt>
+          <FadeIn key={pl.id} index={i} style={{ alignItems: 'center' }}>
+            <Avatar name={pl.name} tint={tint(pl.id)} emoji={emoji(pl.id)} size={pos === 1 ? 54 : 44} ring={pos === 1 ? color.gold : undefined} />
+            <View style={[styles.step, { height: l.h, backgroundColor: l.bg, borderBottomColor: l.lip }]}>
+              <Icon3D name={l.medal} size={44} />
+              <Txt v="number" color={l.ink} style={{ fontSize: 14, marginTop: 6, opacity: 0.85 }}>{pl.score}</Txt>
             </View>
           </FadeIn>
         );
       })}
-    </Row>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  rankRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 58, paddingHorizontal: 14, borderRadius: 18, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
+  step: { width: 92, marginTop: 10, borderTopLeftRadius: 22, borderTopRightRadius: 22, borderBottomLeftRadius: 10, borderBottomRightRadius: 10, borderBottomWidth: 6, alignItems: 'center', paddingTop: 12 },
+  dock: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: space(5), paddingTop: space(3.5), backgroundColor: color.surface, borderTopLeftRadius: 26, borderTopRightRadius: 26, borderTopWidth: 1.5, borderColor: color.lineSoft, ...shadow.dock },
+});

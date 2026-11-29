@@ -1,10 +1,12 @@
 import { REVEAL_STEP_MS } from '@outrank/shared';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp, useLocalized } from '../app-context';
-import { color, inkOn, radius, rankColor, space } from '../theme';
-import { Avatar, Button, ltr, Txt, useReducedMotion } from '../ui';
+import { color, rankPalette, space } from '../theme';
+import { Icon } from '../icons';
+import { Icon3D } from '../icons3d';
+import { Avatar, IconButton, ltr, Txt, useReducedMotion } from '../ui';
 import type { LiveView } from '../useGame';
 import { people } from './helpers';
 import { sfx, stopSfx, useSoundSetting } from './sound';
@@ -74,40 +76,60 @@ export function Reveal({ view, big = false, loud: loudProp }: { view: LiveView; 
   return (
     <View style={[styles.overlay, { paddingTop: insets.top + space(3), paddingBottom: insets.bottom + space(3) }]}>
       <View style={{ width: '100%', maxWidth: 560 * k, alignSelf: 'center', flex: 1 }}>
-        <Txt v="label" color={color.gold} center>{t('reveal.title')}</Txt>
-        <Txt v="h2" center numberOfLines={2} style={{ marginTop: 2, fontSize: 22 * k, lineHeight: 28 * k }}>{L(round.title)}</Txt>
-        <View style={{ flex: 1, justifyContent: 'center', gap: space(1.5), marginTop: space(3) }}>
+        {/* header: close, "End of question · answers", the question */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <IconButton icon="x" label={t('common.close')} onPress={() => { stopSfx(); setOpen(false); }} />
+          <View style={{ flex: 1 }}>
+            <Txt v="small" color={color.accent} style={{ fontWeight: '700', fontSize: 12 * k }}>{t('reveal.header')}</Txt>
+            <Txt v="h2" numberOfLines={2} style={{ fontSize: 19 * k, lineHeight: 25 * k }}>{L(round.title)}</Txt>
+          </View>
+        </View>
+        {/* the drumroll strip */}
+        <View style={styles.strip}>
+          <Icon3D name="drum" size={34 * k} />
+          <View style={{ flex: 1 }}>
+            <Txt v="small" color="#FFFFFF" style={{ fontWeight: '700', fontSize: 14 * k }}>{done ? t('reveal.done') : t('reveal.revealing')}</Txt>
+            <Txt v="small" color="#7CD3A0" style={{ fontSize: 12 * k }}>{t('reveal.order')}</Txt>
+          </View>
+          {done
+            ? <Pressable onPress={() => setOpen(false)} accessibilityRole="button" style={styles.stripBtn}><Txt v="small" color="#FFFFFF" style={{ fontWeight: '700' }}>{t('reveal.close')}</Txt></Pressable>
+            : <Pressable onPress={() => { stopSfx(); setFlipped(hidden.length); }} accessibilityRole="button" style={styles.stripBtn}><Txt v="small" color="#FFFFFF" style={{ fontWeight: '700' }}>{t('reveal.skip')}</Txt></Pressable>}
+        </View>
+        <View style={{ flex: 1, justifyContent: 'center', gap: 6 }}>
           {round.slots.map((s) => {
-            const tint = rankColor(s.rank);
+            const pal = rankPalette(s.rank);
             const claimed = !!s.claimedBy;
             const visible = claimed || shown.has(s.rank);
             const drum = !done && s.rank === next;
+            const solid = claimed || s.rank >= 10;
             return (
-              <View key={s.rank} style={[styles.row, { minHeight: 44 * k }, claimed ? styles.rowClaimed : null, drum ? { borderColor: color.gold, borderWidth: 2 } : null]}>
-                <View style={[styles.rank, { backgroundColor: tint, width: 28 * k, height: 28 * k, borderRadius: 14 * k }]}>
-                  <Txt v="number" color={inkOn(tint)} style={{ fontSize: 14 * k, lineHeight: 17 * k }}>{s.rank}</Txt>
+              <View key={s.rank} style={[styles.row, { minHeight: 50 * k },
+                claimed ? { backgroundColor: color.tint, borderColor: color.surface2 } : null,
+                !visible && !drum ? { borderStyle: 'dashed' } : null,
+                drum ? { borderColor: color.gold, borderWidth: 3 } : null]}>
+                <View>
+                  <View style={[styles.rank, { width: 30 * k, height: 30 * k, borderRadius: 9 * k },
+                    solid ? { backgroundColor: pal.base, borderBottomWidth: 3, borderBottomColor: pal.deep } : { backgroundColor: color.tint, borderWidth: 1.5, borderColor: color.surface2 }]}>
+                    <Txt v="number" color={solid ? pal.ink : color.accentDeep} style={{ fontSize: 14 * k, lineHeight: 17 * k }}>{s.rank}</Txt>
+                  </View>
+                  {claimed ? <View style={styles.finder}><Avatar name={p.name(s.claimedBy)} tint={p.tint(s.claimedBy!)} emoji={p.emoji(s.claimedBy)} size={18 * k} /></View> : null}
                 </View>
                 {visible ? (
                   <Flip on={!claimed}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2) }}>
-                      <Txt numberOfLines={1} style={{ flex: 1, fontSize: 16 * k, lineHeight: 22 * k }} color={claimed ? color.textDim : color.text}>{L(s.text)}</Txt>
-                      {claimed ? <Avatar name={p.name(s.claimedBy)} tint={p.tint(s.claimedBy!)} emoji={p.emoji(s.claimedBy)} size={22} /> : null}
-                    </View>
+                    <Txt numberOfLines={1} style={{ fontSize: 15 * k, lineHeight: 20 * k, fontWeight: claimed ? '700' : '600' }} color={claimed ? color.text : color.textDim}>{L(s.text)}</Txt>
+                    <Txt v="small" dim numberOfLines={1} style={{ fontSize: 11 * k, lineHeight: 14 * k }}>{claimed ? (s.valueNote ? ltr(s.valueNote) : p.name(s.claimedBy)) : t('reveal.nobody')}</Txt>
                   </Flip>
+                ) : drum ? (
+                  <View style={{ flex: 1, flexDirection: 'row', gap: 5 }}>
+                    {[1, 0.6, 0.3].map((o, i) => <View key={i} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: color.accent, opacity: o }} />)}
+                  </View>
                 ) : (
-                  <Txt style={{ flex: 1, fontSize: 16 * k, lineHeight: 22 * k, letterSpacing: 4 }} color={drum ? color.gold : color.textFaint}>{drum ? '• • •' : '?'}</Txt>
+                  <Icon name="lock" size={14} color={color.textFaint} style={{ flex: 1 }} />
                 )}
-                <Txt v="number" color={tint} style={{ fontSize: 14 * k, lineHeight: 18 * k }}>{ltr(s.points > 0 ? `+${s.points}` : `${s.points}`)}</Txt>
+                <Txt v="number" color={pal.points} style={{ fontSize: 13 * k, lineHeight: 16 * k }}>{ltr(s.points > 0 ? `+${s.points}` : `${s.points}`.replace('-', '−'))}</Txt>
               </View>
             );
           })}
-        </View>
-        <View style={{ marginTop: space(3) }}>
-          {done
-            ? <Button label={t('reveal.close')} icon="check" onPress={() => setOpen(false)} />
-            : <Pressable onPress={() => { stopSfx(); setFlipped(hidden.length); }} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center', padding: space(2) }}>
-                <Txt v="small" dim>{t('reveal.skip')}</Txt>
-              </Pressable>}
         </View>
       </View>
     </View>
@@ -120,14 +142,17 @@ function Flip({ on, children }: { on: boolean; children: React.ReactNode }) {
   const v = useRef(new Animated.Value(on && !reduced ? 0 : 1)).current;
   useEffect(() => {
     if (!on || reduced) return;
-    Animated.spring(v, { toValue: 1, friction: 6, tension: 90, useNativeDriver: native }).start();
+    Animated.timing(v, { toValue: 1, duration: 320, easing: Easing.out(Easing.cubic), useNativeDriver: native }).start();
   }, [on, reduced, v]);
-  return <Animated.View style={{ flex: 1, opacity: v, transform: [{ scaleY: v.interpolate({ inputRange: [0, 1], outputRange: [0.2, 1] }) }] }}>{children}</Animated.View>;
+  // rotateX 90° → 0° (the card turning over towards you)
+  return <Animated.View style={{ flex: 1, minWidth: 0, opacity: v, transform: [{ perspective: 600 }, { rotateX: v.interpolate({ inputRange: [0, 1], outputRange: ['90deg', '0deg'] }) }] }}>{children}</Animated.View>;
 }
 
 const styles = StyleSheet.create({
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: color.bg, paddingHorizontal: space(4), zIndex: 50 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space(2.5), minHeight: 44, paddingHorizontal: space(3), borderRadius: radius.md, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
-  rowClaimed: { backgroundColor: color.surface2 + '66' },
-  rank: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 10, borderRadius: 14, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
+  rank: { alignItems: 'center', justifyContent: 'center' },
+  finder: { position: 'absolute', bottom: -5, end: -6, borderRadius: 12, borderWidth: 2, borderColor: color.surface },
+  strip: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: space(3.5), paddingVertical: 10, paddingHorizontal: 12, borderRadius: 16, backgroundColor: color.text },
+  stripBtn: { height: 40, paddingHorizontal: 14, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.12)', alignItems: 'center', justifyContent: 'center' },
 });
