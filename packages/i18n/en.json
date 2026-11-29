@@ -422,7 +422,8 @@
     "wildTitle": "WILD ×{{n}}!",
     "wildSub": "{{name}} played Wild — this answer counts five times",
     "streakTitle": "STREAK!",
-    "streakSub": "{{name}} is on fire — one more answer"
+    "streakSub": "{{name}} is on fire — one more answer",
+    "wildSubN": "{{name}} played Wild: their next answer counts ×{{n}}"
   },
   "answer": {
     "open": "Type answer",
@@ -471,7 +472,11 @@
     "question": "+20 or a trap?",
     "good": "#{{rank}}: great answer!",
     "bad": "#{{rank}}: it's a trap!",
-    "combo": "11 + 12 combo!"
+    "combo": "11 + 12 combo!",
+    "boomGood": "{{answer}}: golden answer!",
+    "trapTitle": "Trap!",
+    "trapWas": "{{answer}} was answer #{{rank}}",
+    "passesTo": "Turn passes to {{name}}…"
   },
   "tv": {
     "show": "Show on TV",
@@ -492,6 +497,8 @@
     "target": "first to {{n}}",
     "getReady": "Get ready!",
     "joinWith": "Join on your phone with the code",
-    "waitingStart": "Waiting for the host to start…"
+    "waitingStart": "Waiting for the host to start…",
+    "seconds": "seconds",
+    "ranking": "Ranking"
   }
 }

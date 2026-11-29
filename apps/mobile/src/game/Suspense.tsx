@@ -1,163 +1,208 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
-import { useApp } from '../app-context';
-import { color, radius, space } from '../theme';
-import { Avatar, Confetti, ltr, Txt, useReducedMotion } from '../ui';
 import { BIG_ANSWER_MS } from '@outrank/shared';
+import * as Haptics from 'expo-haptics';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import { useApp, useLocalized } from '../app-context';
+import { Icon3D } from '../icons3d';
+import { color, space } from '../theme';
+import { Avatar, Confetti, ltr, Txt, useReducedMotion } from '../ui';
 import { SUSPENSE_MS } from './sound';
 
 const native = Platform.OS !== 'web';
 /** After the build-up: the BOOM and the result. Build-up + result = 7 seconds. */
 export const RESULT_MS = BIG_ANSWER_MS - SUSPENSE_MS;
+const BEATS = 5;
 
-export interface SuspenseMoment { key: number; playerId: string; name: string; tint: string; emoji?: string; rank: number; points: number; positive: boolean; combo: boolean }
+type Localized = { en: string; ar?: string };
+export interface SuspenseMoment {
+  key: number; playerId: string; name: string; tint: string; emoji?: string; rank: number; points: number; positive: boolean; combo: boolean;
+  answer?: Localized | null; scoreAfter?: number; gained?: number; nextName?: string | null;
+}
 
 /** Until when a suspense moment is on screen (the results reveal waits for it). */
 export let suspenseUntil = 0;
 export const startSuspense = () => { suspenseUntil = Date.now() + SUSPENSE_MS + RESULT_MS; };
 
+const beat = () => { if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); };
+
 /**
- * Answers #10, #11 and #12 start exactly the same way, so the room has to guess: +20 or a trap?
- * 5 seconds of build-up (spotlight pulsing faster, drum shaking, the bar filling, the screen
- * trembling more and more), then a BOOM: white flash, shockwaves, the result slamming in, with
- * confetti for +20 or falling broken hearts for a trap. `big` is the TV size.
+ * Answers #10, #11 and #12 start exactly the same way, so the room has to guess (design 2.0, 7 s):
+ * 0–5 s  build-up: the answer big, rings pulsing on 5 drum beats, a spotlight moving across
+ *        +20 / −11 / −12 and slowing down like a wheel, the beat bar filling.
+ * 5–7 s  BOOM: a colour flash; +20 = field green, sun rays, confetti, the points springing in;
+ *        trap = red, the screen shakes, "Trap!". Score goes old → new. `big` is the TV size.
  */
 export function Suspense({ moment, onDone, big = false }: { moment: SuspenseMoment; onDone: () => void; big?: boolean }) {
   const { t } = useApp();
+  const L = useLocalized();
   const reduced = useReducedMotion();
-  const k = big ? 1.45 : 1;
+  const k = big ? 1.6 : 1;
   const [shown, setShown] = useState(false);
-  const pulse = useRef(new Animated.Value(0)).current;
-  const shake = useRef(new Animated.Value(0)).current;
-  const tremble = useRef(new Animated.Value(0)).current;
-  const bar = useRef(new Animated.Value(0)).current;
+  const [beats, setBeats] = useState(0);
+  const [spot, setSpot] = useState(0);
+  const ring = useRef(new Animated.Value(0)).current;
   const flash = useRef(new Animated.Value(0)).current;
-  const boom = useRef(new Animated.Value(0)).current;
-  const waves = useRef([0, 1, 2].map(() => new Animated.Value(0))).current;
+  const pop = useRef(new Animated.Value(0)).current;
+  const shake = useRef(new Animated.Value(0)).current;
+  const spin = useRef(new Animated.Value(0)).current;
   const done = useRef(onDone);
   done.current = onDone;
 
   useEffect(() => {
-    const loops: Animated.CompositeAnimation[] = [];
-    const loop = (v: Animated.Value, ms: number, to = 1) => {
-      const a = Animated.loop(Animated.sequence([
-        Animated.timing(v, { toValue: to, duration: ms, easing: Easing.inOut(Easing.quad), useNativeDriver: native }),
-        Animated.timing(v, { toValue: 0, duration: ms, easing: Easing.inOut(Easing.quad), useNativeDriver: native }),
-      ]));
-      a.start(); loops.push(a); return a;
-    };
     const timers: ReturnType<typeof setTimeout>[] = [];
-    if (!reduced) {
-      // Heartbeat spotlight speeds up: slow, faster, fastest.
-      let beat = loop(pulse, 520);
-      timers.push(setTimeout(() => { beat.stop(); beat = loop(pulse, 320); }, SUSPENSE_MS * 0.45));
-      timers.push(setTimeout(() => { beat.stop(); beat = loop(pulse, 170); }, SUSPENSE_MS * 0.75));
-      const drum = Animated.loop(Animated.sequence([
-        Animated.timing(shake, { toValue: 1, duration: 80, easing: Easing.linear, useNativeDriver: native }),
-        Animated.timing(shake, { toValue: -1, duration: 80, easing: Easing.linear, useNativeDriver: native }),
-      ]));
-      drum.start(); loops.push(drum);
-      // The whole screen trembles in the last stretch.
+    // 5 drum beats: rings pulse and the bar fills on each one.
+    for (let i = 1; i <= BEATS; i++) {
       timers.push(setTimeout(() => {
-        const tr = Animated.loop(Animated.sequence([
-          Animated.timing(tremble, { toValue: 1, duration: 45, useNativeDriver: native }),
-          Animated.timing(tremble, { toValue: -1, duration: 45, useNativeDriver: native }),
-        ]));
-        tr.start(); loops.push(tr);
-      }, SUSPENSE_MS * 0.7));
+        setBeats(i);
+        beat();
+        if (!reduced) { ring.setValue(0); Animated.timing(ring, { toValue: 1, duration: 700, easing: Easing.out(Easing.quad), useNativeDriver: native }).start(); }
+      }, ((i - 1) * SUSPENSE_MS) / BEATS));
     }
-    Animated.timing(bar, { toValue: 1, duration: SUSPENSE_MS, easing: Easing.in(Easing.quad), useNativeDriver: false }).start();
-
+    // The spotlight moves across the three outcomes, slowing from 250 to 600 ms a step.
+    if (!reduced) {
+      let at = 0, step = 250, i = 0;
+      while (at + step < SUSPENSE_MS - 150) {
+        at += step; i += 1; const idx = i % 3;
+        timers.push(setTimeout(() => setSpot(idx), at));
+        step = Math.min(600, step * 1.12);
+      }
+    }
     // BOOM
     timers.push(setTimeout(() => {
-      loops.forEach((l) => l.stop());
-      tremble.setValue(0);
       setShown(true);
+      if (Platform.OS !== 'web') Haptics.notificationAsync(moment.positive ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error).catch(() => {});
       flash.setValue(1);
-      Animated.timing(flash, { toValue: 0, duration: 450, useNativeDriver: native }).start();
-      Animated.spring(boom, { toValue: 1, friction: 4, tension: 140, useNativeDriver: native }).start();
-      if (!reduced) {
-        waves.forEach((w, i) => {
-          w.setValue(0);
-          Animated.timing(w, { toValue: 1, duration: 1100, delay: i * 160, easing: Easing.out(Easing.cubic), useNativeDriver: native }).start();
-        });
+      Animated.timing(flash, { toValue: 0, duration: reduced ? 200 : 150, useNativeDriver: native }).start();
+      if (reduced) { pop.setValue(1); return; }
+      Animated.spring(pop, { toValue: 1, friction: 5, tension: 120, useNativeDriver: native }).start();
+      Animated.loop(Animated.timing(spin, { toValue: 1, duration: 40000, easing: Easing.linear, useNativeDriver: native })).start();
+      if (!moment.positive) {
+        Animated.sequence([0, 1, 2].flatMap(() => [
+          Animated.timing(shake, { toValue: 1, duration: 50, useNativeDriver: native }),
+          Animated.timing(shake, { toValue: -1, duration: 50, useNativeDriver: native }),
+        ]).concat([Animated.timing(shake, { toValue: 0, duration: 50, useNativeDriver: native })])).start();
       }
     }, SUSPENSE_MS));
     timers.push(setTimeout(() => done.current(), SUSPENSE_MS + RESULT_MS));
-    return () => { timers.forEach(clearTimeout); loops.forEach((l) => l.stop()); };
+    return () => timers.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const tone = moment.positive ? color.good : color.bad;
-  const spot = pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.22] });
-  const spotOpacity = pulse.interpolate({ inputRange: [0, 1], outputRange: [0.25, 0.55] });
-  const rotate = shake.interpolate({ inputRange: [-1, 1], outputRange: ['-6deg', '6deg'] });
-  const jitter = tremble.interpolate({ inputRange: [-1, 1], outputRange: [-6 * k, 6 * k] });
-  const slam = boom.interpolate({ inputRange: [0, 1], outputRange: [2.6, 1] });
-  const width = bar.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] });
+  const answer = moment.answer ? L(moment.answer) : '';
+  const before = (moment.scoreAfter ?? 0) - (moment.gained ?? moment.points);
 
+  if (!shown) {
+    const tiles = [{ n: '+20', bg: color.gold, ink: color.goldInk, lip: color.goldDeep }, { n: '−11', bg: color.bad, ink: '#FFFFFF', lip: color.badDeep }, { n: '−12', bg: color.bad, ink: '#FFFFFF', lip: color.badDeep }];
+    const rs = ring.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1.08] });
+    const ro = ring.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0.35, 0.9, 0.35] });
+    return (
+      <View pointerEvents="none" style={[styles.overlay, { backgroundColor: color.bg }]}>
+        <View style={[styles.glow, { width: 640 * k, height: 640 * k, borderRadius: 320 * k }]} />
+        {[1, 1.45, 1.9, 2.35].map((m, i) => (
+          <Animated.View key={i} style={[styles.ringLine, { width: 260 * k * m, height: 260 * k * m, borderRadius: 130 * k * m, opacity: reduced ? 0.6 : ro, transform: [{ scale: reduced ? 1 : rs }] }]} />
+        ))}
+        <View style={styles.center}>
+          <Icon3D name="drum" size={72 * k} />
+          <View style={[styles.whoPill, { height: 46 * k, paddingStart: 6 * k, paddingEnd: 16 * k, marginTop: space(3) }]}>
+            <Avatar name={moment.name} tint={moment.tint} emoji={moment.emoji} size={34 * k} />
+            <Txt style={{ fontSize: 17 * k, lineHeight: 22 * k, fontWeight: '700' }}>{t('suspense.answer', { name: moment.name })}</Txt>
+          </View>
+          {answer ? <Txt v="hero" center numberOfLines={2} style={{ fontSize: 44 * k, lineHeight: 54 * k, marginTop: space(3), paddingHorizontal: space(4) }}>{answer}</Txt> : null}
+          <Txt v="title" center color={color.textDim} style={{ fontSize: 24 * k, lineHeight: 32 * k, marginTop: space(1), marginBottom: space(5) * k }}>{t('suspense.question')}</Txt>
+          <View style={{ flexDirection: 'row', gap: 14 * k, direction: 'ltr' }}>
+            {tiles.map((x, i) => {
+              const on = !reduced && spot === i;
+              return (
+                <View key={x.n} style={[{ borderRadius: 18 * k + 6 }, on ? { padding: 4, borderWidth: 4, borderColor: x.bg, margin: -8, transform: [{ scale: 1.08 }] } : null]}>
+                  <View style={{ width: 96 * k, height: 64 * k, borderRadius: 18 * k, backgroundColor: x.bg, borderBottomWidth: 5, borderBottomColor: x.lip, alignItems: 'center', justifyContent: 'center', opacity: reduced || on ? 1 : 0.55 }}>
+                    <Txt v="number" color={x.ink} style={{ fontSize: 30 * k, lineHeight: 36 * k, fontFamily: 'Rubik_900Black' }}>{ltr(x.n)}</Txt>
+                  </View>
+                </View>
+              );
+            })}
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: space(7) * k, direction: 'ltr' }}>
+            <View style={{ flexDirection: 'row', gap: 6 }}>
+              {Array.from({ length: BEATS }, (_, i) => <View key={i} style={{ width: 40 * k, height: 10 * k, borderRadius: 5 * k, backgroundColor: i < beats ? color.text : color.line }} />)}
+            </View>
+            <Txt v="number" color={color.textDim} style={{ fontSize: 16 * k }}>{reduced ? ltr(String(BEATS - beats + 1)) : ltr(`${beats} / ${BEATS}`)}</Txt>
+          </View>
+        </View>
+      </View>
+    );
+  }
+
+  const tone = moment.positive ? color.secondary : color.bad;
+  const scale = pop.interpolate({ inputRange: [0, 0.6, 1], outputRange: [0.6, 1.08, 1] });
+  const jitter = shake.interpolate({ inputRange: [-1, 1], outputRange: [-8, 8] });
+  const rotate = spin.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
+  const pts = moment.points > 0 ? `+${moment.points}` : `${moment.points}`.replace('-', '−');
   return (
-    <View pointerEvents="none" style={[styles.overlay, { backgroundColor: shown ? tone : '#0F2A1D' }]}>
+    <View pointerEvents="none" style={[styles.overlay, { backgroundColor: tone }]}>
+      {!reduced ? <Animated.View style={[styles.rays, { transform: [{ rotate }] }]}><Rays /></Animated.View> : null}
       <Animated.View style={[styles.center, { transform: [{ translateX: jitter }] }]}>
-        <Avatar name={moment.name} tint={moment.tint} emoji={moment.emoji} size={64 * k} ring="#FFFFFF" />
-        <Txt v="h2" color="#FFFFFF" center style={{ marginTop: space(3), fontSize: 22 * k, lineHeight: 28 * k }}>{t('suspense.answer', { name: moment.name })}</Txt>
-        {!shown ? (
+        {moment.positive ? (
           <>
-            <View style={{ width: 220 * k, height: 220 * k, alignItems: 'center', justifyContent: 'center', marginVertical: space(3) }}>
-              <Animated.View style={[styles.spot, { width: 200 * k, height: 200 * k, borderRadius: 100 * k, opacity: spotOpacity, transform: [{ scale: spot }] }]} />
-              <Animated.Text style={{ fontSize: 96 * k, lineHeight: 120 * k, transform: [{ rotate }] }}>🥁</Animated.Text>
-            </View>
-            <Txt v="title" color="#FFFFFF" center style={{ fontSize: 28 * k, lineHeight: 36 * k }}>{t('suspense.question')}</Txt>
-            <View style={[styles.track, { width: 260 * k, height: 10 * k }]}>
-              <Animated.View style={[styles.fill, { width }]} />
-            </View>
+            <Animated.View style={[styles.badge10, { width: 110 * k, height: 110 * k, borderRadius: 55 * k, transform: [{ scale }] }]}>
+              <Icon3D name={moment.combo ? 'popper' : 'glowstar'} size={40 * k} />
+              <Txt v="number" color={color.goldInk} style={{ fontSize: 24 * k, lineHeight: 28 * k, fontFamily: 'Rubik_900Black' }}>{moment.combo ? ltr('11+12') : ltr(`#${moment.rank}`)}</Txt>
+            </Animated.View>
+            <Animated.Text style={[styles.giant, { fontSize: 150 * k, lineHeight: 160 * k, transform: [{ scale }] }]}>{ltr(pts)}</Animated.Text>
+            <Txt v="title" center color="#FFFFFF" style={{ fontSize: 26 * k, lineHeight: 34 * k, paddingHorizontal: space(4) }}>
+              {moment.combo ? t('suspense.combo') : t('suspense.boomGood', { answer: answer || `#${moment.rank}` })}
+            </Txt>
           </>
         ) : (
-          <Animated.View style={{ alignItems: 'center', transform: [{ scale: slam }] }}>
-            <Txt style={{ fontSize: 96 * k, lineHeight: 120 * k, marginVertical: space(2) }}>{moment.positive ? '🎉' : '💥'}</Txt>
-            <View style={[styles.pill, { paddingHorizontal: space(6) * k }]}>
-              <Txt v="hero" color={tone} style={{ fontSize: 56 * k, lineHeight: 66 * k }}>{ltr(moment.points > 0 ? `+${moment.points}` : `${moment.points}`)}</Txt>
-            </View>
-            <Txt v="title" color="#FFFFFF" center style={{ marginTop: space(3), fontSize: 26 * k, lineHeight: 34 * k }}>
-              {moment.combo ? t('suspense.combo') : moment.positive ? t('suspense.good', { rank: moment.rank }) : t('suspense.bad', { rank: moment.rank })}
+          <>
+            <View style={[styles.trapTile, { width: 110 * k, height: 110 * k, borderRadius: 30 * k }]}><Icon3D name="trap" size={80 * k} /></View>
+            <Txt v="hero" center color="#FFFFFF" style={{ fontSize: 60 * k, lineHeight: 72 * k, marginTop: space(4) }}>{t('suspense.trapTitle')}</Txt>
+            <Animated.Text style={[styles.giant, { fontSize: 140 * k, lineHeight: 150 * k, transform: [{ scale }] }]}>{ltr(pts)}</Animated.Text>
+            <Txt center color="#FFFFFF" style={{ fontSize: 18 * k, lineHeight: 26 * k, fontWeight: '700', paddingHorizontal: space(4) }}>
+              {t('suspense.trapWas', { answer: answer || '?', rank: moment.rank })}
             </Txt>
-          </Animated.View>
+          </>
         )}
+        <View style={[styles.scorePill, { height: 54 * k, paddingStart: 8 * k, paddingEnd: 20 * k, marginTop: space(6) }]}>
+          <Avatar name={moment.name} tint={moment.tint} emoji={moment.emoji} size={38 * k} />
+          <Txt style={{ fontSize: 18 * k, lineHeight: 24 * k, fontWeight: '700' }}>{moment.name}</Txt>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, direction: 'ltr' }}>
+            <Txt v="number" color={color.textDim} style={{ fontSize: 20 * k }}>{before}</Txt>
+            <Txt v="number" color={color.textDim} style={{ fontSize: 18 * k }}>→</Txt>
+            <Txt v="number" color={moment.positive ? color.accent : color.bad} style={{ fontSize: 24 * k, fontFamily: 'Rubik_900Black' }}>{moment.scoreAfter ?? 0}</Txt>
+          </View>
+        </View>
+        {!moment.positive && moment.nextName ? <Txt color="#FFFFFFD9" style={{ fontSize: 14 * k, marginTop: space(5), fontWeight: '600' }}>{t('suspense.passesTo', { name: moment.nextName })}</Txt> : null}
       </Animated.View>
-      {shown ? waves.map((w, i) => (
-        <Animated.View key={i} style={[styles.wave, {
-          width: 160 * k, height: 160 * k, borderRadius: 80 * k,
-          opacity: w.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 0.9, 0] }),
-          transform: [{ scale: w.interpolate({ inputRange: [0, 1], outputRange: [0.3, 6] }) }],
-        }]} />
-      )) : null}
-      {shown && moment.positive ? <Confetti count={big ? 90 : 50} /> : null}
-      {shown && !moment.positive ? <Falling big={big} /> : null}
+      {moment.positive ? <Confetti count={big ? 90 : 50} /> : null}
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: '#FFFFFF', opacity: flash }]} />
     </View>
   );
 }
 
-/** Broken hearts falling after a trap answer. */
-function Falling({ big }: { big: boolean }) {
-  const reduced = useReducedMotion();
-  const items = useMemo(() => Array.from({ length: big ? 18 : 12 }, () => ({ left: Math.random() * 95, delay: Math.random() * 600, size: (22 + Math.random() * 18) * (big ? 1.6 : 1) })), [big]);
-  if (reduced) return null;
-  return <View style={StyleSheet.absoluteFill}>{items.map((it, i) => <Drop key={i} {...it} emoji={i % 3 ? '💔' : '😱'} />)}</View>;
-}
-function Drop({ left, delay, size, emoji }: { left: number; delay: number; size: number; emoji: string }) {
-  const v = useRef(new Animated.Value(0)).current;
-  useEffect(() => { Animated.timing(v, { toValue: 1, duration: 1700, delay, easing: Easing.in(Easing.quad), useNativeDriver: native }).start(); }, [v, delay]);
-  const translateY = v.interpolate({ inputRange: [0, 1], outputRange: [-60, 1100] });
-  return <Animated.Text style={{ position: 'absolute', top: 0, left: `${left}%`, fontSize: size, transform: [{ translateY }] }}>{emoji}</Animated.Text>;
+/** Soft sun rays behind the result (white wedges, drawn once and rotated slowly). */
+function Rays() {
+  const n = 20;
+  const paths = Array.from({ length: n }, (_, i) => {
+    const a0 = (i * 2 * Math.PI) / n, a1 = a0 + Math.PI / n;
+    return `M0 0 L${Math.cos(a0) * 1500} ${Math.sin(a0) * 1500} L${Math.cos(a1) * 1500} ${Math.sin(a1) * 1500} Z`;
+  });
+  return (
+    <Svg width={3000} height={3000} viewBox="-1500 -1500 3000 3000">
+      {paths.map((d, i) => <Path key={i} d={d} fill="#FFFFFF" fillOpacity={0.09} />)}
+    </Svg>
+  );
 }
 
 const styles = StyleSheet.create({
-  overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', padding: space(6), zIndex: 80, overflow: 'hidden' },
-  center: { alignItems: 'center' },
-  spot: { position: 'absolute', backgroundColor: color.gold },
-  track: { marginTop: space(5), borderRadius: 99, backgroundColor: '#FFFFFF33', overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 99, backgroundColor: color.gold },
-  pill: { paddingVertical: space(2), borderRadius: radius.xl, backgroundColor: '#FFFFFF' },
-  wave: { position: 'absolute', borderWidth: 6, borderColor: '#FFFFFF' },
+  overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', zIndex: 80, overflow: 'hidden' },
+  center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: space(4) },
+  glow: { position: 'absolute', backgroundColor: color.goldSoft, opacity: 0.8 },
+  ringLine: { position: 'absolute', borderWidth: 2, borderColor: color.surface2 },
+  whoPill: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 999, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line },
+  rays: { position: 'absolute', width: 3000, height: 3000, alignItems: 'center', justifyContent: 'center' },
+  badge10: { backgroundColor: color.gold, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 7, borderBottomColor: color.goldDeep },
+  giant: { color: '#FFFFFF', fontFamily: 'Rubik_900Black', textAlign: 'center', marginTop: space(2), textShadowColor: 'rgba(0,0,0,0.2)', textShadowOffset: { width: 0, height: 6 }, textShadowRadius: 0 },
+  trapTile: { backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', borderBottomWidth: 6, borderBottomColor: color.badDeep, transform: [{ rotate: '-6deg' }] },
+  scorePill: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 999, backgroundColor: '#FFFFFF', borderBottomWidth: 5, borderBottomColor: 'rgba(0,0,0,0.2)' },
 });

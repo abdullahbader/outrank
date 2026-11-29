@@ -6,11 +6,13 @@ import { useApp, useLocalized } from '../app-context';
 import { joinLink } from '../config';
 import { Icon } from '../icons';
 import { loadCategories } from '../offline';
-import { catStyle, color, inkOn, radius, rankColor, space } from '../theme';
-import { Avatar, Confetti, ltr, Pop, Pulse, QR, Txt } from '../ui';
+import { catStyle, color, radius, rankPalette, space } from '../theme';
+import { Avatar, Confetti, Ladder, ltr, Pop, QR, Txt } from '../ui';
 import type { LiveView } from '../useGame';
 import { useSecondsLeft, timeTint } from './Countdown';
-import { people, turnStates } from './helpers';
+import { people } from './helpers';
+import { has3D, Icon3D, type Icon3DName } from '../icons3d';
+import Svg, { Circle } from 'react-native-svg';
 import { playMoments, readMoments } from './moments';
 import { PowerUp, type Burst } from './PowerUp';
 import { Reveal } from './Reveal';
@@ -52,9 +54,9 @@ export function TvScreen({ view, events, size, silent = false }: { view: LiveVie
   if (view.phase === 'lobby') body = <TvLobby view={view} k={k} />;
   else if (view.phase === 'finished') body = <TvFinal view={view} k={k} />;
   else body = (
-    <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', gap: space(5) * k, padding: space(6) * k }}>
-      <View style={{ flex: wide ? 1.7 : undefined }}><TvQuestion view={view} k={k} categoryName={categoryName} /></View>
-      <View style={{ flex: 1, gap: space(4) * k }}>
+    <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', gap: 36 * k, paddingVertical: 40 * k, paddingHorizontal: 48 * k }}>
+      <View style={{ flex: wide ? 1 : undefined, minWidth: 0 }}><TvQuestion view={view} k={k} categoryName={categoryName} /></View>
+      <View style={{ width: wide ? 400 * k : undefined, gap: 16 * k }}>
         <TvTurn view={view} k={k} />
         <TvScores view={view} k={k} />
       </View>
@@ -80,24 +82,32 @@ function TvQuestion({ view, k, categoryName }: { view: LiveView; k: number; cate
   const p = people(view);
   const r = view.round!;
   const st = catStyle(r.categoryId);
+  const found = r.slots.filter((x) => x.claimedBy).map((x) => x.rank);
   const column = (slots: typeof r.slots) => (
-    <View style={{ flex: 1, gap: space(2) * k }}>
+    <View style={{ flex: 1, minWidth: 0, gap: 10 * k }}>
       {slots.map((s) => {
         const claimed = !!s.claimedBy;
-        const tint = rankColor(s.rank);
+        const pal = rankPalette(s.rank);
+        const special = s.rank >= 10;
+        const solid = claimed || special || r.finished;
         const text = s.text ? L(s.text) : null;
         return (
-          <View key={s.rank} style={[styles.slot, { minHeight: 58 * k, borderRadius: radius.md * k, paddingHorizontal: space(3) * k }, claimed ? { backgroundColor: tint + '22', borderColor: tint } : null]}>
-            <View style={[styles.rank, { width: 38 * k, height: 38 * k, borderRadius: 19 * k, backgroundColor: claimed || r.finished ? tint : 'transparent', borderColor: tint }]}>
-              <Txt v="number" color={claimed || r.finished ? inkOn(tint) : tint} style={{ fontSize: 18 * k, lineHeight: 22 * k }}>{s.rank}</Txt>
+          <View key={s.rank} style={[styles.slot, { height: 64 * k, borderRadius: 18 * k, paddingHorizontal: 16 * k, gap: 14 * k },
+            claimed ? { backgroundColor: special ? pal.soft : color.tint, borderColor: special ? pal.line : color.surface2 } : special ? { backgroundColor: pal.wash, borderColor: pal.line } : null]}>
+            <View>
+              <View style={[{ width: 40 * k, height: 40 * k, borderRadius: 12 * k, alignItems: 'center', justifyContent: 'center' },
+                solid ? { backgroundColor: pal.base, borderBottomWidth: 3, borderBottomColor: pal.deep } : { backgroundColor: color.tint, borderWidth: 1.5, borderColor: color.surface2 }]}>
+                <Txt v="number" color={solid ? pal.ink : color.accentDeep} style={{ fontSize: 18 * k, lineHeight: 22 * k }}>{s.rank}</Txt>
+              </View>
+              {claimed ? <View style={{ position: 'absolute', bottom: -5, end: -6, borderRadius: 20, borderWidth: 2, borderColor: color.surface }}><Avatar name={p.name(s.claimedBy)} tint={p.tint(s.claimedBy!)} emoji={p.emoji(s.claimedBy)} size={24 * k} /></View> : null}
             </View>
             {text ? (
-              <Pop trigger={s.claimedBy} style={{ flex: 1 }}>
-                <Txt numberOfLines={1} color={claimed ? color.text : color.textDim} style={{ fontSize: 22 * k, lineHeight: 28 * k }}>{text}</Txt>
+              <Pop trigger={s.claimedBy} style={{ flex: 1, minWidth: 0 }}>
+                <Txt numberOfLines={1} color={claimed ? color.text : color.textDim} style={{ fontSize: 22 * k, lineHeight: 28 * k, fontWeight: '700' }}>{text}</Txt>
+                {s.valueNote && claimed ? <Txt v="small" dim numberOfLines={1} style={{ fontSize: 15 * k, lineHeight: 19 * k }}>{ltr(s.valueNote)}</Txt> : null}
               </Pop>
-            ) : <Txt style={{ flex: 1, fontSize: 22 * k, lineHeight: 28 * k, letterSpacing: 6 }} color={color.textFaint}>?</Txt>}
-            {claimed ? <Avatar name={p.name(s.claimedBy)} tint={p.tint(s.claimedBy!)} emoji={p.emoji(s.claimedBy)} size={34 * k} /> : null}
-            <Txt v="number" color={tint} style={{ fontSize: 18 * k, lineHeight: 22 * k }}>{ltr(s.points > 0 ? `+${s.points}` : `${s.points}`)}</Txt>
+            ) : <Txt v="number" style={{ flex: 1, fontSize: 28 * k, lineHeight: 34 * k }} color={color.textFaint}>?</Txt>}
+            <Txt v="number" color={pal.points} style={{ fontSize: 22 * k, lineHeight: 26 * k }}>{ltr(s.points > 0 ? `+${s.points}` : `${s.points}`.replace('-', '−'))}</Txt>
           </View>
         );
       })}
@@ -105,14 +115,22 @@ function TvQuestion({ view, k, categoryName }: { view: LiveView; k: number; cate
   );
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ flexDirection: 'row', gap: space(2) * k, alignItems: 'center', flexWrap: 'wrap' }}>
-        <View style={[styles.tag, { backgroundColor: st.tint }]}><Txt v="label" color="#FFFFFF" style={{ fontSize: 14 * k }}>{categoryName}</Txt></View>
-        <View style={styles.tag}><Txt v="label" style={{ fontSize: 14 * k }}>{r.isTiebreak ? t('game.tiebreak') : t('game.question', { n: r.number })}</Txt></View>
-        {r.open ? <View style={[styles.tag, { backgroundColor: color.secondary }]}><Txt v="label" color="#FFFFFF" style={{ fontSize: 14 * k }}>{t('game.openTitle')}</Txt></View> : null}
+      <View style={{ flexDirection: 'row', gap: 10 * k, alignItems: 'center', flexWrap: 'wrap' }}>
+        <View style={[styles.tag, { backgroundColor: color.text, height: 34 * k }]}>
+          {has3D(r.categoryId) ? <Icon3D name={r.categoryId as Icon3DName} size={22 * k} /> : <Icon name={st.icon} size={18 * k} color="#FFFFFF" />}
+          <Txt v="small" color="#FFFFFF" style={{ fontSize: 16 * k, fontWeight: '700' }}>{categoryName}</Txt>
+        </View>
+        <View style={[styles.tag, { backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line, height: 34 * k }]}>
+          <Txt v="small" style={{ fontSize: 16 * k, fontWeight: '700' }}>{r.isTiebreak ? t('game.tiebreak') : t('game.question', { n: r.number })}</Txt>
+        </View>
+        {r.open ? <View style={[styles.tag, { backgroundColor: color.secondary, height: 34 * k }]}><Txt v="small" color="#FFFFFF" style={{ fontSize: 16 * k, fontWeight: '700' }}>{t('game.openTitle')}</Txt></View> : null}
+        <View style={{ marginStart: 'auto', flexDirection: 'row', alignItems: 'center', gap: 10 * k }}>
+          <Ladder found={found} height={30 * k} />
+          <Txt v="small" color={color.accentDeep} style={{ fontSize: 18 * k, fontWeight: '700' }}>{t('game.foundOf', { n: found.length })}</Txt>
+        </View>
       </View>
-      <Txt v="hero" style={{ fontSize: 44 * k, lineHeight: 52 * k, marginTop: space(3) * k }} numberOfLines={3}>{L(r.title)}</Txt>
-      {r.rankingBasis ? <Txt dim numberOfLines={2} style={{ fontSize: 18 * k, lineHeight: 24 * k, marginTop: space(1) * k }}>{L(r.rankingBasis)}</Txt> : null}
-      <View style={{ flexDirection: 'row', gap: space(3) * k, marginTop: space(5) * k }}>
+      <Txt v="hero" numberOfLines={2} style={{ fontSize: 50 * k, lineHeight: 60 * k, marginTop: 16 * k, marginBottom: 22 * k }}>{L(r.title)}</Txt>
+      <View style={{ flexDirection: 'row', gap: 14 * k }}>
         {column(r.slots.slice(0, 6))}
         {column(r.slots.slice(6))}
       </View>
@@ -120,69 +138,81 @@ function TvQuestion({ view, k, categoryName }: { view: LiveView; k: number; cate
   );
 }
 
-/** Whose turn it is, big, with the countdown, then the seats round the table. */
+/** Whose turn it is, big, inside a countdown ring; who is next. */
 function TvTurn({ view, k }: { view: LiveView; k: number }) {
   const { t } = useApp();
   const p = people(view);
   const r = view.round!;
   const secs = useSecondsLeft(view);
-  const states = turnStates(view);
-  const current = r.turn?.playerId ?? null;
+  const current = r.finished ? null : r.turn?.playerId ?? null;
+  const total = view.timer ? Math.max(1, Math.ceil(view.timer.totalMs / 1000)) : 1;
+  const frac = secs === null ? 1 : Math.max(0, Math.min(1, secs / total));
+  const D = 150 * k, R = 62 * k, C = 2 * Math.PI * R;
+  const arc = r.turn?.awaitingStreakDecision ? color.streak : secs !== null && secs <= 5 ? color.bad : color.accent;
   return (
-    <View style={[styles.card, { padding: space(5) * k, borderRadius: radius.xl * k }]}>
+    <View style={[styles.card, { padding: 24 * k, borderRadius: radius.lg * k }]}>
       {view.phase === 'results' ? (
         <Txt v="title" center style={{ fontSize: 30 * k, lineHeight: 38 * k }}>{t('reveal.title')}</Txt>
       ) : r.open ? (
         <>
-          <Txt v="label" center color={color.secondary} style={{ fontSize: 16 * k }}>{t('game.openTitle')}</Txt>
-          <Txt v="title" center style={{ fontSize: 32 * k, lineHeight: 40 * k, marginTop: space(2) * k }}>{t('game.openPlayerHint')}</Txt>
+          <Icon3D name="handshake" size={56 * k} style={{ alignSelf: 'center' }} />
+          <Txt v="title" center style={{ fontSize: 30 * k, lineHeight: 38 * k, marginTop: 8 * k }}>{t('game.openPlayerHint')}</Txt>
         </>
       ) : current ? (
-        <View style={{ alignItems: 'center' }}>
-          <Txt v="label" faint style={{ fontSize: 16 * k }}>{t('game.turnOf')}</Txt>
-          <Pulse active style={{ marginTop: space(3) * k }}>
-            <Avatar name={p.name(current)} tint={p.tint(current)} emoji={p.emoji(current)} size={120 * k} ring={color.gold} />
-          </Pulse>
-          <Txt v="hero" center style={{ fontSize: 46 * k, lineHeight: 54 * k, marginTop: space(3) * k }}>{p.name(current)}</Txt>
-          {secs !== null ? (
-            <View style={[styles.timer, { borderColor: timeTint(secs), paddingHorizontal: space(5) * k, marginTop: space(3) * k }]}>
-              <Icon name="timer-outline" size={30 * k} color={timeTint(secs)} />
-              <Txt v="number" color={timeTint(secs)} style={{ fontSize: 40 * k, lineHeight: 48 * k }}>{secs}</Txt>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20 * k }}>
+          <View style={{ width: D, height: D, alignItems: 'center', justifyContent: 'center' }}>
+            <Svg width={D} height={D} style={StyleSheet.absoluteFill}>
+              <Circle cx={D / 2} cy={D / 2} r={R} fill="none" stroke={color.sunk} strokeWidth={12 * k} />
+              <Circle cx={D / 2} cy={D / 2} r={R} fill="none" stroke={arc} strokeWidth={12 * k} strokeLinecap="round" strokeDasharray={`${Math.max(0.01, frac * C)} ${C}`} transform={`rotate(-90 ${D / 2} ${D / 2})`} />
+            </Svg>
+            <Txt v="number" color={secs !== null && secs <= 5 ? color.bad : color.accent} style={{ fontSize: 60 * k, lineHeight: 66 * k }}>{secs ?? '–'}</Txt>
+            <Txt v="small" dim style={{ fontSize: 15 * k, fontWeight: '600' }}>{t('tv.seconds')}</Txt>
+          </View>
+          <View style={{ flex: 1, gap: 6 * k }}>
+            <Txt dim style={{ fontSize: 18 * k, fontWeight: '600' }}>{t('game.turnOf')}</Txt>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 * k }}>
+              <Avatar name={p.name(current)} tint={p.tint(current)} emoji={p.emoji(current)} size={52 * k} ring={color.accent} />
+              <Txt v="hero" numberOfLines={1} style={{ flexShrink: 1, fontSize: 48 * k, lineHeight: 58 * k }}>{p.name(current)}</Txt>
             </View>
-          ) : null}
-          {r.turn?.awaitingStreakDecision ? <Txt dim center style={{ fontSize: 18 * k, marginTop: space(2) * k }}>{t('game.streakInCircle')}</Txt> : null}
+            {r.nextPlayerId ? <Txt dim style={{ fontSize: 16 * k, fontWeight: '600' }}>{t('game.next', { name: p.name(r.nextPlayerId) })}</Txt> : null}
+          </View>
         </View>
       ) : null}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space(3) * k, marginTop: space(5) * k }}>
-        {states.map((s) => {
-          const zipped = r.zipped?.includes(s.id);
-          const ring = s.status === 'current' ? color.gold : s.status === 'scored' ? color.good : s.status === 'missed' ? color.bad : undefined;
-          return (
-            <View key={s.id} style={{ alignItems: 'center', width: 76 * k, opacity: zipped ? 0.4 : 1 }}>
-              <Avatar name={p.name(s.id)} tint={p.tint(s.id)} emoji={p.emoji(s.id)} size={48 * k} ring={ring} />
-              <Txt v="small" numberOfLines={1} style={{ fontSize: 14 * k, marginTop: 4 }}>{zipped ? '🤐 ' : ''}{p.name(s.id)}</Txt>
-            </View>
-          );
-        })}
-      </View>
     </View>
   );
 }
 
+/** The race to the target: a bar per player, a crown for the leader. */
 function TvScores({ view, k }: { view: LiveView; k: number }) {
   const { t } = useApp();
   const p = people(view);
+  const target = Math.max(1, view.targetScore);
   return (
-    <View style={[styles.card, { flex: 1, padding: space(4) * k, borderRadius: radius.xl * k }]}>
-      <Txt v="label" faint style={{ fontSize: 16 * k, marginBottom: space(2) * k }}>{t('game.leaderboard')} · {t('tv.target', { n: view.targetScore })}</Txt>
-      {view.leaderboard.slice(0, 8).map((r, i) => (
-        <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', gap: space(3) * k, paddingVertical: space(1.5) * k }}>
-          <Txt v="number" faint style={{ width: 28 * k, fontSize: 20 * k }}>{i + 1}</Txt>
-          <Avatar name={r.name} tint={p.tint(r.id)} emoji={p.emoji(r.id)} size={36 * k} />
-          <Txt numberOfLines={1} style={{ flex: 1, fontSize: 22 * k, lineHeight: 28 * k }}>{r.name}</Txt>
-          <Txt v="number" color={i === 0 ? color.gold : color.text} style={{ fontSize: 26 * k, lineHeight: 32 * k }}>{r.score}</Txt>
-        </View>
-      ))}
+    <View style={[styles.card, { flex: 1, padding: 24 * k, borderRadius: radius.lg * k }]}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 * k }}>
+        <Txt v="h2" style={{ fontSize: 22 * k, lineHeight: 28 * k }}>{t('tv.ranking')}</Txt>
+        <View style={[styles.tag, { backgroundColor: color.tint, height: 30 * k }]}><Txt v="small" color={color.accentDeep} style={{ fontSize: 14 * k, fontWeight: '700' }}>{t('game.firstTo', { n: view.targetScore })}</Txt></View>
+      </View>
+      <View style={{ gap: 16 * k }}>
+        {view.leaderboard.slice(0, 8).map((r, i) => (
+          <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 * k }}>
+            <Txt v="number" color={color.textDim} style={{ width: 18 * k, fontSize: 18 * k }}>{i + 1}</Txt>
+            <Avatar name={r.name} tint={p.tint(r.id)} emoji={p.emoji(r.id)} size={34 * k} />
+            <View style={{ flex: 1, gap: 5 * k }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 * k, flexShrink: 1 }}>
+                  <Txt numberOfLines={1} style={{ fontSize: 18 * k, lineHeight: 24 * k, fontWeight: '700', flexShrink: 1 }}>{r.name}</Txt>
+                  {i === 0 && r.score > 0 ? <Icon3D name="crown" size={22 * k} /> : null}
+                </View>
+                <Txt v="number" style={{ fontSize: 20 * k, lineHeight: 24 * k }}>{r.score}</Txt>
+              </View>
+              <View style={{ height: 8 * k, borderRadius: 4 * k, backgroundColor: color.sunk, overflow: 'hidden', direction: 'ltr' }}>
+                <View style={{ width: `${Math.max(0, Math.min(100, (r.score / target) * 100))}%`, height: '100%', borderRadius: 4 * k, backgroundColor: i === 0 ? color.gold : color.secondary }} />
+              </View>
+            </View>
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
@@ -246,10 +276,10 @@ function TvFinal({ view, k }: { view: LiveView; k: number }) {
 }
 
 const styles = StyleSheet.create({
-  slot: { flexDirection: 'row', alignItems: 'center', gap: space(3), backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line },
+  slot: { flexDirection: 'row', alignItems: 'center', backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
   rank: { borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
-  tag: { paddingHorizontal: space(3), paddingVertical: space(1.5), borderRadius: radius.pill, backgroundColor: color.surface2 },
-  card: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
+  tag: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: color.surface2 },
+  card: { backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft, shadowColor: '#11301F', shadowOpacity: 0.1, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
   timer: { flexDirection: 'row', alignItems: 'center', gap: space(2), paddingVertical: space(2), borderRadius: radius.pill, borderWidth: 3 },
   mute: { position: 'absolute', bottom: space(3), right: space(3), width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
 });

@@ -30,6 +30,11 @@ export function readMoments(events: GameEvent[], view: LiveView): Moments {
     high: high ? {
       playerId: high.playerId, name: p.name(high.playerId), tint: p.tint(high.playerId), emoji: p.emoji(high.playerId) ?? undefined,
       rank: high.rank, points: combo ? combo.points : high.points, positive, combo: !!combo,
+      // for the result screen: the answer, the score after it, and who plays next
+      answer: view.round?.slots.find((x) => x.rank === high.rank)?.text ?? null,
+      scoreAfter: view.leaderboard.find((r) => r.id === high.playerId)?.score ?? 0,
+      gained: (high.points ?? 0) + (combo ? combo.points : 0),
+      nextName: view.round?.turn && view.round.turn.playerId !== high.playerId ? p.name(view.round.turn.playerId) : null,
     } : null,
     correct: confirmed && !high ? confirmed.playerId : null,
     wrong: find('answer_rejected')?.playerId ?? null,
