@@ -74,7 +74,8 @@ export default function GameScreen() {
       setSuspense({ key: lastEvents.id, ...m.high });
       return;
     }
-    if (msg) {
+    // The host gets the dark Undo bar for correct answers (Play.tsx) instead of this message.
+    if (msg && !(view.role === 'host' && m.correct)) {
       show(msg.text, msg.tone);
       if (msg.tone === color.good && view.me) buzz('good');
     }

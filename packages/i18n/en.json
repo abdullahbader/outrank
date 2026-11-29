@@ -207,7 +207,19 @@
     "openPicked": "Answer #{{rank}}: now tap who said it first on the circle.",
     "openPlayerHint": "Open to everyone: first to say an answer gets it.",
     "fromAnswers": "{{pts}} pts from {{n}} answers",
-    "fromAnswer1": "{{pts}} pts from 1 answer"
+    "fromAnswer1": "{{pts}} pts from 1 answer",
+    "firstTo": "First to {{n}}",
+    "foundOf": "{{n}} of 12 found",
+    "leftN": "{{n}} left",
+    "sec": "s",
+    "boardTitle": "Answer board",
+    "boardHint": "Tap what the player said",
+    "trap": "Trap",
+    "gotIt": "{{name}} got it! Another answer?",
+    "streakGives": "Streak gives one more answer now",
+    "useStreakMore": "Use Streak · another answer",
+    "addedToScore": "Added to their points",
+    "zippedNote": "{{name}} is zipped this question"
   },
   "cards": {
     "wild": "Wild",
@@ -224,7 +236,9 @@
     "zip": "Zip It",
     "zipEffect": "Silence one player for the rest of this question",
     "zipWho": "Who do you silence?",
-    "zippedMe": "You're zipped: you sit out the rest of this question."
+    "zippedMe": "You're zipped: you sit out the rest of this question.",
+    "streakReady": "Streak ready",
+    "armedChip": "×{{n}} armed"
   },
   "feed": {
     "correct": "{{name}} · #{{rank}} {{answer}}",
