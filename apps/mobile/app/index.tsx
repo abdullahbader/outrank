@@ -1,27 +1,29 @@
 import { Icon as Feather } from '@/icons';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Animated, Dimensions, Easing, Platform, Pressable, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { useCallback, useState } from 'react';
+import { Dimensions, Image, Pressable, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { api, type ActiveGame, type Category, type Stats } from '@/api';
 import { useApp, useLocalized } from '@/app-context';
-import { Icon3D } from '@/icons3d';
-import { CategoryPhoto } from '@/photos';
-import { HeroVideo } from '@/HeroVideo';
-import { dayKey, liveStreak, loadDaily, runScore, type DailyStore } from '@/daily';
+import { Icon3D, type Icon3DName } from '@/icons3d';
+import { CategoryCard } from '@/photos';
+import { dayKey, liveStreak, loadDaily, questionFor, runScore, type DailyStore } from '@/daily';
 import { loadCategories, savedLocalGame } from '@/offline';
-import { catStyle, color, radius, rankColor, space } from '@/theme';
-import { Avatar, Banner, Button, Card, FadeIn, Gap, Gradient, IconButton, IconPlate, ltr, Row, Screen, SectionTitle, Txt, type IconName, useReducedMotion } from '@/ui';
+import { color, lipOf, radius, space } from '@/theme';
+import { Avatar, Banner, Button, FadeIn, Gap, IconButton, Ladder, ltr, Row, Screen, SectionTitle, Txt } from '@/ui';
 
-const HOW: { key: string; icon: IconName; tint: string; img?: string }[] = [
-  { key: 's1', icon: 'list', tint: color.accent },
-  { key: 's2', icon: 'repeat', tint: color.streak, img: 'microphone' },
-  { key: 's3', icon: 'trending-up', tint: color.gold, img: 'sparkles' },
-  { key: 's4', icon: 'cards-playing', tint: color.wild, img: 'wild' },
-  { key: 's5', icon: 'flag', tint: color.good, img: 'trophy' },
+const LOGO = require('../assets/brand/logo-mark.png');
+
+const HOW: { key: string; emoji: Icon3DName; tint: string }[] = [
+  { key: 's1', emoji: 'glowstar', tint: color.accent },
+  { key: 's2', emoji: 'mic', tint: color.streak },
+  { key: 's3', emoji: 'sparkles', tint: color.gold },
+  { key: 's4', emoji: 'joker', tint: color.wild },
+  { key: 's5', emoji: 'trophy', tint: color.good },
 ];
 
+/** Home (design 2.0): hero with Host / Join, the daily question, your games, categories, how to play, stats. */
 export default function Home() {
-  const { t, locale, profile, rtl, online, retry } = useApp();
+  const { t, profile, online, retry, rtl } = useApp();
   const L = useLocalized();
   const router = useRouter();
   const [active, setActive] = useState<ActiveGame[]>([]);
@@ -31,7 +33,7 @@ export default function Home() {
   const [page, setPage] = useState(0);
   const [devTools, setDevTools] = useState(false);
   const [practising, setPractising] = useState(false);
-  const cardW = Math.min(Dimensions.get('window').width, 560) - space(8) - 24;
+  const cardW = Math.min(Dimensions.get('window').width, 560) - space(10);
 
   useFocusEffect(useCallback(() => {
     // Games on the server, plus an unfinished one-phone game saved on this phone.
@@ -54,72 +56,61 @@ export default function Home() {
   };
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => setPage(Math.round(Math.abs(e.nativeEvent.contentOffset.x) / (cardW + space(3))));
-
-  // the two main actions, always at the bottom of Home as big squares: Join a game · Host a game
-  // the two main actions, always at the bottom of Home as two equal squares: Join a game · Host a game
-  const actions = (
-    <View style={{ flexDirection: 'row', gap: space(3) }}>
-      <ActionSquare index={0} bg="#193B2A" ink="#FFFFFF" title={t('home.join')} hint={t('home.joinHint')} onPress={() => router.push('/join')}
-        art={<JoinArt size={56} ring="#FFFFFF1F" />}
-        corner={
-          <Pressable onPress={() => router.push('/scan')} accessibilityRole="button" accessibilityLabel={t('home2.scan')} hitSlop={8}
-            style={({ pressed }) => [styles.scanBtn, rtl ? { left: space(3) } : { right: space(3) }, { transform: [{ scale: pressed ? 0.92 : 1 }] }]}>
-            <Feather name="maximize" size={18} color={color.accent} />
-          </Pressable>
-        } />
-      <ActionSquare index={1} bg={color.gold} title={t('home2.host')} hint={t('home.createHint')} onPress={() => router.push('/create')}
-        art={<Wiggle><Icon3D name="microphone" size={56} /></Wiggle>} />
-    </View>
-  );
+  const dailyDone = daily?.run?.date === dayKey() && daily.run.done;
+  const streak = daily ? liveStreak(daily) : 0;
+  const today = questionFor(dayKey());
 
   return (
-    <Screen footer={actions}>
-      {/* header */}
+    <Screen>
+      {/* header: logo + wordmark, stats, your picture */}
       <FadeIn>
-        {/* logo on one side, the player's picture and name on the other */}
-        <Row style={{ justifyContent: 'space-between' }}>
-          <BrandLogo height={48} />
-          <Row gap={2} style={{ flexShrink: 1, marginStart: space(3) }}>
-            <IconButton icon="book-open" label={t('nav.rules')} onPress={() => router.push('/rules')} />
+        <Row style={{ justifyContent: 'space-between', height: 52 }}>
+          <Row gap={2}>
+            <Image source={LOGO} resizeMode="contain" style={{ width: 58, height: 34 }} accessibilityLabel="Outrank" />
+            <Txt v="h2" color={color.accentDeep} style={{ fontSize: 22, lineHeight: 28, fontFamily: 'Rubik_900Black' }}>{t('home3.brand')}</Txt>
+          </Row>
+          <Row gap={2}>
             <IconButton icon="bar-chart-2" label={t('nav.stats')} onPress={() => router.push('/stats')} />
             <Pressable onPress={() => router.push('/profile')} accessibilityRole="button" accessibilityLabel={t('nav.profile')} hitSlop={6}
-              style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.94 : 1 }] })}>
-              <Avatar name={profile.name || '?'} tint={profile.color} emoji={profile.emoji} size={44} />
+              style={({ pressed }) => ({ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.94 : 1 }] })}>
+              <Avatar name={profile.name || '?'} tint={profile.color} emoji={profile.emoji} size={40} />
             </Pressable>
           </Row>
         </Row>
       </FadeIn>
-      <Gap h={5} />
 
-      {/* hero with the main actions */}
+      {/* mint hero with the two main actions */}
       <FadeIn index={1}>
-        {/* edge to edge: cancel the screen's side padding, no rounded corners */}
-        <HeroVideo style={{ marginHorizontal: -space(4), borderRadius: 0 }}>
-          <View style={{ padding: space(5), minHeight: 210, justifyContent: 'flex-end' }}>
-            <Txt v="small" color="#ffffffcc">{profile.name ? t('home2.hi', { name: profile.name }) : t('home2.welcome')}</Txt>
-            <Txt v="title" color="#fff">{t('home2.heroTitle')}</Txt>
-            <Txt v="small" color="#ffffffcc">{t('home2.heroSub')}</Txt>
-          </View>
-        </HeroVideo>
+        <View style={styles.hero}>
+          <Image source={LOGO} resizeMode="contain" style={[styles.heroLogo, rtl ? { left: -6 } : { right: -6 }]} />
+          <Row gap={1.5}>
+            <Icon3D name="wave" size={24} />
+            <Txt v="small" color={color.accentDeep} style={{ fontWeight: '700', fontSize: 13.5 }}>{profile.name ? t('home2.hi', { name: profile.name }) : t('home2.welcome')}</Txt>
+          </Row>
+          <Txt v="title" style={{ fontSize: 30, lineHeight: 38, marginTop: space(1), maxWidth: 220 }}>{t('home3.heroTitle')}</Txt>
+          <Txt v="small" dim style={{ marginTop: space(2), maxWidth: 300, fontSize: 13.5, lineHeight: 21 }}>{t('home3.heroSub')}</Txt>
+          <Row gap={2.5} style={{ marginTop: space(4) }}>
+            <BigTile title={t('home2.host')} hint={t('home.createHint')} emoji="mic" bg={color.accent} ink="#FFFFFF" onPress={() => router.push('/create')} />
+            <BigTile title={t('home.join')} hint={t('home3.joinHint')} emoji="ticket" bg={color.surface} ink={color.text} onPress={() => router.push('/join')}
+              corner={<Pressable onPress={() => router.push('/scan')} accessibilityRole="button" accessibilityLabel={t('home2.scan')} hitSlop={6} style={[styles.scan, rtl ? { left: 12 } : { right: 12 }]}><Feather name="maximize" size={18} color={color.accent} /></Pressable>} />
+          </Row>
+        </View>
       </FadeIn>
 
       {/* daily question: one a day, played alone */}
       <FadeIn index={2}>
-        <Pressable onPress={() => router.push('/daily')} accessibilityRole="button" style={({ pressed }) => ({ marginTop: space(4), transform: [{ scale: pressed ? 0.98 : 1 }] })}>
-          <Card glow={color.gold} style={{ padding: space(3.5) }}>
-            <Row gap={3}>
-              <IconPlate icon="calendar" img="sparkles" tint={color.gold} />
-              <View style={{ flex: 1 }}>
-                <Txt v="h2" style={{ fontSize: 16 }}>{t('daily.title')}</Txt>
-                <Txt v="small" dim>
-                  {daily?.run?.date === dayKey() && daily.run.done
-                    ? t('daily.homeDone', { n: runScore(daily.run), streak: liveStreak(daily) })
-                    : daily && liveStreak(daily) ? t('daily.homeStreak', { streak: liveStreak(daily) }) : t('daily.homeNew')}
-                </Txt>
-              </View>
-              <View style={[styles.openPill, { backgroundColor: color.gold }]}><Txt v="small" color={color.text}>{daily?.run?.date === dayKey() && daily.run.done ? t('daily.see') : t('daily.play')}</Txt></View>
+        <Pressable onPress={() => router.push('/daily')} accessibilityRole="button" style={({ pressed }) => [styles.daily, { transform: [{ scale: pressed ? 0.98 : 1 }] }]}>
+          <View style={styles.dailyIcon}><Icon3D name="calendar" size={36} /></View>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Row gap={1.5}>
+              <Txt v="label" color={color.goldInk}>{t('daily.title')}</Txt>
+              {streak ? <View style={styles.streakChip}><Icon3D name="fire" size={15} /><Txt v="small" color={color.wildDeep} style={{ fontSize: 11, fontWeight: '700' }}>{t('home3.streakDays', { n: streak })}</Txt></View> : null}
             </Row>
-          </Card>
+            <Txt numberOfLines={2} style={{ fontSize: 15, lineHeight: 20, fontWeight: '700', marginTop: 4 }}>
+              {dailyDone && daily?.run ? t('daily.homeDone', { n: runScore(daily.run), streak }) : L(today.title)}
+            </Txt>
+          </View>
+          <View style={styles.dailyBtn}><Txt v="small" color={color.goldInk} style={{ fontWeight: '700', fontSize: 15 }}>{dailyDone ? t('daily.see') : t('daily.play')}</Txt></View>
         </Pressable>
       </FadeIn>
 
@@ -132,239 +123,159 @@ export default function Home() {
         </FadeIn>
       ) : null}
 
-      {devTools ? (
-        <FadeIn index={2}>
-          <Pressable onPress={practise} disabled={practising} accessibilityRole="button" style={({ pressed }) => ({ marginTop: space(4), opacity: practising ? 0.6 : pressed ? 0.85 : 1 })}>
-            <Card style={{ padding: space(3.5), borderStyle: 'dashed', borderColor: color.streak }}>
-              <Row gap={3}>
-                <IconPlate icon="user-check" tint={color.streak} />
-                <View style={{ flex: 1 }}>
-                  <Txt v="h2" style={{ fontSize: 16 }}>{t('practice.title')}</Txt>
-                  <Txt v="small" dim>{t('practice.hint')}</Txt>
-                </View>
-                <View style={[styles.openPill, { backgroundColor: color.streak }]}><Txt v="small" color="#FFFFFF">{t('practice.go')}</Txt></View>
-              </Row>
-            </Card>
-          </Pressable>
-        </FadeIn>
-      ) : null}
-
-      {/* every game this phone is in */}
-      {active.length ? (
+      {/* every game this phone is in, and (test servers) practice */}
+      {active.length || devTools ? (
         <>
-          <Gap h={6} />
+          <Gap h={7} />
           <SectionTitle title={t('home2.activeTitle')} />
           {active.map((g, i) => (
             <FadeIn key={g.gameId} index={i + 2}>
-              <Pressable onPress={() => router.push(`/game/${g.gameId}`)} accessibilityRole="button">
-                <Card glow={color.accent} style={{ marginBottom: space(3), padding: space(3.5) }}>
-                  <Row gap={3}>
-                    <IconPlate icon={g.role === 'host' ? 'mic' : 'user'} tint={color.accent} solid />
-                    <View style={{ flex: 1 }}>
-                      <Txt v="h2">{g.code ? ltr(g.code) : t('create.modeOne')}</Txt>
-                      <Txt v="small" dim>{g.role === 'host' ? t('common.host') : t('common.you')} · {g.status === 'lobby' ? t('home2.lobby') : t('home2.playing')}</Txt>
-                    </View>
-                    <View style={styles.openPill}><Txt v="small" color={color.accentInk}>{t('home2.open')}</Txt></View>
+              <View style={styles.gameRow}>
+                <View style={styles.gameIcon}><Icon3D name={g.role === 'host' ? 'mic' : 'ticket'} size={28} /></View>
+                <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+                  <Txt numberOfLines={1} style={{ fontSize: 14.5, fontWeight: '700' }}>{g.code ? ltr(g.code) : t('create.modeOne')}</Txt>
+                  <Row gap={1.5}>
+                    <View style={[styles.liveDot, g.status !== 'lobby' ? null : { backgroundColor: color.gold }]} />
+                    <Txt v="small" dim style={{ fontSize: 12, fontWeight: '600' }}>{g.role === 'host' ? t('common.host') : t('common.you')} · {g.status === 'lobby' ? t('home2.lobby') : t('home2.playing')}</Txt>
                   </Row>
-                </Card>
-              </Pressable>
+                </View>
+                <Button label={t('home3.resume')} size="sm" onPress={() => router.push(`/game/${g.gameId}`)} />
+              </View>
             </FadeIn>
           ))}
+          {devTools ? (
+            <View style={[styles.gameRow, styles.practice]}>
+              <View style={[styles.gameIcon, { backgroundColor: color.streakSoft }]}><Icon3D name="dice" size={30} /></View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Txt numberOfLines={1} style={{ fontSize: 14.5, fontWeight: '700' }}>{t('practice.title')}</Txt>
+                <Txt v="small" dim numberOfLines={1} style={{ fontSize: 12 }}>{t('practice.hint')}</Txt>
+              </View>
+              <Button label={t('practice.go')} kind="streak" size="sm" busy={practising} onPress={practise} />
+            </View>
+          ) : null}
         </>
       ) : null}
 
-      {/* category tiles */}
-      <Gap h={6} />
-      <SectionTitle title={t('home2.categories')} />
-      <Txt v="small" dim style={{ marginTop: -space(2), marginBottom: space(3) }}>{t('home2.categoriesHint')}</Txt>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space(3), paddingEnd: space(2) }} style={{ marginHorizontal: -space(4) }} contentInset={{ left: space(4) }}>
-        <View style={{ width: space(1) }} />
-        {cats.filter((c) => c.ready > 0).map((c, i) => {
-          const st = catStyle(c.id);
-          return (
-            <FadeIn key={c.id} index={i}>
-              <Pressable onPress={() => router.push({ pathname: '/create', params: { category: c.id } })} accessibilityRole="button" accessibilityLabel={L(c.name)}
-                style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.96 : 1 }] })}>
-                <CategoryPhoto category={c.id} radius={radius.lg} shade={0.42} style={[styles.tile, { borderColor: st.tint }]}>
-                  <View style={{ padding: space(3.5), flex: 1, justifyContent: 'space-between' }}>
-                    <IconPlate icon={st.icon as IconName} img={c.id} tint="#FFFFFF" size={56} solid />
-                    <View>
-                      <Txt v="h2" color="#FFFFFF" numberOfLines={2} style={{ fontSize: 17, lineHeight: locale === 'ar' ? 25 : 21 }}>{L(c.name)}</Txt>
-                      <Txt v="small" color="#FFFFFFDD">{t('home2.questionsN', { n: c.ready })}</Txt>
-                    </View>
-                  </View>
-                </CategoryPhoto>
-              </Pressable>
-            </FadeIn>
-          );
-        })}
-        <View style={{ width: space(2) }} />
+      {/* category photo cards */}
+      <Gap h={7} />
+      <SectionTitle title={t('home2.categories')} action={t('home3.all')} onAction={() => router.push('/create')} />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: space(5), paddingBottom: space(2) }} style={{ marginHorizontal: -space(5) }}>
+        {cats.filter((c) => c.ready > 0).map((c, i) => (
+          <FadeIn key={c.id} index={i}>
+            <Pressable onPress={() => router.push({ pathname: '/create', params: { category: c.id } })} accessibilityRole="button" accessibilityLabel={L(c.name)}
+              style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.96 : 1 }] })}>
+              <CategoryCard category={c.id} name={L(c.name)} count={t('home2.questionsN', { n: c.ready })} width={132} height={164} />
+            </Pressable>
+          </FadeIn>
+        ))}
       </ScrollView>
 
-      {/* how it works carousel */}
+      {/* how to play */}
       <Gap h={6} />
-      <SectionTitle title={t('home2.howTitle')} action={t('nav.rules')} onAction={() => router.push('/rules')} />
-      <ScrollView horizontal pagingEnabled={false} snapToInterval={cardW + space(3)} decelerationRate="fast" showsHorizontalScrollIndicator={false}
+      <SectionTitle title={t('home2.howTitle')} action={ltr(`${page + 1} / ${HOW.length}`)} onAction={() => router.push('/rules')} />
+      <ScrollView horizontal snapToInterval={cardW + space(3)} decelerationRate="fast" showsHorizontalScrollIndicator={false}
         onScroll={onScroll} scrollEventThrottle={32} contentContainerStyle={{ gap: space(3) }}>
         {HOW.map((h, i) => (
-          <Card key={h.key} style={{ width: cardW, minHeight: 150, borderColor: h.tint + '44' }}>
-            <Row gap={3} style={{ alignItems: 'flex-start' }}>
-              <IconPlate icon={h.icon} img={h.img} tint={h.tint} size={52} />
-              <View style={{ flex: 1 }}>
-                <Txt v="label" color={h.tint}>{`${i + 1} / ${HOW.length}`}</Txt>
-                <Txt v="h2">{t(`how.${h.key}t`)}</Txt>
-                <Gap h={1} />
-                <Txt v="small" dim>{t(`how.${h.key}b`)}</Txt>
-              </View>
-            </Row>
-          </Card>
+          <View key={h.key} style={[styles.howCard, { width: cardW }]}>
+            {i === 0 ? (
+              <>
+                <Row gap={4} style={{ alignItems: 'center' }}>
+                  <Ladder found={[1, 2, 4, 5, 7, 8, 10, 11, 12]} height={64} barWidth={9} />
+                  <View style={{ flex: 1 }}>
+                    <Txt v="h2" style={{ fontSize: 17, lineHeight: 22 }}>{t(`how.${h.key}t`)}</Txt>
+                    <Txt v="small" dim style={{ marginTop: 4 }}>{t(`how.${h.key}b`)}</Txt>
+                  </View>
+                </Row>
+                <Row gap={2} style={{ marginTop: space(3.5) }}>
+                  <HowChip emoji="check" n="1–9" text={t('home3.chip1')} bg={color.tint} ink={color.accentDeep} />
+                  <HowChip emoji="glowstar" n="#10" text={t('home3.chip2')} bg={color.goldSoft} ink={color.goldInk} />
+                  <HowChip emoji="trap" n="#11–12" text={t('home3.chip3')} bg={color.badSoft} ink={color.badInk} />
+                </Row>
+              </>
+            ) : (
+              <Row gap={3} style={{ alignItems: 'flex-start' }}>
+                <View style={[styles.howIcon, { backgroundColor: h.tint + '1F' }]}><Icon3D name={h.emoji} size={36} /></View>
+                <View style={{ flex: 1 }}>
+                  <Txt v="h2" style={{ fontSize: 17, lineHeight: 22 }}>{t(`how.${h.key}t`)}</Txt>
+                  <Txt v="small" dim style={{ marginTop: 4 }}>{t(`how.${h.key}b`)}</Txt>
+                </View>
+              </Row>
+            )}
+          </View>
         ))}
       </ScrollView>
       <Row gap={1.5} style={{ justifyContent: 'center', marginTop: space(3) }}>
-        {HOW.map((h, i) => <View key={h.key} style={{ width: i === page ? 18 : 6, height: 6, borderRadius: 3, backgroundColor: i === page ? color.accent : color.line }} />)}
+        {HOW.map((h, i) => <View key={h.key} style={{ width: i === page ? 22 : 7, height: 7, borderRadius: 4, backgroundColor: i === page ? color.accent : color.line }} />)}
       </Row>
 
-      {/* stats strip */}
-      <Gap h={6} />
+      {/* your stats */}
+      <Gap h={7} />
       <SectionTitle title={t('home2.statsTitle')} action={t('home2.seeStats')} onAction={() => router.push('/stats')} />
-      <Row gap={3}>
+      <Row gap={2.5}>
         {([
-          ['home2.games', stats?.gamesPlayed ?? 0, 'grid', color.streak, 'party'],
-          ['home2.wins', stats?.gamesWon ?? 0, 'award', color.gold, 'trophy'],
-          ['home2.best', stats?.highestScore ?? 0, 'trending-up', color.accent, 'sparkles'],
-        ] as [string, number, IconName, string, string][]).map(([k, n, icon, tint, img]) => (
-          <Card key={k} style={{ flex: 1, padding: space(3), alignItems: 'center' }}>
-            <IconPlate icon={icon} img={img} tint={tint} size={44} />
-            <Gap h={2} />
-            <Txt v="title" style={{ fontSize: 22 }}>{n}</Txt>
-            <Txt v="small" dim>{t(k)}</Txt>
-          </Card>
+          ['home2.games', stats?.gamesPlayed ?? 0, 'dice'],
+          ['home2.wins', stats?.gamesWon ?? 0, 'trophy'],
+          ['home2.best', stats?.highestScore ?? 0, 'target'],
+        ] as [string, number, Icon3DName][]).map(([k, n, emoji]) => (
+          <View key={k} style={styles.stat}>
+            <Icon3D name={emoji} size={38} />
+            <Txt v="number" style={{ fontSize: 26, lineHeight: 30 }}>{n}</Txt>
+            <Txt v="small" dim style={{ fontSize: 12, fontWeight: '600' }}>{t(k)}</Txt>
+          </View>
         ))}
       </Row>
+      <Txt v="small" dim center style={{ marginTop: space(7), fontSize: 12 }}>{t('home3.footer')}</Txt>
     </Screen>
   );
 }
 
-/** The owner's logo (ladder + boy) on the hero; it floats gently, and a tap makes it bounce. */
-const LOGO = require('../assets/brand/logo-mark.png');
-function BrandLogo({ height = 121 }: { height?: number }) {
-  const reduced = useReducedMotion();
-  const bob = useRef(new Animated.Value(0)).current;
-  const pop = useRef(new Animated.Value(1)).current;
-  useEffect(() => {
-    if (reduced) return;
-    const a = Animated.loop(Animated.sequence([
-      Animated.timing(bob, { toValue: 1, duration: 1600, easing: Easing.inOut(Easing.sin), useNativeDriver: Platform.OS !== 'web' }),
-      Animated.timing(bob, { toValue: 0, duration: 1600, easing: Easing.inOut(Easing.sin), useNativeDriver: Platform.OS !== 'web' }),
-    ]));
-    a.start();
-    return () => a.stop();
-  }, [bob, reduced]);
-  const bounce = () => {
-    if (reduced) return;
-    pop.setValue(0.9);
-    Animated.spring(pop, { toValue: 1, friction: 3, tension: 120, useNativeDriver: Platform.OS !== 'web' }).start();
-  };
-  const translateY = bob.interpolate({ inputRange: [0, 1], outputRange: [0, -Math.max(2, height / 24)] });
+/** Host / Join: a tall tile with an emoji plate, the title and a hint, and the lip underneath. */
+function BigTile({ title, hint, emoji, bg, ink, onPress, corner }: { title: string; hint: string; emoji: Icon3DName; bg: string; ink: string; onPress: () => void; corner?: React.ReactNode }) {
+  const white = bg === color.surface;
   return (
-    <Pressable onPress={bounce} accessibilityRole="image" accessibilityLabel="Outrank" style={{ alignSelf: 'flex-start' }}>
-      <Animated.Image source={LOGO} resizeMode="contain" style={{ width: height * (220 / 121), height, transform: [{ translateY }, { scale: pop }] }} />
-    </Pressable>
-  );
-}
-
-/** "Join": a runner leaping onto a game controller, with a gentle hop. */
-export function JoinArt({ size = 56, ring = color.accent + '22' }: { size?: number; ring?: string }) {
-  const reduced = useReducedMotion();
-  const hop = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (reduced) return;
-    const a = Animated.loop(Animated.sequence([
-      Animated.timing(hop, { toValue: 1, duration: 380, easing: Easing.out(Easing.quad), useNativeDriver: Platform.OS !== 'web' }),
-      Animated.timing(hop, { toValue: 0, duration: 380, easing: Easing.in(Easing.quad), useNativeDriver: Platform.OS !== 'web' }),
-      Animated.delay(1400),
-    ]));
-    a.start();
-    return () => a.stop();
-  }, [hop, reduced]);
-  const y = hop.interpolate({ inputRange: [0, 1], outputRange: [0, -size * 0.18] });
-  return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: ring, alignItems: 'center', justifyContent: 'flex-end', overflow: 'visible' }}>
-      <Icon3D name="gamepad" size={size * 0.62} style={{ marginBottom: size * 0.06 }} />
-      <Animated.View style={{ position: 'absolute', top: -size * 0.12, transform: [{ translateY: y }] }}>
-        <Icon3D name="runner" size={size * 0.6} />
-      </Animated.View>
+    <View style={{ flex: 1 }}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={title}>
+        {({ pressed }) => (
+          <View style={{ borderRadius: radius.lg, backgroundColor: lipOf(bg), paddingBottom: pressed ? 1 : 5, marginTop: pressed ? 4 : 0 }}>
+            <View style={[styles.tile, { backgroundColor: bg }, white ? { borderWidth: 1.5, borderColor: color.line } : null]}>
+              <View style={[styles.tilePlate, { backgroundColor: white ? color.tint : 'rgba(255,255,255,0.92)' }]}><Icon3D name={emoji} size={34} /></View>
+              <View>
+                <Txt v="h2" color={ink} numberOfLines={2} style={{ fontSize: 17, lineHeight: 22 }}>{title}</Txt>
+                <Txt v="small" color={white ? color.textDim : 'rgba(255,255,255,0.85)'} numberOfLines={2} style={{ fontSize: 11.5, lineHeight: 15, marginTop: 2 }}>{hint}</Txt>
+              </View>
+            </View>
+          </View>
+        )}
+      </Pressable>
+      {corner}
     </View>
   );
 }
 
-const ND = Platform.OS !== 'web';
-
-/**
- * One big square action. Pops in with a spring (the second one a beat later), gets a soft shine
- * sweeping across it every few seconds, and squashes and springs back when pressed.
- * The corner prop is a small extra button laid over the top corner (a button cannot hold another button).
- */
-function ActionSquare({ index, bg, ink = color.text, title, hint, art, onPress, corner }: {
-  index: number; bg: string; ink?: string; title: string; hint: string; art: ReactNode; onPress: () => void; corner?: ReactNode;
-}) {
-  const reduced = useReducedMotion();
-  const enter = useRef(new Animated.Value(reduced ? 1 : 0)).current;
-  const press = useRef(new Animated.Value(1)).current;
-  const shine = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (reduced) return;
-    Animated.spring(enter, { toValue: 1, delay: 150 + index * 140, friction: 5, tension: 70, useNativeDriver: ND }).start();
-    const loop = Animated.loop(Animated.sequence([
-      Animated.delay(2200 + index * 700),
-      Animated.timing(shine, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.quad), useNativeDriver: ND }),
-      Animated.timing(shine, { toValue: 0, duration: 0, useNativeDriver: ND }),
-    ]));
-    loop.start();
-    return () => loop.stop();
-  }, [enter, shine, index, reduced]);
-  const to = (v: number) => { if (!reduced) Animated.spring(press, { toValue: v, friction: 4, tension: 160, useNativeDriver: ND }).start(); };
-  const scale = Animated.multiply(press, enter.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }));
-  const translateY = enter.interpolate({ inputRange: [0, 1], outputRange: [40, 0] });
-  const shineX = shine.interpolate({ inputRange: [0, 1], outputRange: [-160, 260] });
+function HowChip({ emoji, n, text, bg, ink }: { emoji: Icon3DName; n: string; text: string; bg: string; ink: string }) {
   return (
-    <Animated.View style={{ flex: 1, opacity: enter, transform: [{ translateY }, { scale }] }}>
-      <Pressable onPress={onPress} onPressIn={() => to(0.93)} onPressOut={() => to(1)} accessibilityRole="button" accessibilityLabel={title}
-        style={[styles.square, { backgroundColor: bg }]}>
-        {!reduced ? (
-          <Animated.View pointerEvents="none" style={[styles.shine, { transform: [{ translateX: shineX }, { rotate: '20deg' }] }]} />
-        ) : null}
-        {art}
-        <View>
-          <Txt v="h2" color={ink} style={{ fontSize: 18 }} numberOfLines={2}>{title}</Txt>
-          <Txt v="small" color={ink + 'B3'} numberOfLines={1}>{hint}</Txt>
-        </View>
-      </Pressable>
-      {corner}
-    </Animated.View>
+    <View style={{ flex: 1, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 12, backgroundColor: bg }}>
+      <Row gap={1}><Icon3D name={emoji} size={20} /><Txt v="number" color={ink} style={{ fontSize: 15 }}>{ltr(n)}</Txt></Row>
+      <Txt v="small" color={ink} numberOfLines={2} style={{ fontSize: 11.5, lineHeight: 15, fontWeight: '600', marginTop: 3 }}>{text}</Txt>
+    </View>
   );
 }
 
-/** A playful tilt back and forth, now and then. */
-function Wiggle({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion();
-  const r = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (reduced) return;
-    const step = (v: number, d: number) => Animated.timing(r, { toValue: v, duration: d, easing: Easing.inOut(Easing.sin), useNativeDriver: ND });
-    const loop = Animated.loop(Animated.sequence([step(1, 160), step(-1, 260), step(0.6, 220), step(0, 200), Animated.delay(1600)]));
-    loop.start();
-    return () => loop.stop();
-  }, [r, reduced]);
-  const rotate = r.interpolate({ inputRange: [-1, 1], outputRange: ['-14deg', '14deg'] });
-  return <Animated.View style={{ alignSelf: 'flex-start', transform: [{ rotate }] }}>{children}</Animated.View>;
-}
-
 const styles = StyleSheet.create({
-  square: { width: '100%', aspectRatio: 1, borderRadius: radius.lg, padding: space(3.5), justifyContent: 'space-between', overflow: 'hidden' },
-  shine: { position: 'absolute', top: -60, bottom: -60, width: 46, backgroundColor: 'rgba(255, 255, 255, 0.22)' },
-  joinPlate: { width: 52, height: 52, borderRadius: 26, backgroundColor: color.accent, alignItems: 'center', justifyContent: 'center' },
-  scanBtn: { position: 'absolute', top: space(3), width: 40, height: 40, borderRadius: 20, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
-  openPill: { paddingHorizontal: 14, height: 32, borderRadius: radius.pill, backgroundColor: color.accent, alignItems: 'center', justifyContent: 'center' },
-  tile: { width: 156, height: 180, borderWidth: 2 },
+  hero: { marginTop: space(2.5), padding: 18, paddingTop: 20, borderRadius: 28, backgroundColor: color.tint, borderWidth: 1.5, borderColor: color.surface2, overflow: 'hidden' },
+  heroLogo: { position: 'absolute', top: 10, width: 112, height: 62, opacity: 0.9 },
+  tile: { minHeight: 140, padding: 14, gap: 10, borderRadius: radius.lg, justifyContent: 'space-between' },
+  tilePlate: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  scan: { position: 'absolute', top: 12, width: 36, height: 36, borderRadius: 12, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line, alignItems: 'center', justifyContent: 'center' },
+  daily: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 14, padding: 16, borderRadius: 22, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.gold, borderBottomWidth: 5, borderBottomColor: color.goldSoft },
+  dailyIcon: { width: 52, height: 52, borderRadius: 16, backgroundColor: color.goldSoft, borderBottomWidth: 3, borderBottomColor: color.gold, alignItems: 'center', justifyContent: 'center' },
+  dailyBtn: { height: 44, paddingHorizontal: 18, borderRadius: 16, backgroundColor: color.gold, borderBottomWidth: 4, borderBottomColor: color.goldDeep, alignItems: 'center', justifyContent: 'center' },
+  streakChip: { flexDirection: 'row', alignItems: 'center', gap: 3, height: 22, paddingHorizontal: 8, borderRadius: radius.pill, backgroundColor: color.wildSoft },
+  gameRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, marginBottom: 10, borderRadius: 20, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
+  practice: { backgroundColor: 'transparent', borderStyle: 'dashed', borderColor: color.line },
+  gameIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: color.tint, alignItems: 'center', justifyContent: 'center' },
+  liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.secondary },
+  howCard: { padding: 18, borderRadius: 22, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft, minHeight: 150 },
+  howIcon: { width: 56, height: 56, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  stat: { flex: 1, gap: 8, paddingVertical: 14, paddingHorizontal: 12, borderRadius: 20, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
 });

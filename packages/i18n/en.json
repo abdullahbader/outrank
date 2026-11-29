@@ -508,5 +508,18 @@
     "waitingStart": "Waiting for the host to start…",
     "seconds": "seconds",
     "ranking": "Ranking"
+  },
+  "home3": {
+    "brand": "Outrank",
+    "heroTitle": "Ready to outrank them?",
+    "heroSub": "12 answers per question. Take turns, score big, and watch out for #11 and #12.",
+    "joinHint": "Enter or scan a code",
+    "streakDays": "{{n}}-day streak",
+    "resume": "Resume",
+    "all": "All",
+    "chip1": "points = rank",
+    "chip2": "+20 jackpot",
+    "chip3": "traps: −11, −12",
+    "footer": "Outrank · have a great game night"
   }
 }

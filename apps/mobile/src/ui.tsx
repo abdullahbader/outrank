@@ -226,8 +226,8 @@ const native = Platform.OS !== 'web';
  * The ladder of 12 (from the logo): one bar per rank, tallest first. Found ranks take their colour
  * (green 1–9, gold 10, red 11–12); the rest stay pale. Always left-to-right, like the ranks.
  */
-export function Ladder({ found, height = 22, label }: { found: number[]; height?: number; label?: string }) {
-  const w = Math.max(4, Math.round(height * 0.32));
+export function Ladder({ found, height = 22, label, barWidth }: { found: number[]; height?: number; label?: string; barWidth?: number }) {
+  const w = barWidth ?? Math.max(4, Math.round(height * 0.32));
   const has = new Set(found);
   return (
     <View accessibilityRole="image" accessibilityLabel={label} style={{ flexDirection: 'row', alignItems: 'flex-end', gap: Math.max(2, Math.round(w * 0.43)), height, direction: 'ltr' }}>
