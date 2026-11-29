@@ -9,7 +9,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { useApp } from './app-context';
-import { color, font, inkOn, ladderHeight, radius, readableText, space } from './theme';
+import { color, font, inkOn, ladderHeight, lipOf, radius, readableText, shadow, space } from './theme';
 
 export type IconName = string;
 
@@ -26,12 +26,12 @@ export function Txt({ children, v = 'body', style, dim, faint, center, numberOfL
   const ar = locale === 'ar';
   const base: TextStyle = ({
     hero: { fontFamily: ar ? font.arBold : font.display, fontSize: 40, lineHeight: ar ? 56 : 44, letterSpacing: ar ? 0 : -1 },
-    title: { fontFamily: ar ? font.arBold : font.display, fontSize: 26, lineHeight: ar ? 40 : 32, letterSpacing: ar ? 0 : -0.5 },
-    h2: { fontFamily: ar ? font.arBold : font.displaySemi, fontSize: 18, lineHeight: ar ? 28 : 24 },
-    body: { fontFamily: ar ? font.ar : font.body, fontSize: 16, lineHeight: ar ? 26 : 22 },
-    small: { fontFamily: ar ? font.ar : font.bodyMedium, fontSize: 13, lineHeight: ar ? 21 : 18 },
-    label: { fontFamily: ar ? font.arBold : font.bodyBold, fontSize: 12, lineHeight: ar ? 18 : 16, letterSpacing: ar ? 0 : 0.8, textTransform: ar ? 'none' : 'uppercase' },
-    number: { fontFamily: font.display, fontSize: 18, lineHeight: 24, fontVariant: ['tabular-nums'] },
+    title: { fontFamily: ar ? font.arBold : font.display, fontSize: 28, lineHeight: ar ? 42 : 34, letterSpacing: ar ? 0 : -0.3 },
+    h2: { fontFamily: ar ? font.arBold : font.display, fontSize: 20, lineHeight: ar ? 32 : 26, letterSpacing: ar ? 0 : -0.2 },
+    body: { fontFamily: ar ? font.ar : font.body, fontSize: 16, lineHeight: ar ? 26 : 24 },
+    small: { fontFamily: ar ? font.ar : font.bodyMedium, fontSize: 13, lineHeight: ar ? 21 : 19 },
+    label: { fontFamily: ar ? font.arBold : font.bodyBold, fontSize: 12, lineHeight: ar ? 18 : 16, letterSpacing: ar ? 0 : 0.96, textTransform: ar ? 'none' : 'uppercase' },
+    number: { fontFamily: font.number, fontSize: 18, lineHeight: 24, fontVariant: ['tabular-nums'] },
   } as Record<TxtVariant, TextStyle>)[v];
   return (
     <Text
@@ -89,14 +89,21 @@ export function TopBar({ title, onBack, right }: { title?: string; onBack?: () =
 
 // ───────────── controls
 
-type BtnKind = 'primary' | 'secondary' | 'ghost' | 'danger' | 'wild' | 'streak' | 'gold';
+type BtnKind = 'primary' | 'secondary' | 'ghost' | 'danger' | 'wild' | 'streak' | 'zip' | 'gold';
 
+/**
+ * Design 2.0 button: a solid fill with a 4 px darker "lip" underneath. Pressed, it sinks 3 px onto
+ * the lip. Built from two views (not a shadow) so the lip shows on Android too.
+ * `icon` is a line icon name, or "e:<emoji>" for a 3D emoji (e.g. "e:joker").
+ */
 export function Button({ label, onPress, kind = 'primary', icon, disabled, busy, size = 'md', style }: {
   label: string; onPress?: () => void; kind?: BtnKind; icon?: IconName; disabled?: boolean; busy?: boolean; size?: 'md' | 'lg' | 'sm'; style?: StyleProp<ViewStyle>;
 }) {
-  const bg = { primary: color.accent, secondary: color.surface2, ghost: 'transparent', danger: color.bad, wild: color.wild, streak: color.streak, gold: color.gold }[kind];
-  const fg = kind === 'secondary' || kind === 'ghost' ? color.text : inkOn(bg);
-  const h = size === 'lg' ? 60 : size === 'sm' ? 38 : 50;
+  const bg = { primary: color.accent, secondary: color.surface2, ghost: color.surface, danger: color.bad, wild: color.wild, streak: color.streak, zip: color.zip, gold: color.gold }[kind];
+  const fg = kind === 'secondary' ? color.accentDeep : kind === 'ghost' ? color.text : inkOn(bg);
+  const h = size === 'lg' ? 56 : size === 'sm' ? 44 : 52;
+  const lipC = lipOf(bg);
+  const emoji = icon?.startsWith('e:') ? icon.slice(2) : null;
   return (
     <Pressable
       accessibilityRole="button"
@@ -104,28 +111,32 @@ export function Button({ label, onPress, kind = 'primary', icon, disabled, busy,
       accessibilityState={{ disabled: !!disabled || !!busy }}
       disabled={disabled || busy}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.btn,
-        { backgroundColor: bg, height: h, opacity: disabled ? 0.4 : 1, transform: [{ scale: pressed ? 0.97 : 1 }] },
-        kind === 'ghost' ? { borderWidth: 1, borderColor: color.line } : null,
-        style,
-      ]}
+      style={[{ opacity: disabled ? 0.45 : 1 }, style]}
     >
-      {busy ? <ActivityIndicator color={fg} /> : (
-        <Row gap={2}>
-          {icon ? <Feather name={icon} size={size === 'sm' ? 16 : 20} color={fg} /> : null}
-          <Txt v={size === 'lg' ? 'h2' : 'body'} color={fg} numberOfLines={1}>{label}</Txt>
-        </Row>
+      {({ pressed }) => (
+        <View style={{ borderRadius: radius.btn, backgroundColor: lipC, paddingBottom: pressed ? 1 : 4, marginTop: pressed ? 3 : 0 }}>
+          <View style={[styles.btn, { backgroundColor: bg, height: h }, kind === 'ghost' ? { borderWidth: 2, borderColor: color.line } : null]}>
+            {busy ? <ActivityIndicator color={fg} /> : (
+              <Row gap={2}>
+                {emoji && has3D(emoji) ? <Icon3D name={emoji} size={size === 'sm' ? 20 : 24} /> : icon ? <Feather name={icon} size={size === 'sm' ? 18 : 20} color={fg} /> : null}
+                <Txt v="body" color={fg} numberOfLines={1} style={{ fontSize: size === 'lg' ? 17 : size === 'sm' ? 14 : 16, fontWeight: '700' }}>{label}</Txt>
+              </Row>
+            )}
+          </View>
+        </View>
       )}
     </Pressable>
   );
 }
 
+/** White (or see-through) backgrounds all draw as the standard white square with a border. */
+const plainBg = (bg: string) => bg === color.surface || bg.startsWith(color.bg) || bg === 'transparent';
+
 export function IconButton({ icon, label, onPress, tint = color.text, bg = color.surface }: { icon: IconName; label: string; onPress: () => void; tint?: string; bg?: string }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={8}
-      style={({ pressed }) => [styles.iconBtn, { backgroundColor: bg, opacity: pressed ? 0.7 : 1 }]}>
-      <Feather name={icon} size={20} color={tint} />
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={6}
+      style={({ pressed }) => [styles.iconBtn, plainBg(bg) ? { backgroundColor: color.surface, borderColor: color.line } : { backgroundColor: bg, borderColor: bg }, { transform: [{ scale: pressed ? 0.94 : 1 }] }]}>
+      {icon.startsWith('e:') && has3D(icon.slice(2)) ? <Icon3D name={icon.slice(2) as never} size={24} /> : <Feather name={icon} size={20} color={tint} />}
     </Pressable>
   );
 }
@@ -133,19 +144,28 @@ export function IconButton({ icon, label, onPress, tint = color.text, bg = color
 export function Chip({ label, selected, onPress, icon, sub }: { label: string; selected?: boolean; onPress?: () => void; icon?: IconName; sub?: string }) {
   return (
     <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: !!selected }} accessibilityLabel={label} onPress={onPress}
-      style={({ pressed }) => [styles.chip, selected ? { backgroundColor: color.accent, borderColor: color.accent } : null, { opacity: pressed ? 0.8 : 1 }]}>
-      {icon ? <Feather name={icon} size={16} color={selected ? color.accentInk : color.textDim} /> : null}
-      <Txt v="small" color={selected ? color.accentInk : color.text}>{label}</Txt>
-      {sub ? <Txt v="small" color={selected ? color.accentInk : color.textFaint}>{sub}</Txt> : null}
+      style={({ pressed }) => [styles.chip, selected ? { backgroundColor: color.tint, borderColor: color.accent } : null, { opacity: pressed ? 0.8 : 1 }]}>
+      {icon ? <Feather name={icon} size={16} color={selected ? color.accentDeep : color.textDim} /> : null}
+      <Txt v="small" color={selected ? color.accentDeep : color.text} style={{ fontWeight: '700' }}>{label}</Txt>
+      {sub ? <Txt v="small" color={selected ? color.accentDeep : color.textDim}>{sub}</Txt> : null}
     </Pressable>
   );
 }
 
 export function Avatar({ name, tint, size = 36, ring, dim, emoji }: { name: string; tint: string; size?: number; ring?: string; dim?: boolean; emoji?: string | null }) {
   const initials = name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
+  const face = (
+    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: emoji ? tint + '33' : tint, borderWidth: 1.5, borderColor: emoji ? tint + '55' : tint, alignItems: 'center', justifyContent: 'center' }}>
+      {emoji
+        ? has3D(emoji) ? <Icon3D name={emoji} size={size * 0.74} /> : <Text style={{ fontSize: size * 0.56, lineHeight: size * 0.72 }}>{emoji}</Text>
+        : <Text style={{ color: inkOn(tint), fontFamily: font.display, fontSize: size * 0.4 }}>{initials}</Text>}
+    </View>
+  );
+  // Turn / winner ring: a 3 px white gap, then 3 px of colour, drawn outside the avatar's size.
+  if (!ring) return <View style={{ opacity: dim ? 0.4 : 1 }}>{face}</View>;
   return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: emoji ? tint + '33' : tint, alignItems: 'center', justifyContent: 'center', opacity: dim ? 0.45 : 1, borderWidth: ring ? 3 : 0, borderColor: ring }}>
-      {emoji ? <Text style={{ fontSize: size * 0.56, lineHeight: size * 0.72 }}>{emoji}</Text> : <Text style={{ color: inkOn(tint), fontFamily: font.display, fontSize: size * 0.38 }}>{initials}</Text>}
+    <View style={{ opacity: dim ? 0.4 : 1, margin: -6, padding: 3, borderWidth: 3, borderColor: ring, borderRadius: size, backgroundColor: color.surface }}>
+      {face}
     </View>
   );
 }
@@ -153,9 +173,9 @@ export function Avatar({ name, tint, size = 36, ring, dim, emoji }: { name: stri
 export function Banner({ text, tone = 'info', icon }: { text: string; tone?: 'info' | 'warn' | 'bad' | 'good'; icon?: IconName }) {
   const c = { info: color.streak, warn: color.warn, bad: color.bad, good: color.good }[tone];
   return (
-    <View style={[styles.banner, { borderColor: c, backgroundColor: c + '1A' }]}>
-      <Feather name={icon ?? (tone === 'bad' ? 'alert-triangle' : 'info')} size={18} color={c} />
-      <View style={{ flex: 1 }}><Txt v="small">{text}</Txt></View>
+    <View style={[styles.banner, { borderColor: c + '66', backgroundColor: c + '14' }]}>
+      {icon?.startsWith('e:') && has3D(icon.slice(2)) ? <Icon3D name={icon.slice(2) as never} size={22} /> : <Feather name={icon ?? (tone === 'bad' ? 'alert-triangle' : 'info')} size={18} color={c} />}
+      <View style={{ flex: 1 }}><Txt v="small" style={{ fontWeight: '600' }}>{text}</Txt></View>
     </View>
   );
 }
@@ -325,13 +345,13 @@ export function IconPlate({ icon, tint, size = 44, solid, img }: { icon: IconNam
   if (img && has3D(img)) {
     // Full-colour 3D icon on a soft plate in the item's colour.
     return (
-      <View style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: tint + (solid ? '40' : '22') }}>
-        <Icon3D name={img} size={size * 0.78} />
+      <View style={{ width: size, height: size, borderRadius: Math.round(size * 0.3), alignItems: 'center', justifyContent: 'center', backgroundColor: solid ? color.surface : tint + '22' }}>
+        <Icon3D name={img} size={size * 0.68} />
       </View>
     );
   }
   return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: solid ? tint : tint + '26' }}>
+    <View style={{ width: size, height: size, borderRadius: Math.round(size * 0.3), alignItems: 'center', justifyContent: 'center', backgroundColor: solid ? tint : tint + '22' }}>
       <Feather name={icon} size={size * 0.48} color={solid ? inkOn(tint) : tint} />
     </View>
   );
@@ -340,8 +360,8 @@ export function IconPlate({ icon, tint, size = 44, solid, img }: { icon: IconNam
 export function SectionTitle({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
   return (
     <Row style={{ justifyContent: 'space-between', marginBottom: space(3) }}>
-      <Txt v="h2">{title}</Txt>
-      {action && onAction ? <Pressable onPress={onAction} accessibilityRole="button" hitSlop={8}><Txt v="small" color={color.accent}>{action}</Txt></Pressable> : null}
+      <Txt v="h2" style={{ fontSize: 19 }}>{title}</Txt>
+      {action && onAction ? <Pressable onPress={onAction} accessibilityRole="button" hitSlop={10}><Txt v="small" color={color.accent} style={{ fontWeight: '700' }}>{action}</Txt></Pressable> : null}
     </Row>
   );
 }
@@ -361,10 +381,11 @@ export function FadeIn({ children, index = 0, style }: { children: ReactNode; in
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.bg },
   maxWidth: { width: '100%', maxWidth: 560, alignSelf: 'center' },
-  footer: { paddingHorizontal: space(4), paddingTop: space(3), backgroundColor: color.bgRaised, borderTopWidth: 1, borderTopColor: color.line, shadowColor: '#193B2A', shadowOpacity: 0.08, shadowRadius: 16, shadowOffset: { width: 0, height: -4 } },
-  card: { backgroundColor: color.surface, borderRadius: radius.lg, padding: space(4), borderWidth: 1, borderColor: color.line, shadowOffset: { width: 0, height: 6 }, shadowColor: '#193B2A', shadowOpacity: 0.08, shadowRadius: 16, elevation: 2 },
-  btn: { borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space(5) },
-  iconBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: space(1.5), paddingHorizontal: space(3.5), height: 40, borderRadius: radius.pill, borderWidth: 1, borderColor: color.line, backgroundColor: color.surface },
-  banner: { flexDirection: 'row', alignItems: 'center', gap: space(3), padding: space(3), borderRadius: radius.md, borderWidth: 1 },
+  // bottom dock: white sheet, rounded top, shadow above
+  footer: { paddingHorizontal: space(5), paddingTop: space(3.5), backgroundColor: color.bgRaised, borderTopWidth: 1.5, borderColor: color.lineSoft, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, ...shadow.dock },
+  card: { backgroundColor: color.surface, borderRadius: radius.lg, padding: space(4), borderWidth: 1.5, borderColor: color.lineSoft, ...shadow.card },
+  btn: { borderRadius: radius.btn, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space(5) },
+  iconBtn: { width: 44, height: 44, borderRadius: 14, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: space(1.5), paddingHorizontal: space(3.5), height: 44, borderRadius: radius.pill, borderWidth: 1.5, borderColor: color.line, backgroundColor: color.surface },
+  banner: { flexDirection: 'row', alignItems: 'center', gap: space(3), padding: space(3), borderRadius: 16, borderWidth: 1.5 },
 });
