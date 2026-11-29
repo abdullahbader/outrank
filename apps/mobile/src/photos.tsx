@@ -73,8 +73,8 @@ export function CategoryCard({ category, name, count, width, height, selected, c
             </View>
           ) : null}
         </View>
-        <View style={compact ? { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 4 } : null}>
-          <Text numberOfLines={compact ? 1 : 2} style={{ color: '#FFFFFF', fontFamily: 'Rubik_800ExtraBold', fontSize: compact ? 15 : 18, lineHeight: compact ? 19 : 22, textShadowColor: 'rgba(0,0,0,0.35)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2, flexShrink: 1 }}>{name}</Text>
+        <View style={compact ? { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 4 } : null}>
+          <Text numberOfLines={2} style={{ color: '#FFFFFF', fontFamily: 'Rubik_800ExtraBold', fontSize: compact ? 13.5 : 18, lineHeight: compact ? 17 : 22, textShadowColor: 'rgba(0,0,0,0.35)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2, flexShrink: 1 }}>{name}</Text>
           <Text style={{ color: 'rgba(255,255,255,0.9)', fontFamily: compact ? 'Rubik_700Bold' : 'Manrope_600SemiBold', fontSize: 12, marginTop: compact ? 0 : 2 }}>{count}</Text>
         </View>
       </View>

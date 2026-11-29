@@ -6,7 +6,8 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { api, type Category } from '@/api';
 import { recoveryKey, useApp, useLocalized } from '@/app-context';
 import { createLocalGame, localCategories } from '@/offline';
-import { CategoryPhoto } from '@/photos';
+import { CategoryCard } from '@/photos';
+import { Icon3D, type Icon3DName } from '@/icons3d';
 import { storage } from '@/storage';
 import { catStyle, color, radius, space } from '@/theme';
 import { Avatar, Banner, Button, Chip, FadeIn, Gap, IconPlate, Row, Screen, SectionTitle, TopBar, Txt, type IconName } from '@/ui';
@@ -15,9 +16,9 @@ const MIN_QUESTIONS = 15;
 
 /** Game length presets: score to win and seconds per answer in one tap. */
 const LENGTHS = [
-  { id: 'quick', target: 25, seconds: 15, icon: 'lightning-bolt' },
-  { id: 'normal', target: 100, seconds: 30, icon: 'timer-outline' },
-  { id: 'long', target: 150, seconds: 45, icon: 'trophy' },
+  { id: 'quick', target: 25, seconds: 15, emoji: 'quick' },
+  { id: 'normal', target: 100, seconds: 30, emoji: 'normal' },
+  { id: 'long', target: 150, seconds: 45, emoji: 'long' },
 ] as const;
 
 export default function CreateGame() {
@@ -77,7 +78,7 @@ export default function CreateGame() {
     <Screen footer={
       <View>
         <Row style={{ justifyContent: 'space-between', marginBottom: space(2) }}>
-          <Txt v="small" color={total >= MIN_QUESTIONS ? color.good : color.warn}>{t('create.totalReady', { n: total })}</Txt>
+          <Txt v="small" color={total >= MIN_QUESTIONS ? color.accentDeep : color.warn} style={{ fontWeight: '700' }}>{t('create.totalReady', { n: total })}</Txt>
           <Txt v="small" faint>{t('create.rules', { target, wild: wildForTarget(target) })}</Txt>
         </Row>
         <View style={styles.track}><View style={[styles.fill, { width: `${pct * 100}%`, backgroundColor: total >= MIN_QUESTIONS ? color.good : color.warn }]} /></View>
@@ -89,7 +90,7 @@ export default function CreateGame() {
 
       <FadeIn>
         <Row gap={3}>
-          <Avatar name={name || '?'} tint={profile.color} emoji={profile.emoji} size={52} />
+          <Avatar name={name || '?'} tint={profile.color} emoji={profile.emoji} size={48} />
           <View style={{ flex: 1 }}>
             <Txt v="label" faint>{t('create.yourName')}</Txt>
             <Gap h={1} />
@@ -109,14 +110,14 @@ export default function CreateGame() {
           const off = !one && !online; // phones need the internet
           return (
             <Pressable key={String(one)} disabled={off} onPress={() => setHostOnly(one)} accessibilityRole="radio" accessibilityState={{ checked: on, disabled: off }}
-              style={({ pressed }) => [styles.mode, on ? { borderColor: color.accent, backgroundColor: color.accent + '12' } : null, { opacity: off ? 0.45 : pressed ? 0.85 : 1 }]}>
-              <View style={[styles.modeIcon, { backgroundColor: on ? color.accent : color.surface2 }]}>
-                <Feather name={one ? 'cellphone' : 'account-group'} size={22} color={on ? '#FFFFFF' : color.textDim} />
+              style={({ pressed }) => [styles.mode, on ? { borderColor: color.accent, backgroundColor: color.tint } : null, { opacity: off ? 0.45 : pressed ? 0.85 : 1 }]}>
+              <View style={[styles.modeIcon, { backgroundColor: on ? color.surface : color.sunk }]}>
+                <Icon3D name={one ? 'mic' : 'handshake'} size={34} />
               </View>
               <View style={{ flex: 1 }}>
-                <Txt>{one ? t('create.modeOne') : t('create.modePhones')}</Txt>
-                <Txt v="small" dim>{one ? t('create.modeOneHint') : off ? t('create.modePhonesOffline') : t('create.modePhonesHint')}</Txt>
-                {one ? <Row gap={1} style={{ marginTop: 2 }}><Feather name="wifi-off" size={12} color={color.secondary} /><Txt v="small" color={color.secondary}>{t('create.modeOneOffline')}</Txt></Row> : null}
+                <Txt style={{ fontSize: 15.5, fontWeight: '700' }}>{one ? t('create.modeOne') : t('create.modePhones')}</Txt>
+                <Txt v="small" dim style={{ fontSize: 12.5, marginTop: 3 }}>{one ? t('create.modeOneHint') : off ? t('create.modePhonesOffline') : t('create.modePhonesHint')}</Txt>
+                {one ? <Row gap={1.5} style={{ marginTop: 8 }}><Feather name="wifi-off" size={14} color={color.accentDeep} /><Txt v="small" color={color.accentDeep} style={{ fontWeight: '700', fontSize: 12 }}>{t('create.modeOneOffline')}</Txt></Row> : null}
               </View>
               <View style={[styles.check, { borderRadius: 12 }, on ? { backgroundColor: color.accent, borderColor: color.accent } : null]}>
                 {on ? <Feather name="check" size={14} color="#FFFFFF" /> : null}
@@ -127,26 +128,20 @@ export default function CreateGame() {
       </View>
 
       <Gap h={6} />
-      <SectionTitle title={t('create.length')} />
+      <SectionTitle title={t('create.length')} action={custom || !length ? t('create.lenCustomOn') : t('create.lenCustom')} onAction={() => setCustom((c) => !c)} />
       <Row gap={2}>
         {LENGTHS.map((l) => {
           const on = length === l.id;
           return (
             <Pressable key={l.id} onPress={() => { setCustom(false); setTarget(l.target); setSeconds(l.seconds); }} accessibilityRole="radio" accessibilityState={{ checked: on }}
-              style={({ pressed }) => [styles.length, on ? { borderColor: color.accent, backgroundColor: color.accent + '12' } : null, { opacity: pressed ? 0.85 : 1 }]}>
-              <Feather name={l.icon} size={20} color={on ? color.accent : color.textDim} />
-              <Txt style={{ marginTop: 4 }} color={on ? color.accent : color.text}>{t(`create.len_${l.id}`)}</Txt>
-              <Txt v="small" dim>{t('create.lenDetail', { target: l.target, n: l.seconds })}</Txt>
+              style={({ pressed }) => [styles.length, on ? { borderColor: color.accent, backgroundColor: color.tint } : null, { opacity: pressed ? 0.85 : 1 }]}>
+              <Icon3D name={l.emoji as Icon3DName} size={40} />
+              <Txt style={{ marginTop: 6, fontSize: 15, fontWeight: '700' }}>{t(`create.len_${l.id}`)}</Txt>
+              <Txt v="small" dim style={{ fontSize: 11.5, fontWeight: '600' }}>{t('create.lenDetail', { target: l.target, n: l.seconds })}</Txt>
             </Pressable>
           );
         })}
       </Row>
-      <Pressable onPress={() => setCustom((c) => !c)} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'flex-start', marginTop: space(2.5) }}>
-        <Row gap={1}>
-          <Feather name={custom || !length ? 'chevron-up' : 'tune-variant'} size={16} color={color.accent} />
-          <Txt v="small" color={color.accent}>{custom || !length ? t('create.lenCustomOn') : t('create.lenCustom')}</Txt>
-        </Row>
-      </Pressable>
 
       {custom || !length ? (<>
       <Gap h={6} />
@@ -169,31 +164,17 @@ export default function CreateGame() {
       </>) : null}
 
       <Gap h={6} />
-      <SectionTitle title={t('create.categories')} />
-      <Row style={{ justifyContent: 'space-between', marginTop: -space(2), marginBottom: space(3) }}>
-        <Txt v="small" dim style={{ flex: 1 }}>{t('create.categoriesHint')}</Txt>
-        <Chip label={t('create.selectAll')} selected={picked.length === all.length && all.length > 0} onPress={() => setPicked(picked.length === all.length ? [] : all)} />
-      </Row>
+      <SectionTitle title={t('create.categories')} action={t('create.selectAll')} onAction={() => setPicked(picked.length === all.length ? [] : all)} />
+      <Txt v="small" dim style={{ marginTop: -space(2), marginBottom: space(3) }}>{t('create.categoriesHint')}</Txt>
       <View style={styles.grid}>
         {(cats ?? []).map((c, i) => {
-          const st = catStyle(c.id);
           const on = picked.includes(c.id);
           const empty = c.ready === 0;
           return (
             <FadeIn key={c.id} index={i} style={styles.cell}>
               <Pressable disabled={empty} onPress={() => toggle(c.id)} accessibilityRole="checkbox" accessibilityState={{ checked: on, disabled: empty }} accessibilityLabel={L(c.name)}
-                style={({ pressed }) => [{ borderRadius: radius.lg, borderWidth: 3, borderColor: on ? st.tint : 'transparent', opacity: empty ? 0.4 : on ? 1 : 0.75, transform: [{ scale: pressed ? 0.97 : 1 }] }]}>
-                <CategoryPhoto category={c.id} radius={radius.lg - 3} shade={on ? 0.35 : 0.6} style={styles.tile}>
-                  <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                    <IconPlate icon={st.icon as IconName} img={c.id} tint="#FFFFFF" size={48} solid={on} />
-                    <View style={[styles.check, { borderColor: '#FFFFFF' }, on ? { backgroundColor: st.tint, borderColor: st.tint } : null]}>
-                      {on ? <Feather name="check" size={14} color="#FFFFFF" /> : null}
-                    </View>
-                  </Row>
-                  <Gap h={3} />
-                  <Txt color="#FFFFFF" numberOfLines={2} style={{ fontSize: 16 }}>{L(c.name)}</Txt>
-                  <Txt v="small" color="#FFFFFFDD">{t('home2.questionsN', { n: c.ready })}</Txt>
-                </CategoryPhoto>
+                style={({ pressed }) => ({ opacity: empty ? 0.4 : 1, transform: [{ scale: pressed ? 0.97 : 1 }] })}>
+                <CategoryCard category={c.id} name={L(c.name)} count={String(c.ready)} height={104} selected={on} compact />
               </Pressable>
             </FadeIn>
           );
@@ -207,14 +188,14 @@ export default function CreateGame() {
 }
 
 const styles = StyleSheet.create({
-  input: { height: 50, borderRadius: radius.md, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, color: color.text, paddingHorizontal: space(4), fontSize: 16 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space(3) },
-  cell: { width: '47%', flexGrow: 1 },
+  input: { height: 52, borderRadius: 16, backgroundColor: color.surface, borderWidth: 2, borderColor: color.line, color: color.text, paddingHorizontal: space(4), fontSize: 16 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  cell: { width: '31%', flexGrow: 1 },
   tile: { padding: space(3.5), minHeight: 150 },
   check: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, borderColor: color.line, alignItems: 'center', justifyContent: 'center' },
-  mode: { flexDirection: 'row', alignItems: 'center', gap: space(3), padding: space(3), borderRadius: radius.md, borderWidth: 1.5, borderColor: color.line, backgroundColor: color.surface },
-  length: { flex: 1, alignItems: 'center', paddingVertical: space(3), paddingHorizontal: space(1), borderRadius: radius.md, borderWidth: 1.5, borderColor: color.line, backgroundColor: color.surface },
-  modeIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  mode: { flexDirection: 'row', alignItems: 'flex-start', gap: 14, padding: 16, borderRadius: 20, borderWidth: 2, borderColor: color.line, backgroundColor: color.surface },
+  length: { flex: 1, alignItems: 'center', paddingVertical: 14, paddingHorizontal: 8, borderRadius: 20, borderWidth: 2, borderColor: color.line, backgroundColor: color.surface },
+  modeIcon: { width: 50, height: 50, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   track: { height: 6, borderRadius: 3, backgroundColor: color.surface2, overflow: 'hidden' },
   fill: { height: 6, borderRadius: 3 },
 });
