@@ -9,7 +9,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { useApp } from './app-context';
-import { color, font, inkOn, radius, readableText, space } from './theme';
+import { color, font, inkOn, ladderHeight, radius, readableText, space } from './theme';
 
 export type IconName = string;
 
@@ -202,6 +202,25 @@ export function useReducedMotion() {
 const native = Platform.OS !== 'web';
 
 /** Pops its child in whenever `trigger` changes. */
+/**
+ * The ladder of 12 (from the logo): one bar per rank, tallest first. Found ranks take their colour
+ * (green 1–9, gold 10, red 11–12); the rest stay pale. Always left-to-right, like the ranks.
+ */
+export function Ladder({ found, height = 22, label }: { found: number[]; height?: number; label?: string }) {
+  const w = Math.max(4, Math.round(height * 0.32));
+  const has = new Set(found);
+  return (
+    <View accessibilityRole="image" accessibilityLabel={label} style={{ flexDirection: 'row', alignItems: 'flex-end', gap: Math.max(2, Math.round(w * 0.43)), height, direction: 'ltr' }}>
+      {Array.from({ length: 12 }, (_, i) => {
+        const r = i + 1;
+        const on = has.has(r);
+        const bg = r === 10 ? (on ? color.gold : '#F6E6B3') : r >= 11 ? (on ? color.bad : '#F2D3CD') : on ? color.secondary : color.sunk;
+        return <View key={r} style={{ width: w, height: ladderHeight(r, height), borderRadius: w / 2, backgroundColor: bg }} />;
+      })}
+    </View>
+  );
+}
+
 export function Pop({ trigger, children, style }: { trigger: unknown; children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const reduced = useReducedMotion();
   const v = useRef(new Animated.Value(1)).current;
