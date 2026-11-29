@@ -139,7 +139,11 @@
     "seatsHint": "Put players in the order they sit. Turns go round in this order; who starts each question is random.",
     "shuffle": "Shuffle",
     "moveEarlier": "Move earlier",
-    "moveLater": "Move later"
+    "moveLater": "Move later",
+    "seatsTitle": "Seating order",
+    "playersTitle": "Players",
+    "playersN": "{{n}} players",
+    "targetChip": "Target {{n}}"
   },
   "game": {
     "question": "Question {{n}}",

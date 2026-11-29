@@ -1,14 +1,15 @@
 import { Icon as Feather } from '../icons';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, Share, TextInput, View } from 'react-native';
+import { Pressable, Share, StyleSheet, TextInput, View } from 'react-native';
 import { api, ApiError, type Category } from '../api';
 import { recoveryKey, useApp, useLocalized } from '../app-context';
 import { joinLink } from '../config';
 import { addLocalPlayer, isLocalGame, loadCategories } from '../offline';
 import { storage } from '../storage';
 import { catStyle, color, font, radius, space } from '../theme';
-import { Avatar, Banner, Button, Card, Chip, FadeIn, Gap, Gradient, ltr, Pop, QR, Row, Screen, TopBar, Txt } from '../ui';
+import { Avatar, Banner, Button, Card, Chip, FadeIn, Gap, ltr, Pop, QR, Row, Screen, TopBar, Txt } from '../ui';
+import { Icon3D } from '../icons3d';
 import type { ActResult, ActionInput, LiveView } from '../useGame';
 import { people } from './helpers';
 import { TvButton } from './TvButton';
@@ -83,96 +84,96 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
     run({ type: 'reorder_players', playerIds: next });
   };
 
+  const me = view.me?.playerId;
   const playersSection = (
     <>
-      <Gap h={6} />
-      <Row style={{ justifyContent: 'space-between' }}>
-        <Txt v="label" faint>{t('lobby.players', { n: view.players.length })}</Txt>
-        {host && devTools ? <Pressable onPress={() => api('POST', `/dev/games/${view.gameId}/bots`, { count: 9 }).catch((e) => onError(errorText(e)))} accessibilityRole="button"><Txt v="small" color={color.streak}>{t('lobby.addBots')}</Txt></Pressable> : null}
-      </Row>
-      {host && view.players.length > 1 ? (
-        <Row style={{ justifyContent: 'space-between', marginTop: space(1) }}>
-          <Txt v="small" dim style={{ flex: 1 }}>{t('lobby.seatsHint')}</Txt>
-          <Button label={t('lobby.shuffle')} icon="shuffle-variant" kind="secondary" size="sm" disabled={busy} onPress={shuffleSeats} />
+      <Gap h={3} />
+      <Card style={{ padding: 16 }}>
+        <Row gap={2}>
+          <Txt v="h2" style={{ fontSize: 18 }}>{host && ids.length > 1 ? t('lobby.seatsTitle') : t('lobby.playersTitle')}</Txt>
+          <View style={styles.countChip}><Txt v="small" color={color.accentDeep} style={{ fontWeight: '700', fontSize: 12 }}>{t('lobby.playersN', { n: view.players.length })}</Txt></View>
+          <View style={{ flex: 1 }} />
+          {host && devTools ? <Pressable onPress={() => api('POST', `/dev/games/${view.gameId}/bots`, { count: 9 }).catch((e) => onError(errorText(e)))} accessibilityRole="button" hitSlop={6}><Txt v="small" color={color.streak}>{t('lobby.addBots')}</Txt></Pressable> : null}
+          {host && ids.length > 1 ? <Button label={t('lobby.shuffle')} icon="e:dice" kind="secondary" size="sm" disabled={busy} onPress={shuffleSeats} /> : null}
         </Row>
-      ) : null}
-      <Gap h={2} />
-      {!view.players.length ? <Card><Txt dim center>{one ? t('lobby.noPlayersYet') : t('lobby.waiting')}</Txt></Card> : null}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space(3) }}>
+        {view.players.length ? (
+          <Row gap={3} style={{ marginTop: 10, alignItems: 'center' }}>
+            <SeatTable players={view.players.map((pl) => ({ id: pl.id, name: pl.name }))} tint={p.tint} emoji={p.emoji} />
+            <Txt v="small" dim style={{ flex: 1, fontSize: 13, lineHeight: 20 }}>{host && ids.length > 1 ? t('lobby.seatsHint') : one ? t('lobby.noPlayersYet') : t('lobby.waiting')}</Txt>
+          </Row>
+        ) : <Txt dim center style={{ marginTop: space(3) }}>{one ? t('lobby.noPlayersYet') : t('lobby.waiting')}</Txt>}
+      </Card>
+      <View style={{ gap: 8, marginTop: 12 }}>
         {view.players.map((pl, i) => (
-          <FadeIn key={pl.id} index={i} style={{ width: '30%', flexGrow: 1, maxWidth: '33%' }}>
-            <Card style={{ alignItems: 'center', padding: space(3), borderColor: pl.id === view.me?.playerId ? color.accent : color.line }}>
+          <FadeIn key={pl.id} index={i}>
+            <View style={[styles.playerRow, pl.id === me ? { borderColor: color.accent, backgroundColor: color.tint } : null]}>
+              <Txt v="number" color={color.textDim} style={{ width: 18, fontSize: 15, textAlign: 'center' }}>{i + 1}</Txt>
               <View>
-                <Pop trigger={pl.id}><Avatar name={pl.name} tint={p.tint(pl.id)} emoji={p.emoji(pl.id)} size={52} /></Pop>
-                {one ? null : <View style={{ position: 'absolute', bottom: 0, end: 0, width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: color.surface, backgroundColor: view.online[pl.id] ? color.good : color.textFaint }} />}
+                <Pop trigger={pl.id}><Avatar name={pl.name} tint={p.tint(pl.id)} emoji={p.emoji(pl.id)} size={38} /></Pop>
+                {one ? null : <View style={[styles.dot, { backgroundColor: view.online[pl.id] ? color.good : color.textFaint }]} />}
               </View>
-              <Gap h={2} />
-              <Txt v="small" numberOfLines={1}>{pl.name}</Txt>
-              {pl.id === view.me?.playerId ? <Txt v="small" color={color.accent} style={{ fontSize: 11 }}>{t('common.you')}</Txt> : null}
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Txt numberOfLines={1} style={{ fontSize: 16, fontWeight: '700' }}>{pl.name}</Txt>
+                {pl.id === me ? <Txt v="small" color={color.accentDeep} style={{ fontSize: 11, fontWeight: '700' }}>{t('common.you')}</Txt> : null}
+              </View>
               {host && ids.length > 1 ? (
-                <Row gap={2} style={{ marginTop: space(2) }}>
-                  <Pressable disabled={i === 0 || busy} onPress={() => move(i, -1)} accessibilityRole="button" accessibilityLabel={`${t('lobby.moveEarlier')} ${pl.name}`} hitSlop={6}
-                    style={{ padding: 4, borderRadius: radius.pill, backgroundColor: color.surface2, opacity: i === 0 ? 0.3 : 1 }}>
-                    <Feather name={locale === 'ar' ? 'chevron-right' : 'chevron-left'} size={18} color={color.text} />
-                  </Pressable>
-                  <Pressable disabled={i === ids.length - 1 || busy} onPress={() => move(i, 1)} accessibilityRole="button" accessibilityLabel={`${t('lobby.moveLater')} ${pl.name}`} hitSlop={6}
-                    style={{ padding: 4, borderRadius: radius.pill, backgroundColor: color.surface2, opacity: i === ids.length - 1 ? 0.3 : 1 }}>
-                    <Feather name={locale === 'ar' ? 'chevron-left' : 'chevron-right'} size={18} color={color.text} />
-                  </Pressable>
-                </Row>
-              ) : null}
-              {host && ids.length > 1 ? (
-                <View style={{ position: 'absolute', top: 6, start: 6, minWidth: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: color.accent }}>
-                  <Txt v="number" color="#FFFFFF" style={{ fontSize: 11, lineHeight: 14 }}>{i + 1}</Txt>
-                </View>
+                <>
+                  {i > 0 ? <Pressable disabled={busy} onPress={() => move(i, -1)} accessibilityRole="button" accessibilityLabel={`${t('lobby.moveEarlier')} ${pl.name}`}
+                    style={({ pressed }) => [styles.rowBtn, { opacity: pressed ? 0.6 : 1 }]}><Feather name="chevron-up" size={22} color={color.text} /></Pressable> : <View style={{ width: 44 }} />}
+                  {i < ids.length - 1 ? <Pressable disabled={busy} onPress={() => move(i, 1)} accessibilityRole="button" accessibilityLabel={`${t('lobby.moveLater')} ${pl.name}`}
+                    style={({ pressed }) => [styles.rowBtn, { opacity: pressed ? 0.6 : 1 }]}><Feather name="chevron-down" size={22} color={color.text} /></Pressable> : <View style={{ width: 44 }} />}
+                </>
               ) : null}
               {host ? (
-                <Pressable onPress={() => run({ type: 'remove_player', playerId: pl.id })} accessibilityRole="button" accessibilityLabel={`${t('lobby.remove')} ${pl.name}`} hitSlop={8}
-                  style={{ position: 'absolute', top: 6, end: 6, padding: 4, borderRadius: radius.pill, backgroundColor: color.surface2 }}>
-                  <Feather name="x" size={14} color={color.bad} />
+                <Pressable onPress={() => run({ type: 'remove_player', playerId: pl.id })} accessibilityRole="button" accessibilityLabel={`${t('lobby.remove')} ${pl.name}`}
+                  style={({ pressed }) => [styles.rowBtn, { backgroundColor: color.badSoft, opacity: pressed ? 0.6 : 1 }]}>
+                  <Feather name="x" size={18} color={color.badInk} />
                 </Pressable>
               ) : null}
-            </Card>
+            </View>
           </FadeIn>
         ))}
       </View>
-
     </>
   );
 
   return (
     <Screen footer={host ? (
-      <View>
-        {!enough ? <Txt v="small" dim center style={{ marginBottom: space(2) }}>{t('lobby.needPlayers', { n: 2 })}</Txt> : null}
+      <View style={{ gap: 12 }}>
+        <Row gap={1.5} wrap>
+          {one ? <InfoChip icon="cellphone" label={t('lobby.oneChip')} /> : null}
+          <InfoChip icon={view.answerSeconds ? 'timer-outline' : 'timer-off-outline'} label={view.answerSeconds ? t('lobby.timerChip', { n: view.answerSeconds }) : t('lobby.noTimer')} />
+          <InfoChip icon="bullseye-arrow" label={t('lobby.targetChip', { n: view.targetScore })} />
+        </Row>
+        {!enough ? <Txt v="small" dim center style={{ marginTop: -4 }}>{t('lobby.needPlayers', { n: 2 })}</Txt> : null}
         <Button label={t('lobby.start')} icon="play" size="lg" busy={busy} disabled={!enough} onPress={() => run({ type: 'start' })} />
       </View>
     ) : (
       <Button label={t('lobby.leave')} kind="ghost" icon="log-out" onPress={async () => { const r = await act({ type: 'leave' }); if (r.ok) router.replace('/'); else onError(r.error); }} />
     )}>
-      <TopBar title={t('lobby.title')} onBack={() => router.replace('/')} right={host ? <TvButton view={view} /> : undefined} />
+      <TopBar title={t('lobby.title')} onBack={() => router.replace('/')} right={host ? <TvButton view={view} label /> : undefined} />
 
       {one ? (
-        <Gradient from={color.accent + '1F'} to={color.surface} style={{ borderWidth: 1, borderColor: color.accent + '44' }}>
-          <View style={{ padding: space(4) }}>
-            <Txt v="title">{t('lobby.addTitle')}</Txt>
-            <Gap h={1} />
-            <Txt v="small" dim>{t('lobby.addHint')}</Txt>
-            <Gap h={3} />
-            <Row gap={2}>
+        <Card style={{ padding: 18 }}>
+          <View>
+            <Txt v="h2">{t('lobby.addTitle')}</Txt>
+            <Txt v="small" dim style={{ marginTop: 4, fontSize: 13, lineHeight: 20 }}>{t('lobby.addHint')}</Txt>
+            <Txt style={{ fontSize: 13, fontWeight: '700', marginTop: 14, marginBottom: 6 }}>{t('lobby.namePlaceholder')}</Txt>
+            <Row gap={2.5}>
               <TextInput
                 value={newName} onChangeText={setNewName} maxLength={20} placeholder={t('lobby.namePlaceholder')} placeholderTextColor={color.textFaint}
                 onSubmitEditing={addPlayer} returnKeyType="done" blurOnSubmit={false} accessibilityLabel={t('lobby.namePlaceholder')}
-                style={{ flex: 1, height: 48, borderRadius: radius.md, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, color: color.text, paddingHorizontal: space(3), fontSize: 16, textAlign: locale === 'ar' ? 'right' : 'left' }}
+                style={{ flex: 1, minWidth: 0, height: 52, borderRadius: 16, backgroundColor: color.surface, borderWidth: 2, borderColor: newName ? color.accent : color.line, color: color.text, paddingHorizontal: 16, fontSize: 16, textAlign: locale === 'ar' ? 'right' : 'left' }}
               />
               <Button label={t('lobby.add')} icon="plus" busy={busy} disabled={!newName.trim() || view.players.length >= 16} onPress={addPlayer} />
             </Row>
           </View>
-        </Gradient>
+        </Card>
       ) : (
-      <Gradient from={color.accent + '1F'} to={color.surface} style={{ borderWidth: 1, borderColor: color.accent + '44' }}>
+      <Card style={{ padding: 0 }}>
         <View style={{ alignItems: 'center', padding: space(5) }}>
           <Txt v="label" faint>{t('lobby.code')}</Txt>
-          <Txt v="hero" style={{ letterSpacing: 6, fontFamily: font.display }}>{ltr(view.code)}</Txt>
+          <Txt v="hero" color={color.accentDeep} style={{ letterSpacing: 6, fontFamily: font.displayBlack, fontSize: 44, lineHeight: 52 }}>{ltr(view.code)}</Txt>
           <Gap h={3} />
           <QR value={joinLink(view.code)} size={host ? 180 : 120} />
           <Gap h={3} />
@@ -181,21 +182,22 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
           <Button label={t('lobby.shareBtn')} icon="share-2" kind="secondary" size="sm"
             onPress={() => Share.share({ message: t('lobby.shareText', { code: view.code, link: joinLink(view.code) }) }).catch(() => {})} />
         </View>
-      </Gradient>
+      </Card>
       )}
 
       {one ? playersSection : null}
 
       {!host ? <><Gap h={4} /><Banner tone="good" icon="check-circle" text={`${t('lobby.youJoined')} ${t('lobby.waitingHost')}`} /></> : null}
 
-      <Gap h={4} />
-      <Row gap={2}>
-        {one ? <Chip label={t('lobby.oneChip')} icon="cellphone" selected /> : null}
-        <Chip label={view.answerSeconds ? t('lobby.timerChip', { n: view.answerSeconds }) : t('lobby.noTimer')} icon={view.answerSeconds ? 'timer-outline' : 'timer-off-outline'} selected />
-      </Row>
+      {host ? null : (
+        <Row gap={1.5} wrap style={{ marginTop: space(4) }}>
+          <InfoChip icon={view.answerSeconds ? 'timer-outline' : 'timer-off-outline'} label={view.answerSeconds ? t('lobby.timerChip', { n: view.answerSeconds }) : t('lobby.noTimer')} />
+          <InfoChip icon="bullseye-arrow" label={t('lobby.targetChip', { n: view.targetScore })} />
+        </Row>
+      )}
       <Gap h={6} />
       <Row style={{ justifyContent: 'space-between' }}>
-        <Txt v="label" faint>{t('lobby.categories')}</Txt>
+        <Txt v="h2" style={{ fontSize: 18 }}>{t('lobby.categories')}</Txt>
         {host ? (
           <Pressable onPress={() => setEditing((e) => !e)} accessibilityRole="button" hitSlop={8}
             style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, height: 36, borderRadius: radius.pill,
@@ -231,3 +233,45 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
     </Screen>
   );
 }
+
+/** A small chip for the game settings (timer, target, one phone). */
+function InfoChip({ icon, label }: { icon: string; label: string }) {
+  return (
+    <View style={styles.infoChip}>
+      <Feather name={icon} size={13} color={color.accentDeep} />
+      <Txt v="small" color={color.accentDeep} style={{ fontWeight: '700', fontSize: 12 }}>{label}</Txt>
+    </View>
+  );
+}
+
+/** Mini table: players round a circle in turn order, numbered, with the dice in the middle. */
+function SeatTable({ players, tint, emoji }: { players: { id: string; name: string }[]; tint: (id: string) => string; emoji: (id: string) => string | null }) {
+  const W = 150;
+  const n = players.length;
+  const av = n > 8 ? 28 : 36;
+  const R = (W - av) / 2;
+  return (
+    <View style={{ width: W, height: W, direction: 'ltr' }}>
+      <View style={styles.table}><Icon3D name="dice" size={44} /></View>
+      {players.map((pl, i) => {
+        const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+        return (
+          <View key={pl.id} style={{ position: 'absolute', left: W / 2 + R * Math.cos(a) - av / 2, top: W / 2 + R * Math.sin(a) - av / 2 }}>
+            <Avatar name={pl.name} tint={tint(pl.id)} emoji={emoji(pl.id)} size={av} />
+            <View style={styles.seatNo}><Txt v="number" color="#FFFFFF" style={{ fontSize: 11, lineHeight: 13 }}>{i + 1}</Txt></View>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  countChip: { height: 24, paddingHorizontal: 10, borderRadius: 999, backgroundColor: color.tint, alignItems: 'center', justifyContent: 'center' },
+  infoChip: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 30, paddingHorizontal: 10, borderRadius: 999, backgroundColor: color.tint },
+  playerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 60, paddingStart: 12, paddingEnd: 6, borderRadius: 18, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
+  rowBtn: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  dot: { position: 'absolute', bottom: 0, right: 0, width: 12, height: 12, borderRadius: 6, borderWidth: 2, borderColor: color.surface },
+  table: { position: 'absolute', left: 31, top: 31, width: 88, height: 88, borderRadius: 44, backgroundColor: color.surface, borderWidth: 2, borderStyle: 'dashed', borderColor: color.surface2, alignItems: 'center', justifyContent: 'center' },
+  seatNo: { position: 'absolute', top: -6, left: -8, minWidth: 20, height: 20, paddingHorizontal: 5, borderRadius: 10, backgroundColor: color.text, borderWidth: 2, borderColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+});

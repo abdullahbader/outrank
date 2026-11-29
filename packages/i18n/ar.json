@@ -139,7 +139,11 @@
     "seatsHint": "رتّب اللاعبين حسب جلوسهم. الأدوار تدور بهذا الترتيب، ومن يبدأ كل سؤال يُختار عشوائيًا.",
     "shuffle": "خلط",
     "moveEarlier": "قدّم",
-    "moveLater": "أخّر"
+    "moveLater": "أخّر",
+    "seatsTitle": "ترتيب الجلوس",
+    "playersTitle": "اللاعبون",
+    "playersN": "{{n}} لاعبين",
+    "targetChip": "الهدف {{n}}"
   },
   "game": {
     "question": "السؤال {{n}}",

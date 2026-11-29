@@ -21,7 +21,7 @@ export function TvButton({ view, label = false }: { view: LiveView; label?: bool
   return (
     <>
       {label
-        ? <Button label={tv.code ? t('tv.onTv') : t('tv.show')} icon="television" kind={tv.code ? 'primary' : 'ghost'} onPress={onPress} />
+        ? <Button label={tv.code ? t('tv.onTv') : t('tv.show')} icon="e:tv" size="sm" kind={tv.code ? 'primary' : 'ghost'} onPress={onPress} />
         : <IconButton icon="television" label={t('tv.show')} onPress={onPress} tint={tv.code ? '#FFFFFF' : color.accent} bg={tv.code ? color.accent : color.bg + 'AA'} />}
       <Modal visible={open} animationType="slide" transparent onRequestClose={() => setOpen(false)}>
         <DirectionRoot>
