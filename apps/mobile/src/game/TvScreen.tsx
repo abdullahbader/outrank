@@ -54,7 +54,7 @@ export function TvScreen({ view, events, size, silent = false }: { view: LiveVie
   if (view.phase === 'lobby') body = <TvLobby view={view} k={k} />;
   else if (view.phase === 'finished') body = <TvFinal view={view} k={k} />;
   else body = (
-    <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', gap: 36 * k, paddingVertical: 40 * k, paddingHorizontal: 48 * k }}>
+    <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', gap: 36 * k, paddingVertical: 28 * k, paddingHorizontal: 48 * k }}>
       <View style={{ flex: wide ? 1 : undefined, minWidth: 0 }}><TvQuestion view={view} k={k} categoryName={categoryName} /></View>
       <View style={{ width: wide ? 400 * k : undefined, gap: 16 * k }}>
         <TvTurn view={view} k={k} />
@@ -84,7 +84,7 @@ function TvQuestion({ view, k, categoryName }: { view: LiveView; k: number; cate
   const st = catStyle(r.categoryId);
   const found = r.slots.filter((x) => x.claimedBy).map((x) => x.rank);
   const column = (slots: typeof r.slots) => (
-    <View style={{ flex: 1, minWidth: 0, gap: 10 * k }}>
+    <View style={{ flex: 1, minWidth: 0, gap: 8 * k }}>
       {slots.map((s) => {
         const claimed = !!s.claimedBy;
         const pal = rankPalette(s.rank);
@@ -92,7 +92,7 @@ function TvQuestion({ view, k, categoryName }: { view: LiveView; k: number; cate
         const solid = claimed || special || r.finished;
         const text = s.text ? L(s.text) : null;
         return (
-          <View key={s.rank} style={[styles.slot, { height: 64 * k, borderRadius: 18 * k, paddingHorizontal: 16 * k, gap: 14 * k },
+          <View key={s.rank} style={[styles.slot, { height: 54 * k, borderRadius: 16 * k, paddingHorizontal: 16 * k, gap: 14 * k },
             claimed ? { backgroundColor: special ? pal.soft : color.tint, borderColor: special ? pal.line : color.surface2 } : special ? { backgroundColor: pal.wash, borderColor: pal.line } : null]}>
             <View>
               <View style={[{ width: 40 * k, height: 40 * k, borderRadius: 12 * k, alignItems: 'center', justifyContent: 'center' },
@@ -103,8 +103,8 @@ function TvQuestion({ view, k, categoryName }: { view: LiveView; k: number; cate
             </View>
             {text ? (
               <Pop trigger={s.claimedBy} style={{ flex: 1, minWidth: 0 }}>
-                <Txt numberOfLines={1} color={claimed ? color.text : color.textDim} style={{ fontSize: 22 * k, lineHeight: 28 * k, fontWeight: '700' }}>{text}</Txt>
-                {s.valueNote && claimed ? <Txt v="small" dim numberOfLines={1} style={{ fontSize: 15 * k, lineHeight: 19 * k }}>{ltr(s.valueNote)}</Txt> : null}
+                <Txt numberOfLines={1} color={claimed ? color.text : color.textDim} style={{ fontSize: 21 * k, lineHeight: 26 * k, fontWeight: '700' }}>{text}</Txt>
+                {s.valueNote && claimed ? <Txt v="small" dim numberOfLines={1} style={{ fontSize: 14 * k, lineHeight: 18 * k }}>{ltr(s.valueNote)}</Txt> : null}
               </Pop>
             ) : <Txt v="number" style={{ flex: 1, fontSize: 28 * k, lineHeight: 34 * k }} color={color.textFaint}>?</Txt>}
             <Txt v="number" color={pal.points} style={{ fontSize: 22 * k, lineHeight: 26 * k }}>{ltr(s.points > 0 ? `+${s.points}` : `${s.points}`.replace('-', '−'))}</Txt>
@@ -129,7 +129,7 @@ function TvQuestion({ view, k, categoryName }: { view: LiveView; k: number; cate
           <Txt v="small" color={color.accentDeep} style={{ fontSize: 18 * k, fontWeight: '700' }}>{t('game.foundOf', { n: found.length })}</Txt>
         </View>
       </View>
-      <Txt v="hero" numberOfLines={2} style={{ fontSize: 50 * k, lineHeight: 60 * k, marginTop: 16 * k, marginBottom: 22 * k }}>{L(r.title)}</Txt>
+      <Txt v="hero" numberOfLines={2} style={{ fontSize: 44 * k, lineHeight: 52 * k, marginTop: 12 * k, marginBottom: 16 * k }}>{L(r.title)}</Txt>
       <View style={{ flexDirection: 'row', gap: 14 * k }}>
         {column(r.slots.slice(0, 6))}
         {column(r.slots.slice(6))}
@@ -171,8 +171,8 @@ function TvTurn({ view, k }: { view: LiveView; k: number }) {
           <View style={{ flex: 1, gap: 6 * k }}>
             <Txt dim style={{ fontSize: 18 * k, fontWeight: '600' }}>{t('game.turnOf')}</Txt>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 * k }}>
-              <Avatar name={p.name(current)} tint={p.tint(current)} emoji={p.emoji(current)} size={52 * k} ring={color.accent} />
-              <Txt v="hero" numberOfLines={1} style={{ flexShrink: 1, fontSize: 48 * k, lineHeight: 58 * k }}>{p.name(current)}</Txt>
+              <Avatar name={p.name(current)} tint={p.tint(current)} emoji={p.emoji(current)} size={44 * k} ring={color.accent} />
+              <Txt v="hero" numberOfLines={2} style={{ flexShrink: 1, fontSize: 36 * k, lineHeight: 42 * k }}>{p.name(current)}</Txt>
             </View>
             {r.nextPlayerId ? <Txt dim style={{ fontSize: 16 * k, fontWeight: '600' }}>{t('game.next', { name: p.name(r.nextPlayerId) })}</Txt> : null}
           </View>

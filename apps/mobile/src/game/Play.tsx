@@ -452,7 +452,7 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
           ) : null}
         </Svg>
         {/* the centre sits between the top seat's name pill and the bottom seat */}
-        <View style={[styles.centre, { left: cx - (R - 22), top: cy - R + avatar / 2 + 28, width: 2 * (R - 22) }]}>
+        <View style={[styles.centre, { left: cx - (R - avatar / 2 - 12), top: cy - R + avatar / 2 + 28, width: 2 * (R - avatar / 2 - 12) }]}>
           {centre}
         </View>
         {seats.map((id, i) => {
@@ -488,15 +488,13 @@ function BoardHeader({ view, run, busy }: { view: LiveView; run: (a: ActionInput
   return (
     <View style={{ marginTop: space(2), marginBottom: space(2.5) }}>
       <Row style={{ justifyContent: 'space-between' }}>
-        <Row gap={2} style={{ flexShrink: 1 }}>
-          <Txt v="h2" style={{ fontSize: 16, lineHeight: 22 }}>{t('game.boardTitle')}</Txt>
-          {host ? <Txt v="small" dim numberOfLines={1} style={{ fontSize: 12, flexShrink: 1 }}>{t('game.boardHint')}</Txt> : null}
-        </Row>
+        <Txt v="h2" numberOfLines={1} style={{ fontSize: 16, lineHeight: 22, flexShrink: 1 }}>{t('game.boardTitle')}</Txt>
         <Row gap={1.5}>
           <View style={[styles.keyChip, { backgroundColor: color.goldSoft }]}><Icon3D name="glowstar" size={15} /><Txt v="small" color={color.goldInk} style={styles.chipText}>+20</Txt></View>
           <View style={[styles.keyChip, { backgroundColor: color.badSoft }]}><Icon3D name="trap" size={15} /><Txt v="small" color={color.badInk} style={styles.chipText}>{t('game.trap')}</Txt></View>
         </Row>
       </Row>
+      {host ? <Txt v="small" dim numberOfLines={2} style={{ fontSize: 12, marginTop: 2 }}>{t('game.boardHint')}</Txt> : null}
       {canClaimed ? (
         <Pressable disabled={busy} onPress={() => run({ type: 'reject', reason: 'already_claimed', turnSerial: view.turnSerial })} accessibilityRole="button" hitSlop={8}
           style={({ pressed }) => [styles.claimedLink, { opacity: pressed ? 0.6 : 1 }]}>

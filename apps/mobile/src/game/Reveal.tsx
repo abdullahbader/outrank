@@ -1,6 +1,6 @@
 import { REVEAL_STEP_MS } from '@outrank/shared';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp, useLocalized } from '../app-context';
 import { color, rankPalette, space } from '../theme';
@@ -37,6 +37,9 @@ export function Reveal({ view, big = false, loud: loudProp }: { view: LiveView; 
   // One screen makes the noise: the host's phone, or the TV when it is on.
   const loud = loudProp ?? (view.role === 'host' && !isTvOn());
   const k = big ? 1.5 : 1;
+  const { height: screenH } = useWindowDimensions();
+  // 12 rows must fit under the header and the drumroll strip, even on a small phone
+  const rowH = Math.max(36 * k, Math.min(50 * k, (screenH - insets.top - insets.bottom - 200 * k) / 12 - 6));
   const done = flipped >= hidden.length;
 
   useEffect(() => {
@@ -103,7 +106,7 @@ export function Reveal({ view, big = false, loud: loudProp }: { view: LiveView; 
             const drum = !done && s.rank === next;
             const solid = claimed || s.rank >= 10;
             return (
-              <View key={s.rank} style={[styles.row, { minHeight: 50 * k },
+              <View key={s.rank} style={[styles.row, { minHeight: rowH },
                 claimed ? { backgroundColor: color.tint, borderColor: color.surface2 } : null,
                 !visible && !drum ? { borderStyle: 'dashed' } : null,
                 drum ? { borderColor: color.gold, borderWidth: 3 } : null]}>

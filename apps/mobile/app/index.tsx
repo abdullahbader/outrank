@@ -254,8 +254,8 @@ function BigTile({ title, hint, emoji, bg, ink, onPress, corner }: { title: stri
 
 function HowChip({ emoji, n, text, bg, ink }: { emoji: Icon3DName; n: string; text: string; bg: string; ink: string }) {
   return (
-    <View style={{ flex: 1, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 12, backgroundColor: bg }}>
-      <Row gap={1}><Icon3D name={emoji} size={20} /><Txt v="number" color={ink} style={{ fontSize: 15 }}>{ltr(n)}</Txt></Row>
+    <View style={{ flex: 1, minWidth: 0, paddingVertical: 8, paddingHorizontal: 8, borderRadius: 12, backgroundColor: bg }}>
+      <Row gap={1}><Icon3D name={emoji} size={18} /><Txt v="number" color={ink} numberOfLines={1} style={{ fontSize: 14, flexShrink: 1 }}>{ltr(n)}</Txt></Row>
       <Txt v="small" color={ink} numberOfLines={2} style={{ fontSize: 11.5, lineHeight: 15, fontWeight: '600', marginTop: 3 }}>{text}</Txt>
     </View>
   );

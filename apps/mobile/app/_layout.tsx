@@ -8,6 +8,15 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider, DirectionRoot, useApp } from '@/app-context';
 import { color } from '@/theme';
 import { Loading } from '@/ui';
+import { LogBox, Platform } from 'react-native';
+
+// The web preview warns about the "direction" style, which the app uses on purpose to keep
+// number rows left-to-right in Arabic (it works on phones and in browsers).
+LogBox.ignoreLogs(['Invalid style property of "direction"']);
+if (__DEV__ && Platform.OS === 'web') {
+  const error = console.error;
+  console.error = (...args: unknown[]) => { if (typeof args[0] === 'string' && args[0].startsWith('Invalid style property of "direction"')) return; error(...args); };
+}
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
