@@ -5,7 +5,8 @@ import { config } from './config';
 import { ContentService } from './content.service';
 import { GamesService } from './games.service';
 import { PrismaService } from './prisma.service';
-import { actionSchema, botsBody, createGameBody, deviceBody, joinBody, recoverBody } from './schemas';
+import { VoiceService, voiceEnabled } from './voice.service';
+import { actionSchema, botsBody, createGameBody, deviceBody, joinBody, recoverBody, voiceMuteBody } from './schemas';
 
 function parse<T>(schema: ZodSchema<T>, body: unknown): T {
   const r = schema.safeParse(body ?? {});
@@ -19,6 +20,7 @@ export class HttpController {
     private readonly prisma: PrismaService,
     private readonly games: GamesService,
     private readonly content: ContentService,
+    private readonly voice: VoiceService,
   ) {}
 
   @Get('health')
@@ -32,6 +34,8 @@ export class HttpController {
       support: { whatsapp: process.env.SUPPORT_WHATSAPP || null, email: process.env.SUPPORT_EMAIL || null },
       // The web version (TV page). Render fills WEB_HOST in from the static site.
       webUrl: host ? (host.startsWith('http') ? host : `https://${host}`) : null,
+      // Voice chat (LiveKit) is available when the server has its keys.
+      voice: voiceEnabled(),
     };
   }
 
@@ -131,6 +135,22 @@ export class HttpController {
   async state(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string) {
     const { viewer } = await this.games.actorFor(id, dev.id);
     return this.games.view(id, viewer);
+  }
+
+  /** A ticket to join this game's voice room (games where everyone plays on their own phone). */
+  @Post('games/:id/voice')
+  @UseGuards(DeviceGuard)
+  @HttpCode(200)
+  voiceTicket(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string) {
+    return this.voice.ticket(id, dev.id);
+  }
+
+  /** Host only: mute someone in the voice room. */
+  @Post('games/:id/voice/mute')
+  @UseGuards(DeviceGuard)
+  @HttpCode(200)
+  voiceMute(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string, @Body() body: unknown) {
+    return this.voice.mute(id, dev.id, parse(voiceMuteBody, body).identity);
   }
 
   @Get('games/:id/results')

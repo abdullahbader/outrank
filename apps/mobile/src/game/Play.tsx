@@ -14,6 +14,7 @@ import { CountdownPill, timeTint, useSecondsLeft } from './Countdown';
 import { useCountdownSound, useSoundSetting } from './sound';
 import { useTv } from '../tv';
 import { TvButton } from './TvButton';
+import { useSpeaking, VoiceButton } from './Voice';
 import { has3D, Icon3D, type Icon3DName } from '../icons3d';
 import Svg, { Circle } from 'react-native-svg';
 import { people, turnStates } from './helpers';
@@ -213,6 +214,7 @@ export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: Li
           ) : null}
         </Row>
         <Row gap={2}>
+          <VoiceButton view={view} />
           <TvButton view={view} />
           <IconButton icon="e:trophy" label={t('game.leaderboard')} onPress={() => setBoard(true)} />
           {sound ? <IconButton icon={sound.on ? 'volume-high' : 'volume-off'} label={sound.on ? t('game.soundOff') : t('game.soundOn')} onPress={sound.toggle} tint={sound.on ? color.text : color.textFaint} /> : null}
@@ -265,12 +267,14 @@ function Seat({ view, id, size, status, current, zipped, pickable, picked, onPre
   }, [score, v]);
   const y = v.interpolate({ inputRange: [0, 1], outputRange: [0, reduced ? 0 : -30] });
   const o = v.interpolate({ inputRange: [0, 0.15, 0.75, 1], outputRange: [0, 1, 1, 0] });
-  const ring = picked ? color.gold : current ? color.accent : pickable ? color.secondary : undefined;
+  const talking = useSpeaking(id);
+  const ring = picked ? color.gold : current ? color.accent : pickable ? color.secondary : talking ? color.secondary : undefined;
   return (
     <Pressable disabled={!onPress} onPress={onPress} accessibilityRole={onPress ? 'button' : 'text'} accessibilityLabel={`${p.name(id)} ${score}`}
       style={({ pressed }) => [{ alignItems: 'center', width: 72, opacity: pressed ? 0.7 : 1 }, pickable ? { transform: [{ scale: 1.06 }] } : null]}>
       <View>
         <Avatar name={p.name(id)} tint={p.tint(id)} emoji={p.emoji(id)} size={size} ring={ring} dim={zipped} />
+        {talking ? <View style={[styles.talk]}><Feather name="volume-high" size={11} color="#FFFFFF" /></View> : null}
         {zipped ? (
           <View style={[styles.badge, { backgroundColor: color.zip }]}><Feather name="microphone-off" size={12} color="#FFFFFF" /></View>
         ) : !current && (status === 'scored' || status === 'missed') ? (
@@ -873,6 +877,7 @@ function HostMenu({ view, open, onClose, run }: { view: LiveView; open: boolean;
 }
 
 const styles = StyleSheet.create({
+  talk: { position: 'absolute', top: -4, left: -4, width: 20, height: 20, borderRadius: 10, backgroundColor: color.secondary, borderWidth: 2, borderColor: color.surface, alignItems: 'center', justifyContent: 'center' },
   max: { width: '100%', maxWidth: 640, alignSelf: 'center' },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 32, paddingHorizontal: 10, borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line },
   chipText: { fontSize: 12, lineHeight: 16, fontWeight: '700' },

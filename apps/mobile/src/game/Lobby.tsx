@@ -13,6 +13,7 @@ import { Icon3D } from '../icons3d';
 import type { ActResult, ActionInput, LiveView } from '../useGame';
 import { people } from './helpers';
 import { TvButton } from './TvButton';
+import { useSpeaking, VoiceCard } from './Voice';
 
 export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionInput) => Promise<ActResult>; onError: (code: string) => void }) {
   const { t, errorText, locale } = useApp();
@@ -116,6 +117,7 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
                 <Txt numberOfLines={1} style={{ fontSize: 16, fontWeight: '700' }}>{pl.name}</Txt>
                 {pl.id === me ? <Txt v="small" color={color.accentDeep} style={{ fontSize: 11, fontWeight: '700' }}>{t('common.you')}</Txt> : null}
               </View>
+              <Talking id={pl.id} />
               {host && ids.length > 1 ? (
                 <>
                   {i > 0 ? <Pressable disabled={busy} onPress={() => move(i, -1)} accessibilityRole="button" accessibilityLabel={`${t('lobby.moveEarlier')} ${pl.name}`}
@@ -185,7 +187,7 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
       </Card>
       )}
 
-      {one ? playersSection : null}
+      {one ? playersSection : <VoiceCard view={view} />}
 
       {!host ? <><Gap h={4} /><Banner tone="good" icon="check-circle" text={`${t('lobby.youJoined')} ${t('lobby.waitingHost')}`} /></> : null}
 
@@ -232,6 +234,11 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
       ) : null}
     </Screen>
   );
+}
+
+/** A speaker icon while this player is talking in voice. */
+function Talking({ id }: { id: string }) {
+  return useSpeaking(id) ? <Feather name="volume-high" size={20} color={color.secondary} /> : null;
 }
 
 /** A small chip for the game settings (timer, target, one phone). */

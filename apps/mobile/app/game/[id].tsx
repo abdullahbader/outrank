@@ -1,3 +1,4 @@
+import { leaveVoice } from '@/voice';
 import { Icon as Feather } from '@/icons';
 import type { GameEvent } from '@outrank/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -38,6 +39,8 @@ export default function GameScreen() {
   const heldToast = useRef<{ text: string; tone: string } | null>(null);
 
   useEffect(() => { loadCategories().then(setCats); }, []);
+  // Voice: leave the call when leaving this game (players can still chat on the final scores).
+  useEffect(() => () => { leaveVoice(); }, [id]);
   // Rematch: everyone moves to the new game.
   useEffect(() => { if (movedTo) router.replace(`/game/${movedTo}`); }, [movedTo, router]);
 

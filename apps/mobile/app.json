@@ -11,17 +11,17 @@
       "bundleIdentifier": "com.outrank.app",
       "supportsTablet": false,
       "infoPlist": {
-        "NSCameraUsageDescription": "The camera is used only to scan a game's QR code so you can join it."
+        "NSCameraUsageDescription": "The camera is used only to scan a game's QR code so you can join it.",
+        "NSMicrophoneUsageDescription": "The microphone is used only when you join a game's voice chat, so the other players can hear you."
       }
     },
     "android": {
       "package": "com.outrank.app",
       "permissions": [
         "CAMERA",
-        "android.permission.CAMERA"
-      ],
-      "blockedPermissions": [
-        "android.permission.RECORD_AUDIO"
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -59,7 +59,9 @@
         }
       ],
       "expo-audio",
-      "expo-video"
+      "expo-video",
+      "@livekit/react-native-expo-plugin",
+      "@config-plugins/react-native-webrtc"
     ],
     "extra": {
       "supportsRTL": true,

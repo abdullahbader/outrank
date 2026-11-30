@@ -1,3 +1,4 @@
+import { VoiceButton } from './Voice';
 import { useRouter } from 'expo-router';
 import { api, ApiError } from '../api';
 import { recoveryKey } from '../app-context';
@@ -134,6 +135,7 @@ export function Final({ view }: { view: LiveView }) {
         <View style={{ width: '100%', maxWidth: 560, alignSelf: 'center' }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <IconButton icon="home" label={t('final.home')} onPress={() => router.replace('/')} />
+            <VoiceButton view={view} />
           </Row>
           <View style={{ alignItems: 'center', marginTop: space(1) }}>
             <Pop trigger={title}><Icon3D name="crown" size={72} /></Pop>

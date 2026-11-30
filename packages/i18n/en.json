@@ -533,5 +533,22 @@
     "chip2": "+20 jackpot",
     "chip3": "traps: −11, −12",
     "footer": "Outrank · have a great game night"
+  },
+  "voice": {
+    "title": "Voice chat",
+    "hint": "Talk with the other players while you play, even from different places.",
+    "join": "Join voice",
+    "retry": "Try again",
+    "leave": "Leave voice",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "inCall": "{{n}} in voice",
+    "host": "Host",
+    "muteOther": "Mute {{name}}",
+    "holdHint": "Hold to see who is in voice",
+    "micBlocked": "The microphone is blocked. Allow it in your phone settings to talk; you can still listen.",
+    "unavailable": "Voice is not available right now.",
+    "failed": "Could not join voice.",
+    "privacy": "Voice goes live to the players in this game only. Nothing is recorded."
   }
 }

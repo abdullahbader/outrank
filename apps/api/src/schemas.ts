@@ -52,3 +52,5 @@ export const deviceBody = z.object({
   locale: z.enum(['en', 'ar']).optional(),
 });
 export const botsBody = z.object({ count: z.number().int().min(1).max(15) });
+
+export const voiceMuteBody = z.object({ identity: z.string().min(1).max(64) });

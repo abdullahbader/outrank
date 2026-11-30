@@ -10,10 +10,11 @@ import { HttpController } from './http.controller';
 import { PrismaService } from './prisma.service';
 import { RealtimeService } from './realtime.service';
 import { DeviceGuard } from './auth';
+import { VoiceService } from './voice.service';
 
 @Module({
   controllers: [HttpController],
-  providers: [PrismaService, ContentService, RealtimeService, GamesService, ChatService, GameGateway, DeviceGuard],
+  providers: [PrismaService, ContentService, RealtimeService, GamesService, ChatService, GameGateway, DeviceGuard, VoiceService],
 })
 class AppModule {}
 

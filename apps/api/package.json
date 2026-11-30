@@ -22,6 +22,7 @@
     "@nestjs/websockets": "~11.1.6",
     "@outrank/shared": "0.1.0",
     "@prisma/client": "~6.16.2",
+    "livekit-server-sdk": "^2.20.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "socket.io": "^4.8.1",
