@@ -34069,6 +34069,7162 @@
       ],
       "lastVerified": "2026-11-30",
       "status": "active"
+    },
+    {
+      "id": "geo-largest-countries-area",
+      "category": "geography",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 largest countries by area",
+        "ar": "أكبر 12 دولة في العالم من حيث المساحة"
+      },
+      "rankingBasis": {
+        "en": "Total area (land + water) in km².",
+        "ar": "المساحة الكلية (يابسة ومياه) بالكيلومتر المربع."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Russia is so large it spans 11 time zones and is bigger than Pluto's surface area (about 16.7 million km²).",
+        "ar": "روسيا كبيرة لدرجة أنها تمتد على 11 منطقة زمنية، ومساحتها أكبر من مساحة سطح كوكب بلوتو."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of countries and dependencies by area",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Russia",
+          "روسيا",
+          [
+            "Russian Federation"
+          ],
+          "~17.1 million km²"
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          "~9.98 million km²"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~9.83 million km²"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "~9.6 million km²"
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "~8.5 million km²"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~7.7 million km²"
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          "~3.29 million km²"
+        ],
+        [
+          "Argentina",
+          "الأرجنتين",
+          [
+            "الارجنتين"
+          ],
+          "~2.78 million km²"
+        ],
+        [
+          "Kazakhstan",
+          "كازاخستان",
+          [],
+          "~2.72 million km² — largest landlocked"
+        ],
+        [
+          "Algeria",
+          "الجزائر",
+          [],
+          "~2.38 million km² — largest in Africa and the Arab world"
+        ],
+        [
+          "DR Congo",
+          "الكونغو الديمقراطية",
+          [
+            "Congo",
+            "DRC",
+            "الكونغو"
+          ],
+          "~2.34 million km²"
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة العربية السعودية"
+          ],
+          "~2.15 million km²"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-countries-most-islands",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the most islands",
+        "ar": "أكثر 12 دولة امتلاكًا للجزر"
+      },
+      "rankingBasis": {
+        "en": "Number of islands (approximate; counting methods differ greatly).",
+        "ar": "عدد الجزر (تقريبي؛ طرق العدّ تختلف كثيرًا)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Sweden has about 267,570 islands — more than any other country — yet only around 1,000 of them are inhabited.",
+        "ar": "تملك السويد نحو 267,570 جزيرة، أكثر من أي دولة أخرى، لكن نحو ألف منها فقط مأهول بالسكان."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of islands by country",
+          "url": "https://en.wikipedia.org/wiki/Lists_of_islands"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "~267,570"
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          "~239,000"
+        ],
+        [
+          "Finland",
+          "فنلندا",
+          [],
+          "~179,000"
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          "~52,000"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "أمريكا"
+          ],
+          "~18,600"
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          "~17,500"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~14,125"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~8,200"
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          "~7,600"
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "بريطانيا"
+          ],
+          "~6,300"
+        ],
+        [
+          "Greece",
+          "اليونان",
+          [],
+          "~6,000"
+        ],
+        [
+          "South Korea",
+          "كوريا الجنوبية",
+          [
+            "Korea",
+            "كوريا"
+          ],
+          "~3,400"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-highest-mean-elevation",
+      "category": "geography",
+      "difficulty": 3,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 highest countries (by average elevation)",
+        "ar": "أعلى 12 دولة من حيث متوسط الارتفاع عن سطح البحر"
+      },
+      "rankingBasis": {
+        "en": "Average elevation above sea level in meters (approximate).",
+        "ar": "متوسط الارتفاع عن سطح البحر بالمتر (تقريبي)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Bhutan's average elevation is about 3,280 m — higher than the summit of Jabal Umm al-Dami, Jordan's highest peak (1,854 m), by more than 1,400 m.",
+        "ar": "يبلغ متوسط ارتفاع بوتان نحو 3,280 مترًا، أي أعلى من قمة جبل أم الدامي، أعلى قمة في الأردن (1,854 م)، بأكثر من 1,400 متر."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of countries by average elevation",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_by_average_elevation"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Bhutan",
+          "بوتان",
+          [],
+          "~3,280 m"
+        ],
+        [
+          "Nepal",
+          "نيبال",
+          [],
+          "~3,265 m"
+        ],
+        [
+          "Tajikistan",
+          "طاجيكستان",
+          [],
+          "~3,186 m"
+        ],
+        [
+          "Kyrgyzstan",
+          "قيرغيزستان",
+          [
+            "Kyrgyz Republic",
+            "قرغيزستان"
+          ],
+          "~2,988 m"
+        ],
+        [
+          "Lesotho",
+          "ليسوتو",
+          [],
+          "~2,161 m"
+        ],
+        [
+          "Andorra",
+          "أندورا",
+          [],
+          "~1,996 m"
+        ],
+        [
+          "Afghanistan",
+          "أفغانستان",
+          [
+            "افغانستان"
+          ],
+          "~1,884 m"
+        ],
+        [
+          "Chile",
+          "تشيلي",
+          [
+            "Chili",
+            "شيلي"
+          ],
+          "~1,871 m"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "~1,840 m"
+        ],
+        [
+          "Armenia",
+          "أرمينيا",
+          [
+            "ارمينيا"
+          ],
+          "~1,792 m"
+        ],
+        [
+          "Rwanda",
+          "رواندا",
+          [],
+          "~1,598 m"
+        ],
+        [
+          "Mongolia",
+          "منغوليا",
+          [],
+          "~1,528 m"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-most-land-borders",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries that border the most other countries",
+        "ar": "أكثر 12 دولة لديها حدود برية مع دول أخرى"
+      },
+      "rankingBasis": {
+        "en": "Number of neighboring countries sharing a land border (metropolitan territory).",
+        "ar": "عدد الدول المجاورة التي تشترك معها بحدود برية."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "China and Russia each border 14 countries; Jordan borders 5 — Saudi Arabia, Iraq, Syria, Palestine and Israel.",
+        "ar": "تحد كلًا من الصين وروسيا 14 دولة، أما الأردن فيحدّه 5: السعودية والعراق وسوريا وفلسطين وإسرائيل."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of countries and territories by number of land borders",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_number_of_land_borders"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "China",
+          "الصين",
+          [],
+          "14"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "14"
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "10"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "9"
+        ],
+        [
+          "DR Congo",
+          "الكونغو الديمقراطية",
+          [
+            "Congo",
+            "DRC",
+            "الكونغو"
+          ],
+          "9"
+        ],
+        [
+          "Austria",
+          "النمسا",
+          [],
+          "8"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "8 (11 with overseas regions)"
+        ],
+        [
+          "Serbia",
+          "صربيا",
+          [],
+          "8"
+        ],
+        [
+          "Tanzania",
+          "تنزانيا",
+          [],
+          "8"
+        ],
+        [
+          "Zambia",
+          "زامبيا",
+          [],
+          "8"
+        ],
+        [
+          "Türkiye",
+          "تركيا",
+          [
+            "Turkey",
+            "Turkiye"
+          ],
+          "8"
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          "7"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-most-active-volcanoes",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most active volcanoes",
+        "ar": "أكثر 12 دولة امتلاكًا للبراكين النشطة"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Indonesia sits on the Pacific 'Ring of Fire' and has about 130 active volcanoes; the 1815 Tambora eruption caused the 'Year Without a Summer' in 1816.",
+        "ar": "تقع إندونيسيا على 'حزام النار' في المحيط الهادئ وفيها نحو 130 بركانًا نشطًا، وتسبب ثوران بركان تامبورا عام 1815 في 'السنة بلا صيف'."
+      },
+      "sources": [
+        {
+          "label": "Smithsonian Global Volcanism Program",
+          "url": "https://volcano.si.edu/"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          ""
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          ""
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "أمريكا"
+          ],
+          "Mostly Alaska and Hawaii"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "Kamchatka"
+        ],
+        [
+          "Chile",
+          "تشيلي",
+          [
+            "شيلي"
+          ],
+          ""
+        ],
+        [
+          "Ethiopia",
+          "إثيوبيا",
+          [
+            "اثيوبيا",
+            "الحبشة"
+          ],
+          "Afar region"
+        ],
+        [
+          "Papua New Guinea",
+          "بابوا غينيا الجديدة",
+          [
+            "PNG",
+            "بابوا"
+          ],
+          ""
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          ""
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          ""
+        ],
+        [
+          "Ecuador",
+          "الإكوادور",
+          [
+            "الاكوادور"
+          ],
+          ""
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          ""
+        ],
+        [
+          "New Zealand",
+          "نيوزيلندا",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-longest-coastlines",
+      "category": "geography",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the longest coastlines",
+        "ar": "أطول 12 دولة من حيث طول السواحل"
+      },
+      "rankingBasis": {
+        "en": "Coastline length in km (CIA World Factbook; Greenland excluded as a territory).",
+        "ar": "طول الساحل بالكيلومتر (كتاب حقائق العالم؛ دون غرينلاند)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Canada's coastline (~202,000 km) is long enough to circle the Earth about five times; Jordan's only coastline, at Aqaba, is about 26 km.",
+        "ar": "يكفي ساحل كندا (نحو 202 ألف كم) للدوران حول الأرض نحو خمس مرات، أما ساحل الأردن الوحيد في العقبة فطوله نحو 26 كم."
+      },
+      "sources": [
+        {
+          "label": "CIA World Factbook — Coastline",
+          "url": "https://www.cia.gov/the-world-factbook/field/coastline/country-comparison/"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Canada",
+          "كندا",
+          [],
+          "~202,080 km"
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          "~54,716 km"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "~37,653 km"
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          "~36,289 km"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~29,751 km"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~25,760 km"
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          "~25,148 km"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "أمريكا"
+          ],
+          "~19,924 km"
+        ],
+        [
+          "New Zealand",
+          "نيوزيلندا",
+          [],
+          "~15,134 km"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "~14,500 km"
+        ],
+        [
+          "Greece",
+          "اليونان",
+          [],
+          "~13,676 km"
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "بريطانيا"
+          ],
+          "~12,429 km"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-most-lakes",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most natural lakes",
+        "ar": "أكثر 12 دولة امتلاكًا للبحيرات الطبيعية"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Canada has more lakes than the rest of the world combined — roughly 60% of all lakes on Earth larger than 10 hectares.",
+        "ar": "في كندا بحيرات أكثر من بقية دول العالم مجتمعة، نحو 60% من بحيرات الأرض التي تزيد مساحتها على 10 هكتارات."
+      },
+      "sources": [
+        {
+          "label": "HydroLAKES global lake database",
+          "url": "https://www.hydrosheds.org/products/hydrolakes"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Canada",
+          "كندا",
+          [],
+          ""
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          ""
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "أمريكا"
+          ],
+          "Most in Alaska"
+        ],
+        [
+          "Finland",
+          "فنلندا",
+          [],
+          "'Land of a thousand lakes' (~188,000)"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "~100,000"
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          ""
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          ""
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          ""
+        ],
+        [
+          "Kazakhstan",
+          "كازاخستان",
+          [],
+          ""
+        ],
+        [
+          "Mongolia",
+          "منغوليا",
+          [],
+          ""
+        ],
+        [
+          "Argentina",
+          "الأرجنتين",
+          [],
+          ""
+        ],
+        [
+          "Chile",
+          "تشيلي",
+          [
+            "شيلي"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-largest-desert-area",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most desert land",
+        "ar": "أكثر 12 دولة لديها أكبر مساحة من الأراضي الصحراوية"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The Sahara covers about 9 million km² across 11 countries — roughly the size of the United States or China.",
+        "ar": "تمتد الصحراء الكبرى على نحو 9 ملايين كم² في 11 دولة، أي ما يعادل تقريبًا مساحة الولايات المتحدة أو الصين."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — Desert",
+          "url": "https://en.wikipedia.org/wiki/Desert"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~70% arid or semi-arid"
+        ],
+        [
+          "Algeria",
+          "الجزائر",
+          [],
+          "Sahara ~80% of the country"
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          "Rub' al-Khali"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "Gobi and Taklamakan"
+        ],
+        [
+          "Libya",
+          "ليبيا",
+          [],
+          ""
+        ],
+        [
+          "Egypt",
+          "مصر",
+          [],
+          "~95% desert"
+        ],
+        [
+          "Sudan",
+          "السودان",
+          [],
+          ""
+        ],
+        [
+          "Kazakhstan",
+          "كازاخستان",
+          [],
+          ""
+        ],
+        [
+          "Mauritania",
+          "موريتانيا",
+          [],
+          ""
+        ],
+        [
+          "Mali",
+          "مالي",
+          [],
+          ""
+        ],
+        [
+          "Niger",
+          "النيجر",
+          [],
+          ""
+        ],
+        [
+          "Chad",
+          "تشاد",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-most-forested-countries",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the highest share of forest cover",
+        "ar": "أكثر 12 دولة لديها أعلى نسبة من الأراضي المغطاة بالغابات"
+      },
+      "rankingBasis": {
+        "en": "Forest area as % of land area (World Bank / FAO, approximate).",
+        "ar": "نسبة مساحة الغابات من مساحة اليابسة (البنك الدولي/الفاو، تقريبية)."
+      },
+      "asOf": "2021",
+      "explanation": {
+        "en": "Suriname is about 97% forest — the most forested country on Earth; by contrast, forests cover about 1% of Jordan.",
+        "ar": "تغطي الغابات نحو 97% من سورينام، أكثر دول العالم غابات، في حين تغطي نحو 1% فقط من الأردن."
+      },
+      "sources": [
+        {
+          "label": "World Bank — Forest area (% of land area)",
+          "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Suriname",
+          "سورينام",
+          [],
+          "~97%"
+        ],
+        [
+          "Guyana",
+          "غيانا",
+          [],
+          "~94%"
+        ],
+        [
+          "Micronesia",
+          "ميكرونيزيا",
+          [],
+          "~92%"
+        ],
+        [
+          "Gabon",
+          "الغابون",
+          [],
+          "~91%"
+        ],
+        [
+          "Solomon Islands",
+          "جزر سليمان",
+          [],
+          "~90%"
+        ],
+        [
+          "Seychelles",
+          "سيشل",
+          [],
+          "~88%"
+        ],
+        [
+          "Palau",
+          "بالاو",
+          [],
+          "~88%"
+        ],
+        [
+          "Equatorial Guinea",
+          "غينيا الاستوائية",
+          [],
+          "~87%"
+        ],
+        [
+          "Papua New Guinea",
+          "بابوا غينيا الجديدة",
+          [
+            "PNG"
+          ],
+          "~79%"
+        ],
+        [
+          "Liberia",
+          "ليبيريا",
+          [],
+          "~79%"
+        ],
+        [
+          "Finland",
+          "فنلندا",
+          [],
+          "~74% — most forested in Europe"
+        ],
+        [
+          "Bhutan",
+          "بوتان",
+          [],
+          "~71%"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-sunniest-countries",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 sunniest countries (most sunshine hours a year)",
+        "ar": "أكثر 12 دولة تسجل أكبر عدد من ساعات سطوع الشمس سنويًا"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Parts of southern Egypt such as Aswan get about 3,800+ hours of sunshine a year — the sun shines for roughly 87% of daylight hours.",
+        "ar": "تحصل مناطق في جنوب مصر مثل أسوان على أكثر من 3,800 ساعة شمس سنويًا، أي أن الشمس تسطع نحو 87% من ساعات النهار."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of cities by sunshine duration",
+          "url": "https://en.wikipedia.org/wiki/List_of_cities_by_sunshine_duration"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Egypt",
+          "مصر",
+          [],
+          "Aswan ~3,800+ hours"
+        ],
+        [
+          "Sudan",
+          "السودان",
+          [],
+          ""
+        ],
+        [
+          "Libya",
+          "ليبيا",
+          [],
+          ""
+        ],
+        [
+          "Chad",
+          "تشاد",
+          [],
+          ""
+        ],
+        [
+          "Niger",
+          "النيجر",
+          [],
+          ""
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          ""
+        ],
+        [
+          "Algeria",
+          "الجزائر",
+          [],
+          ""
+        ],
+        [
+          "Mauritania",
+          "موريتانيا",
+          [],
+          ""
+        ],
+        [
+          "Oman",
+          "عُمان",
+          [
+            "عمان"
+          ],
+          ""
+        ],
+        [
+          "United Arab Emirates",
+          "الإمارات",
+          [
+            "UAE",
+            "الامارات"
+          ],
+          ""
+        ],
+        [
+          "Kuwait",
+          "الكويت",
+          [],
+          ""
+        ],
+        [
+          "Jordan",
+          "الأردن",
+          [
+            "الاردن"
+          ],
+          "~3,300 hours"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-rainiest-countries",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 rainiest countries (highest average annual rainfall)",
+        "ar": "أكثر 12 دولة تسجل أعلى معدلات هطول أمطار سنويًا"
+      },
+      "rankingBasis": {
+        "en": "Average annual precipitation in mm (World Bank / FAO).",
+        "ar": "متوسط الهطول السنوي بالمليمتر (البنك الدولي/الفاو)."
+      },
+      "asOf": "2020",
+      "explanation": {
+        "en": "Colombia averages over 3,200 mm of rain a year — roughly ten times what Amman gets in a typical year (~250–300 mm).",
+        "ar": "يتجاوز متوسط الأمطار في كولومبيا 3,200 ملم سنويًا، أي نحو عشرة أضعاف ما يهطل على عمّان في سنة عادية (نحو 250–300 ملم)."
+      },
+      "sources": [
+        {
+          "label": "World Bank — Average precipitation in depth",
+          "url": "https://data.worldbank.org/indicator/AG.LND.PRCP.MM"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Colombia",
+          "كولومبيا",
+          [],
+          "~3,240 mm"
+        ],
+        [
+          "São Tomé and Príncipe",
+          "ساو تومي وبرينسيب",
+          [
+            "Sao Tome"
+          ],
+          "~3,200 mm"
+        ],
+        [
+          "Papua New Guinea",
+          "بابوا غينيا الجديدة",
+          [
+            "PNG"
+          ],
+          "~3,140 mm"
+        ],
+        [
+          "Solomon Islands",
+          "جزر سليمان",
+          [],
+          "~3,030 mm"
+        ],
+        [
+          "Panama",
+          "بنما",
+          [],
+          "~2,930 mm"
+        ],
+        [
+          "Costa Rica",
+          "كوستاريكا",
+          [],
+          "~2,930 mm"
+        ],
+        [
+          "Malaysia",
+          "ماليزيا",
+          [],
+          "~2,875 mm"
+        ],
+        [
+          "Brunei",
+          "بروناي",
+          [],
+          "~2,720 mm"
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          "~2,700 mm"
+        ],
+        [
+          "Bangladesh",
+          "بنغلاديش",
+          [
+            "بنجلاديش"
+          ],
+          "~2,670 mm"
+        ],
+        [
+          "Fiji",
+          "فيجي",
+          [],
+          "~2,590 mm"
+        ],
+        [
+          "Sierra Leone",
+          "سيراليون",
+          [],
+          "~2,530 mm"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-most-earthquakes",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries hit by the most earthquakes",
+        "ar": "أكثر 12 دولة تتعرض للزلازل"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Japan records about 1,500 earthquakes people can feel every year; China has suffered the deadliest quakes in history, including Shaanxi 1556 (~830,000 deaths).",
+        "ar": "تسجل اليابان نحو 1,500 زلزال محسوس سنويًا، أما الصين فشهدت أعنف الزلازل فتكًا في التاريخ، ومنها زلزال شنشي عام 1556 (نحو 830 ألف وفاة)."
+      },
+      "sources": [
+        {
+          "label": "USGS — Earthquake FAQs",
+          "url": "https://www.usgs.gov/programs/earthquake-hazards/faqs-category"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Japan",
+          "اليابان",
+          [],
+          ""
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          ""
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          ""
+        ],
+        [
+          "Iran",
+          "إيران",
+          [
+            "ايران"
+          ],
+          ""
+        ],
+        [
+          "Türkiye",
+          "تركيا",
+          [
+            "Turkey",
+            "Turkiye"
+          ],
+          "2023 Kahramanmaraş quake"
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          ""
+        ],
+        [
+          "Chile",
+          "تشيلي",
+          [
+            "شيلي"
+          ],
+          "1960: strongest ever recorded (9.5)"
+        ],
+        [
+          "Peru",
+          "بيرو",
+          [
+            "البيرو"
+          ],
+          ""
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "أمريكا"
+          ],
+          "Alaska and California"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          ""
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          ""
+        ],
+        [
+          "Greece",
+          "اليونان",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-most-tropical-cyclones",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries hit by the most tropical cyclones (hurricanes/typhoons)",
+        "ar": "أكثر 12 دولة تتعرض للأعاصير المدارية"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The Philippines is struck by around 20 typhoons a year on average — the same storms are called hurricanes in the Atlantic and cyclones in the Indian Ocean.",
+        "ar": "تتعرض الفلبين لنحو 20 إعصارًا في السنة، وتسمى هذه العواصف 'هوريكان' في الأطلسي و'تايفون' في المحيط الهادئ و'سايكلون' في المحيط الهندي."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — Tropical cyclone",
+          "url": "https://en.wikipedia.org/wiki/Tropical_cyclone"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "China",
+          "الصين",
+          [],
+          ""
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          "~20 a year"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          ""
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "أمريكا"
+          ],
+          ""
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          ""
+        ],
+        [
+          "Vietnam",
+          "فيتنام",
+          [
+            "Viet Nam"
+          ],
+          ""
+        ],
+        [
+          "Taiwan",
+          "تايوان",
+          [],
+          ""
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          ""
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          ""
+        ],
+        [
+          "Bangladesh",
+          "بنغلاديش",
+          [
+            "بنجلاديش"
+          ],
+          ""
+        ],
+        [
+          "Cuba",
+          "كوبا",
+          [],
+          ""
+        ],
+        [
+          "Madagascar",
+          "مدغشقر",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-most-populous-countries",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 most populous countries",
+        "ar": "أكثر 12 دولة من حيث عدد السكان"
+      },
+      "rankingBasis": {
+        "en": "Population estimate for 2025 (UN World Population Prospects).",
+        "ar": "تقدير عدد السكان لعام 2025 (الأمم المتحدة)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "India overtook China as the world's most populous country in 2023 — the first change at the top in centuries.",
+        "ar": "تجاوزت الهند الصين عام 2023 لتصبح أكثر دول العالم سكانًا، في أول تغيير على القمة منذ قرون."
+      },
+      "sources": [
+        {
+          "label": "UN World Population Prospects",
+          "url": "https://population.un.org/wpp/"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "India",
+          "الهند",
+          [],
+          "~1.46 billion"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "~1.42 billion"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "أمريكا"
+          ],
+          "~347 million"
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          "~285 million"
+        ],
+        [
+          "Pakistan",
+          "باكستان",
+          [],
+          "~255 million"
+        ],
+        [
+          "Nigeria",
+          "نيجيريا",
+          [],
+          "~237 million"
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "~213 million"
+        ],
+        [
+          "Bangladesh",
+          "بنغلاديش",
+          [
+            "بنجلاديش"
+          ],
+          "~175 million"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "~144 million"
+        ],
+        [
+          "Ethiopia",
+          "إثيوبيا",
+          [
+            "اثيوبيا",
+            "الحبشة"
+          ],
+          "~135 million"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          "~131 million"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~123 million"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-most-densely-populated",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 most densely populated countries",
+        "ar": "أكثر 12 دولة كثافة سكانية"
+      },
+      "rankingBasis": {
+        "en": "People per km² (sovereign states, approximate).",
+        "ar": "عدد السكان لكل كم² (دول مستقلة، تقريبي)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "Monaco squeezes about 38,000 people into 2 km² — roughly 19,000 people per km²; Bangladesh is the most crowded large country.",
+        "ar": "يعيش في موناكو نحو 38 ألف نسمة على مساحة 2 كم²، أي نحو 19 ألف شخص لكل كم²، وبنغلاديش أكثر الدول الكبيرة ازدحامًا."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of countries by population density",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population_density"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Monaco",
+          "موناكو",
+          [],
+          "~19,000/km²"
+        ],
+        [
+          "Singapore",
+          "سنغافورة",
+          [],
+          "~8,000/km²"
+        ],
+        [
+          "Bahrain",
+          "البحرين",
+          [],
+          "~2,000/km²"
+        ],
+        [
+          "Vatican City",
+          "الفاتيكان",
+          [
+            "Vatican",
+            "Holy See"
+          ],
+          "~1,800/km²"
+        ],
+        [
+          "Maldives",
+          "المالديف",
+          [
+            "جزر المالديف"
+          ],
+          "~1,800/km²"
+        ],
+        [
+          "Malta",
+          "مالطا",
+          [],
+          "~1,700/km²"
+        ],
+        [
+          "Bangladesh",
+          "بنغلاديش",
+          [
+            "بنجلاديش"
+          ],
+          "~1,300/km²"
+        ],
+        [
+          "Palestine",
+          "فلسطين",
+          [],
+          "~900/km² (Gaza far higher)"
+        ],
+        [
+          "Taiwan",
+          "تايوان",
+          [],
+          "~650/km²"
+        ],
+        [
+          "Barbados",
+          "باربادوس",
+          [],
+          "~650/km²"
+        ],
+        [
+          "Mauritius",
+          "موريشيوس",
+          [],
+          "~620/km²"
+        ],
+        [
+          "Nauru",
+          "ناورو",
+          [],
+          "~600/km²"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-highest-life-expectancy",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the highest life expectancy",
+        "ar": "أكثر 12 دولة من حيث متوسط العمر المتوقع"
+      },
+      "rankingBasis": {
+        "en": "Life expectancy at birth in years (UN estimates, approximate).",
+        "ar": "متوسط العمر المتوقع عند الولادة بالسنوات (تقديرات الأمم المتحدة، تقريبي)."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "Japan has one of the world's longest life expectancies (~85 years); the Okinawa diet, rich in vegetables and fish, is often linked to it.",
+        "ar": "اليابان من أطول الدول عمرًا (نحو 85 سنة)، ويُربط ذلك غالبًا بنظام أوكيناوا الغذائي الغني بالخضار والأسماك."
+      },
+      "sources": [
+        {
+          "label": "UN World Population Prospects",
+          "url": "https://population.un.org/wpp/"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Monaco",
+          "موناكو",
+          [],
+          "~86"
+        ],
+        [
+          "San Marino",
+          "سان مارينو",
+          [],
+          "~86"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~85"
+        ],
+        [
+          "South Korea",
+          "كوريا الجنوبية",
+          [
+            "Korea",
+            "كوريا"
+          ],
+          "~84"
+        ],
+        [
+          "Liechtenstein",
+          "ليختنشتاين",
+          [],
+          "~84"
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          "~84"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~84"
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          "~84"
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "~84"
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          "~83.5"
+        ],
+        [
+          "Singapore",
+          "سنغافورة",
+          [],
+          "~83.5"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "~83.5"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-most-urbanized",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 most urbanized countries (share living in cities)",
+        "ar": "أكثر 12 دولة من حيث نسبة السكان الذين يعيشون في المدن"
+      },
+      "rankingBasis": {
+        "en": "Urban population as % of total (World Bank / UN, approximate).",
+        "ar": "نسبة سكان المدن من إجمالي السكان (البنك الدولي/الأمم المتحدة، تقريبية)."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "Jordan is one of the most urbanized countries on Earth: about 92% of Jordanians live in cities, nearly half of them in Amman alone.",
+        "ar": "الأردن من أكثر دول العالم تحضّرًا؛ إذ يعيش نحو 92% من سكانه في المدن، ونحو نصفهم في عمّان وحدها."
+      },
+      "sources": [
+        {
+          "label": "World Bank — Urban population (% of total)",
+          "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Singapore",
+          "سنغافورة",
+          [],
+          "100%"
+        ],
+        [
+          "Monaco",
+          "موناكو",
+          [],
+          "100%"
+        ],
+        [
+          "Kuwait",
+          "الكويت",
+          [],
+          "100%"
+        ],
+        [
+          "Nauru",
+          "ناورو",
+          [],
+          "100%"
+        ],
+        [
+          "Qatar",
+          "قطر",
+          [],
+          "~99%"
+        ],
+        [
+          "Belgium",
+          "بلجيكا",
+          [],
+          "~98%"
+        ],
+        [
+          "San Marino",
+          "سان مارينو",
+          [],
+          "~98%"
+        ],
+        [
+          "Uruguay",
+          "الأوروغواي",
+          [
+            "الاوروغواي",
+            "اوروجواي"
+          ],
+          "~96%"
+        ],
+        [
+          "Malta",
+          "مالطا",
+          [],
+          "~95%"
+        ],
+        [
+          "Israel",
+          "إسرائيل",
+          [
+            "اسرائيل"
+          ],
+          "~93%"
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          "~94%"
+        ],
+        [
+          "Jordan",
+          "الأردن",
+          [
+            "الاردن"
+          ],
+          "~92%"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-most-languages-spoken",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the most living languages",
+        "ar": "أكثر 12 دولة من حيث عدد اللغات المستخدمة (بما فيها اللغات المحلية)"
+      },
+      "rankingBasis": {
+        "en": "Number of living languages (Ethnologue, approximate).",
+        "ar": "عدد اللغات الحية (إثنولوج، تقريبي)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "Papua New Guinea, with about 10 million people, has around 840 languages — some valleys just a few kilometers apart speak completely different tongues.",
+        "ar": "في بابوا غينيا الجديدة، التي يسكنها نحو 10 ملايين، قرابة 840 لغة، وقد تتحدث وديان تفصلها كيلومترات قليلة لغات مختلفة تمامًا."
+      },
+      "sources": [
+        {
+          "label": "Ethnologue — Countries with the most languages",
+          "url": "https://www.ethnologue.com/insights/countries-most-languages/"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Papua New Guinea",
+          "بابوا غينيا الجديدة",
+          [
+            "PNG",
+            "بابوا"
+          ],
+          "~840"
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          "~710"
+        ],
+        [
+          "Nigeria",
+          "نيجيريا",
+          [],
+          "~520"
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          "~450"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "أمريكا"
+          ],
+          "~330 (incl. immigrant languages)"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~310"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "~300"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          "~290"
+        ],
+        [
+          "Cameroon",
+          "الكاميرون",
+          [],
+          "~280"
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "~220"
+        ],
+        [
+          "DR Congo",
+          "الكونغو الديمقراطية",
+          [
+            "Congo",
+            "DRC",
+            "الكونغو"
+          ],
+          "~210"
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          "~180"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-largest-diaspora-share",
+      "category": "society",
+      "difficulty": 3,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most citizens living abroad relative to their population",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من المواطنين المقيمين خارجها مقارنة بعدد سكانها"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "There are thought to be more people of Lebanese descent outside Lebanon (often estimated at 8–14 million) than inside it (~5.5 million).",
+        "ar": "يُعتقد أن عدد المنحدرين من أصل لبناني خارج لبنان (يُقدّر بين 8 و14 مليونًا) أكبر من عدد سكانه داخله (نحو 5.5 ملايين)."
+      },
+      "sources": [
+        {
+          "label": "UN DESA — International Migrant Stock",
+          "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Bosnia and Herzegovina",
+          "البوسنة والهرسك",
+          [
+            "Bosnia",
+            "البوسنة"
+          ],
+          ""
+        ],
+        [
+          "Albania",
+          "ألبانيا",
+          [
+            "البانيا"
+          ],
+          ""
+        ],
+        [
+          "Guyana",
+          "غيانا",
+          [],
+          ""
+        ],
+        [
+          "Lebanon",
+          "لبنان",
+          [],
+          "Diaspora larger than population"
+        ],
+        [
+          "Syria",
+          "سوريا",
+          [],
+          "Since the war"
+        ],
+        [
+          "Montenegro",
+          "الجبل الأسود",
+          [],
+          ""
+        ],
+        [
+          "Samoa",
+          "ساموا",
+          [],
+          ""
+        ],
+        [
+          "Tonga",
+          "تونغا",
+          [],
+          ""
+        ],
+        [
+          "Armenia",
+          "أرمينيا",
+          [
+            "ارمينيا"
+          ],
+          ""
+        ],
+        [
+          "Moldova",
+          "مولدوفا",
+          [],
+          ""
+        ],
+        [
+          "Jamaica",
+          "جامايكا",
+          [],
+          ""
+        ],
+        [
+          "Portugal",
+          "البرتغال",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-most-people-living-alone",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries where the most people live alone",
+        "ar": "أكثر 12 دولة لديها أعلى نسبة من السكان الذين يعيشون بمفردهم"
+      },
+      "rankingBasis": {
+        "en": "Share of households with one person (Eurostat / OECD, approximate).",
+        "ar": "نسبة الأسر المكوّنة من شخص واحد (يوروستات/OECD، تقريبية)."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "In Finland and Sweden more than 40% of households are a single person — in much of the Arab world the figure is under 10%.",
+        "ar": "في فنلندا والسويد يعيش أكثر من 40% من الأسر بشخص واحد، أما في معظم العالم العربي فالنسبة أقل من 10%."
+      },
+      "sources": [
+        {
+          "label": "Eurostat — Household composition statistics",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Household_composition_statistics"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Finland",
+          "فنلندا",
+          [],
+          "~46%"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "~44%"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "~41%"
+        ],
+        [
+          "Lithuania",
+          "ليتوانيا",
+          [],
+          "~41%"
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          "~40%"
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          "~40%"
+        ],
+        [
+          "Estonia",
+          "إستونيا",
+          [
+            "استونيا"
+          ],
+          "~39%"
+        ],
+        [
+          "Netherlands",
+          "هولندا",
+          [],
+          "~39%"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~38%"
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          "~37%"
+        ],
+        [
+          "Austria",
+          "النمسا",
+          [],
+          "~37%"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "~36%"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-highest-home-ownership",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the highest home ownership rates",
+        "ar": "أكثر 12 دولة لديها أعلى نسبة من السكان الذين يمتلكون منازلهم"
+      },
+      "rankingBasis": {
+        "en": "Share of people living in owner-occupied homes (Eurostat and national data, approximate).",
+        "ar": "نسبة الأشخاص الذين يعيشون في منازل يملكونها (يوروستات وبيانات وطنية، تقريبية)."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "Romania has the highest home ownership in Europe (~95%) largely because state flats were sold cheaply to tenants after 1989; rich Switzerland is among the lowest (~42%).",
+        "ar": "تملك رومانيا أعلى نسبة تملّك للمنازل في أوروبا (نحو 95%) لأن الشقق الحكومية بيعت للمستأجرين بأسعار زهيدة بعد 1989، بينما سويسرا الغنية من الأدنى (نحو 42%)."
+      },
+      "sources": [
+        {
+          "label": "Eurostat — Housing statistics",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Housing_statistics"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Romania",
+          "رومانيا",
+          [],
+          "~95%"
+        ],
+        [
+          "Slovakia",
+          "سلوفاكيا",
+          [],
+          "~93%"
+        ],
+        [
+          "Croatia",
+          "كرواتيا",
+          [],
+          "~91%"
+        ],
+        [
+          "Hungary",
+          "هنغاريا",
+          [
+            "المجر"
+          ],
+          "~91%"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "~90%"
+        ],
+        [
+          "Singapore",
+          "سنغافورة",
+          [],
+          "~89%"
+        ],
+        [
+          "Lithuania",
+          "ليتوانيا",
+          [],
+          "~89%"
+        ],
+        [
+          "Poland",
+          "بولندا",
+          [],
+          "~87%"
+        ],
+        [
+          "North Macedonia",
+          "مقدونيا الشمالية",
+          [
+            "Macedonia",
+            "مقدونيا"
+          ],
+          "~86%"
+        ],
+        [
+          "Bulgaria",
+          "بلغاريا",
+          [],
+          "~86%"
+        ],
+        [
+          "Serbia",
+          "صربيا",
+          [],
+          "~85%"
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          "~80%"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-highest-twin-birth-rate",
+      "category": "society",
+      "difficulty": 3,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most twins per 1,000 births",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من التوائم لكل 1,000 ولادة"
+      },
+      "rankingBasis": {
+        "en": "Twin births per 1,000 deliveries (approximate, from global studies).",
+        "ar": "عدد ولادات التوائم لكل 1,000 ولادة (تقريبي، من دراسات عالمية)."
+      },
+      "asOf": "2021",
+      "explanation": {
+        "en": "Benin has the highest twinning rate recorded (~28 per 1,000); the Yoruba town of Igbo-Ora in Nigeria calls itself the 'Twin Capital of the World'.",
+        "ar": "تسجل بنين أعلى معدل للتوائم (نحو 28 لكل ألف ولادة)، وتلقب بلدة إيغبو-أورا النيجيرية نفسها بـ'عاصمة التوائم في العالم'."
+      },
+      "sources": [
+        {
+          "label": "Monden, Pison & Smits (2021) — Twin Peaks, Human Reproduction",
+          "url": "https://doi.org/10.1093/humrep/deab029"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Benin",
+          "بنين",
+          [],
+          "~28"
+        ],
+        [
+          "Nigeria",
+          "نيجيريا",
+          [],
+          "~25 (Yoruba areas higher)"
+        ],
+        [
+          "Togo",
+          "توغو",
+          [],
+          ""
+        ],
+        [
+          "Ghana",
+          "غانا",
+          [],
+          ""
+        ],
+        [
+          "Cameroon",
+          "الكاميرون",
+          [],
+          ""
+        ],
+        [
+          "Côte d'Ivoire",
+          "ساحل العاج",
+          [
+            "Ivory Coast",
+            "كوت ديفوار"
+          ],
+          ""
+        ],
+        [
+          "DR Congo",
+          "الكونغو الديمقراطية",
+          [
+            "Congo",
+            "DRC"
+          ],
+          ""
+        ],
+        [
+          "Zimbabwe",
+          "زيمبابوي",
+          [],
+          ""
+        ],
+        [
+          "Malawi",
+          "ملاوي",
+          [],
+          ""
+        ],
+        [
+          "Chad",
+          "تشاد",
+          [],
+          ""
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          "Highest outside Africa (IVF)"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "أمريكا"
+          ],
+          "~31 per 1,000 births incl. IVF"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-highest-divorce-rate",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the highest divorce rates",
+        "ar": "أكثر 12 دولة تسجل أعلى معدل للطلاق لكل 1,000 نسمة"
+      },
+      "rankingBasis": {
+        "en": "Crude divorce rate per 1,000 people (UN data, approximate; years vary).",
+        "ar": "معدل الطلاق الخام لكل 1,000 نسمة (بيانات الأمم المتحدة، تقريبي؛ السنوات تختلف)."
+      },
+      "asOf": "2023",
+      "explanation": {
+        "en": "The Maldives has long held the record — in the 2000s its divorce rate exceeded 10 per 1,000, and some women had married several times by age 30.",
+        "ar": "حملت جزر المالديف الرقم القياسي طويلًا، إذ تجاوز معدل الطلاق فيها 10 لكل ألف نسمة في العقد الأول من الألفية."
+      },
+      "sources": [
+        {
+          "label": "UN Demographic Yearbook",
+          "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Maldives",
+          "المالديف",
+          [
+            "جزر المالديف"
+          ],
+          ""
+        ],
+        [
+          "Kazakhstan",
+          "كازاخستان",
+          [],
+          ""
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          ""
+        ],
+        [
+          "Belarus",
+          "بيلاروسيا",
+          [
+            "روسيا البيضاء"
+          ],
+          ""
+        ],
+        [
+          "Moldova",
+          "مولدوفا",
+          [],
+          ""
+        ],
+        [
+          "Georgia",
+          "جورجيا",
+          [],
+          ""
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          ""
+        ],
+        [
+          "Ukraine",
+          "أوكرانيا",
+          [
+            "اوكرانيا"
+          ],
+          ""
+        ],
+        [
+          "Cuba",
+          "كوبا",
+          [],
+          ""
+        ],
+        [
+          "Lithuania",
+          "ليتوانيا",
+          [],
+          ""
+        ],
+        [
+          "Latvia",
+          "لاتفيا",
+          [],
+          ""
+        ],
+        [
+          "Kuwait",
+          "الكويت",
+          [],
+          "Among the highest in the Arab world"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-highest-illiteracy",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the highest illiteracy rates",
+        "ar": "أكثر 12 دولة لديها أعلى نسبة من الأمية"
+      },
+      "rankingBasis": {
+        "en": "Share of adults (15+) who cannot read and write (UNESCO UIS, approximate).",
+        "ar": "نسبة البالغين (15 سنة فأكثر) الذين لا يقرؤون ولا يكتبون (اليونسكو، تقريبية)."
+      },
+      "asOf": "2023",
+      "explanation": {
+        "en": "Global adult literacy has risen from about 56% in 1950 to around 87% today — yet about 750 million adults still cannot read, two-thirds of them women.",
+        "ar": "ارتفعت نسبة القراءة والكتابة بين البالغين في العالم من نحو 56% عام 1950 إلى نحو 87% اليوم، لكن نحو 750 مليون بالغ ما زالوا أميين، ثلثاهم من النساء."
+      },
+      "sources": [
+        {
+          "label": "UNESCO Institute for Statistics — Literacy",
+          "url": "https://uis.unesco.org/en/topic/literacy"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Chad",
+          "تشاد",
+          [],
+          "~73% illiterate"
+        ],
+        [
+          "Mali",
+          "مالي",
+          [],
+          "~69%"
+        ],
+        [
+          "Niger",
+          "النيجر",
+          [],
+          "~65%"
+        ],
+        [
+          "South Sudan",
+          "جنوب السودان",
+          [],
+          "~65%"
+        ],
+        [
+          "Central African Republic",
+          "أفريقيا الوسطى",
+          [
+            "CAR",
+            "جمهورية أفريقيا الوسطى"
+          ],
+          "~63%"
+        ],
+        [
+          "Afghanistan",
+          "أفغانستان",
+          [],
+          "~63%"
+        ],
+        [
+          "Somalia",
+          "الصومال",
+          [],
+          "~60%"
+        ],
+        [
+          "Burkina Faso",
+          "بوركينا فاسو",
+          [],
+          "~59%"
+        ],
+        [
+          "Guinea",
+          "غينيا",
+          [],
+          "~55%"
+        ],
+        [
+          "Benin",
+          "بنين",
+          [],
+          "~54%"
+        ],
+        [
+          "Sierra Leone",
+          "سيراليون",
+          [],
+          "~52%"
+        ],
+        [
+          "Ethiopia",
+          "إثيوبيا",
+          [
+            "اثيوبيا"
+          ],
+          "~48%"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-nobel-laureates-per-capita",
+      "category": "society",
+      "difficulty": 3,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most Nobel Prize winners relative to population",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من الحاصلين على جائزة نوبل نسبةً إلى عدد السكان"
+      },
+      "rankingBasis": {
+        "en": "Laureates per 10 million people (approximate; counts by birth or citizenship differ).",
+        "ar": "عدد الفائزين لكل 10 ملايين نسمة (تقريبي؛ يختلف العدّ حسب مكان الولادة أو الجنسية)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "Tiny Saint Lucia (~180,000 people) has two Nobel laureates — economist Arthur Lewis and poet Derek Walcott — giving it the world's highest rate.",
+        "ar": "لدولة سانت لوسيا الصغيرة (نحو 180 ألف نسمة) فائزان بجائزة نوبل، الاقتصادي آرثر لويس والشاعر ديريك والكوت، فلها أعلى نسبة في العالم."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of countries by Nobel laureates per capita",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_by_Nobel_laureates_per_capita"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Saint Lucia",
+          "سانت لوسيا",
+          [
+            "St Lucia"
+          ],
+          ""
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          ""
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "Home of the prize"
+        ],
+        [
+          "Luxembourg",
+          "لوكسمبورغ",
+          [],
+          ""
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          ""
+        ],
+        [
+          "Austria",
+          "النمسا",
+          [],
+          ""
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          ""
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          ""
+        ],
+        [
+          "Ireland",
+          "أيرلندا",
+          [
+            "ايرلندا"
+          ],
+          ""
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "بريطانيا"
+          ],
+          ""
+        ],
+        [
+          "Hungary",
+          "هنغاريا",
+          [
+            "المجر"
+          ],
+          ""
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-first-countries-new-year",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The first 12 countries to welcome the New Year",
+        "ar": "أول 12 دولة تستقبل السنة الميلادية الجديدة"
+      },
+      "rankingBasis": {
+        "en": "Order in which each country's earliest time zone reaches midnight on 1 January (ties broken by the zone's offset).",
+        "ar": "ترتيب وصول أبكر منطقة زمنية في كل دولة إلى منتصف ليل 1 يناير."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Kiribati's Line Islands (UTC+14) are first — in 1995 Kiribati moved the date line so the whole country would share the same day.",
+        "ar": "جزر لاين في كيريباتي (UTC+14) أول من يستقبل العام، وقد نقلت كيريباتي خط التاريخ عام 1995 لتعيش البلاد كلها اليوم نفسه."
+      },
+      "sources": [
+        {
+          "label": "timeanddate.com — New Year's countdown",
+          "url": "https://www.timeanddate.com/counters/firstnewyear.html"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Kiribati",
+          "كيريباتي",
+          [],
+          "UTC+14 (Kiritimati)"
+        ],
+        [
+          "New Zealand",
+          "نيوزيلندا",
+          [],
+          "UTC+13:45 (Chatham Islands)"
+        ],
+        [
+          "Samoa",
+          "ساموا",
+          [],
+          "UTC+13"
+        ],
+        [
+          "Tonga",
+          "تونغا",
+          [],
+          "UTC+13"
+        ],
+        [
+          "Fiji",
+          "فيجي",
+          [],
+          "UTC+12"
+        ],
+        [
+          "Tuvalu",
+          "توفالو",
+          [],
+          "UTC+12"
+        ],
+        [
+          "Marshall Islands",
+          "جزر مارشال",
+          [],
+          "UTC+12"
+        ],
+        [
+          "Nauru",
+          "ناورو",
+          [],
+          "UTC+12"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "UTC+12 (Kamchatka)"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "UTC+12 (Norfolk Island, summer)"
+        ],
+        [
+          "Vanuatu",
+          "فانواتو",
+          [],
+          "UTC+11"
+        ],
+        [
+          "Solomon Islands",
+          "جزر سليمان",
+          [],
+          "UTC+11"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-last-countries-new-year",
+      "category": "society",
+      "difficulty": 3,
+      "basis": "sourced",
+      "title": {
+        "en": "The last 12 countries to enter the New Year",
+        "ar": "آخر 12 دولة تدخل السنة الميلادية الجديدة"
+      },
+      "rankingBasis": {
+        "en": "Order (last first) in which each country's latest time zone reaches midnight on 1 January.",
+        "ar": "الترتيب (من الأخير) لوصول آخر منطقة زمنية في كل دولة إلى منتصف ليل 1 يناير."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "American Samoa and Samoa are only about 130 km apart, yet they celebrate New Year 25 hours apart — Samoa among the first, American Samoa among the last.",
+        "ar": "لا يفصل بين ساموا وساموا الأمريكية سوى نحو 130 كم، ومع ذلك يحتفلان برأس السنة بفارق 25 ساعة: الأولى من أوائل المحتفلين والثانية من آخرهم."
+      },
+      "sources": [
+        {
+          "label": "timeanddate.com — Last places to celebrate New Year",
+          "url": "https://www.timeanddate.com/counters/lastnewyear.html"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "UTC−11 (American Samoa)"
+        ],
+        [
+          "Niue",
+          "نيوي",
+          [],
+          "UTC−11"
+        ],
+        [
+          "Cook Islands",
+          "جزر كوك",
+          [],
+          "UTC−10"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "UTC−10 (Tahiti, French Polynesia)"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          "UTC−8 (Baja California)"
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          "UTC−8 (British Columbia)"
+        ],
+        [
+          "Ecuador",
+          "الإكوادور",
+          [
+            "الاكوادور"
+          ],
+          "UTC−6 (Galápagos)"
+        ],
+        [
+          "Belize",
+          "بليز",
+          [],
+          "UTC−6"
+        ],
+        [
+          "Guatemala",
+          "غواتيمالا",
+          [],
+          "UTC−6"
+        ],
+        [
+          "Honduras",
+          "هندوراس",
+          [],
+          "UTC−6"
+        ],
+        [
+          "El Salvador",
+          "السلفادور",
+          [],
+          "UTC−6"
+        ],
+        [
+          "Costa Rica",
+          "كوستاريكا",
+          [],
+          "UTC−6"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "geo-most-time-zones",
+      "category": "geography",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the most time zones (including territories)",
+        "ar": "أكثر 12 دولة لديها مناطق زمنية، بما فيها الأقاليم التابعة"
+      },
+      "rankingBasis": {
+        "en": "Number of time zones used, counting overseas territories (Antarctic claims excluded).",
+        "ar": "عدد المناطق الزمنية المستخدمة، مع الأقاليم الخارجية (دون مطالبات القطب الجنوبي)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "France has 12 time zones thanks to overseas territories from the Caribbean to the Pacific — more than Russia's 11. China, despite its size, uses just one.",
+        "ar": "لدى فرنسا 12 منطقة زمنية بفضل أقاليمها الممتدة من الكاريبي إلى المحيط الهادئ، أكثر من روسيا (11)، أما الصين على اتساعها فتستخدم منطقة واحدة."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — Time zone — by country",
+          "url": "https://en.wikipedia.org/wiki/List_of_time_zones_by_country"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "France",
+          "فرنسا",
+          [],
+          "12"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "11"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "11"
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          "9"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "8"
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          "6"
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          "5 (with Greenland)"
+        ],
+        [
+          "New Zealand",
+          "نيوزيلندا",
+          [],
+          "5"
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "4"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          "4"
+        ],
+        [
+          "Chile",
+          "تشيلي",
+          [
+            "شيلي"
+          ],
+          "3"
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          "3"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-most-public-holidays",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most public holidays a year",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من العطل الرسمية سنويًا"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "Sri Lanka gives a public holiday for every full moon (Poya day) — 12 or 13 a year on top of its other holidays.",
+        "ar": "تمنح سريلانكا عطلة رسمية في كل بدر (يوم بويا)، أي 12 أو 13 عطلة سنويًا إضافة إلى عطلها الأخرى."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — Public holiday — numbers by country",
+          "url": "https://en.wikipedia.org/wiki/Public_holiday"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Nepal",
+          "نيبال",
+          [],
+          ""
+        ],
+        [
+          "Iran",
+          "إيران",
+          [
+            "ايران"
+          ],
+          ""
+        ],
+        [
+          "Myanmar",
+          "ميانمار",
+          [
+            "Burma",
+            "بورما"
+          ],
+          ""
+        ],
+        [
+          "Sri Lanka",
+          "سريلانكا",
+          [],
+          "Full-moon holidays"
+        ],
+        [
+          "Bangladesh",
+          "بنغلاديش",
+          [
+            "بنجلاديش"
+          ],
+          ""
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          "Varies by state"
+        ],
+        [
+          "Egypt",
+          "مصر",
+          [],
+          ""
+        ],
+        [
+          "Lebanon",
+          "لبنان",
+          [],
+          "Muslim and Christian holidays"
+        ],
+        [
+          "Cambodia",
+          "كمبوديا",
+          [],
+          ""
+        ],
+        [
+          "Pakistan",
+          "باكستان",
+          [],
+          ""
+        ],
+        [
+          "Colombia",
+          "كولومبيا",
+          [],
+          ""
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-latest-dinner-countries",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries that eat dinner the latest",
+        "ar": "أكثر 12 دولة يتناول سكانها وجبة العشاء في وقت متأخر"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers informed by available data, ranked by how commonly people would name them.",
+        "ar": "إجابات متوقعة مستندة إلى البيانات المتاحة، مرتبة حسب مدى تكرار ذكرها."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "In Spain dinner at 10 pm is normal — partly because Spain has used Central European Time since 1940, so its clocks run about an hour 'ahead' of the sun.",
+        "ar": "العشاء في الساعة العاشرة ليلًا أمر عادي في إسبانيا، ويعود ذلك جزئيًا إلى أنها تتبع توقيت وسط أوروبا منذ 1940، فساعاتها تسبق الشمس بنحو ساعة."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          "~10 pm"
+        ],
+        [
+          "Argentina",
+          "الأرجنتين",
+          [
+            "الارجنتين"
+          ],
+          ""
+        ],
+        [
+          "Greece",
+          "اليونان",
+          [],
+          ""
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          ""
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          ""
+        ],
+        [
+          "Kuwait",
+          "الكويت",
+          [],
+          ""
+        ],
+        [
+          "Portugal",
+          "البرتغال",
+          [],
+          ""
+        ],
+        [
+          "Uruguay",
+          "الأوروغواي",
+          [
+            "اوروجواي"
+          ],
+          ""
+        ],
+        [
+          "Egypt",
+          "مصر",
+          [],
+          ""
+        ],
+        [
+          "Lebanon",
+          "لبنان",
+          [],
+          ""
+        ],
+        [
+          "Jordan",
+          "الأردن",
+          [
+            "الاردن"
+          ],
+          ""
+        ],
+        [
+          "United Arab Emirates",
+          "الإمارات",
+          [
+            "UAE",
+            "الامارات"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "tech-most-time-online-by-country",
+      "category": "technology",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries whose people spend the most time online each day",
+        "ar": "أكثر 12 دولة يقضي سكانها وقتًا أطول يوميًا في استخدام الإنترنت"
+      },
+      "rankingBasis": {
+        "en": "Average daily time online for internet users aged 16+ (DataReportal / GWI; positions 7–12 approximate).",
+        "ar": "متوسط الوقت اليومي على الإنترنت للمستخدمين من 16 سنة فأكثر (داتا ريبورتال؛ المراتب 7–12 تقريبية)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "South Africans spend about 9.5 hours online a day — more than many people sleep — while Japanese users spend only around 4 hours.",
+        "ar": "يقضي سكان جنوب أفريقيا نحو 9.5 ساعات يوميًا على الإنترنت، أكثر مما ينام كثير من الناس، بينما يقضي اليابانيون نحو 4 ساعات فقط."
+      },
+      "sources": [
+        {
+          "label": "DataReportal — Digital 2025 Global Overview",
+          "url": "https://datareportal.com/reports/digital-2025-global-overview-report"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "South Africa",
+          "جنوب أفريقيا",
+          [
+            "جنوب افريقيا"
+          ],
+          "~9h 30m"
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "~9h 10m"
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          "~8h 50m"
+        ],
+        [
+          "Chile",
+          "تشيلي",
+          [
+            "شيلي"
+          ],
+          "~8h+"
+        ],
+        [
+          "Colombia",
+          "كولومبيا",
+          [],
+          "~8h+"
+        ],
+        [
+          "Argentina",
+          "الأرجنتين",
+          [
+            "الارجنتين"
+          ],
+          "~8h+"
+        ],
+        [
+          "Kenya",
+          "كينيا",
+          [],
+          ""
+        ],
+        [
+          "Malaysia",
+          "ماليزيا",
+          [],
+          ""
+        ],
+        [
+          "Thailand",
+          "تايلاند",
+          [],
+          ""
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          ""
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          ""
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-longest-working-hours",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries whose people work the most hours a year",
+        "ar": "أكثر 12 دولة يعمل سكانها ساعات أطول سنويًا"
+      },
+      "rankingBasis": {
+        "en": "Average annual hours worked per worker (ILO estimates, 2023).",
+        "ar": "متوسط ساعات العمل السنوية للعامل (تقديرات منظمة العمل الدولية، 2023)."
+      },
+      "asOf": "2023",
+      "explanation": {
+        "en": "Jordanian workers average around 2,480 hours a year, about 48 hours a week — third highest in the world and roughly 1,100 hours more than German workers.",
+        "ar": "يعمل العامل في الأردن نحو 2,480 ساعة سنويًا، أي قرابة 48 ساعة أسبوعيًا، في المرتبة الثالثة عالميًا، وبفارق نحو 1,100 ساعة عن العامل الألماني."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of countries by average annual labor hours",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_by_average_annual_labor_hours"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Sudan",
+          "السودان",
+          [],
+          "~2,660"
+        ],
+        [
+          "United Arab Emirates",
+          "الإمارات",
+          [
+            "UAE",
+            "الامارات"
+          ],
+          "~2,510"
+        ],
+        [
+          "Jordan",
+          "الأردن",
+          [
+            "الاردن"
+          ],
+          "~2,480"
+        ],
+        [
+          "Pakistan",
+          "باكستان",
+          [],
+          "~2,470"
+        ],
+        [
+          "Colombia",
+          "كولومبيا",
+          [],
+          "~2,470"
+        ],
+        [
+          "Qatar",
+          "قطر",
+          [],
+          "~2,440"
+        ],
+        [
+          "Lebanon",
+          "لبنان",
+          [],
+          "~2,410"
+        ],
+        [
+          "Cambodia",
+          "كمبوديا",
+          [],
+          "~2,390"
+        ],
+        [
+          "Bangladesh",
+          "بنغلاديش",
+          [
+            "بنجلاديش"
+          ],
+          "~2,380"
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          "~2,380"
+        ],
+        [
+          "Egypt",
+          "مصر",
+          [],
+          "~2,370"
+        ],
+        [
+          "Burkina Faso",
+          "بوركينا فاسو",
+          [],
+          "~2,360"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-largest-economies-gdp",
+      "category": "business",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 largest economies in the world (GDP)",
+        "ar": "أكبر 12 اقتصادًا في العالم حسب الناتج المحلي الإجمالي"
+      },
+      "rankingBasis": {
+        "en": "Nominal GDP 2025 in US dollars (IMF World Economic Outlook, October 2025).",
+        "ar": "الناتج المحلي الإجمالي الاسمي لعام 2025 بالدولار (صندوق النقد الدولي، أكتوبر 2025)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "The US economy (~$30.9 trillion) is bigger than the next three — China, Germany and Japan — combined.",
+        "ar": "اقتصاد الولايات المتحدة (نحو 30.9 تريليون دولار) أكبر من اقتصادات الصين وألمانيا واليابان مجتمعة."
+      },
+      "sources": [
+        {
+          "label": "IMF World Economic Outlook (Oct 2025) via StatisticsTimes",
+          "url": "https://www.statisticstimes.com/economy/projected-world-gdp-ranking.php"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~$30.9 trillion"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "~$19.6 trillion"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "~$5.1 trillion"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~$4.5 trillion"
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          "~$4.0 trillion"
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          "~$3.9 trillion"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "~$3.4 trillion"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "~$2.6 trillion"
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "~$2.6 trillion"
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          "~$2.3 trillion"
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "~$2.3 trillion"
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          "~$1.9 trillion"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-highest-gdp-per-capita",
+      "category": "business",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the highest income per person (GDP per capita)",
+        "ar": "أكثر 12 دولة من حيث دخل الفرد"
+      },
+      "rankingBasis": {
+        "en": "Nominal GDP per capita in US dollars (IMF, approximate).",
+        "ar": "نصيب الفرد من الناتج المحلي الاسمي بالدولار (صندوق النقد الدولي، تقريبي)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Luxembourg's GDP per person is inflated by ~200,000 cross-border workers who earn there but live in France, Belgium and Germany.",
+        "ar": "يرتفع نصيب الفرد في لوكسمبورغ جزئيًا بسبب نحو 200 ألف عامل يعملون فيها ويسكنون في فرنسا وبلجيكا وألمانيا."
+      },
+      "sources": [
+        {
+          "label": "IMF DataMapper — GDP per capita",
+          "url": "https://www.imf.org/external/datamapper/NGDPDPC@WEO"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Luxembourg",
+          "لوكسمبورغ",
+          [],
+          ""
+        ],
+        [
+          "Ireland",
+          "أيرلندا",
+          [
+            "ايرلندا"
+          ],
+          ""
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          ""
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          ""
+        ],
+        [
+          "Singapore",
+          "سنغافورة",
+          [],
+          ""
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          ""
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          ""
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          ""
+        ],
+        [
+          "Qatar",
+          "قطر",
+          [],
+          "Highest in the Arab world"
+        ],
+        [
+          "Netherlands",
+          "هولندا",
+          [],
+          ""
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          ""
+        ],
+        [
+          "Israel",
+          "إسرائيل",
+          [
+            "اسرائيل"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-top-oil-exporters",
+      "category": "business",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 biggest crude oil exporters",
+        "ar": "أكبر 12 دولة مصدّرة للنفط"
+      },
+      "rankingBasis": {
+        "en": "Crude oil exports (approximate, mid-2020s; ranks 7–12 close and vary year to year).",
+        "ar": "صادرات النفط الخام (تقريبية، منتصف العقد الحالي؛ المراتب 7–12 متقاربة)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "The US is now the world's biggest oil producer (~13.6 million b/d of crude), but Saudi Arabia remains the biggest exporter because it consumes far less at home.",
+        "ar": "الولايات المتحدة اليوم أكبر منتج للنفط في العالم (نحو 13.6 مليون برميل يوميًا)، لكن السعودية تبقى أكبر مصدّر لأنها تستهلك محليًا أقل بكثير."
+      },
+      "sources": [
+        {
+          "label": "US EIA — International energy data",
+          "url": "https://www.eia.gov/international/data/world"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          ""
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          ""
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          ""
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          "Almost all to the US"
+        ],
+        [
+          "Iraq",
+          "العراق",
+          [],
+          ""
+        ],
+        [
+          "United Arab Emirates",
+          "الإمارات",
+          [
+            "UAE",
+            "الامارات"
+          ],
+          ""
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          ""
+        ],
+        [
+          "Kuwait",
+          "الكويت",
+          [],
+          ""
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          ""
+        ],
+        [
+          "Kazakhstan",
+          "كازاخستان",
+          [],
+          ""
+        ],
+        [
+          "Nigeria",
+          "نيجيريا",
+          [],
+          ""
+        ],
+        [
+          "Libya",
+          "ليبيا",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-top-gold-producers",
+      "category": "business",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 biggest gold-producing countries",
+        "ar": "أكثر 12 دولة إنتاجًا للذهب"
+      },
+      "rankingBasis": {
+        "en": "Gold mine production in tonnes, 2024 (USGS; some figures estimated).",
+        "ar": "إنتاج مناجم الذهب بالطن لعام 2024 (هيئة المسح الجيولوجي الأمريكية؛ بعضها تقديري)."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "All the gold ever mined — about 216,000 tonnes — would fit in a cube about 22 m on each side.",
+        "ar": "كل الذهب الذي استُخرج في التاريخ (نحو 216 ألف طن) يتسع له مكعب طول ضلعه نحو 22 مترًا."
+      },
+      "sources": [
+        {
+          "label": "USGS Mineral Commodity Summaries 2026 — Gold",
+          "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "China",
+          "الصين",
+          [],
+          "~377 t"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "~310 t"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~284 t"
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          "~200 t"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~163 t"
+        ],
+        [
+          "Ghana",
+          "غانا",
+          [],
+          "~149 t — Africa's top"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          "~140 t"
+        ],
+        [
+          "Kazakhstan",
+          "كازاخستان",
+          [],
+          "~130 t"
+        ],
+        [
+          "Uzbekistan",
+          "أوزبكستان",
+          [
+            "اوزبكستان"
+          ],
+          "~120 t"
+        ],
+        [
+          "Peru",
+          "بيرو",
+          [
+            "البيرو"
+          ],
+          "~108 t"
+        ],
+        [
+          "South Africa",
+          "جنوب أفريقيا",
+          [
+            "جنوب افريقيا"
+          ],
+          "~100 t — once the world's #1"
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          "~94 t"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-largest-fx-reserves",
+      "category": "business",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the largest foreign currency reserves",
+        "ar": "أكثر 12 دولة امتلاكًا للاحتياطيات النقدية الأجنبية"
+      },
+      "rankingBasis": {
+        "en": "Total foreign-exchange reserves (IMF / central banks, approximate; includes Hong Kong and Taiwan).",
+        "ar": "إجمالي احتياطيات النقد الأجنبي (صندوق النقد/البنوك المركزية، تقريبي)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "China holds over $3 trillion in foreign reserves — more than the next three holders combined.",
+        "ar": "تملك الصين أكثر من 3 تريليونات دولار من الاحتياطيات الأجنبية، أكثر من الثلاثة التالين مجتمعين."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of countries by foreign-exchange reserves",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_by_foreign-exchange_reserves"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "China",
+          "الصين",
+          [],
+          "~$3.3 trillion"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~$1.2 trillion"
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          ""
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          ""
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "Partly frozen"
+        ],
+        [
+          "Taiwan",
+          "تايوان",
+          [],
+          ""
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          ""
+        ],
+        [
+          "Hong Kong",
+          "هونغ كونغ",
+          [],
+          ""
+        ],
+        [
+          "South Korea",
+          "كوريا الجنوبية",
+          [
+            "Korea",
+            "كوريا"
+          ],
+          ""
+        ],
+        [
+          "Singapore",
+          "سنغافورة",
+          [],
+          ""
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          ""
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-most-remittance-dependent",
+      "category": "business",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries most dependent on money sent home by expatriates",
+        "ar": "أكثر 12 دولة تحصل على أكبر نسبة من دخلها من تحويلات المغتربين"
+      },
+      "rankingBasis": {
+        "en": "Personal remittances received as % of GDP, 2024 (World Bank; approximate).",
+        "ar": "التحويلات الشخصية المستلمة كنسبة من الناتج المحلي، 2024 (البنك الدولي؛ تقريبية)."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "In Tajikistan, money sent home — mostly by workers in Russia — equals almost half of the whole economy; in Jordan it is around 9–10% of GDP.",
+        "ar": "تعادل تحويلات المغتربين في طاجيكستان، ومعظمهم يعملون في روسيا، نحو نصف الاقتصاد كله، أما في الأردن فتبلغ نحو 9–10% من الناتج."
+      },
+      "sources": [
+        {
+          "label": "World Bank — Personal remittances received (% of GDP)",
+          "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Tajikistan",
+          "طاجيكستان",
+          [],
+          "~48%"
+        ],
+        [
+          "Tonga",
+          "تونغا",
+          [],
+          "~39%"
+        ],
+        [
+          "Lebanon",
+          "لبنان",
+          [],
+          "~27–33%"
+        ],
+        [
+          "Nicaragua",
+          "نيكاراغوا",
+          [],
+          "~27%"
+        ],
+        [
+          "Nepal",
+          "نيبال",
+          [],
+          "~26%"
+        ],
+        [
+          "Honduras",
+          "هندوراس",
+          [],
+          "~26%"
+        ],
+        [
+          "El Salvador",
+          "السلفادور",
+          [],
+          "~24%"
+        ],
+        [
+          "Samoa",
+          "ساموا",
+          [],
+          "~24%"
+        ],
+        [
+          "Marshall Islands",
+          "جزر مارشال",
+          [],
+          "~23%"
+        ],
+        [
+          "The Gambia",
+          "غامبيا",
+          [
+            "Gambia"
+          ],
+          "~22%"
+        ],
+        [
+          "Guatemala",
+          "غواتيمالا",
+          [],
+          "~19%"
+        ],
+        [
+          "Kyrgyzstan",
+          "قيرغيزستان",
+          [
+            "Kyrgyz Republic"
+          ],
+          "~17%"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-largest-gold-reserves",
+      "category": "business",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the largest gold reserves",
+        "ar": "أكثر 12 دولة لديها أكبر احتياطيات من الذهب"
+      },
+      "rankingBasis": {
+        "en": "Official gold reserves in tonnes (World Gold Council / IMF, 2025; China and Poland still buying).",
+        "ar": "احتياطيات الذهب الرسمية بالطن (مجلس الذهب العالمي، 2025)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "Most of the US's ~8,133 tonnes of gold sits in Fort Knox, Kentucky, and at the New York Fed — whose vault lies about 24 m below street level.",
+        "ar": "يُحفظ معظم ذهب الولايات المتحدة (نحو 8,133 طنًا) في فورت نوكس وفي خزائن الاحتياطي الفيدرالي بنيويورك على عمق نحو 24 مترًا تحت الأرض."
+      },
+      "sources": [
+        {
+          "label": "World Gold Council — Gold reserves by country",
+          "url": "https://www.gold.org/goldhub/data/gold-reserves-by-country"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~8,133 t"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "~3,350 t"
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "~2,452 t"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "~2,437 t"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "~2,330 t"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "~2,300 t"
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          "~1,040 t"
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          "~880 t"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~846 t"
+        ],
+        [
+          "Netherlands",
+          "هولندا",
+          [],
+          "~612 t"
+        ],
+        [
+          "Türkiye",
+          "تركيا",
+          [
+            "Turkey",
+            "Turkiye"
+          ],
+          "~600 t"
+        ],
+        [
+          "Poland",
+          "بولندا",
+          [],
+          "~530 t"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-top-arms-exporters",
+      "category": "business",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 biggest arms exporters",
+        "ar": "أكثر 12 دولة تصدّر الأسلحة على مستوى العالم"
+      },
+      "rankingBasis": {
+        "en": "Share of global major-arms exports, 2020–24 (SIPRI; ranks 11–12 approximate).",
+        "ar": "الحصة من صادرات الأسلحة الرئيسية عالميًا 2020–2024 (معهد سيبري)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "The US alone supplied 43% of the world's major arms exports in 2020–24 — more than the next eight exporters combined.",
+        "ar": "صدّرت الولايات المتحدة وحدها 43% من الأسلحة الرئيسية في العالم خلال 2020–2024، أكثر من المصدّرين الثمانية التالين مجتمعين."
+      },
+      "sources": [
+        {
+          "label": "SIPRI Fact Sheet — Trends in International Arms Transfers, 2024",
+          "url": "https://www.sipri.org/sites/default/files/2025-03/fs_2503_at_2024.pdf"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "43%"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "9.6%"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "7.8%"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "5.9%"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "5.6%"
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "4.8%"
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          "3.6%"
+        ],
+        [
+          "Israel",
+          "إسرائيل",
+          [
+            "اسرائيل"
+          ],
+          "3.1%"
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          "3.0%"
+        ],
+        [
+          "South Korea",
+          "كوريا الجنوبية",
+          [
+            "Korea",
+            "كوريا"
+          ],
+          "2.2%"
+        ],
+        [
+          "Türkiye",
+          "تركيا",
+          [
+            "Turkey",
+            "Turkiye"
+          ],
+          "~1.7%"
+        ],
+        [
+          "Netherlands",
+          "هولندا",
+          [],
+          "~1.4%"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-military-spending-share-gdp",
+      "category": "business",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries that spend the most on the military relative to their economy",
+        "ar": "أكثر 12 دولة تنفق على الجيش مقارنة بحجم اقتصادها"
+      },
+      "rankingBasis": {
+        "en": "Military spending as % of GDP, 2025 (SIPRI; ranks 11–12 approximate).",
+        "ar": "الإنفاق العسكري كنسبة من الناتج المحلي، 2025 (معهد سيبري)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "Ukraine spent about 40% of its entire economy on the military in 2025; Jordan ranked in the world's top 10 at about 4.6% of GDP.",
+        "ar": "أنفقت أوكرانيا نحو 40% من اقتصادها كله على الجيش عام 2025، وجاء الأردن ضمن أعلى 10 دول بنحو 4.6% من ناتجه."
+      },
+      "sources": [
+        {
+          "label": "SIPRI — World Military Expenditure 2025",
+          "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Ukraine",
+          "أوكرانيا",
+          [
+            "اوكرانيا"
+          ],
+          "~40%"
+        ],
+        [
+          "Algeria",
+          "الجزائر",
+          [],
+          "~8.8%"
+        ],
+        [
+          "Israel",
+          "إسرائيل",
+          [
+            "اسرائيل"
+          ],
+          "~7.8%"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "~7.5%"
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          "~6.5%"
+        ],
+        [
+          "Azerbaijan",
+          "أذربيجان",
+          [
+            "اذربيجان"
+          ],
+          "~6.5%"
+        ],
+        [
+          "Armenia",
+          "أرمينيا",
+          [
+            "ارمينيا"
+          ],
+          "~6.1%"
+        ],
+        [
+          "Oman",
+          "عُمان",
+          [
+            "عمان"
+          ],
+          "~5.7%"
+        ],
+        [
+          "Kuwait",
+          "الكويت",
+          [],
+          "~4.7%"
+        ],
+        [
+          "Jordan",
+          "الأردن",
+          [
+            "الاردن"
+          ],
+          "~4.6%"
+        ],
+        [
+          "Poland",
+          "بولندا",
+          [],
+          "~4.5%"
+        ],
+        [
+          "Lithuania",
+          "ليتوانيا",
+          [],
+          "~4%"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-most-corrupt-countries-cpi",
+      "category": "business",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 most corrupt countries (Corruption Perceptions Index)",
+        "ar": "أكثر 12 دولة فسادًا وفقًا لمؤشر مدركات الفساد"
+      },
+      "rankingBasis": {
+        "en": "Lowest scores on Transparency International's CPI 2025 (0 = highly corrupt); ranks 4–12 approximate.",
+        "ar": "أدنى الدرجات في مؤشر مدركات الفساد 2025 لمنظمة الشفافية الدولية (0 = فساد شديد)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "The CPI measures perceived public-sector corruption from expert surveys; in 2025 Denmark scored highest (89) and the global average fell to 42, a decade low.",
+        "ar": "يقيس المؤشر الفساد المُدرَك في القطاع العام من استطلاعات الخبراء؛ تصدّرت الدنمارك عام 2025 بـ89 نقطة، وهبط المتوسط العالمي إلى 42."
+      },
+      "sources": [
+        {
+          "label": "Transparency International — CPI 2025",
+          "url": "https://www.transparency.org/en/cpi/2025"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "South Sudan",
+          "جنوب السودان",
+          [],
+          "9"
+        ],
+        [
+          "Somalia",
+          "الصومال",
+          [],
+          "9"
+        ],
+        [
+          "Venezuela",
+          "فنزويلا",
+          [],
+          "10"
+        ],
+        [
+          "Syria",
+          "سوريا",
+          [],
+          ""
+        ],
+        [
+          "Yemen",
+          "اليمن",
+          [],
+          ""
+        ],
+        [
+          "Libya",
+          "ليبيا",
+          [],
+          ""
+        ],
+        [
+          "Eritrea",
+          "إريتريا",
+          [
+            "اريتريا"
+          ],
+          ""
+        ],
+        [
+          "Equatorial Guinea",
+          "غينيا الاستوائية",
+          [],
+          ""
+        ],
+        [
+          "Nicaragua",
+          "نيكاراغوا",
+          [],
+          ""
+        ],
+        [
+          "North Korea",
+          "كوريا الشمالية",
+          [
+            "DPRK"
+          ],
+          ""
+        ],
+        [
+          "Sudan",
+          "السودان",
+          [],
+          ""
+        ],
+        [
+          "Afghanistan",
+          "أفغانستان",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "tech-highest-internet-use-share",
+      "category": "technology",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the highest share of people using the internet",
+        "ar": "أكثر 12 دولة لديها أعلى نسبة من السكان الذين يستخدمون الإنترنت"
+      },
+      "rankingBasis": {
+        "en": "Internet users as % of population (ITU; many are at or near 100%, so order is approximate).",
+        "ar": "نسبة مستخدمي الإنترنت من السكان (الاتحاد الدولي للاتصالات؛ كثير منها قرب 100%)."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "All six Gulf states report about 99–100% of people online — the highest connectivity in the world.",
+        "ar": "تسجل دول الخليج الست نحو 99–100% من السكان على الإنترنت، وهي أعلى نسبة اتصال في العالم."
+      },
+      "sources": [
+        {
+          "label": "ITU — Individuals using the Internet",
+          "url": "https://datahub.itu.int/"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "United Arab Emirates",
+          "الإمارات",
+          [
+            "UAE",
+            "الامارات"
+          ],
+          "~100%"
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          "~100%"
+        ],
+        [
+          "Qatar",
+          "قطر",
+          [],
+          "~100%"
+        ],
+        [
+          "Kuwait",
+          "الكويت",
+          [],
+          "~99–100%"
+        ],
+        [
+          "Bahrain",
+          "البحرين",
+          [],
+          "~99–100%"
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          "~99%"
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          "~99%"
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          "~99%"
+        ],
+        [
+          "Luxembourg",
+          "لوكسمبورغ",
+          [],
+          "~99%"
+        ],
+        [
+          "Oman",
+          "عُمان",
+          [
+            "عمان"
+          ],
+          "~98%"
+        ],
+        [
+          "South Korea",
+          "كوريا الجنوبية",
+          [
+            "Korea",
+            "كوريا"
+          ],
+          "~98%"
+        ],
+        [
+          "Netherlands",
+          "هولندا",
+          [],
+          "~97%"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-most-cars-per-person",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most cars per 1,000 people",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من السيارات لكل 1,000 نسمة"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "San Marino has more registered vehicles than people — partly thanks to low taxes that attract registrations from Italy.",
+        "ar": "في سان مارينو مركبات مسجلة أكثر من عدد السكان، ويعود ذلك جزئيًا إلى الضرائب المنخفضة التي تجذب تسجيل السيارات من إيطاليا."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of countries by vehicles per capita",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_by_vehicles_per_capita"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "San Marino",
+          "سان مارينو",
+          [],
+          "More vehicles than people"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~850"
+        ],
+        [
+          "New Zealand",
+          "نيوزيلندا",
+          [],
+          ""
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          ""
+        ],
+        [
+          "Finland",
+          "فنلندا",
+          [],
+          ""
+        ],
+        [
+          "Luxembourg",
+          "لوكسمبورغ",
+          [],
+          ""
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          ""
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          ""
+        ],
+        [
+          "Poland",
+          "بولندا",
+          [],
+          ""
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          ""
+        ],
+        [
+          "Malta",
+          "مالطا",
+          [],
+          ""
+        ],
+        [
+          "Brunei",
+          "بروناي",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-most-bicycles-per-person",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most bicycles per person",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من الدراجات الهوائية مقارنة بعدد السكان"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "The Netherlands has about 23 million bicycles for 18 million people — roughly 1.3 bikes each — and more than 35,000 km of cycle paths.",
+        "ar": "في هولندا نحو 23 مليون دراجة لـ18 مليون نسمة، أي نحو 1.3 دراجة لكل شخص، وأكثر من 35 ألف كم من مسارات الدراجات."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — Cycling in the Netherlands",
+          "url": "https://en.wikipedia.org/wiki/Cycling_in_the_Netherlands"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Netherlands",
+          "هولندا",
+          [],
+          "~1.3 per person"
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          ""
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          ""
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          ""
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          ""
+        ],
+        [
+          "Finland",
+          "فنلندا",
+          [],
+          ""
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          ""
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          ""
+        ],
+        [
+          "Belgium",
+          "بلجيكا",
+          [],
+          ""
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          ""
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          ""
+        ],
+        [
+          "Slovenia",
+          "سلوفينيا",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-most-motorcycles-per-person",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most motorcycles per 1,000 people",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من الدراجات النارية لكل 1,000 نسمة"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "Vietnam has roughly 75 million registered motorbikes for about 100 million people — a whole family of four on one scooter is a common sight.",
+        "ar": "في فيتنام نحو 75 مليون دراجة نارية مسجلة لقرابة 100 مليون نسمة، ورؤية عائلة من أربعة أشخاص على دراجة واحدة أمر مألوف."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Vietnam",
+          "فيتنام",
+          [
+            "Viet Nam"
+          ],
+          ""
+        ],
+        [
+          "Taiwan",
+          "تايوان",
+          [],
+          ""
+        ],
+        [
+          "Malaysia",
+          "ماليزيا",
+          [],
+          ""
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          ""
+        ],
+        [
+          "Thailand",
+          "تايلاند",
+          [],
+          ""
+        ],
+        [
+          "Cambodia",
+          "كمبوديا",
+          [],
+          ""
+        ],
+        [
+          "Laos",
+          "لاوس",
+          [],
+          ""
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          "World's biggest two-wheeler market"
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          ""
+        ],
+        [
+          "Myanmar",
+          "ميانمار",
+          [
+            "Burma"
+          ],
+          ""
+        ],
+        [
+          "Greece",
+          "اليونان",
+          [],
+          ""
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "tech-most-nuclear-reactors",
+      "category": "technology",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the most nuclear power reactors",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من محطات (مفاعلات) الطاقة النووية"
+      },
+      "rankingBasis": {
+        "en": "Operable nuclear power reactors (IAEA PRIS / World Nuclear Association, 2026; Japan includes idle units).",
+        "ar": "عدد المفاعلات النووية العاملة أو القابلة للتشغيل (الوكالة الدولية للطاقة الذرية، 2026)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "China is building more reactors than the rest of the world combined and is on track to overtake the US; the UAE's Barakah plant (4 reactors) is the Arab world's first.",
+        "ar": "تبني الصين مفاعلات أكثر من بقية العالم مجتمعًا وتقترب من تجاوز أمريكا، ومحطة براكة الإماراتية (4 مفاعلات) أول محطة نووية في العالم العربي."
+      },
+      "sources": [
+        {
+          "label": "IAEA PRIS — Operational reactors by country",
+          "url": "https://pris.iaea.org/PRIS/WorldStatistics/OperationalReactorsByCountry.aspx"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "94"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "~60"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "57"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "~34"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~33 (many idle since 2011)"
+        ],
+        [
+          "South Korea",
+          "كوريا الجنوبية",
+          [
+            "Korea",
+            "كوريا"
+          ],
+          "26"
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          "~24"
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          "17"
+        ],
+        [
+          "Ukraine",
+          "أوكرانيا",
+          [
+            "اوكرانيا"
+          ],
+          "15"
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          "9"
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          "7"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "6"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-highest-pet-ownership",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the highest pet ownership",
+        "ar": "أكثر 12 دولة لديها أعلى معدل لامتلاك الحيوانات الأليفة"
+      },
+      "rankingBasis": {
+        "en": "Share of people/households owning a pet (GfK 22-country survey and national data, approximate).",
+        "ar": "نسبة من يملكون حيوانًا أليفًا (مسح GfK وبيانات وطنية، تقريبية)."
+      },
+      "asOf": "2016",
+      "explanation": {
+        "en": "In Argentina about 82% of people have a pet — and Buenos Aires is famous for professional dog walkers leading 10–20 dogs at once.",
+        "ar": "يملك نحو 82% من سكان الأرجنتين حيوانًا أليفًا، وتشتهر بوينس آيرس بمحترفي تمشية الكلاب الذين يقودون 10–20 كلبًا معًا."
+      },
+      "sources": [
+        {
+          "label": "GfK — Global pet ownership survey (2016)",
+          "url": "https://www.gfk.com/insights/mans-best-friend-global-pet-ownership-and-feeding-trends"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Argentina",
+          "الأرجنتين",
+          [
+            "الارجنتين"
+          ],
+          "~82%"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          "~80%"
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "~75%"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "~73%"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~70%"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~69%"
+        ],
+        [
+          "Poland",
+          "بولندا",
+          [],
+          ""
+        ],
+        [
+          "Czechia",
+          "التشيك",
+          [
+            "Czech Republic"
+          ],
+          ""
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          ""
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          ""
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          ""
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "culture-most-unesco-sites",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the most UNESCO World Heritage Sites",
+        "ar": "أكثر 12 دولة لديها مواقع مدرجة على قائمة اليونسكو للتراث العالمي"
+      },
+      "rankingBasis": {
+        "en": "Number of World Heritage properties (2026).",
+        "ar": "عدد مواقع التراث العالمي (2026)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Jordan has 7 World Heritage Sites, including Petra, Wadi Rum, Qusayr Amra, Umm ar-Rasas, the Baptism Site, As-Salt and, from 2024, Um Al-Jimal.",
+        "ar": "للأردن 7 مواقع على قائمة التراث العالمي، منها البتراء ووادي رم وقصير عمرة وأم الرصاص والمغطس والسلط وأم الجمال."
+      },
+      "sources": [
+        {
+          "label": "Business Today — Countries with most UNESCO sites in 2026",
+          "url": "https://www.businesstoday.in/india/story/from-italy-to-india-here-are-the-countries-with-the-most-unesco-world-heritage-sites-in-2026-555309-2026-09-14"
+        },
+        {
+          "label": "UNESCO World Heritage List",
+          "url": "https://whc.unesco.org/en/list/"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "62"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "61"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "56"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "55"
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          "50"
+        ],
+        [
+          "India",
+          "الهند",
+          [],
+          "45"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          "36"
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          "35"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "33"
+        ],
+        [
+          "Iran",
+          "إيران",
+          [
+            "ايران"
+          ],
+          "30"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "27"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "27"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "culture-oldest-universities-by-country",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the oldest universities still operating",
+        "ar": "أكثر 12 دولة لديها أقدم الجامعات التي لا تزال تعمل"
+      },
+      "rankingBasis": {
+        "en": "Founding year of each country's oldest continuously operating university (approximate).",
+        "ar": "سنة تأسيس أقدم جامعة ما زالت تعمل في كل دولة (تقريبية)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Al-Qarawiyyin in Fez, Morocco, was founded in 859 by Fatima al-Fihri and is recognized by UNESCO and Guinness as the oldest existing degree-granting university.",
+        "ar": "أسست فاطمة الفهرية جامعة القرويين في فاس عام 859م، وتعترف بها اليونسكو وموسوعة غينيس أقدمَ جامعة قائمة تمنح الشهادات."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of oldest universities in continuous operation",
+          "url": "https://en.wikipedia.org/wiki/List_of_oldest_universities_in_continuous_operation"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Morocco",
+          "المغرب",
+          [],
+          "Al-Qarawiyyin, 859"
+        ],
+        [
+          "Egypt",
+          "مصر",
+          [],
+          "Al-Azhar, 970"
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "Bologna, 1088"
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          "Oxford, ~1096"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "Paris, ~1150"
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          "Salamanca, 1218"
+        ],
+        [
+          "Portugal",
+          "البرتغال",
+          [],
+          "Coimbra, 1290"
+        ],
+        [
+          "Czechia",
+          "التشيك",
+          [
+            "Czech Republic"
+          ],
+          "Charles University, 1348"
+        ],
+        [
+          "Poland",
+          "بولندا",
+          [],
+          "Jagiellonian, 1364"
+        ],
+        [
+          "Austria",
+          "النمسا",
+          [],
+          "Vienna, 1365"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "Heidelberg, 1386"
+        ],
+        [
+          "Belgium",
+          "بلجيكا",
+          [],
+          "Leuven, 1425"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "culture-most-time-reading",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries whose people spend the most time reading",
+        "ar": "أكثر 12 دولة يقرأ سكانها أكثر من غيرهم"
+      },
+      "rankingBasis": {
+        "en": "Hours spent reading per week (NOP World Culture Score survey, 30 countries).",
+        "ar": "ساعات القراءة أسبوعيًا (مسح NOP World Culture Score في 30 دولة)."
+      },
+      "asOf": "2005",
+      "explanation": {
+        "en": "In this global survey Indians read the most — about 10.7 hours a week — while Egypt (7.5) and Saudi Arabia (6.8) also made the top 12.",
+        "ar": "في هذا المسح العالمي تصدّر الهنود القراءة بنحو 10.7 ساعات أسبوعيًا، ودخلت مصر (7.5) والسعودية (6.8) قائمة الـ12."
+      },
+      "sources": [
+        {
+          "label": "NOP World Culture Score Index (2005)",
+          "url": "https://en.wikipedia.org/wiki/NOP_World"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "India",
+          "الهند",
+          [],
+          "10.7 h"
+        ],
+        [
+          "Thailand",
+          "تايلاند",
+          [],
+          "9.4 h"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "8.0 h"
+        ],
+        [
+          "Philippines",
+          "الفلبين",
+          [],
+          "7.6 h"
+        ],
+        [
+          "Egypt",
+          "مصر",
+          [],
+          "7.5 h"
+        ],
+        [
+          "Czechia",
+          "التشيك",
+          [
+            "Czech Republic"
+          ],
+          "7.4 h"
+        ],
+        [
+          "Russia",
+          "روسيا",
+          [],
+          "7.1 h"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "6.9 h"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "6.9 h"
+        ],
+        [
+          "Hungary",
+          "هنغاريا",
+          [
+            "المجر"
+          ],
+          "6.8 h"
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          "6.8 h"
+        ],
+        [
+          "Hong Kong",
+          "هونغ كونغ",
+          [],
+          "6.7 h"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "food-most-coffee-per-capita",
+      "category": "food",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries that drink the most coffee per person",
+        "ar": "أكثر 12 دولة استهلاكًا للقهوة للفرد"
+      },
+      "rankingBasis": {
+        "en": "Coffee consumption in kg per person per year (approximate; ICO-based estimates).",
+        "ar": "استهلاك القهوة بالكيلوغرام للفرد سنويًا (تقريبي)."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "Finns drink about 12 kg of coffee per person a year — and Finnish law even guarantees coffee breaks in many workplaces.",
+        "ar": "يستهلك الفنلنديون نحو 12 كغ من القهوة للفرد سنويًا، بل إن استراحات القهوة مضمونة بالقانون في كثير من أماكن العمل هناك."
+      },
+      "sources": [
+        {
+          "label": "International Coffee Organization",
+          "url": "https://ico.org/"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Finland",
+          "فنلندا",
+          [],
+          "~12 kg"
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          "~9.9 kg"
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          "~9 kg"
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          "~8.7 kg"
+        ],
+        [
+          "Netherlands",
+          "هولندا",
+          [],
+          "~8.4 kg"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "~8.2 kg"
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          "~7.9 kg"
+        ],
+        [
+          "Belgium",
+          "بلجيكا",
+          [],
+          "~6.8 kg"
+        ],
+        [
+          "Luxembourg",
+          "لوكسمبورغ",
+          [],
+          "~6.5 kg"
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          "~6.5 kg"
+        ],
+        [
+          "Bosnia and Herzegovina",
+          "البوسنة والهرسك",
+          [
+            "Bosnia"
+          ],
+          "~6.1 kg"
+        ],
+        [
+          "Austria",
+          "النمسا",
+          [],
+          "~6.1 kg"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "food-top-cocoa-producers",
+      "category": "food",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 biggest cocoa-producing countries",
+        "ar": "أكثر 12 دولة إنتاجًا للكاكاو"
+      },
+      "rankingBasis": {
+        "en": "Cocoa bean production (FAO, approximate; Ecuador has risen fast).",
+        "ar": "إنتاج حبوب الكاكاو (الفاو، تقريبي)."
+      },
+      "asOf": "2023",
+      "explanation": {
+        "en": "Côte d'Ivoire and Ghana grow about 60% of the world's cocoa, yet most chocolate is made and eaten in Europe and North America.",
+        "ar": "تزرع ساحل العاج وغانا نحو 60% من كاكاو العالم، لكن معظم الشوكولاتة تُصنع وتُستهلك في أوروبا وأمريكا الشمالية."
+      },
+      "sources": [
+        {
+          "label": "FAOSTAT — Crops and livestock products",
+          "url": "https://www.fao.org/faostat/en/#data/QCL"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Côte d'Ivoire",
+          "ساحل العاج",
+          [
+            "Ivory Coast",
+            "كوت ديفوار"
+          ],
+          "~2.2 million t"
+        ],
+        [
+          "Ghana",
+          "غانا",
+          [],
+          "~0.7–1 million t"
+        ],
+        [
+          "Ecuador",
+          "الإكوادور",
+          [
+            "الاكوادور"
+          ],
+          ""
+        ],
+        [
+          "Cameroon",
+          "الكاميرون",
+          [],
+          ""
+        ],
+        [
+          "Nigeria",
+          "نيجيريا",
+          [],
+          ""
+        ],
+        [
+          "Indonesia",
+          "إندونيسيا",
+          [
+            "اندونيسيا"
+          ],
+          ""
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          ""
+        ],
+        [
+          "Peru",
+          "بيرو",
+          [
+            "البيرو"
+          ],
+          ""
+        ],
+        [
+          "Dominican Republic",
+          "جمهورية الدومينيكان",
+          [
+            "الدومينيكان"
+          ],
+          ""
+        ],
+        [
+          "Colombia",
+          "كولومبيا",
+          [],
+          ""
+        ],
+        [
+          "Papua New Guinea",
+          "بابوا غينيا الجديدة",
+          [
+            "PNG"
+          ],
+          ""
+        ],
+        [
+          "Uganda",
+          "أوغندا",
+          [
+            "اوغندا"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "food-most-sheep-per-person",
+      "category": "food",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most sheep per person",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من الأغنام مقارنة بعدد السكان"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2023",
+      "explanation": {
+        "en": "New Zealand once had about 22 sheep per person (1982); it's now around 5 — Mongolia, with ~9 sheep per person, has overtaken it.",
+        "ar": "كان في نيوزيلندا نحو 22 خروفًا لكل شخص عام 1982، والآن نحو 5، وتجاوزتها منغوليا بنحو 9 أغنام لكل شخص."
+      },
+      "sources": [
+        {
+          "label": "FAOSTAT — Live animals",
+          "url": "https://www.fao.org/faostat/en/#data/QCL"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Mongolia",
+          "منغوليا",
+          [],
+          "~9 per person"
+        ],
+        [
+          "New Zealand",
+          "نيوزيلندا",
+          [],
+          "~5"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~2.7"
+        ],
+        [
+          "Mauritania",
+          "موريتانيا",
+          [],
+          ""
+        ],
+        [
+          "Turkmenistan",
+          "تركمانستان",
+          [],
+          ""
+        ],
+        [
+          "Uruguay",
+          "الأوروغواي",
+          [
+            "اوروجواي"
+          ],
+          ""
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          "~1"
+        ],
+        [
+          "Kyrgyzstan",
+          "قيرغيزستان",
+          [],
+          ""
+        ],
+        [
+          "Kazakhstan",
+          "كازاخستان",
+          [],
+          ""
+        ],
+        [
+          "Namibia",
+          "ناميبيا",
+          [],
+          ""
+        ],
+        [
+          "Somalia",
+          "الصومال",
+          [],
+          ""
+        ],
+        [
+          "Ireland",
+          "أيرلندا",
+          [
+            "ايرلندا"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "food-most-cattle-per-person",
+      "category": "food",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries with the most cattle per person",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من الأبقار مقارنة بعدد السكان"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2023",
+      "explanation": {
+        "en": "Uruguay has about 3.5 cows for every person — and every cow is electronically tracked from birth, a world first.",
+        "ar": "في الأوروغواي نحو 3.5 بقرات لكل شخص، وكل بقرة متتبَّعة إلكترونيًا منذ ولادتها، وهو نظام فريد عالميًا."
+      },
+      "sources": [
+        {
+          "label": "FAOSTAT — Live animals",
+          "url": "https://www.fao.org/faostat/en/#data/QCL"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Uruguay",
+          "الأوروغواي",
+          [
+            "اوروجواي"
+          ],
+          "~3.5 per person"
+        ],
+        [
+          "New Zealand",
+          "نيوزيلندا",
+          [],
+          ""
+        ],
+        [
+          "Paraguay",
+          "باراغواي",
+          [],
+          ""
+        ],
+        [
+          "Chad",
+          "تشاد",
+          [],
+          ""
+        ],
+        [
+          "Mongolia",
+          "منغوليا",
+          [],
+          ""
+        ],
+        [
+          "Ireland",
+          "أيرلندا",
+          [
+            "ايرلندا"
+          ],
+          ""
+        ],
+        [
+          "South Sudan",
+          "جنوب السودان",
+          [],
+          ""
+        ],
+        [
+          "Argentina",
+          "الأرجنتين",
+          [
+            "الارجنتين"
+          ],
+          ""
+        ],
+        [
+          "Botswana",
+          "بوتسوانا",
+          [],
+          ""
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          ""
+        ],
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          ""
+        ],
+        [
+          "Namibia",
+          "ناميبيا",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "food-most-ice-cream-per-capita",
+      "category": "food",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries that eat the most ice cream per person",
+        "ar": "أكثر 12 دولة استهلاكًا للمثلجات (البوظة) للفرد"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2020",
+      "explanation": {
+        "en": "New Zealand leads the world at about 28 litres of ice cream per person a year — and Nordic countries rank high despite their cold winters.",
+        "ar": "تتصدر نيوزيلندا العالم بنحو 28 لترًا من البوظة للفرد سنويًا، وتحتل دول الشمال الأوروبي مراتب عالية رغم برد الشتاء."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "New Zealand",
+          "نيوزيلندا",
+          [],
+          "~28 L"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~20 L"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "~18 L"
+        ],
+        [
+          "Finland",
+          "فنلندا",
+          [],
+          "~14 L"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "~12 L"
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          ""
+        ],
+        [
+          "Norway",
+          "النرويج",
+          [],
+          ""
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          ""
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "Home of gelato"
+        ],
+        [
+          "Ireland",
+          "أيرلندا",
+          [
+            "ايرلندا"
+          ],
+          ""
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          ""
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "economy-most-household-electricity",
+      "category": "business",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries that use the most household electricity per person",
+        "ar": "أكثر 12 دولة استهلاكًا للكهرباء المنزلية للفرد"
+      },
+      "rankingBasis": {
+        "en": "Approximate ranking from commonly cited data; definitions and figures vary by source.",
+        "ar": "ترتيب تقريبي حسب البيانات الشائعة؛ التعريفات والأرقام تختلف بين المصادر."
+      },
+      "asOf": "2023",
+      "explanation": {
+        "en": "Gulf homes use huge amounts of power for air conditioning, while Norwegians and Canadians heat homes with cheap hydroelectricity.",
+        "ar": "تستهلك بيوت الخليج كميات هائلة من الكهرباء للتكييف، بينما يدفّئ النرويجيون والكنديون بيوتهم بالكهرباء المائية الرخيصة."
+      },
+      "sources": [
+        {
+          "label": "IEA — Electricity consumption data",
+          "url": "https://www.iea.org/data-and-statistics"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Norway",
+          "النرويج",
+          [],
+          ""
+        ],
+        [
+          "Kuwait",
+          "الكويت",
+          [],
+          ""
+        ],
+        [
+          "Qatar",
+          "قطر",
+          [],
+          ""
+        ],
+        [
+          "Canada",
+          "كندا",
+          [],
+          ""
+        ],
+        [
+          "United Arab Emirates",
+          "الإمارات",
+          [
+            "UAE",
+            "الامارات"
+          ],
+          ""
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          ""
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          ""
+        ],
+        [
+          "Saudi Arabia",
+          "السعودية",
+          [
+            "KSA",
+            "Saudi",
+            "المملكة"
+          ],
+          ""
+        ],
+        [
+          "Bahrain",
+          "البحرين",
+          [],
+          ""
+        ],
+        [
+          "Finland",
+          "فنلندا",
+          [],
+          ""
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          ""
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "sport-world-cup-most-successful-countries",
+      "category": "sports",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 most successful countries in World Cup history",
+        "ar": "أكثر 12 دولة نجاحًا في كأس العالم لكرة القدم"
+      },
+      "rankingBasis": {
+        "en": "World Cup titles; ties (and non-winners) ordered by number of finals reached.",
+        "ar": "عدد ألقاب كأس العالم؛ وعند التساوي (ولغير الفائزين) حسب عدد النهائيات."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Spain won the 2026 World Cup, beating Argentina 1–0 after extra time in New Jersey (Ferran Torres, 106') for its second title after 2010.",
+        "ar": "فازت إسبانيا بكأس العالم 2026 بعد فوزها على الأرجنتين 1–0 في الوقت الإضافي بنيوجيرسي (فيران توريس، الدقيقة 106)، لقبها الثاني بعد 2010."
+      },
+      "sources": [
+        {
+          "label": "FIFA — Spain crowned FIFA World Cup 2026 champions",
+          "url": "https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "5 titles"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا",
+            "West Germany"
+          ],
+          "4 titles, 8 finals"
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "4 titles, 6 finals"
+        ],
+        [
+          "Argentina",
+          "الأرجنتين",
+          [
+            "الارجنتين"
+          ],
+          "3 titles, 7 finals"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "2 titles, 4 finals"
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          "2 titles (2010, 2026)"
+        ],
+        [
+          "Uruguay",
+          "الأوروغواي",
+          [
+            "اوروجواي"
+          ],
+          "2 titles"
+        ],
+        [
+          "England",
+          "إنجلترا",
+          [
+            "انجلترا",
+            "انكلترا"
+          ],
+          "1 title (1966)"
+        ],
+        [
+          "Netherlands",
+          "هولندا",
+          [],
+          "3 finals, no title"
+        ],
+        [
+          "Hungary",
+          "هنغاريا",
+          [
+            "المجر"
+          ],
+          "2 finals"
+        ],
+        [
+          "Czech Republic",
+          "التشيك",
+          [
+            "Czechoslovakia",
+            "تشيكوسلوفاكيا"
+          ],
+          "2 finals (as Czechoslovakia)"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "1 final (1958)"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "sport-most-olympic-gold-medals",
+      "category": "sports",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the most Summer Olympic gold medals",
+        "ar": "أكثر 12 دولة حصولًا على الميداليات الذهبية في الألعاب الأولمبية الصيفية"
+      },
+      "rankingBasis": {
+        "en": "All-time Summer Olympic gold medals after Paris 2024 (former states counted separately).",
+        "ar": "مجموع الذهبيات في الألعاب الأولمبية الصيفية عبر التاريخ بعد باريس 2024."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "At Paris 2024 the US and China tied with 40 golds each — the first tie at the top of a Summer Olympics gold table.",
+        "ar": "تعادلت الولايات المتحدة والصين في باريس 2024 بـ40 ذهبية لكل منهما، في أول تعادل على قمة جدول الذهب في الألعاب الصيفية."
+      },
+      "sources": [
+        {
+          "label": "ESPN — Most Summer Olympic gold medals by country",
+          "url": "https://africa.espn.com/olympics/story/_/id/40446818/most-summer-olympic-gold-medals-country-list"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "1,110"
+        ],
+        [
+          "Soviet Union",
+          "الاتحاد السوفيتي",
+          [
+            "USSR",
+            "الاتحاد السوفياتي"
+          ],
+          "395"
+        ],
+        [
+          "Great Britain",
+          "بريطانيا العظمى",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          "306"
+        ],
+        [
+          "China",
+          "الصين",
+          [],
+          "303"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "251"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "247"
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "234"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "189"
+        ],
+        [
+          "Hungary",
+          "هنغاريا",
+          [
+            "المجر"
+          ],
+          "188"
+        ],
+        [
+          "Australia",
+          "أستراليا",
+          [
+            "استراليا"
+          ],
+          "180"
+        ],
+        [
+          "East Germany",
+          "ألمانيا الشرقية",
+          [
+            "GDR"
+          ],
+          "153"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "~148"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "travel-most-visited-countries",
+      "category": "travel",
+      "difficulty": 1,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 most visited countries in the world",
+        "ar": "أكثر 12 دولة استقبالًا للسياح سنويًا"
+      },
+      "rankingBasis": {
+        "en": "International tourist arrivals in 2024 (UN Tourism / national data; ranks 11–12 approximate).",
+        "ar": "عدد السياح الدوليين الوافدين عام 2024 (منظمة السياحة العالمية)."
+      },
+      "asOf": "2024",
+      "explanation": {
+        "en": "France has been the most visited country for decades (~100 million in 2024), but tourists spend more in Spain — about €126 billion vs €71 billion.",
+        "ar": "فرنسا أكثر الدول زيارة منذ عقود (نحو 100 مليون سائح عام 2024)، لكن السياح ينفقون في إسبانيا أكثر (نحو 126 مليار يورو مقابل 71 مليارًا)."
+      },
+      "sources": [
+        {
+          "label": "WorldAtlas — The world's most visited countries",
+          "url": "https://www.worldatlas.com/travel/the-world-s-most-visited-countries-55939.html"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "France",
+          "فرنسا",
+          [],
+          "~100 million"
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [
+            "اسبانيا"
+          ],
+          "~94 million"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~72 million"
+        ],
+        [
+          "Türkiye",
+          "تركيا",
+          [
+            "Turkey",
+            "Turkiye"
+          ],
+          "~61 million"
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          "~58 million"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          "~45 million"
+        ],
+        [
+          "United Kingdom",
+          "المملكة المتحدة",
+          [
+            "UK",
+            "Britain",
+            "England",
+            "بريطانيا",
+            "إنجلترا"
+          ],
+          "~42 million"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "~38 million"
+        ],
+        [
+          "Japan",
+          "اليابان",
+          [],
+          "~37 million"
+        ],
+        [
+          "Greece",
+          "اليونان",
+          [],
+          "~36 million"
+        ],
+        [
+          "Thailand",
+          "تايلاند",
+          [],
+          "~35 million"
+        ],
+        [
+          "Austria",
+          "النمسا",
+          [],
+          "~32 million"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-highest-recycling-rates",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 countries that recycle the most waste",
+        "ar": "أكثر 12 دولة إعادةً لتدوير النفايات"
+      },
+      "rankingBasis": {
+        "en": "Share of municipal waste recycled or composted (Eurostat / OECD, approximate).",
+        "ar": "نسبة النفايات البلدية التي يُعاد تدويرها أو تسميدها (تقريبية)."
+      },
+      "asOf": "2023",
+      "explanation": {
+        "en": "Germany recycles about two-thirds of its household waste, helped by a bottle deposit (Pfand) that returns about 98% of plastic bottles.",
+        "ar": "تعيد ألمانيا تدوير نحو ثلثي نفاياتها المنزلية، ويساعدها نظام 'العربون' على القوارير الذي يعيد نحو 98% من القوارير البلاستيكية."
+      },
+      "sources": [
+        {
+          "label": "Eurostat — Municipal waste statistics",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Municipal_waste_statistics"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "المانيا"
+          ],
+          "~68%"
+        ],
+        [
+          "South Korea",
+          "كوريا الجنوبية",
+          [
+            "Korea",
+            "كوريا"
+          ],
+          ""
+        ],
+        [
+          "Austria",
+          "النمسا",
+          [],
+          ""
+        ],
+        [
+          "Slovenia",
+          "سلوفينيا",
+          [],
+          ""
+        ],
+        [
+          "Taiwan",
+          "تايوان",
+          [],
+          ""
+        ],
+        [
+          "Netherlands",
+          "هولندا",
+          [],
+          ""
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          ""
+        ],
+        [
+          "Belgium",
+          "بلجيكا",
+          [],
+          ""
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          ""
+        ],
+        [
+          "Luxembourg",
+          "لوكسمبورغ",
+          [],
+          ""
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [
+            "ايطاليا"
+          ],
+          ""
+        ],
+        [
+          "Singapore",
+          "سنغافورة",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "tech-fastest-internet-countries",
+      "category": "technology",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the fastest home internet",
+        "ar": "أكثر 12 دولة لديها أعلى متوسط لسرعة الإنترنت"
+      },
+      "rankingBasis": {
+        "en": "Median fixed-broadband download speed, May 2026 (Ookla Speedtest Global Index; includes Hong Kong and Macau).",
+        "ar": "متوسط سرعة تنزيل الإنترنت الثابت، مايو 2026 (مؤشر سبيدتست العالمي)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The Maldives jumped to #1 in 2026 after a new fiber network launched — its median speed leapt from about 37 Mbps to about 675 Mbps in a few months.",
+        "ar": "قفزت جزر المالديف إلى المركز الأول عام 2026 بعد إطلاق شبكة ألياف جديدة، فارتفعت سرعتها من نحو 37 إلى نحو 675 ميغابت في أشهر قليلة."
+      },
+      "sources": [
+        {
+          "label": "Mappr — Fastest internet by country (Ookla, May 2026)",
+          "url": "https://www.mappr.co/?p=21873"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Maldives",
+          "المالديف",
+          [
+            "جزر المالديف"
+          ],
+          "~675 Mbps"
+        ],
+        [
+          "Singapore",
+          "سنغافورة",
+          [],
+          "~440 Mbps"
+        ],
+        [
+          "United Arab Emirates",
+          "الإمارات",
+          [
+            "UAE",
+            "الامارات"
+          ],
+          "~379 Mbps"
+        ],
+        [
+          "Chile",
+          "تشيلي",
+          [
+            "شيلي"
+          ],
+          "~364 Mbps"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "~353 Mbps"
+        ],
+        [
+          "Hong Kong",
+          "هونغ كونغ",
+          [],
+          "~351 Mbps"
+        ],
+        [
+          "Iceland",
+          "آيسلندا",
+          [
+            "ايسلندا"
+          ],
+          "~337 Mbps"
+        ],
+        [
+          "Macau",
+          "ماكاو",
+          [],
+          "~316 Mbps"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~307 Mbps"
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          "~301 Mbps"
+        ],
+        [
+          "Vietnam",
+          "فيتنام",
+          [
+            "Viet Nam"
+          ],
+          "~292 Mbps"
+        ],
+        [
+          "Denmark",
+          "الدنمارك",
+          [],
+          "~289 Mbps"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "society-highest-incarceration-rates",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 countries with the most prisoners per 100,000 people",
+        "ar": "أكثر 12 دولة لديها أكبر عدد من السجناء لكل 100 ألف نسمة"
+      },
+      "rankingBasis": {
+        "en": "Prison population rate per 100,000 (World Prison Brief, sovereign states; latest available data).",
+        "ar": "عدد السجناء لكل 100 ألف نسمة (موجز السجون العالمي، دول مستقلة)."
+      },
+      "asOf": "2025",
+      "explanation": {
+        "en": "El Salvador's rate (~1,659 per 100,000) is more than double the next country's, after a mass crackdown on gangs since 2022.",
+        "ar": "معدل السلفادور (نحو 1,659 لكل 100 ألف) أكثر من ضعف الدولة التالية، بعد حملة واسعة على العصابات منذ 2022."
+      },
+      "sources": [
+        {
+          "label": "World Prison Brief — Highest to lowest prison population rate",
+          "url": "https://www.prisonstudies.org/highest-to-lowest/prison_population_rate"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "El Salvador",
+          "السلفادور",
+          [],
+          "~1,659"
+        ],
+        [
+          "Cuba",
+          "كوبا",
+          [],
+          "~794"
+        ],
+        [
+          "Rwanda",
+          "رواندا",
+          [],
+          "~620–637"
+        ],
+        [
+          "Turkmenistan",
+          "تركمانستان",
+          [],
+          "~576"
+        ],
+        [
+          "United States",
+          "الولايات المتحدة",
+          [
+            "USA",
+            "US",
+            "America",
+            "أمريكا"
+          ],
+          "~541"
+        ],
+        [
+          "Panama",
+          "بنما",
+          [],
+          "~522"
+        ],
+        [
+          "Tonga",
+          "تونغا",
+          [],
+          "~516"
+        ],
+        [
+          "Uruguay",
+          "الأوروغواي",
+          [
+            "اوروجواي"
+          ],
+          "~449"
+        ],
+        [
+          "Türkiye",
+          "تركيا",
+          [
+            "Turkey",
+            "Turkiye"
+          ],
+          "~424"
+        ],
+        [
+          "Bahamas",
+          "الباهاماس",
+          [
+            "Bahamas",
+            "جزر البهاما"
+          ],
+          "~409"
+        ],
+        [
+          "Antigua and Barbuda",
+          "أنتيغوا وباربودا",
+          [
+            "Antigua"
+          ],
+          "~400"
+        ],
+        [
+          "Thailand",
+          "تايلاند",
+          [],
+          "~390"
+        ]
+      ],
+      "lastVerified": "2026-11-30",
+      "status": "active"
     }
   ]
 }
