@@ -1,7 +1,7 @@
 import { BIG_ANSWER_MS } from '@outrank/shared';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useApp, useLocalized } from '../app-context';
 import { Icon3D } from '../icons3d';
@@ -140,7 +140,7 @@ export function Suspense({ moment, onDone, big = false }: { moment: SuspenseMome
   const pts = moment.points > 0 ? `+${moment.points}` : `${moment.points}`.replace('-', '−');
   return (
     <View pointerEvents="none" style={[styles.overlay, { backgroundColor: tone }]}>
-      {!reduced ? <Animated.View style={[styles.rays, { transform: [{ rotate }] }]}><Rays /></Animated.View> : null}
+      {!reduced ? <Rays rotate={rotate} /> : null}
       <Animated.View style={[styles.center, { transform: [{ translateX: jitter }] }]}>
         {moment.positive ? (
           <>
@@ -180,17 +180,27 @@ export function Suspense({ moment, onDone, big = false }: { moment: SuspenseMome
   );
 }
 
-/** Soft sun rays behind the result (white wedges, drawn once and rotated slowly). */
-function Rays() {
+/**
+ * Soft sun rays behind the result (white wedges, rotating slowly). Drawn small and scaled up to
+ * cover the screen: Android refuses to draw one graphic bigger than about 100 MB, and a
+ * screen-sized-times-three drawing crashed the app (Canvas: trying to draw too large bitmap).
+ */
+const RAYS = 400;
+function Rays({ rotate }: { rotate: Animated.AnimatedInterpolation<string> }) {
+  const { width, height } = useWindowDimensions();
+  const scale = (Math.hypot(width, height) * 1.1) / RAYS;
   const n = 20;
+  const r = RAYS / 2;
   const paths = Array.from({ length: n }, (_, i) => {
     const a0 = (i * 2 * Math.PI) / n, a1 = a0 + Math.PI / n;
-    return `M0 0 L${Math.cos(a0) * 1500} ${Math.sin(a0) * 1500} L${Math.cos(a1) * 1500} ${Math.sin(a1) * 1500} Z`;
+    return `M0 0 L${Math.cos(a0) * r} ${Math.sin(a0) * r} L${Math.cos(a1) * r} ${Math.sin(a1) * r} Z`;
   });
   return (
-    <Svg width={3000} height={3000} viewBox="-1500 -1500 3000 3000">
-      {paths.map((d, i) => <Path key={i} d={d} fill="#FFFFFF" fillOpacity={0.09} />)}
-    </Svg>
+    <Animated.View style={[styles.rays, { transform: [{ scale }, { rotate }] }]}>
+      <Svg width={RAYS} height={RAYS} viewBox={`${-r} ${-r} ${RAYS} ${RAYS}`}>
+        {paths.map((d, i) => <Path key={i} d={d} fill="#FFFFFF" fillOpacity={0.09} />)}
+      </Svg>
+    </Animated.View>
   );
 }
 
@@ -200,7 +210,7 @@ const styles = StyleSheet.create({
   glow: { position: 'absolute', backgroundColor: color.goldSoft, opacity: 0.8 },
   ringLine: { position: 'absolute', borderWidth: 2, borderColor: color.surface2 },
   whoPill: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 999, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line },
-  rays: { position: 'absolute', width: 3000, height: 3000, alignItems: 'center', justifyContent: 'center' },
+  rays: { position: 'absolute', width: RAYS, height: RAYS, alignItems: 'center', justifyContent: 'center' },
   badge10: { backgroundColor: color.gold, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 7, borderBottomColor: color.goldDeep },
   giant: { color: '#FFFFFF', fontFamily: 'Rubik_900Black', textAlign: 'center', marginTop: space(2), textShadowColor: 'rgba(0,0,0,0.2)', textShadowOffset: { width: 0, height: 6 }, textShadowRadius: 0 },
   trapTile: { backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', borderBottomWidth: 6, borderBottomColor: color.badDeep, transform: [{ rotate: '-6deg' }] },
