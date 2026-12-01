@@ -3,7 +3,7 @@
     "name": "Outrank",
     "slug": "outrank",
     "scheme": "outrank",
-    "version": "0.2.5",
+    "version": "0.2.6",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F5FAF6",
@@ -27,7 +27,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F5FAF6"
       },
-      "versionCode": 7
+      "versionCode": 8
     },
     "web": {
       "bundler": "metro",
