@@ -27,15 +27,17 @@ export function shuffle<T>(items: readonly T[], rng: () => number): T[] {
 }
 
 /**
- * Balanced selection: questions are taken from the chosen categories in turn (category order
- * reshuffled every pass), so no category dominates. No duplicates; order is random.
- * Returns at most `count` ids (fewer if the pool is smaller).
+ * Questions rotate through the chosen categories in the host's order: one from the 1st category,
+ * one from the 2nd, one from the 3rd, then the 1st again, and so on (a category that runs out is
+ * skipped). Inside each category the order is random, with questions this host has not played yet
+ * first (`lastPlayed`, see freshFirst). No duplicates. Returns at most `count` ids.
  */
 export function selectQuestions(
   pool: readonly SelectableQuestion[],
   categories: readonly string[],
   count: number,
   rng: () => number,
+  lastPlayed: Readonly<Record<string, number>> = {},
 ): string[] {
   const wanted = new Set(categories);
   const byCategory = new Map<string, string[]>();
@@ -47,10 +49,11 @@ export function selectQuestions(
     list.push(q.id);
     byCategory.set(q.categoryId, list);
   }
-  const lists = new Map([...byCategory].map(([k, v]) => [k, shuffle(v, rng)]));
+  const order = [...new Set(categories)].filter((k) => byCategory.has(k));
+  const lists = new Map(order.map((k) => [k, freshFirst(shuffle(byCategory.get(k)!, rng), lastPlayed)]));
   const out: string[] = [];
   while (out.length < count) {
-    const open = shuffle([...lists.keys()].filter((k) => lists.get(k)!.length > 0).sort(), rng);
+    const open = order.filter((k) => lists.get(k)!.length > 0);
     if (!open.length) break;
     for (const k of open) {
       if (out.length >= count) break;

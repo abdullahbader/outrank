@@ -10,7 +10,7 @@ import { CategoryCard } from '@/photos';
 import { Icon3D, type Icon3DName } from '@/icons3d';
 import { storage } from '@/storage';
 import { catStyle, color, radius, space } from '@/theme';
-import { Avatar, Banner, Button, Chip, FadeIn, Gap, IconPlate, Row, Screen, SectionTitle, TopBar, Txt, type IconName } from '@/ui';
+import { Avatar, Banner, Button, Chip, FadeIn, Gap, IconButton, IconPlate, Row, Screen, SectionTitle, TopBar, Txt, type IconName } from '@/ui';
 
 const MIN_QUESTIONS = 15;
 
@@ -40,6 +40,11 @@ export default function CreateGame() {
 
   useEffect(() => {
     if (online) api<Category[]>('GET', '/categories').then(setServerCats).catch(() => setServerCats(localCategories));
+  }, [online]);
+  // One game at a time: an online game this phone is in ends when a new one is created.
+  const [current, setCurrent] = useState<string | null>(null);
+  useEffect(() => {
+    if (online) api<{ code: string }[]>('GET', '/devices/me/active-games').then((g) => setCurrent(g[0]?.code ?? null)).catch(() => {});
   }, [online]);
   // A one-phone game uses the questions built into the app; a game with phones uses the server's.
   const cats = hostOnly || !online ? localCategories : serverCats;
@@ -128,7 +133,12 @@ export default function CreateGame() {
       </View>
 
       <Gap h={6} />
-      <SectionTitle title={t('create.length')} action={custom || !length ? t('create.lenCustomOn') : t('create.lenCustom')} onAction={() => setCustom((c) => !c)} />
+      <Row style={{ justifyContent: 'space-between', marginBottom: space(3) }}>
+        <Txt v="h2" style={{ fontSize: 19 }}>{t('create.length')}</Txt>
+        {/* settings: custom seconds per turn and points to win */}
+        <IconButton icon="cog-outline" label={custom || !length ? t('create.lenCustomOn') : t('create.lenCustom')} onPress={() => setCustom((c) => !c)}
+          tint={custom || !length ? '#FFFFFF' : color.text} bg={custom || !length ? color.accent : color.surface} />
+      </Row>
       <Row gap={2}>
         {LENGTHS.map((l) => {
           const on = length === l.id;
@@ -182,6 +192,7 @@ export default function CreateGame() {
       </View>
       <Gap h={4} />
       {total < MIN_QUESTIONS && cats ? <Banner tone="warn" text={t('create.needMore', { n: MIN_QUESTIONS })} /> : null}
+      {current && !hostOnly ? <><Gap h={2} /><Banner tone="warn" text={t('create.endsOther', { code: current })} /></> : null}
       {error ? <><Gap h={3} /><Banner tone="bad" text={error} /></> : null}
     </Screen>
   );

@@ -64,7 +64,8 @@
     "len_long": "Long",
     "lenDetail": "{{target}} pts · {{n}} s",
     "lenCustom": "Custom time and score",
-    "lenCustomOn": "Choose time and score yourself"
+    "lenCustomOn": "Choose time and score yourself",
+    "endsOther": "Creating this game ends your current game ({{code}}). You can be in one game at a time."
   },
   "join": {
     "title": "Join a game",

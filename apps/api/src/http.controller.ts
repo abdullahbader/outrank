@@ -72,15 +72,18 @@ export class HttpController {
   @Get('devices/me/active-games')
   @UseGuards(DeviceGuard)
   async active(@CurrentDevice() dev: AuthedDevice) {
-    const hosted = await this.prisma.game.findMany({ where: { hostDeviceId: dev.id, status: { in: ['lobby', 'playing'] } }, select: { id: true, code: true, status: true } });
+    const hosted = await this.prisma.game.findMany({ where: { hostDeviceId: dev.id, status: { in: ['lobby', 'playing'] } }, select: { id: true, code: true, status: true, updatedAt: true } });
     const joined = await this.prisma.gameParticipant.findMany({
       where: { deviceId: dev.id, removedAt: null, game: { status: { in: ['lobby', 'playing'] } } },
-      select: { game: { select: { id: true, code: true, status: true } } },
+      select: { game: { select: { id: true, code: true, status: true, updatedAt: true } } },
     });
-    return [
-      ...hosted.map((g) => ({ gameId: g.id, code: g.code, status: g.status, role: 'host' as const })),
-      ...joined.map((j) => ({ gameId: j.game.id, code: j.game.code, status: j.game.status, role: 'player' as const })),
-    ];
+    const all = [
+      ...hosted.map((g) => ({ gameId: g.id, code: g.code, status: g.status, role: 'host' as const, at: g.updatedAt.getTime() })),
+      ...joined.map((j) => ({ gameId: j.game.id, code: j.game.code, status: j.game.status, role: 'player' as const, at: j.game.updatedAt.getTime() })),
+    ].sort((a, b) => b.at - a.at);
+    // One game at a time: older games left over from before this rule are closed now.
+    if (all.length > 1) await this.games.closeOtherGames(dev.id, all[0].gameId);
+    return all.slice(0, 1).map(({ at: _at, ...g }) => g);
   }
 
   // ── content

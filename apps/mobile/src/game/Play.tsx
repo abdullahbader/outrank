@@ -15,6 +15,7 @@ import { useCountdownSound, useSoundSetting } from './sound';
 import { useTv } from '../tv';
 import { TvButton } from './TvButton';
 import { useSpeaking, VoiceButton } from './Voice';
+import { ChatButton } from './Social';
 import { has3D, Icon3D, type Icon3DName } from '../icons3d';
 import Svg, { Circle } from 'react-native-svg';
 import { people, turnStates } from './helpers';
@@ -94,7 +95,7 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
       </ScrollView>
       {host ? <HostDock view={view} run={run} busy={busy} openRank={openRank} bottom={insets.bottom} /> : null}
       {host ? <UndoToast view={view} run={run} top={insets.top} /> : null}
-      {host ? <HostMenu view={view} open={menu} onClose={() => setMenu(false)} run={run} /> : null}
+      {host ? <HostMenu view={view} open={menu} onClose={() => setMenu(false)} run={run} sound={sound} /> : null}
       {popup && answering ? <AnswerPopup view={view} act={act} onError={onError} onHide={() => setPopup(false)} /> : null}
     </View>
   );
@@ -216,8 +217,9 @@ export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: Li
         <Row gap={2}>
           <VoiceButton view={view} />
           <TvButton view={view} />
+          <ChatButton />
           <IconButton icon="e:trophy" label={t('game.leaderboard')} onPress={() => setBoard(true)} />
-          {sound ? <IconButton icon={sound.on ? 'volume-high' : 'volume-off'} label={sound.on ? t('game.soundOff') : t('game.soundOn')} onPress={sound.toggle} tint={sound.on ? color.text : color.textFaint} /> : null}
+          {sound && !onMenu ? <IconButton icon={sound.on ? 'volume-high' : 'volume-off'} label={sound.on ? t('game.soundOff') : t('game.soundOn')} onPress={sound.toggle} tint={sound.on ? color.text : color.textFaint} /> : null}
           {onMenu ? <IconButton icon="more-vertical" label={t('game.menu')} onPress={onMenu} /> : null}
         </Row>
       </Row>
@@ -843,7 +845,7 @@ export function AnswerFeed({ view, run }: { view: LiveView; run: (a: ActionInput
   );
 }
 
-function HostMenu({ view, open, onClose, run }: { view: LiveView; open: boolean; onClose: () => void; run: (a: ActionInput) => void }) {
+function HostMenu({ view, open, onClose, run, sound }: { view: LiveView; open: boolean; onClose: () => void; run: (a: ActionInput) => void; sound?: { on: boolean; toggle: () => void } }) {
   const { t } = useApp();
   const [confirmEnd, setConfirmEnd] = useState(false);
   return (
@@ -857,6 +859,7 @@ function HostMenu({ view, open, onClose, run }: { view: LiveView; open: boolean;
               ? <Button label={t('game.resume')} icon="play" onPress={() => { run({ type: 'resume' }); onClose(); }} />
               : <Button label={t('game.pause')} icon="pause" kind="secondary" onPress={() => { run({ type: 'pause' }); onClose(); }} />}
             <Gap h={2} />
+            {sound ? <><Button label={sound.on ? t('game.soundOff') : t('game.soundOn')} icon={sound.on ? 'volume-off' : 'volume-high'} kind="secondary" onPress={sound.toggle} /><Gap h={2} /></> : null}
             {view.round?.turn && !view.round.turn.awaitingStreakDecision ? (
               <><Button label={t('game.skip')} icon="user-x" kind="secondary" onPress={() => { run({ type: 'skip_turn', turnSerial: view.turnSerial }); onClose(); }} /><Gap h={2} /></>
             ) : null}

@@ -23,6 +23,25 @@ export interface ChatApi {
 const MAX = 200;
 const native = Platform.OS !== 'web';
 
+/** Links the top-bar ChatButton to the game's chat (which lives once per game screen). */
+const bridge = { open: null as null | (() => void), unread: 0 };
+const bridgeListeners = new Set<() => void>();
+const ping = () => bridgeListeners.forEach((l) => l());
+
+/** Chat button for the top bars: opens the chat and reactions; a badge counts unread messages. */
+export function ChatButton() {
+  const { t } = useApp();
+  const [, force] = useState(0);
+  useEffect(() => { const l = () => force((n) => n + 1); bridgeListeners.add(l); return () => { bridgeListeners.delete(l); }; }, []);
+  if (!bridge.open) return null; // no chat in this game (one-phone games)
+  return (
+    <View>
+      <IconButton icon="message-circle" label={t('chat.title')} onPress={() => bridge.open?.()} />
+      {bridge.unread ? <View pointerEvents="none" style={styles.badge}><Text style={styles.badgeText}>{bridge.unread > 9 ? '9+' : bridge.unread}</Text></View> : null}
+    </View>
+  );
+}
+
 /**
  * Talk and react during the game: a chat everyone in the game sees (host included), one-tap
  * reactions that float across every screen, and host moderation (delete a message, mute a player).
@@ -55,39 +74,29 @@ export function Social({ view, chat, onError, lift = 0 }: { view: LiveView; chat
     if (!r.ok && r.error && r.error !== 'CHAT_TOO_FAST') onError(r.error);
   };
 
-  const bottom = insets.bottom + space(4) + lift;
   const amMuted = !!myId && chat.muted.includes(myId);
+  void lift; void picker; void setPicker;
+
+  // The top-bar ChatButton opens this chat and shows the unread count.
+  useEffect(() => {
+    bridge.open = () => setOpen(true);
+    ping();
+    return () => { bridge.open = null; bridge.unread = 0; ping(); };
+  }, []);
+  useEffect(() => { bridge.unread = unread; ping(); }, [unread]);
 
   return (
     <>
       <FloatingReactions reactions={chat.reactions} />
-      <View pointerEvents="box-none" style={[styles.dock, { bottom }]}>
-        {preview ? (
+      {/* a new message: a short preview near the top, clear of the game's buttons */}
+      {preview ? (
+        <View pointerEvents="box-none" style={[styles.dock, { top: insets.top + 64 }]}>
           <Pressable onPress={() => { setPreview(null); setOpen(true); }} style={styles.preview} accessibilityRole="button">
             <Txt v="small" color={preview.role === 'host' ? color.gold : color.streak} numberOfLines={1}>{preview.name}</Txt>
             <Txt v="small" auto numberOfLines={2}>{preview.text}</Txt>
           </Pressable>
-        ) : null}
-        {picker ? (
-          <View style={styles.picker}>
-            {REACTIONS.map((e) => (
-              <Pressable key={e} onPress={() => react(e)} accessibilityRole="button" accessibilityLabel={e} hitSlop={4} style={({ pressed }) => [styles.emojiBtn, { transform: [{ scale: pressed ? 1.25 : 1 }] }]}>
-                <Text style={styles.emoji}>{e}</Text>
-              </Pressable>
-            ))}
-          </View>
-        ) : null}
-        <Row gap={2}>
-          <Pressable onPress={() => setPicker((p) => !p)} accessibilityRole="button" accessibilityLabel={t('chat.react')} disabled={amMuted}
-            style={[styles.fab, { backgroundColor: picker ? color.wild : color.surface2, opacity: amMuted ? 0.4 : 1 }]}>
-            {picker ? <Feather name="x" size={22} color={color.accentInk} /> : <Text style={{ fontSize: 22 }}>😀</Text>}
-          </Pressable>
-          <Pressable onPress={() => { setPicker(false); setOpen(true); }} accessibilityRole="button" accessibilityLabel={t('chat.title')} style={[styles.fab, { backgroundColor: color.streak }]}>
-            <Feather name="message-circle" size={22} color={color.accentInk} />
-            {unread ? <View style={styles.badge}><Text style={styles.badgeText}>{unread > 9 ? '9+' : unread}</Text></View> : null}
-          </Pressable>
-        </Row>
-      </View>
+        </View>
+      ) : null}
       <ChatSheet view={view} chat={chat} open={open} onClose={() => setOpen(false)} onError={onError} mine={mine} amMuted={amMuted} react={react} />
     </>
   );

@@ -169,6 +169,24 @@ test('selection: only chosen categories, no duplicates, balanced, reproducible',
   assert.notDeepEqual(ids, selectQuestions(pool, ['geography', 'history'], 8, mulberry32(8)));
 });
 
+test('selection: rotates through the chosen categories in the chosen order', () => {
+  const ids = selectQuestions(pool, ['sports', 'history', 'geography'], 20, mulberry32(3));
+  const cat = (id: string) => id[0];
+  // one from each category in the chosen order while all three last (history has 4)
+  assert.deepEqual(ids.slice(0, 12).map(cat).join(''), 'shg'.repeat(4));
+  // history runs out: sports and geography keep rotating, then geography alone
+  assert.deepEqual(ids.slice(12, 16).map(cat).join(''), 'sgsg');
+  assert.ok(ids.slice(16).every((id) => cat(id) === 'g'));
+  assert.equal(new Set(ids).size, 20);
+});
+
+test('selection: inside a category, questions not played yet come first', () => {
+  const played = { s0: 1, s1: 2, s2: 3, s3: 4 }; // only s4 and s5 are fresh
+  const ids = selectQuestions(pool, ['sports'], 6, mulberry32(5), played);
+  assert.deepEqual(new Set(ids.slice(0, 2)), new Set(['s4', 's5']));
+  assert.deepEqual(ids.slice(2), ['s0', 's1', 's2', 's3']);
+});
+
 test('selection: smaller pool returns what exists; count helper', () => {
   assert.equal(selectQuestions(pool, ['history'], 50, mulberry32(1)).length, 4);
   assert.equal(countAvailable(pool, ['history', 'sports']), 10);

@@ -14,6 +14,7 @@ import type { ActResult, ActionInput, LiveView } from '../useGame';
 import { people } from './helpers';
 import { TvButton } from './TvButton';
 import { useSpeaking, VoiceCard } from './Voice';
+import { ChatButton } from './Social';
 
 export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionInput) => Promise<ActResult>; onError: (code: string) => void }) {
   const { t, errorText, locale } = useApp();
@@ -153,7 +154,7 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
     ) : (
       <Button label={t('lobby.leave')} kind="ghost" icon="log-out" onPress={async () => { const r = await act({ type: 'leave' }); if (r.ok) router.replace('/'); else onError(r.error); }} />
     )}>
-      <TopBar title={t('lobby.title')} onBack={() => router.replace('/')} right={host ? <TvButton view={view} label /> : undefined} />
+      <TopBar title={t('lobby.title')} onBack={() => router.replace('/')} right={<Row gap={2}><ChatButton />{host ? <TvButton view={view} /> : null}</Row>} />
 
       {one ? (
         <Card style={{ padding: 18 }}>

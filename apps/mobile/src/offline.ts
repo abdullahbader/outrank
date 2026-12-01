@@ -2,7 +2,7 @@
 // server uses (@outrank/shared) applies every action here, and the questions come from the list
 // built into the app (content/questions-main.json, the same file the server imports).
 import {
-  apply, buildView, createGame, freshFirst, selectQuestions, shuffle, wildForTarget,
+  apply, buildView, createGame, selectQuestions, wildForTarget,
   type Action, type Actor, type GameEvent, type GameState, type QuestionContent,
 } from '@outrank/shared';
 import { AppState } from 'react-native';
@@ -123,9 +123,10 @@ function run(g: Local, actor: Actor, action: Action): { ok: true; version: numbe
   let act = action;
   if (action.type === 'start') {
     const pool = ready.map((q) => ({ id: q.id, categoryId: q.category }));
-    const picked = selectQuestions(pool, g.state.categories, QUESTIONS_PER_GAME, rnd);
+    // Rotate through the chosen categories in order, random inside each, unplayed questions first.
+    const picked = selectQuestions(pool, g.state.categories, QUESTIONS_PER_GAME, rnd, playedOnPhone);
     if (picked.length < g.state.config.minQuestions) return { ok: false, error: 'NOT_ENOUGH_QUESTIONS' };
-    act = { type: 'start', questionIds: freshFirst(shuffle(picked, rnd), playedOnPhone), seed: Math.floor(Math.random() * 2 ** 31) };
+    act = { type: 'start', questionIds: picked, seed: Math.floor(Math.random() * 2 ** 31) };
   }
   const r = apply(g.state, actor, act, Date.now());
   if (!r.ok) return { ok: false, error: r.error };

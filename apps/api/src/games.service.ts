@@ -2,7 +2,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { HttpStatus, Injectable, Logger, type OnModuleInit } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import {
-  apply, buildView, createGame, finalSummary, freshFirst, selectQuestions, shuffle, wildForTarget,
+  apply, buildView, createGame, finalSummary, selectQuestions, shuffle, wildForTarget,
   type Action, type Actor, type GameEvent, type GameState, type Viewer,
 } from '@outrank/shared';
 import { GameError, hashToken, newToken } from './auth';
@@ -46,6 +46,7 @@ export class GamesService implements OnModuleInit {
   }
 
   async create(deviceId: string, categories: string[], answerSeconds = 30, hostOnly = false, targetScore?: number) {
+    await this.closeOtherGames(deviceId);
     const target = targetScore ?? config.targetScore;
     const t = config.timerTestSeconds;
     const state = createGame({
@@ -114,6 +115,7 @@ export class GamesService implements OnModuleInit {
     if (!isBot && (game.state as unknown as GameState).config.hostOnly) throw new GameError('HOST_ONLY_GAME');
     const existing = await this.prisma.gameParticipant.findFirst({ where: { gameId, deviceId, removedAt: null } });
     if (existing) return { playerId: existing.playerId, rejoined: true };
+    if (!isBot) await this.closeOtherGames(deviceId, gameId);
 
     const playerId = `p_${randomBytes(6).toString('hex')}`;
     const dev = await this.prisma.device.findUnique({ where: { id: deviceId }, select: { avatarColor: true, avatarEmoji: true } });
@@ -191,10 +193,30 @@ export class GamesService implements OnModuleInit {
     if (game.hostRecoveryHash !== hashToken(code.trim().toUpperCase())) throw new GameError('WRONG_RECOVERY_CODE', HttpStatus.FORBIDDEN);
     const isPlayer = await this.prisma.gameParticipant.findFirst({ where: { gameId, deviceId, removedAt: null } });
     if (isPlayer) throw new GameError('HOST_CANNOT_JOIN');
+    await this.closeOtherGames(deviceId, gameId);
     await this.prisma.game.update({ where: { id: gameId }, data: { hostDeviceId: deviceId } });
     await this.prisma.gameEvent.create({ data: { gameId, seq: await this.nextSeq(this.prisma, gameId), type: 'host_recovered', actor: 'host', payload: { deviceId } } });
     await this.broadcast(gameId, []);
     return { ok: true };
+  }
+
+  /**
+   * One game at a time per phone. The games this phone hosts are ended (players see the final
+   * screen), and the games it joined are left: removed from the lobby, or, mid-game, the phone
+   * simply stops being part of it. `keep` is the game the phone is going to.
+   */
+  async closeOtherGames(deviceId: string, keep?: string) {
+    const active = { in: ['lobby', 'playing'] };
+    const hosted = await this.prisma.game.findMany({ where: { hostDeviceId: deviceId, status: active, ...(keep ? { id: { not: keep } } : {}) }, select: { id: true } });
+    for (const g of hosted) await this.runAction(g.id, { role: 'host' }, { type: 'end_game' }, null).catch(() => {});
+    const joined = await this.prisma.gameParticipant.findMany({
+      where: { deviceId, removedAt: null, ...(keep ? { gameId: { not: keep } } : {}), game: { status: active } },
+      select: { gameId: true, playerId: true, game: { select: { status: true } } },
+    });
+    for (const j of joined) {
+      if (j.game.status === 'lobby') await this.runAction(j.gameId, { role: 'player', playerId: j.playerId }, { type: 'leave' }, null).catch(() => {});
+      await this.prisma.gameParticipant.updateMany({ where: { gameId: j.gameId, playerId: j.playerId, removedAt: null }, data: { removedAt: new Date() } });
+    }
   }
 
   /** Who is this device in this game? */
@@ -308,9 +330,9 @@ export class GamesService implements OnModuleInit {
       select: { id: true, categoryId: true },
     });
     const rng = () => randomInt(0, 2 ** 31) / 2 ** 31;
-    const picked = selectQuestions(pool, s.categories, config.questionsPerGame, rng);
-    if (picked.length < s.config.minQuestions) return { ok: false, error: 'NOT_ENOUGH_QUESTIONS' };
-    const ids = freshFirst(shuffle(picked, rng), await this.playedBefore(tx, gameId));
+    // Rotate through the host's categories in order, random inside each, unplayed questions first.
+    const ids = selectQuestions(pool, s.categories, config.questionsPerGame, rng, await this.playedBefore(tx, gameId));
+    if (ids.length < s.config.minQuestions) return { ok: false, error: 'NOT_ENOUGH_QUESTIONS' };
     await tx.gameQuestion.deleteMany({ where: { gameId } });
     await tx.gameQuestion.createMany({ data: ids.map((questionId, position) => ({ gameId, position, questionId })) });
     return { ok: true, ids };
@@ -333,6 +355,7 @@ export class GamesService implements OnModuleInit {
   }
 
   private async writeResults(tx: Tx, gameId: string, s: GameState) {
+    if (!s.rounds.length) return; // ended before any question: not a played game
     const summary = finalSummary(s);
     const parts = await tx.gameParticipant.findMany({ where: { gameId, removedAt: null } });
     const byPlayer = new Map(parts.map((p) => [p.playerId, p]));
