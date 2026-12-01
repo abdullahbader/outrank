@@ -25,7 +25,7 @@ import { useGame, type LiveView } from '@/useGame';
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t, errorText } = useApp();
+  const { t, errorText, locale } = useApp();
   const L = useLocalized();
   const router = useRouter();
   const { view, connected, error, act, lastEvents, chat, movedTo } = useGame(id);
@@ -53,8 +53,9 @@ export default function GameScreen() {
     if (!view || view.role !== 'host' || !isTvOn()) return;
     const fresh = lastEvents.id !== pushedEvents.current;
     pushedEvents.current = lastEvents.id;
-    pushTv(view, fresh ? lastEvents.events : []);
-  }, [view, lastEvents]);
+    // The TV shows the game in the host's language.
+    pushTv({ ...view, hostLocale: locale } as typeof view, fresh ? lastEvents.events : []);
+  }, [view, lastEvents, locale]);
 
   // What just happened, for everyone (brief §8: who answered, answer, rank, points, multiplier).
   useEffect(() => {

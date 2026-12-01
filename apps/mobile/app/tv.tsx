@@ -19,7 +19,7 @@ const KEY = 'outrank.tvCode';
  * to the TV), type the code from the host's phone, and the game shows up big. Read-only.
  */
 export default function TvPage() {
-  const { t, errorText } = useApp();
+  const { t, errorText, locale, setLocale } = useApp();
   const params = useLocalSearchParams<{ code?: string }>();
   const [code, setCode] = useState((params.code ?? '').toUpperCase());
   const [view, setView] = useState<LiveView | null>(null);
@@ -56,6 +56,10 @@ export default function TvPage() {
     });
     s.on('connect_error', () => { setBusy(false); setError('OFFLINE'); });
   };
+
+  // Same language as the host's phone.
+  const hostLocale = (view as { hostLocale?: string } | null)?.hostLocale;
+  useEffect(() => { if ((hostLocale === 'ar' || hostLocale === 'en') && hostLocale !== locale) setLocale(hostLocale); }, [hostLocale, locale, setLocale]);
 
   if (view && view.phase) return <TvScreen view={view} events={events} />;
 
