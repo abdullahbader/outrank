@@ -82,7 +82,7 @@ export default function Home() {
       {/* mint hero with the two main actions */}
       <FadeIn index={1}>
         <View style={styles.hero}>
-          <Image source={LOGO} resizeMode="contain" style={[styles.heroLogo, rtl ? { left: -6 } : { right: -6 }]} />
+          <Image source={LOGO} resizeMode="contain" style={[styles.heroLogo, rtl ? { left: 14 } : { right: 14 }]} />
           <Row gap={1.5}>
             <Icon3D name="wave" size={24} />
             <Txt v="small" color={color.accentDeep} style={{ fontWeight: '700', fontSize: 13.5 }}>{profile.name ? t('home2.hi', { name: profile.name }) : t('home2.welcome')}</Txt>
@@ -263,7 +263,7 @@ function HowChip({ emoji, n, text, bg, ink }: { emoji: Icon3DName; n: string; te
 
 const styles = StyleSheet.create({
   hero: { marginTop: space(2.5), padding: 18, paddingTop: 20, borderRadius: 28, backgroundColor: color.tint, borderWidth: 1.5, borderColor: color.surface2, overflow: 'hidden' },
-  heroLogo: { position: 'absolute', top: 10, width: 112, height: 62, opacity: 0.9 },
+  heroLogo: { position: 'absolute', top: 14, width: 80, height: 44, opacity: 0.9 },
   tile: { minHeight: 140, padding: 14, gap: 10, borderRadius: radius.lg, justifyContent: 'space-between' },
   tilePlate: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   scan: { position: 'absolute', top: 12, width: 36, height: 36, borderRadius: 12, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line, alignItems: 'center', justifyContent: 'center' },

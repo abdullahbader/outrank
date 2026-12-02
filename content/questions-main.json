@@ -55561,6 +55561,7241 @@
       ],
       "lastVerified": "2026-12-01",
       "status": "active"
+    },
+    {
+      "id": "society-most-ordered-fast-food",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 fast foods people order most around the world",
+        "ar": "أكثر 12 وجبة سريعة يطلبها الناس حول العالم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Burgers and pizza dominate global delivery-app orders, with fried chicken close behind.",
+        "ar": "يتصدر البرغر والبيتزا طلبات تطبيقات التوصيل عالميًا، ويليهما الدجاج المقلي."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Burger",
+          "البرغر",
+          [
+            "hamburger"
+          ],
+          ""
+        ],
+        [
+          "Pizza",
+          "البيتزا",
+          [],
+          ""
+        ],
+        [
+          "Fried chicken",
+          "الدجاج المقلي",
+          [
+            "broasted",
+            "بروستد"
+          ],
+          ""
+        ],
+        [
+          "French fries",
+          "البطاطا المقلية",
+          [
+            "fries",
+            "chips"
+          ],
+          ""
+        ],
+        [
+          "Shawarma",
+          "الشاورما",
+          [],
+          ""
+        ],
+        [
+          "Sandwiches",
+          "الساندويشات",
+          [
+            "subs"
+          ],
+          ""
+        ],
+        [
+          "Hot dogs",
+          "الهوت دوغ",
+          [
+            "hotdog"
+          ],
+          ""
+        ],
+        [
+          "Tacos",
+          "التاكو",
+          [],
+          ""
+        ],
+        [
+          "Falafel",
+          "الفلافل",
+          [
+            "فلافل"
+          ],
+          ""
+        ],
+        [
+          "Noodles",
+          "النودلز",
+          [
+            "ramen"
+          ],
+          ""
+        ],
+        [
+          "Kebab",
+          "الكباب",
+          [
+            "kabab"
+          ],
+          ""
+        ],
+        [
+          "Chicken nuggets",
+          "الناغتس",
+          [
+            "nuggets"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-foods-debated-healthy",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 foods people argue most about being healthy or unhealthy",
+        "ar": "أكثر 12 طعامًا يختلف الناس حول كونه صحيًا أم غير صحي"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Eggs went from 'avoid' to 'healthy' in many dietary guidelines over the past few decades.",
+        "ar": "انتقل البيض من قائمة 'تجنّبه' إلى 'صحي' في كثير من الإرشادات الغذائية خلال العقود الماضية."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Eggs",
+          "البيض",
+          [],
+          ""
+        ],
+        [
+          "Coffee",
+          "القهوة",
+          [],
+          ""
+        ],
+        [
+          "Red meat",
+          "اللحوم الحمراء",
+          [
+            "meat"
+          ],
+          ""
+        ],
+        [
+          "Butter",
+          "الزبدة",
+          [
+            "ghee",
+            "السمن"
+          ],
+          ""
+        ],
+        [
+          "Bread",
+          "الخبز",
+          [],
+          ""
+        ],
+        [
+          "Rice",
+          "الأرز",
+          [],
+          ""
+        ],
+        [
+          "Milk",
+          "الحليب",
+          [
+            "dairy"
+          ],
+          ""
+        ],
+        [
+          "Potatoes",
+          "البطاطا",
+          [],
+          ""
+        ],
+        [
+          "Fruit juice",
+          "العصير",
+          [
+            "juice"
+          ],
+          ""
+        ],
+        [
+          "Dark chocolate",
+          "الشوكولاتة الداكنة",
+          [
+            "chocolate"
+          ],
+          ""
+        ],
+        [
+          "Diet soda",
+          "المشروبات الغازية الدايت",
+          [
+            "diet coke"
+          ],
+          ""
+        ],
+        [
+          "Honey",
+          "العسل",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-famous-street-foods",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most famous street foods in the world",
+        "ar": "أكثر 12 طعامًا يرتبط بطعام الشوارع (Street Food) عالميًا"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Shawarma and falafel are among the world's best-known street foods, both born in the Middle East.",
+        "ar": "الشاورما والفلافل من أشهر أطعمة الشوارع في العالم، وكلاهما من الشرق الأوسط."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Shawarma",
+          "الشاورما",
+          [],
+          ""
+        ],
+        [
+          "Falafel",
+          "الفلافل",
+          [],
+          ""
+        ],
+        [
+          "Hot dogs",
+          "الهوت دوغ",
+          [],
+          ""
+        ],
+        [
+          "Tacos",
+          "التاكو",
+          [],
+          ""
+        ],
+        [
+          "Kebab",
+          "الكباب",
+          [
+            "doner"
+          ],
+          ""
+        ],
+        [
+          "Grilled corn",
+          "الذرة المشوية",
+          [
+            "corn",
+            "الذرة"
+          ],
+          ""
+        ],
+        [
+          "Crepes",
+          "الكريب",
+          [
+            "crepe"
+          ],
+          ""
+        ],
+        [
+          "Ka'ak",
+          "الكعك",
+          [
+            "kaak",
+            "كعك بسمسم"
+          ],
+          ""
+        ],
+        [
+          "Dumplings",
+          "الدامبلنغ",
+          [
+            "dim sum"
+          ],
+          ""
+        ],
+        [
+          "Satay skewers",
+          "أسياخ الساتيه",
+          [
+            "skewers"
+          ],
+          ""
+        ],
+        [
+          "Pretzels",
+          "البريتزل",
+          [
+            "pretzel"
+          ],
+          ""
+        ],
+        [
+          "Samosa",
+          "السمبوسة",
+          [
+            "sambousek"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-most-consumed-drinks",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most consumed non-alcoholic drinks in the world, excluding water",
+        "ar": "أكثر 12 مشروبًا استهلاكًا في العالم باستثناء الماء"
+      },
+      "rankingBasis": {
+        "en": "Expected ranking guided by global beverage consumption estimates; alcohol excluded.",
+        "ar": "ترتيب متوقع مستند إلى تقديرات استهلاك المشروبات عالميًا؛ مع استثناء الكحول."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Tea is the most consumed drink in the world after water.",
+        "ar": "الشاي هو المشروب الأكثر استهلاكًا في العالم بعد الماء."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Tea",
+          "الشاي",
+          [],
+          ""
+        ],
+        [
+          "Coffee",
+          "القهوة",
+          [],
+          ""
+        ],
+        [
+          "Soft drinks",
+          "المشروبات الغازية",
+          [
+            "soda",
+            "cola"
+          ],
+          ""
+        ],
+        [
+          "Milk",
+          "الحليب",
+          [],
+          ""
+        ],
+        [
+          "Fruit juice",
+          "العصير",
+          [
+            "juice"
+          ],
+          ""
+        ],
+        [
+          "Energy drinks",
+          "مشروبات الطاقة",
+          [],
+          ""
+        ],
+        [
+          "Laban and yogurt drinks",
+          "اللبن الرائب",
+          [
+            "ayran",
+            "laban"
+          ],
+          ""
+        ],
+        [
+          "Iced tea",
+          "الشاي المثلج",
+          [
+            "ice tea"
+          ],
+          ""
+        ],
+        [
+          "Lemonade",
+          "الليمونادة",
+          [
+            "lemon mint",
+            "ليمون ونعناع"
+          ],
+          ""
+        ],
+        [
+          "Hot chocolate",
+          "الشوكولاتة الساخنة",
+          [
+            "cocoa"
+          ],
+          ""
+        ],
+        [
+          "Sports drinks",
+          "المشروبات الرياضية",
+          [
+            "gatorade"
+          ],
+          ""
+        ],
+        [
+          "Smoothies",
+          "السموذي",
+          [
+            "smoothie"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-highest-grossing-films",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 highest-grossing films in cinema history",
+        "ar": "أكثر 12 فيلمًا تحقيقًا للإيرادات في تاريخ السينما"
+      },
+      "rankingBasis": {
+        "en": "Ranked by worldwide box-office gross (nominal); films still in cinemas may move.",
+        "ar": "مرتبة حسب إيرادات شباك التذاكر العالمية (دون احتساب التضخم)؛ الأفلام التي ما زالت تُعرض قد يتغير ترتيبها."
+      },
+      "asOf": "2026-10",
+      "explanation": {
+        "en": "Avengers: Endgame leads with about $2.94 billion, just ahead of the original Avatar.",
+        "ar": "يتصدر فيلم Avengers: Endgame بنحو 2.94 مليار دولار، متقدمًا بقليل على فيلم Avatar الأول."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of highest-grossing films",
+          "url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Avengers: Endgame",
+          "المنتقمون: نهاية اللعبة",
+          [
+            "endgame"
+          ],
+          "2019 — still in cinemas Oct 2026"
+        ],
+        [
+          "Avatar",
+          "أفاتار",
+          [],
+          "2009"
+        ],
+        [
+          "Spider-Man: Brand New Day",
+          "سبايدر مان: براند نيو داي",
+          [
+            "brand new day"
+          ],
+          "2026 — still in cinemas"
+        ],
+        [
+          "Avatar: The Way of Water",
+          "أفاتار: طريق الماء",
+          [
+            "way of water"
+          ],
+          "2022"
+        ],
+        [
+          "Titanic",
+          "تايتانيك",
+          [],
+          "1997"
+        ],
+        [
+          "Ne Zha 2",
+          "ني تشا 2",
+          [
+            "nezha"
+          ],
+          "2025"
+        ],
+        [
+          "Star Wars: The Force Awakens",
+          "حرب النجوم: صحوة القوة",
+          [
+            "star wars"
+          ],
+          "2015"
+        ],
+        [
+          "Avengers: Infinity War",
+          "المنتقمون: حرب اللانهاية",
+          [
+            "infinity war"
+          ],
+          "2018"
+        ],
+        [
+          "Spider-Man: No Way Home",
+          "سبايدر مان: لا طريق للعودة",
+          [
+            "no way home"
+          ],
+          "2021"
+        ],
+        [
+          "Zootopia 2",
+          "زوتوبيا 2",
+          [
+            "zootopia"
+          ],
+          "2025"
+        ],
+        [
+          "The Odyssey",
+          "الأوديسة",
+          [
+            "odyssey"
+          ],
+          "2026 — still in cinemas"
+        ],
+        [
+          "Inside Out 2",
+          "قلبًا وقالبًا 2",
+          [
+            "inside out"
+          ],
+          "2024"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-famous-cartoon-characters",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most famous cartoon characters in the world",
+        "ar": "أكثر 12 شخصية كرتونية شهرة حول العالم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Mickey Mouse first appeared in 1928 and is still one of the most recognised characters on Earth.",
+        "ar": "ظهر ميكي ماوس لأول مرة عام 1928 ولا يزال من أكثر الشخصيات شهرة على الأرض."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Mickey Mouse",
+          "ميكي ماوس",
+          [
+            "mickey"
+          ],
+          ""
+        ],
+        [
+          "Tom and Jerry",
+          "توم وجيري",
+          [
+            "tom",
+            "jerry"
+          ],
+          ""
+        ],
+        [
+          "SpongeBob",
+          "سبونج بوب",
+          [
+            "spongebob"
+          ],
+          ""
+        ],
+        [
+          "Bugs Bunny",
+          "باغز باني",
+          [
+            "بوجز باني"
+          ],
+          ""
+        ],
+        [
+          "Pikachu",
+          "بيكاتشو",
+          [
+            "pokemon"
+          ],
+          ""
+        ],
+        [
+          "Homer Simpson",
+          "هومر سيمبسون",
+          [
+            "simpsons"
+          ],
+          ""
+        ],
+        [
+          "Scooby-Doo",
+          "سكوبي دو",
+          [
+            "scooby"
+          ],
+          ""
+        ],
+        [
+          "Popeye",
+          "باباي",
+          [
+            "بوباي"
+          ],
+          ""
+        ],
+        [
+          "Doraemon",
+          "دورايمون",
+          [],
+          ""
+        ],
+        [
+          "Snoopy",
+          "سنوبي",
+          [],
+          ""
+        ],
+        [
+          "Shrek",
+          "شريك",
+          [],
+          ""
+        ],
+        [
+          "Garfield",
+          "غارفيلد",
+          [
+            "جارفيلد"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-best-selling-video-games",
+      "category": "society",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 best-selling video games in history",
+        "ar": "أكثر 12 لعبة فيديو مبيعًا في التاريخ"
+      },
+      "rankingBasis": {
+        "en": "Ranked by copies sold (Wikipedia list of best-selling video games); ties noted.",
+        "ar": "مرتبة حسب عدد النسخ المباعة (قائمة ويكيبيديا للألعاب الأكثر مبيعًا)؛ مع الإشارة إلى حالات التعادل."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Tetris (all versions combined) and Minecraft are the best-selling games ever, each with hundreds of millions of copies.",
+        "ar": "تتصدر تتريس (بكل نسخها) وماينكرافت قائمة الألعاب الأكثر مبيعًا، ولكل منهما مئات الملايين من النسخ."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of best-selling video games",
+          "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Tetris",
+          "تتريس",
+          [],
+          "~520M (all versions)"
+        ],
+        [
+          "Minecraft",
+          "ماينكرافت",
+          [],
+          "~400M"
+        ],
+        [
+          "Grand Theft Auto V",
+          "جاتا 5",
+          [
+            "GTA",
+            "GTA V",
+            "جي تي إيه"
+          ],
+          "~230M"
+        ],
+        [
+          "Red Dead Redemption 2",
+          "ريد ديد ريدمبشن 2",
+          [
+            "RDR2"
+          ],
+          "~87M"
+        ],
+        [
+          "Wii Sports",
+          "وي سبورتس",
+          [],
+          "~83M"
+        ],
+        [
+          "Mario Kart 8",
+          "ماريو كارت 8",
+          [
+            "mario kart"
+          ],
+          "~80M"
+        ],
+        [
+          "PUBG",
+          "ببجي",
+          [
+            "battlegrounds"
+          ],
+          "~75M"
+        ],
+        [
+          "Terraria",
+          "تيراريا",
+          [],
+          "~70M"
+        ],
+        [
+          "Skyrim",
+          "سكايرم",
+          [
+            "elder scrolls"
+          ],
+          "~65M (tied)"
+        ],
+        [
+          "The Witcher 3",
+          "ذا ويتشر 3",
+          [
+            "witcher"
+          ],
+          "~65M (tied)"
+        ],
+        [
+          "Super Mario Bros.",
+          "سوبر ماريو",
+          [
+            "mario"
+          ],
+          "~58M (tied)"
+        ],
+        [
+          "Human: Fall Flat",
+          "هيومن فول فلات",
+          [],
+          "~58M (tied)"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-most-watched-youtube-content",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most watched types of content on YouTube",
+        "ar": "أكثر 12 نوعًا من المحتوى مشاهدة على يوتيوب"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Music videos hold most of the records for the most-viewed videos ever on YouTube.",
+        "ar": "تحمل الأغاني المصورة معظم أرقام الفيديوهات الأكثر مشاهدة في تاريخ يوتيوب."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Music videos",
+          "الأغاني المصورة",
+          [
+            "music",
+            "songs"
+          ],
+          ""
+        ],
+        [
+          "Gaming",
+          "الألعاب",
+          [
+            "games",
+            "gameplay"
+          ],
+          ""
+        ],
+        [
+          "Kids' content",
+          "محتوى الأطفال",
+          [
+            "nursery rhymes",
+            "cartoons"
+          ],
+          ""
+        ],
+        [
+          "Comedy",
+          "الكوميديا",
+          [
+            "funny videos"
+          ],
+          ""
+        ],
+        [
+          "How-to tutorials",
+          "الشروحات التعليمية",
+          [
+            "tutorials"
+          ],
+          ""
+        ],
+        [
+          "Vlogs",
+          "الفلوغات",
+          [
+            "vlog"
+          ],
+          ""
+        ],
+        [
+          "Sports highlights",
+          "ملخصات المباريات",
+          [
+            "football"
+          ],
+          ""
+        ],
+        [
+          "Cooking",
+          "الطبخ",
+          [
+            "recipes"
+          ],
+          ""
+        ],
+        [
+          "Product reviews",
+          "مراجعات المنتجات",
+          [
+            "unboxing",
+            "reviews"
+          ],
+          ""
+        ],
+        [
+          "Podcasts",
+          "البودكاست",
+          [
+            "podcast"
+          ],
+          ""
+        ],
+        [
+          "Education and science",
+          "المحتوى التعليمي والعلمي",
+          [
+            "education"
+          ],
+          ""
+        ],
+        [
+          "News",
+          "الأخبار",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-first-things-after-waking-up",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things people do first after waking up",
+        "ar": "أكثر 12 شيئًا يفعله الناس فور استيقاظهم من النوم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Surveys find most people check their phone within minutes of waking up.",
+        "ar": "تجد الاستطلاعات أن معظم الناس يتفقدون هواتفهم خلال دقائق من الاستيقاظ."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Check the phone",
+          "تفقد الهاتف",
+          [
+            "phone",
+            "messages"
+          ],
+          ""
+        ],
+        [
+          "Hit snooze",
+          "تأجيل المنبه",
+          [
+            "snooze",
+            "alarm"
+          ],
+          ""
+        ],
+        [
+          "Go to the bathroom",
+          "دخول الحمام",
+          [
+            "toilet"
+          ],
+          ""
+        ],
+        [
+          "Pray",
+          "الصلاة",
+          [
+            "fajr",
+            "الفجر"
+          ],
+          ""
+        ],
+        [
+          "Drink water",
+          "شرب الماء",
+          [
+            "water"
+          ],
+          ""
+        ],
+        [
+          "Wash face",
+          "غسل الوجه",
+          [
+            "wudu",
+            "الوضوء"
+          ],
+          ""
+        ],
+        [
+          "Brush teeth",
+          "تفريش الأسنان",
+          [
+            "teeth"
+          ],
+          ""
+        ],
+        [
+          "Make coffee or tea",
+          "تحضير القهوة أو الشاي",
+          [
+            "coffee",
+            "tea"
+          ],
+          ""
+        ],
+        [
+          "Shower",
+          "الاستحمام",
+          [
+            "shower"
+          ],
+          ""
+        ],
+        [
+          "Eat breakfast",
+          "تناول الفطور",
+          [
+            "breakfast"
+          ],
+          ""
+        ],
+        [
+          "Make the bed",
+          "ترتيب السرير",
+          [
+            "bed"
+          ],
+          ""
+        ],
+        [
+          "Stretch",
+          "التمطط",
+          [
+            "stretching"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-forgotten-leaving-home",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things people most often forget when leaving home",
+        "ar": "أكثر 12 شيئًا ينساه الناس عند مغادرة المنزل"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Keys, phone and wallet are the classic trio people pat their pockets for at the door.",
+        "ar": "المفاتيح والهاتف والمحفظة هي الثلاثي الذي يتحسس الناس جيوبهم بحثًا عنه عند الباب."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Keys",
+          "المفاتيح",
+          [],
+          ""
+        ],
+        [
+          "Phone",
+          "الهاتف",
+          [],
+          ""
+        ],
+        [
+          "Wallet",
+          "المحفظة",
+          [],
+          ""
+        ],
+        [
+          "Charger",
+          "الشاحن",
+          [],
+          ""
+        ],
+        [
+          "Glasses or sunglasses",
+          "النظارات",
+          [
+            "sunglasses"
+          ],
+          ""
+        ],
+        [
+          "Turning off the lights",
+          "إطفاء الأضواء",
+          [
+            "lights"
+          ],
+          ""
+        ],
+        [
+          "Locking the door",
+          "قفل الباب",
+          [
+            "door"
+          ],
+          ""
+        ],
+        [
+          "Turning off the stove",
+          "إطفاء الغاز",
+          [
+            "gas",
+            "stove"
+          ],
+          ""
+        ],
+        [
+          "Lunch",
+          "الغداء",
+          [
+            "lunch box"
+          ],
+          ""
+        ],
+        [
+          "ID card",
+          "الهوية",
+          [
+            "ID"
+          ],
+          ""
+        ],
+        [
+          "Umbrella",
+          "المظلة",
+          [],
+          ""
+        ],
+        [
+          "Headphones",
+          "السماعات",
+          [
+            "earbuds"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-to-do-when-internet-down",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things people do when the internet goes down",
+        "ar": "أكثر 12 شيئًا يفعله الناس عندما ينقطع الإنترنت"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Restarting the router really does fix many home internet problems.",
+        "ar": "إعادة تشغيل الراوتر تحل بالفعل كثيرًا من مشكلات الإنترنت المنزلي."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Restart the router",
+          "إعادة تشغيل الراوتر",
+          [
+            "router"
+          ],
+          ""
+        ],
+        [
+          "Switch to mobile data",
+          "التحويل إلى بيانات الهاتف",
+          [
+            "mobile data"
+          ],
+          ""
+        ],
+        [
+          "Call the provider",
+          "الاتصال بشركة الإنترنت",
+          [
+            "ISP",
+            "complain"
+          ],
+          ""
+        ],
+        [
+          "Sleep",
+          "النوم",
+          [],
+          ""
+        ],
+        [
+          "Talk to the family",
+          "الحديث مع العائلة",
+          [
+            "family"
+          ],
+          ""
+        ],
+        [
+          "Watch TV",
+          "مشاهدة التلفاز",
+          [
+            "TV"
+          ],
+          ""
+        ],
+        [
+          "Read",
+          "القراءة",
+          [
+            "book"
+          ],
+          ""
+        ],
+        [
+          "Go out",
+          "الخروج من المنزل",
+          [
+            "go out"
+          ],
+          ""
+        ],
+        [
+          "Clean the house",
+          "تنظيف المنزل",
+          [
+            "cleaning"
+          ],
+          ""
+        ],
+        [
+          "Play board games",
+          "الألعاب الجماعية",
+          [
+            "cards",
+            "board games"
+          ],
+          ""
+        ],
+        [
+          "Ask neighbours for Wi-Fi",
+          "طلب الواي فاي من الجيران",
+          [
+            "neighbours"
+          ],
+          ""
+        ],
+        [
+          "Keep refreshing",
+          "تحديث الصفحة مرارًا",
+          [
+            "refresh"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-reasons-late-replying-messages",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most common reasons people are slow to reply to messages",
+        "ar": "أكثر 12 سببًا يجعل الناس يتأخرون في الرد على الرسائل"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Many people read a message, plan to answer later, and then forget.",
+        "ar": "كثير من الناس يقرؤون الرسالة وينوون الرد لاحقًا ثم ينسون."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Busy",
+          "الانشغال",
+          [
+            "busy"
+          ],
+          ""
+        ],
+        [
+          "Forgot to reply",
+          "النسيان",
+          [
+            "forgot"
+          ],
+          ""
+        ],
+        [
+          "Didn't see the message",
+          "لم يرَ الرسالة",
+          [
+            "didn't see"
+          ],
+          ""
+        ],
+        [
+          "Will reply later",
+          "سأرد لاحقًا",
+          [
+            "later"
+          ],
+          ""
+        ],
+        [
+          "Don't know what to say",
+          "لا يعرف ماذا يقول",
+          [
+            "no answer"
+          ],
+          ""
+        ],
+        [
+          "Phone on silent",
+          "الهاتف على الصامت",
+          [
+            "silent"
+          ],
+          ""
+        ],
+        [
+          "Avoiding the person",
+          "تجنب الشخص",
+          [
+            "avoiding"
+          ],
+          ""
+        ],
+        [
+          "Sleeping",
+          "النوم",
+          [
+            "asleep"
+          ],
+          ""
+        ],
+        [
+          "Driving",
+          "القيادة",
+          [
+            "driving"
+          ],
+          ""
+        ],
+        [
+          "Too many messages",
+          "كثرة الرسائل",
+          [
+            "groups"
+          ],
+          ""
+        ],
+        [
+          "Bad mood",
+          "المزاج السيئ",
+          [
+            "mood"
+          ],
+          ""
+        ],
+        [
+          "Battery died",
+          "نفاد البطارية",
+          [
+            "battery"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-borrowed-from-neighbours",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things people most often borrow from neighbours",
+        "ar": "أكثر 12 شيئًا يستعيره الناس من جيرانهم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Sugar is the classic 'can I borrow a cup?' item in almost every culture.",
+        "ar": "السكر هو الغرض الكلاسيكي الذي يُطلب من الجيران في كل الثقافات تقريبًا."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Sugar",
+          "السكر",
+          [],
+          ""
+        ],
+        [
+          "Salt",
+          "الملح",
+          [],
+          ""
+        ],
+        [
+          "Eggs",
+          "البيض",
+          [],
+          ""
+        ],
+        [
+          "Tools",
+          "العدة",
+          [
+            "drill",
+            "tools"
+          ],
+          ""
+        ],
+        [
+          "Ladder",
+          "السلم",
+          [
+            "ladder"
+          ],
+          ""
+        ],
+        [
+          "Chairs",
+          "الكراسي",
+          [
+            "chairs"
+          ],
+          ""
+        ],
+        [
+          "Big cooking pots",
+          "الطناجر الكبيرة",
+          [
+            "pots",
+            "قدور"
+          ],
+          ""
+        ],
+        [
+          "Gas cylinder",
+          "جرة الغاز",
+          [
+            "gas"
+          ],
+          ""
+        ],
+        [
+          "Bread",
+          "الخبز",
+          [],
+          ""
+        ],
+        [
+          "Onions",
+          "البصل",
+          [],
+          ""
+        ],
+        [
+          "Milk",
+          "الحليب",
+          [],
+          ""
+        ],
+        [
+          "Jumper cables",
+          "كوابل شحن السيارة",
+          [
+            "cables"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-ways-to-avoid-paying",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 tricks people use to avoid paying",
+        "ar": "أكثر 12 شيئًا يفعله الناس لتجنب دفع المال"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Reaching slowly for your wallet when the bill comes is a joke in every culture.",
+        "ar": "التباطؤ في إخراج المحفظة عند وصول الفاتورة نكتة معروفة في كل الثقافات."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Forgetting the wallet",
+          "نسيان المحفظة",
+          [
+            "wallet"
+          ],
+          ""
+        ],
+        [
+          "Going to the bathroom when the bill comes",
+          "الذهاب للحمام وقت الحساب",
+          [
+            "bathroom"
+          ],
+          ""
+        ],
+        [
+          "I'll pay next time",
+          "المرة الجاية عليّ",
+          [
+            "next time"
+          ],
+          ""
+        ],
+        [
+          "Fake phone call",
+          "التظاهر بمكالمة",
+          [
+            "phone call"
+          ],
+          ""
+        ],
+        [
+          "Card not working",
+          "البطاقة لا تعمل",
+          [
+            "card"
+          ],
+          ""
+        ],
+        [
+          "Waiting for someone else",
+          "انتظار غيره يدفع",
+          [
+            "waiting"
+          ],
+          ""
+        ],
+        [
+          "Only bringing a little cash",
+          "حمل مبلغ قليل",
+          [
+            "cash"
+          ],
+          ""
+        ],
+        [
+          "Using coupons",
+          "استخدام الكوبونات",
+          [
+            "discounts"
+          ],
+          ""
+        ],
+        [
+          "Free trials",
+          "التجارب المجانية",
+          [
+            "trials"
+          ],
+          ""
+        ],
+        [
+          "Bargaining",
+          "المفاصلة",
+          [
+            "bargain"
+          ],
+          ""
+        ],
+        [
+          "Borrowing",
+          "الاستلاف",
+          [
+            "borrow"
+          ],
+          ""
+        ],
+        [
+          "Splitting unfairly",
+          "تقسيم الحساب بشكل غير عادل",
+          [
+            "split"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-first-meeting-topics",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 topics people talk about most when meeting someone for the first time",
+        "ar": "أكثر 12 موضوعًا يتحدث عنه الناس عند مقابلة شخص لأول مرة"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "'What do you do?' is the most common opening question in many countries.",
+        "ar": "سؤال 'شو بتشتغل؟' هو أكثر أسئلة التعارف شيوعًا في كثير من الدول."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Work",
+          "العمل",
+          [
+            "job"
+          ],
+          ""
+        ],
+        [
+          "Where are you from",
+          "من أين أنت",
+          [
+            "origin"
+          ],
+          ""
+        ],
+        [
+          "Weather",
+          "الطقس",
+          [],
+          ""
+        ],
+        [
+          "Family",
+          "العائلة",
+          [],
+          ""
+        ],
+        [
+          "Studies",
+          "الدراسة",
+          [
+            "university"
+          ],
+          ""
+        ],
+        [
+          "Hobbies",
+          "الهوايات",
+          [],
+          ""
+        ],
+        [
+          "Mutual friends",
+          "الأصدقاء المشتركون",
+          [
+            "friends"
+          ],
+          ""
+        ],
+        [
+          "Travel",
+          "السفر",
+          [],
+          ""
+        ],
+        [
+          "Football",
+          "كرة القدم",
+          [
+            "sports"
+          ],
+          ""
+        ],
+        [
+          "Where you live",
+          "مكان السكن",
+          [
+            "area"
+          ],
+          ""
+        ],
+        [
+          "Food",
+          "الطعام",
+          [],
+          ""
+        ],
+        [
+          "Traffic",
+          "أزمة السير",
+          [
+            "traffic"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-reasons-cancel-plans-last-minute",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most common reasons people cancel plans at the last minute",
+        "ar": "أكثر 12 سببًا يجعل الناس يلغون خططهم في اللحظة الأخيرة"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Tiredness tops most surveys on last-minute cancellations.",
+        "ar": "يتصدر التعب معظم الاستطلاعات عن الإلغاء في اللحظة الأخيرة."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Tired",
+          "التعب",
+          [
+            "tired"
+          ],
+          ""
+        ],
+        [
+          "Sick",
+          "المرض",
+          [
+            "ill"
+          ],
+          ""
+        ],
+        [
+          "Work",
+          "العمل",
+          [],
+          ""
+        ],
+        [
+          "Family emergency",
+          "ظرف عائلي",
+          [
+            "family"
+          ],
+          ""
+        ],
+        [
+          "Weather",
+          "الطقس",
+          [
+            "rain"
+          ],
+          ""
+        ],
+        [
+          "Money",
+          "المال",
+          [
+            "broke"
+          ],
+          ""
+        ],
+        [
+          "Kids",
+          "الأطفال",
+          [
+            "babysitter"
+          ],
+          ""
+        ],
+        [
+          "Car trouble",
+          "عطل السيارة",
+          [
+            "car"
+          ],
+          ""
+        ],
+        [
+          "Forgot",
+          "النسيان",
+          [
+            "forgot"
+          ],
+          ""
+        ],
+        [
+          "Better plan",
+          "خطة أفضل",
+          [
+            "better offer"
+          ],
+          ""
+        ],
+        [
+          "Not in the mood",
+          "عدم وجود مزاج",
+          [
+            "mood"
+          ],
+          ""
+        ],
+        [
+          "Traffic",
+          "الازدحام",
+          [
+            "traffic"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-annoying-guest-behaviours",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 guest behaviours that annoy hosts the most",
+        "ar": "أكثر 12 تصرفًا يفعله الضيوف ويزعج أصحاب المنزل"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Arriving without warning and staying too late top most hosts' complaints.",
+        "ar": "الحضور دون موعد والبقاء لوقت متأخر في مقدمة شكاوى المضيفين."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Arriving without notice",
+          "الحضور دون موعد",
+          [
+            "unannounced"
+          ],
+          ""
+        ],
+        [
+          "Staying too late",
+          "البقاء لوقت متأخر",
+          [
+            "staying late"
+          ],
+          ""
+        ],
+        [
+          "Bringing uninvited people",
+          "إحضار أشخاص غير مدعوين",
+          [
+            "extra guests"
+          ],
+          ""
+        ],
+        [
+          "Kids breaking things",
+          "تكسير الأطفال للأغراض",
+          [
+            "kids"
+          ],
+          ""
+        ],
+        [
+          "Shoes inside",
+          "الدخول بالحذاء",
+          [
+            "shoes"
+          ],
+          ""
+        ],
+        [
+          "Criticizing the food",
+          "انتقاد الأكل",
+          [
+            "food"
+          ],
+          ""
+        ],
+        [
+          "Smoking inside",
+          "التدخين داخل البيت",
+          [
+            "smoking"
+          ],
+          ""
+        ],
+        [
+          "Snooping around",
+          "التفتيش في البيت",
+          [
+            "snooping"
+          ],
+          ""
+        ],
+        [
+          "On the phone all the time",
+          "الانشغال بالهاتف",
+          [
+            "phone"
+          ],
+          ""
+        ],
+        [
+          "Leaving a mess",
+          "ترك الفوضى",
+          [
+            "mess"
+          ],
+          ""
+        ],
+        [
+          "Arriving late",
+          "التأخر عن الموعد",
+          [
+            "late"
+          ],
+          ""
+        ],
+        [
+          "Asking personal questions",
+          "الأسئلة الشخصية",
+          [
+            "questions"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-people-do-home-alone",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things people do when they are home alone",
+        "ar": "أكثر 12 شيئًا يفعله الناس عندما يكونون وحدهم في المنزل"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Singing loudly and dancing are the classic 'nobody is watching' activities in surveys.",
+        "ar": "الغناء بصوت عالٍ والرقص من أشهر أنشطة 'لا أحد يراني' في الاستطلاعات."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Watch series",
+          "مشاهدة المسلسلات",
+          [
+            "TV"
+          ],
+          ""
+        ],
+        [
+          "Sleep",
+          "النوم",
+          [],
+          ""
+        ],
+        [
+          "Sing loudly",
+          "الغناء بصوت عالٍ",
+          [
+            "sing"
+          ],
+          ""
+        ],
+        [
+          "Eat a lot",
+          "الأكل كثيرًا",
+          [
+            "snacks"
+          ],
+          ""
+        ],
+        [
+          "Scroll the phone",
+          "تصفح الهاتف",
+          [
+            "phone"
+          ],
+          ""
+        ],
+        [
+          "Dance",
+          "الرقص",
+          [],
+          ""
+        ],
+        [
+          "Talk to themselves",
+          "التحدث مع النفس",
+          [
+            "self talk"
+          ],
+          ""
+        ],
+        [
+          "Stay in pyjamas",
+          "البقاء بالبيجاما",
+          [
+            "pyjamas"
+          ],
+          ""
+        ],
+        [
+          "Play video games",
+          "ألعاب الفيديو",
+          [
+            "gaming"
+          ],
+          ""
+        ],
+        [
+          "Cook a favourite meal",
+          "طبخ الأكلة المفضلة",
+          [
+            "cooking"
+          ],
+          ""
+        ],
+        [
+          "Clean",
+          "التنظيف",
+          [],
+          ""
+        ],
+        [
+          "Call friends",
+          "الاتصال بالأصدقاء",
+          [
+            "calls"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-signs-you-are-getting-older",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 moments that make people feel they are getting old",
+        "ar": "أكثر 12 موقفًا يجعل الناس يشعرون بأنهم كبروا في السن"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Being called 'uncle' or 'auntie' by a young person is a classic Arab 'I'm getting old' moment.",
+        "ar": "أن يناديك شاب بـ'عمو' أو 'خالتو' من أشهر لحظات الشعور بالكبر عند العرب."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Kids calling you uncle or auntie",
+          "مناداة الصغار لك بعمو أو خالتو",
+          [
+            "عمو",
+            "خالتو"
+          ],
+          ""
+        ],
+        [
+          "Back pain when standing up",
+          "ألم الظهر عند الوقوف",
+          [
+            "back pain"
+          ],
+          ""
+        ],
+        [
+          "Grey hair",
+          "الشعر الأبيض",
+          [
+            "الشيب"
+          ],
+          ""
+        ],
+        [
+          "Sleeping early",
+          "النوم المبكر",
+          [
+            "sleep early"
+          ],
+          ""
+        ],
+        [
+          "Not understanding new slang",
+          "عدم فهم مصطلحات الجيل الجديد",
+          [
+            "slang"
+          ],
+          ""
+        ],
+        [
+          "Remembering old prices",
+          "تذكّر الأسعار القديمة",
+          [
+            "prices"
+          ],
+          ""
+        ],
+        [
+          "Your favourite songs are now 'old'",
+          "أغانيك المفضلة صارت قديمة",
+          [
+            "music"
+          ],
+          ""
+        ],
+        [
+          "Needing glasses",
+          "الحاجة لنظارة",
+          [
+            "glasses"
+          ],
+          ""
+        ],
+        [
+          "Friends' kids growing up",
+          "كبر أولاد الأصدقاء",
+          [
+            "kids"
+          ],
+          ""
+        ],
+        [
+          "Tired after little effort",
+          "التعب من أقل مجهود",
+          [
+            "tired"
+          ],
+          ""
+        ],
+        [
+          "Preferring to stay home",
+          "تفضيل البقاء في البيت",
+          [
+            "staying home"
+          ],
+          ""
+        ],
+        [
+          "Making a sound when sitting down",
+          "إصدار صوت عند الجلوس",
+          [
+            "sitting"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-fictional-characters-powers-wanted",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 fictional characters whose powers people most wish they had",
+        "ar": "أكثر 12 شخصية خيالية يتمنى الناس امتلاك قدراتها"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Superman's flight and Spider-Man's wall-climbing top many 'which hero would you be' polls.",
+        "ar": "يتصدر طيران سوبرمان وتسلق سبايدر مان للجدران استطلاعات 'أي بطل تريد أن تكون'."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Superman",
+          "سوبرمان",
+          [],
+          ""
+        ],
+        [
+          "Spider-Man",
+          "سبايدر مان",
+          [
+            "spiderman"
+          ],
+          ""
+        ],
+        [
+          "Harry Potter",
+          "هاري بوتر",
+          [],
+          ""
+        ],
+        [
+          "Iron Man",
+          "الرجل الحديدي",
+          [
+            "ironman"
+          ],
+          ""
+        ],
+        [
+          "The Flash",
+          "فلاش",
+          [
+            "flash"
+          ],
+          ""
+        ],
+        [
+          "Doctor Strange",
+          "دكتور سترينج",
+          [],
+          ""
+        ],
+        [
+          "Hulk",
+          "هالك",
+          [],
+          ""
+        ],
+        [
+          "Thor",
+          "ثور",
+          [],
+          ""
+        ],
+        [
+          "Wonder Woman",
+          "المرأة الخارقة",
+          [
+            "wonder woman"
+          ],
+          ""
+        ],
+        [
+          "Aladdin's Genie",
+          "جني علاء الدين",
+          [
+            "genie"
+          ],
+          ""
+        ],
+        [
+          "Doraemon",
+          "دورايمون",
+          [],
+          ""
+        ],
+        [
+          "Professor X",
+          "البروفيسور إكس",
+          [
+            "x-men"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-that-make-people-lose-temper",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 situations that make people lose their temper fastest",
+        "ar": "أكثر 12 موقفًا يجعل الإنسان يفقد أعصابه بسرعة"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Bad drivers and traffic top most 'what makes you angry' surveys.",
+        "ar": "يتصدر السائقون السيئون والازدحام معظم استطلاعات 'ما الذي يغضبك'."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Bad drivers and traffic",
+          "السائقون السيئون والازدحام",
+          [
+            "traffic"
+          ],
+          ""
+        ],
+        [
+          "Being lied to",
+          "التعرض للكذب",
+          [
+            "lies"
+          ],
+          ""
+        ],
+        [
+          "Slow internet",
+          "بطء الإنترنت",
+          [
+            "internet"
+          ],
+          ""
+        ],
+        [
+          "Being interrupted",
+          "المقاطعة",
+          [
+            "interrupting"
+          ],
+          ""
+        ],
+        [
+          "Long waiting",
+          "الانتظار الطويل",
+          [
+            "waiting"
+          ],
+          ""
+        ],
+        [
+          "Being ignored",
+          "التجاهل",
+          [
+            "ignored"
+          ],
+          ""
+        ],
+        [
+          "Hunger",
+          "الجوع",
+          [
+            "hungry"
+          ],
+          ""
+        ],
+        [
+          "Someone being late",
+          "تأخر الآخرين",
+          [
+            "late"
+          ],
+          ""
+        ],
+        [
+          "Disrespect",
+          "قلة الاحترام",
+          [
+            "rude"
+          ],
+          ""
+        ],
+        [
+          "Noise while sleeping",
+          "الإزعاج وقت النوم",
+          [
+            "noise"
+          ],
+          ""
+        ],
+        [
+          "Technology not working",
+          "تعطل الأجهزة",
+          [
+            "tech"
+          ],
+          ""
+        ],
+        [
+          "Kids misbehaving",
+          "شقاوة الأطفال",
+          [
+            "kids"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-questions-before-big-decision",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 questions people ask themselves before a big decision",
+        "ar": "أكثر 12 سؤالًا يطرحها الناس على أنفسهم قبل اتخاذ قرار مهم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Psychologists say imagining the worst case and asking 'will I regret this?' are among the most common decision checks.",
+        "ar": "يقول علماء النفس إن تخيل أسوأ الاحتمالات وسؤال 'هل سأندم؟' من أكثر طرق التحقق قبل القرار شيوعًا."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Can I afford it?",
+          "هل أقدر عليه ماديًا؟",
+          [
+            "money",
+            "cost"
+          ],
+          ""
+        ],
+        [
+          "Will I regret it?",
+          "هل سأندم؟",
+          [
+            "regret"
+          ],
+          ""
+        ],
+        [
+          "Is it right for me?",
+          "هل يناسبني؟",
+          [
+            "right for me"
+          ],
+          ""
+        ],
+        [
+          "What's the worst that could happen?",
+          "ما أسوأ ما قد يحدث؟",
+          [
+            "worst case"
+          ],
+          ""
+        ],
+        [
+          "What will people say?",
+          "ماذا سيقول الناس؟",
+          [
+            "people"
+          ],
+          ""
+        ],
+        [
+          "What will my family think?",
+          "ماذا ستقول عائلتي؟",
+          [
+            "parents",
+            "family"
+          ],
+          ""
+        ],
+        [
+          "Is it halal?",
+          "هل هو حلال؟",
+          [
+            "halal",
+            "religion"
+          ],
+          ""
+        ],
+        [
+          "Is it the right time?",
+          "هل هذا هو الوقت المناسب؟",
+          [
+            "timing"
+          ],
+          ""
+        ],
+        [
+          "Is it worth it?",
+          "هل يستحق؟",
+          [
+            "worth"
+          ],
+          ""
+        ],
+        [
+          "What are the alternatives?",
+          "ما البدائل؟",
+          [
+            "options"
+          ],
+          ""
+        ],
+        [
+          "How will it affect my future?",
+          "كيف سيؤثر على مستقبلي؟",
+          [
+            "future"
+          ],
+          ""
+        ],
+        [
+          "Do I have enough information?",
+          "هل لدي معلومات كافية؟",
+          [
+            "information"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-personality-traits-people-want-to-change",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things people most wish they could change about their personality",
+        "ar": "أكثر 12 شيئًا يتمنى الناس تغييره في شخصياتهم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Procrastination and overthinking are among the traits people most often say they want to change.",
+        "ar": "التسويف وكثرة التفكير من الصفات التي يقول الناس غالبًا إنهم يريدون تغييرها."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Laziness",
+          "الكسل",
+          [
+            "lazy"
+          ],
+          ""
+        ],
+        [
+          "Quick temper",
+          "العصبية",
+          [
+            "anger"
+          ],
+          ""
+        ],
+        [
+          "Overthinking",
+          "كثرة التفكير",
+          [
+            "overthinking"
+          ],
+          ""
+        ],
+        [
+          "Procrastination",
+          "التسويف",
+          [
+            "procrastinating"
+          ],
+          ""
+        ],
+        [
+          "Shyness",
+          "الخجل",
+          [
+            "shy"
+          ],
+          ""
+        ],
+        [
+          "Can't say no",
+          "عدم القدرة على الرفض",
+          [
+            "too nice"
+          ],
+          ""
+        ],
+        [
+          "Impatience",
+          "قلة الصبر",
+          [
+            "impatient"
+          ],
+          ""
+        ],
+        [
+          "Stubbornness",
+          "العناد",
+          [
+            "stubborn"
+          ],
+          ""
+        ],
+        [
+          "Anxiety",
+          "القلق",
+          [
+            "anxious"
+          ],
+          ""
+        ],
+        [
+          "Being too sensitive",
+          "الحساسية الزائدة",
+          [
+            "sensitive"
+          ],
+          ""
+        ],
+        [
+          "Disorganization",
+          "الفوضى",
+          [
+            "messy"
+          ],
+          ""
+        ],
+        [
+          "Jealousy",
+          "الغيرة",
+          [
+            "jealous"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-small-things-people-argue-about",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 simple things people argue about the most",
+        "ar": "أكثر 12 أمرًا يختلف الناس حوله رغم بساطته"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Pineapple on pizza is one of the internet's longest-running food debates.",
+        "ar": "الأناناس على البيتزا من أطول نقاشات الطعام على الإنترنت."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Pineapple on pizza",
+          "الأناناس على البيتزا",
+          [
+            "pineapple"
+          ],
+          ""
+        ],
+        [
+          "AC temperature",
+          "درجة حرارة المكيف",
+          [
+            "air conditioning"
+          ],
+          ""
+        ],
+        [
+          "Shower morning or night",
+          "الاستحمام صباحًا أم مساءً",
+          [
+            "shower"
+          ],
+          ""
+        ],
+        [
+          "Milk or cereal first",
+          "الحليب أولًا أم الكورن فليكس",
+          [
+            "cereal"
+          ],
+          ""
+        ],
+        [
+          "Tea with or without sugar",
+          "الشاي بسكر أم بدون",
+          [
+            "tea"
+          ],
+          ""
+        ],
+        [
+          "Mansaf by hand or spoon",
+          "المنسف باليد أم بالملعقة",
+          [
+            "mansaf"
+          ],
+          ""
+        ],
+        [
+          "Voice notes or texting",
+          "الرسائل الصوتية أم الكتابة",
+          [
+            "voice notes"
+          ],
+          ""
+        ],
+        [
+          "Toilet roll over or under",
+          "اتجاه لفة المحارم",
+          [
+            "toilet paper"
+          ],
+          ""
+        ],
+        [
+          "Window open or closed",
+          "الشباك مفتوح أم مغلق",
+          [
+            "window"
+          ],
+          ""
+        ],
+        [
+          "Tomato: fruit or vegetable",
+          "البندورة فاكهة أم خضار",
+          [
+            "tomato"
+          ],
+          ""
+        ],
+        [
+          "Socks with sandals",
+          "الجوارب مع الصندل",
+          [
+            "socks"
+          ],
+          ""
+        ],
+        [
+          "Where to keep ketchup",
+          "الكاتشب في الثلاجة أم خارجها",
+          [
+            "ketchup"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-ways-people-cope-with-stress",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things people do most when they feel stressed",
+        "ar": "أكثر 12 شيئًا يفعله الناس عندما يشعرون بالضغط النفسي"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The APA's Stress in America survey finds listening to music and exercising are among the most common ways people cope.",
+        "ar": "يجد استطلاع الجمعية الأمريكية لعلم النفس أن الاستماع للموسيقى وممارسة الرياضة من أكثر طرق التعامل مع التوتر."
+      },
+      "sources": [
+        {
+          "label": "American Psychological Association — Stress in America",
+          "url": "https://www.apa.org/news/press/releases/stress"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Eating",
+          "الأكل",
+          [
+            "food"
+          ],
+          ""
+        ],
+        [
+          "Sleeping",
+          "النوم",
+          [],
+          ""
+        ],
+        [
+          "Scrolling the phone",
+          "تصفح الهاتف",
+          [
+            "phone"
+          ],
+          ""
+        ],
+        [
+          "Praying",
+          "الصلاة",
+          [
+            "prayer",
+            "quran"
+          ],
+          ""
+        ],
+        [
+          "Walking",
+          "المشي",
+          [],
+          ""
+        ],
+        [
+          "Exercising",
+          "الرياضة",
+          [
+            "gym"
+          ],
+          ""
+        ],
+        [
+          "Talking to a friend",
+          "الحديث مع صديق",
+          [
+            "friend"
+          ],
+          ""
+        ],
+        [
+          "Listening to music",
+          "الاستماع للموسيقى",
+          [
+            "music"
+          ],
+          ""
+        ],
+        [
+          "Smoking",
+          "التدخين",
+          [
+            "shisha"
+          ],
+          ""
+        ],
+        [
+          "Crying",
+          "البكاء",
+          [],
+          ""
+        ],
+        [
+          "Drinking coffee",
+          "شرب القهوة",
+          [
+            "coffee"
+          ],
+          ""
+        ],
+        [
+          "Shopping",
+          "التسوق",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-that-break-at-home",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things that break down most often at home",
+        "ar": "أكثر 12 شيئًا يتعطل داخل المنزل باستمرار"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "A dripping tap can waste thousands of litres of water a year.",
+        "ar": "قد يهدر الحنفية التي تقطر آلاف اللترات من الماء سنويًا."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Light bulbs",
+          "المصابيح",
+          [
+            "lights"
+          ],
+          ""
+        ],
+        [
+          "Dripping taps",
+          "الحنفيات",
+          [
+            "tap",
+            "faucet"
+          ],
+          ""
+        ],
+        [
+          "Toilet flush",
+          "سيفون الحمام",
+          [
+            "flush"
+          ],
+          ""
+        ],
+        [
+          "Water heater",
+          "سخان الماء",
+          [
+            "boiler"
+          ],
+          ""
+        ],
+        [
+          "Washing machine",
+          "الغسالة",
+          [],
+          ""
+        ],
+        [
+          "Air conditioner",
+          "المكيف",
+          [
+            "AC"
+          ],
+          ""
+        ],
+        [
+          "Remote control",
+          "الريموت",
+          [
+            "remote"
+          ],
+          ""
+        ],
+        [
+          "Door handles",
+          "مقابض الأبواب",
+          [
+            "handles"
+          ],
+          ""
+        ],
+        [
+          "Internet router",
+          "الراوتر",
+          [
+            "router"
+          ],
+          ""
+        ],
+        [
+          "Phone chargers",
+          "شواحن الهاتف",
+          [
+            "cables"
+          ],
+          ""
+        ],
+        [
+          "Fridge",
+          "الثلاجة",
+          [],
+          ""
+        ],
+        [
+          "Cabinet hinges",
+          "مفصلات الخزائن",
+          [
+            "drawers"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-kept-but-not-needed",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things people keep even though they don't need them",
+        "ar": "أكثر 12 شيئًا يحتفظ به الناس رغم أنهم لا يحتاجونه"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Almost every home has a 'bag of bags' and a drawer full of old cables.",
+        "ar": "في كل بيت تقريبًا 'كيس الأكياس' ودرج مليء بالكوابل القديمة."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Plastic bags",
+          "الأكياس البلاستيكية",
+          [
+            "bags"
+          ],
+          ""
+        ],
+        [
+          "Old cables and chargers",
+          "الكوابل والشواحن القديمة",
+          [
+            "cables"
+          ],
+          ""
+        ],
+        [
+          "Old phones",
+          "الهواتف القديمة",
+          [
+            "phones"
+          ],
+          ""
+        ],
+        [
+          "Old clothes",
+          "الملابس القديمة",
+          [
+            "clothes"
+          ],
+          ""
+        ],
+        [
+          "Electronics boxes",
+          "كراتين الأجهزة",
+          [
+            "boxes"
+          ],
+          ""
+        ],
+        [
+          "Receipts",
+          "الفواتير والإيصالات",
+          [
+            "receipts"
+          ],
+          ""
+        ],
+        [
+          "Empty jars",
+          "المرطبانات الفارغة",
+          [
+            "jars"
+          ],
+          ""
+        ],
+        [
+          "Old shoes",
+          "الأحذية القديمة",
+          [
+            "shoes"
+          ],
+          ""
+        ],
+        [
+          "Expired medicines",
+          "الأدوية المنتهية",
+          [
+            "medicine"
+          ],
+          ""
+        ],
+        [
+          "Gift bags and wrapping",
+          "أكياس وأغلفة الهدايا",
+          [
+            "gift bags"
+          ],
+          ""
+        ],
+        [
+          "Old papers and magazines",
+          "الأوراق والمجلات القديمة",
+          [
+            "papers"
+          ],
+          ""
+        ],
+        [
+          "Broken appliances",
+          "الأجهزة المعطلة",
+          [
+            "broken"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-superpowers-people-want",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 superpowers people most wish they had",
+        "ar": "أكثر 12 قدرة خارقة يتمنى الناس امتلاكها"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "In 'which superpower would you choose' polls, flying, teleportation and time travel are usually the top picks.",
+        "ar": "في استطلاعات 'أي قدرة خارقة تختار' يتصدر الطيران والانتقال الآني والسفر عبر الزمن عادةً."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Flying",
+          "الطيران",
+          [
+            "fly"
+          ],
+          ""
+        ],
+        [
+          "Teleportation",
+          "الانتقال الآني",
+          [
+            "teleport"
+          ],
+          ""
+        ],
+        [
+          "Time travel",
+          "السفر عبر الزمن",
+          [
+            "time travel"
+          ],
+          ""
+        ],
+        [
+          "Invisibility",
+          "الاختفاء",
+          [
+            "invisible"
+          ],
+          ""
+        ],
+        [
+          "Reading minds",
+          "قراءة الأفكار",
+          [
+            "mind reading"
+          ],
+          ""
+        ],
+        [
+          "Super strength",
+          "القوة الخارقة",
+          [
+            "strength"
+          ],
+          ""
+        ],
+        [
+          "Healing",
+          "الشفاء",
+          [
+            "healing"
+          ],
+          ""
+        ],
+        [
+          "Immortality",
+          "الخلود",
+          [
+            "living forever"
+          ],
+          ""
+        ],
+        [
+          "Super speed",
+          "السرعة الخارقة",
+          [
+            "speed"
+          ],
+          ""
+        ],
+        [
+          "Seeing the future",
+          "رؤية المستقبل",
+          [
+            "future"
+          ],
+          ""
+        ],
+        [
+          "Freezing time",
+          "إيقاف الزمن",
+          [
+            "stop time"
+          ],
+          ""
+        ],
+        [
+          "Talking to animals",
+          "التحدث مع الحيوانات",
+          [
+            "animals"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-questions-people-hate-being-asked",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 questions people hate being asked",
+        "ar": "أكثر 12 سؤالًا لا يحب الناس أن يُسألوا عنه"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "'When are you getting married?' is the classic dreaded question at Arab family gatherings.",
+        "ar": "سؤال 'إيمتى بدنا نفرح فيك؟' هو السؤال الأشهر والأكثر إزعاجًا في الجمعات العائلية العربية."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "When are you getting married?",
+          "متى ستتزوج؟",
+          [
+            "marriage"
+          ],
+          ""
+        ],
+        [
+          "How much do you earn?",
+          "كم راتبك؟",
+          [
+            "salary"
+          ],
+          ""
+        ],
+        [
+          "How old are you?",
+          "كم عمرك؟",
+          [
+            "age"
+          ],
+          ""
+        ],
+        [
+          "When will you have kids?",
+          "متى ستنجب؟",
+          [
+            "kids"
+          ],
+          ""
+        ],
+        [
+          "Did you gain weight?",
+          "هل زاد وزنك؟",
+          [
+            "weight"
+          ],
+          ""
+        ],
+        [
+          "What were your grades?",
+          "كم معدلك؟",
+          [
+            "grades",
+            "GPA"
+          ],
+          ""
+        ],
+        [
+          "Why are you still single?",
+          "لماذا ما زلت عازبًا؟",
+          [
+            "single"
+          ],
+          ""
+        ],
+        [
+          "How much did it cost?",
+          "بكم اشتريته؟",
+          [
+            "price"
+          ],
+          ""
+        ],
+        [
+          "Why did you leave your job?",
+          "لماذا تركت عملك؟",
+          [
+            "job"
+          ],
+          ""
+        ],
+        [
+          "When will you graduate?",
+          "متى ستتخرج؟",
+          [
+            "graduate"
+          ],
+          ""
+        ],
+        [
+          "When will you buy a house or car?",
+          "متى ستشتري بيتًا أو سيارة؟",
+          [
+            "house",
+            "car"
+          ],
+          ""
+        ],
+        [
+          "Who did you vote for?",
+          "لمن صوّت؟",
+          [
+            "politics"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-famous-movie-villains",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most famous movie villains",
+        "ar": "أكثر 12 شخصية شريرة شهرة في الأفلام"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Darth Vader and the Joker regularly top polls of the greatest film villains.",
+        "ar": "يتصدر دارث فيدر والجوكر باستمرار استطلاعات أعظم الأشرار في السينما."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "The Joker",
+          "الجوكر",
+          [
+            "joker"
+          ],
+          ""
+        ],
+        [
+          "Darth Vader",
+          "دارث فيدر",
+          [
+            "vader"
+          ],
+          ""
+        ],
+        [
+          "Thanos",
+          "ثانوس",
+          [],
+          ""
+        ],
+        [
+          "Voldemort",
+          "فولدمورت",
+          [],
+          ""
+        ],
+        [
+          "Hannibal Lecter",
+          "هانيبال ليكتر",
+          [
+            "hannibal"
+          ],
+          ""
+        ],
+        [
+          "Scar",
+          "سكار",
+          [
+            "lion king"
+          ],
+          ""
+        ],
+        [
+          "Jafar",
+          "جعفر",
+          [
+            "aladdin"
+          ],
+          ""
+        ],
+        [
+          "Loki",
+          "لوكي",
+          [],
+          ""
+        ],
+        [
+          "Bane",
+          "بين",
+          [],
+          ""
+        ],
+        [
+          "Green Goblin",
+          "الغول الأخضر",
+          [
+            "goblin"
+          ],
+          ""
+        ],
+        [
+          "Agent Smith",
+          "العميل سميث",
+          [
+            "matrix"
+          ],
+          ""
+        ],
+        [
+          "Cruella de Vil",
+          "كرويلا",
+          [
+            "cruella"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-yearly-entertainment-events",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 events people look forward to every year for fun",
+        "ar": "أكثر 12 حدثًا ينتظره الناس سنويًا للترفيه"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "In the Arab world, the two Eids are the biggest yearly celebrations, with family visits and outings.",
+        "ar": "في العالم العربي يعد العيدان أكبر مناسبتين سنويتين للاحتفال والزيارات والنزهات."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Eid al-Fitr",
+          "عيد الفطر",
+          [
+            "eid"
+          ],
+          ""
+        ],
+        [
+          "Eid al-Adha",
+          "عيد الأضحى",
+          [
+            "adha"
+          ],
+          ""
+        ],
+        [
+          "Ramadan nights",
+          "ليالي رمضان",
+          [
+            "ramadan"
+          ],
+          ""
+        ],
+        [
+          "Summer holidays",
+          "العطلة الصيفية",
+          [
+            "summer"
+          ],
+          ""
+        ],
+        [
+          "New Year's Eve",
+          "ليلة رأس السنة",
+          [
+            "new year"
+          ],
+          ""
+        ],
+        [
+          "Birthdays",
+          "أعياد الميلاد",
+          [
+            "birthday"
+          ],
+          ""
+        ],
+        [
+          "Champions League final",
+          "نهائي دوري أبطال أوروبا",
+          [
+            "champions league"
+          ],
+          ""
+        ],
+        [
+          "Black Friday sales",
+          "تخفيضات الجمعة البيضاء",
+          [
+            "white friday",
+            "black friday"
+          ],
+          ""
+        ],
+        [
+          "Riyadh Season",
+          "موسم الرياض",
+          [
+            "riyadh season"
+          ],
+          ""
+        ],
+        [
+          "Dubai Shopping Festival",
+          "مهرجان دبي للتسوق",
+          [
+            "DSF"
+          ],
+          ""
+        ],
+        [
+          "Jerash Festival",
+          "مهرجان جرش",
+          [
+            "jerash"
+          ],
+          ""
+        ],
+        [
+          "The Oscars",
+          "حفل الأوسكار",
+          [
+            "oscars"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-famous-card-games",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most famous card games in the world",
+        "ar": "أكثر 12 لعبة ورقية مشهورة حول العالم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Tarneeb and Trix are among the most played card games in Jordan and the Levant.",
+        "ar": "الطرنيب والتركس من أكثر ألعاب الورق انتشارًا في الأردن وبلاد الشام."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Solitaire",
+          "السوليتير",
+          [
+            "solitaire"
+          ],
+          ""
+        ],
+        [
+          "Poker",
+          "البوكر",
+          [],
+          ""
+        ],
+        [
+          "UNO",
+          "أونو",
+          [
+            "uno"
+          ],
+          ""
+        ],
+        [
+          "Tarneeb",
+          "الطرنيب",
+          [
+            "tarneeb"
+          ],
+          ""
+        ],
+        [
+          "Trix",
+          "التركس",
+          [
+            "trix"
+          ],
+          ""
+        ],
+        [
+          "Baloot",
+          "البلوت",
+          [
+            "baloot"
+          ],
+          ""
+        ],
+        [
+          "Hand",
+          "الهاند",
+          [
+            "hand"
+          ],
+          ""
+        ],
+        [
+          "Konkan",
+          "الكونكان",
+          [
+            "rummy"
+          ],
+          ""
+        ],
+        [
+          "Bridge",
+          "البريدج",
+          [],
+          ""
+        ],
+        [
+          "Hearts",
+          "الهارتس",
+          [
+            "hearts"
+          ],
+          ""
+        ],
+        [
+          "Blackjack",
+          "البلاك جاك",
+          [
+            "21"
+          ],
+          ""
+        ],
+        [
+          "Spades",
+          "السبيت",
+          [
+            "spades"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-magic-tricks-people-know",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 magic tricks people most often know how to do",
+        "ar": "أكثر 12 خدعة سحرية يعرف الناس كيفية تنفيذها"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Pulling a coin from behind a child's ear is one of the oldest and most common party tricks.",
+        "ar": "إخراج عملة من خلف أذن طفل من أقدم وأشهر الحيل في الحفلات."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Coin from behind the ear",
+          "إخراج عملة من خلف الأذن",
+          [
+            "coin ear"
+          ],
+          ""
+        ],
+        [
+          "Detachable thumb",
+          "الإبهام المنفصل",
+          [
+            "thumb"
+          ],
+          ""
+        ],
+        [
+          "Pick a card",
+          "اختر ورقة",
+          [
+            "card trick"
+          ],
+          ""
+        ],
+        [
+          "Vanishing coin",
+          "إخفاء العملة",
+          [
+            "coin"
+          ],
+          ""
+        ],
+        [
+          "Bending spoon illusion",
+          "ثني الملعقة",
+          [
+            "spoon"
+          ],
+          ""
+        ],
+        [
+          "Disappearing pen",
+          "إخفاء القلم",
+          [
+            "pen"
+          ],
+          ""
+        ],
+        [
+          "Jumping rubber band",
+          "المطاطة القافزة",
+          [
+            "rubber band"
+          ],
+          ""
+        ],
+        [
+          "Guess the number",
+          "تخمين الرقم",
+          [
+            "number trick"
+          ],
+          ""
+        ],
+        [
+          "Floating card",
+          "الورقة الطائرة",
+          [
+            "levitation"
+          ],
+          ""
+        ],
+        [
+          "Cut and restored rope",
+          "قص الحبل وإعادته",
+          [
+            "rope"
+          ],
+          ""
+        ],
+        [
+          "Scarf from the sleeve",
+          "إخراج المنديل من الكم",
+          [
+            "scarf"
+          ],
+          ""
+        ],
+        [
+          "Broken toothpick in a tissue",
+          "كسر عود الأسنان في المنديل",
+          [
+            "toothpick"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-home-appliances-hard-to-live-without",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 home appliances people find hardest to live without",
+        "ar": "أكثر 12 جهازًا منزليًا يصعب على الناس الاستغناء عنه"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The fridge regularly tops surveys of the appliances people say they could not live without.",
+        "ar": "تتصدر الثلاجة باستمرار استطلاعات الأجهزة التي يقول الناس إنهم لا يستطيعون العيش بدونها."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Fridge",
+          "الثلاجة",
+          [
+            "refrigerator"
+          ],
+          ""
+        ],
+        [
+          "Washing machine",
+          "الغسالة",
+          [],
+          ""
+        ],
+        [
+          "Air conditioner",
+          "المكيف",
+          [
+            "AC"
+          ],
+          ""
+        ],
+        [
+          "Heater",
+          "المدفأة",
+          [
+            "heating"
+          ],
+          ""
+        ],
+        [
+          "Stove and oven",
+          "الغاز والفرن",
+          [
+            "oven",
+            "stove"
+          ],
+          ""
+        ],
+        [
+          "Water heater",
+          "سخان الماء",
+          [
+            "boiler"
+          ],
+          ""
+        ],
+        [
+          "Wi-Fi router",
+          "الراوتر",
+          [
+            "internet"
+          ],
+          ""
+        ],
+        [
+          "Microwave",
+          "الميكروويف",
+          [],
+          ""
+        ],
+        [
+          "TV",
+          "التلفاز",
+          [
+            "television"
+          ],
+          ""
+        ],
+        [
+          "Kettle",
+          "الغلاية",
+          [
+            "kettle"
+          ],
+          ""
+        ],
+        [
+          "Vacuum cleaner",
+          "المكنسة الكهربائية",
+          [
+            "vacuum"
+          ],
+          ""
+        ],
+        [
+          "Coffee machine",
+          "ماكينة القهوة",
+          [
+            "coffee"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "travel-reasons-choose-destination",
+      "category": "travel",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 main reasons travellers choose a destination",
+        "ar": "أكثر 12 سببًا يجعل المسافرين يختارون وجهة سياحية معينة"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Price is the top factor for most travellers, followed by weather and things to do.",
+        "ar": "السعر هو العامل الأول لمعظم المسافرين، يليه الطقس والأنشطة المتاحة."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Price",
+          "السعر",
+          [
+            "budget",
+            "cost"
+          ],
+          ""
+        ],
+        [
+          "Weather",
+          "الطقس",
+          [],
+          ""
+        ],
+        [
+          "Beaches",
+          "الشواطئ",
+          [
+            "sea"
+          ],
+          ""
+        ],
+        [
+          "History and culture",
+          "التاريخ والثقافة",
+          [
+            "history"
+          ],
+          ""
+        ],
+        [
+          "Food",
+          "الطعام",
+          [],
+          ""
+        ],
+        [
+          "Easy visa",
+          "سهولة التأشيرة",
+          [
+            "visa"
+          ],
+          ""
+        ],
+        [
+          "Safety",
+          "الأمان",
+          [
+            "safe"
+          ],
+          ""
+        ],
+        [
+          "Shopping",
+          "التسوق",
+          [],
+          ""
+        ],
+        [
+          "Short flight",
+          "قصر مدة الرحلة",
+          [
+            "distance"
+          ],
+          ""
+        ],
+        [
+          "Social media recommendations",
+          "توصيات وسائل التواصل",
+          [
+            "instagram",
+            "tiktok"
+          ],
+          ""
+        ],
+        [
+          "Family-friendly",
+          "مناسبة للعائلات",
+          [
+            "family"
+          ],
+          ""
+        ],
+        [
+          "Nature",
+          "الطبيعة",
+          [
+            "mountains"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-people-do-while-waiting",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things people do to pass the time while waiting",
+        "ar": "أكثر 12 شيئًا يفعله الناس لتسلية أنفسهم أثناء الانتظار"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Studies of waiting rooms find most people reach for their phone within seconds of sitting down.",
+        "ar": "تجد دراسات غرف الانتظار أن معظم الناس يمسكون هواتفهم خلال ثوانٍ من جلوسهم."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Scroll the phone",
+          "تصفح الهاتف",
+          [
+            "phone"
+          ],
+          ""
+        ],
+        [
+          "Play phone games",
+          "ألعاب الهاتف",
+          [
+            "games"
+          ],
+          ""
+        ],
+        [
+          "Reply to messages",
+          "الرد على الرسائل",
+          [
+            "messages"
+          ],
+          ""
+        ],
+        [
+          "Listen to music",
+          "الاستماع للموسيقى",
+          [
+            "music"
+          ],
+          ""
+        ],
+        [
+          "Watch videos",
+          "مشاهدة الفيديوهات",
+          [
+            "videos"
+          ],
+          ""
+        ],
+        [
+          "Watch people",
+          "مراقبة الناس",
+          [
+            "people watching"
+          ],
+          ""
+        ],
+        [
+          "Read",
+          "القراءة",
+          [
+            "book"
+          ],
+          ""
+        ],
+        [
+          "Call someone",
+          "الاتصال بأحد",
+          [
+            "calls"
+          ],
+          ""
+        ],
+        [
+          "Talk to strangers",
+          "الحديث مع الغرباء",
+          [
+            "chatting"
+          ],
+          ""
+        ],
+        [
+          "Nap",
+          "الغفوة",
+          [
+            "sleep"
+          ],
+          ""
+        ],
+        [
+          "Snack",
+          "الأكل الخفيف",
+          [
+            "snacks"
+          ],
+          ""
+        ],
+        [
+          "Pace around",
+          "التمشي ذهابًا وإيابًا",
+          [
+            "walking"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-employees-do-on-break",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things employees do most during work breaks",
+        "ar": "أكثر 12 شيئًا يفعله الموظفون خلال استراحة العمل"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Coffee and phone scrolling are the most common break activities in workplace surveys.",
+        "ar": "القهوة وتصفح الهاتف أكثر أنشطة الاستراحة شيوعًا في استطلاعات بيئة العمل."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Coffee or tea",
+          "القهوة أو الشاي",
+          [
+            "coffee"
+          ],
+          ""
+        ],
+        [
+          "Eat",
+          "الأكل",
+          [
+            "lunch"
+          ],
+          ""
+        ],
+        [
+          "Scroll the phone",
+          "تصفح الهاتف",
+          [
+            "phone"
+          ],
+          ""
+        ],
+        [
+          "Chat with colleagues",
+          "الحديث مع الزملاء",
+          [
+            "colleagues"
+          ],
+          ""
+        ],
+        [
+          "Smoke",
+          "التدخين",
+          [
+            "smoking"
+          ],
+          ""
+        ],
+        [
+          "Pray",
+          "الصلاة",
+          [
+            "prayer"
+          ],
+          ""
+        ],
+        [
+          "Take a walk",
+          "المشي",
+          [
+            "walk"
+          ],
+          ""
+        ],
+        [
+          "Call family",
+          "الاتصال بالعائلة",
+          [
+            "family"
+          ],
+          ""
+        ],
+        [
+          "Online shopping",
+          "التسوق الإلكتروني",
+          [
+            "shopping"
+          ],
+          ""
+        ],
+        [
+          "Watch videos",
+          "مشاهدة الفيديوهات",
+          [
+            "videos"
+          ],
+          ""
+        ],
+        [
+          "Read the news",
+          "قراءة الأخبار",
+          [
+            "news"
+          ],
+          ""
+        ],
+        [
+          "Nap",
+          "قيلولة",
+          [
+            "sleep"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "society-things-students-do-to-avoid-studying",
+      "category": "society",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 things students do to avoid studying",
+        "ar": "أكثر 12 شيئًا يفعله الطلاب لتجنب الدراسة"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Suddenly cleaning the whole room is a famous student procrastination habit before exams.",
+        "ar": "التنظيف المفاجئ للغرفة كلها عادة تسويف شهيرة عند الطلاب قبل الامتحانات."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Scroll the phone",
+          "تصفح الهاتف",
+          [
+            "phone",
+            "social media"
+          ],
+          ""
+        ],
+        [
+          "Sleep",
+          "النوم",
+          [
+            "nap"
+          ],
+          ""
+        ],
+        [
+          "Clean the room",
+          "تنظيف الغرفة",
+          [
+            "cleaning"
+          ],
+          ""
+        ],
+        [
+          "Eat snacks",
+          "أكل السناكات",
+          [
+            "snacks"
+          ],
+          ""
+        ],
+        [
+          "Watch series",
+          "مشاهدة المسلسلات",
+          [
+            "series"
+          ],
+          ""
+        ],
+        [
+          "Play video games",
+          "ألعاب الفيديو",
+          [
+            "gaming"
+          ],
+          ""
+        ],
+        [
+          "Make a study plan instead of studying",
+          "عمل جدول دراسة بدل الدراسة",
+          [
+            "study plan"
+          ],
+          ""
+        ],
+        [
+          "Chat with friends",
+          "الدردشة مع الأصدقاء",
+          [
+            "friends"
+          ],
+          ""
+        ],
+        [
+          "Organize the desk",
+          "ترتيب المكتب",
+          [
+            "stationery"
+          ],
+          ""
+        ],
+        [
+          "Go out",
+          "الخروج",
+          [
+            "outing"
+          ],
+          ""
+        ],
+        [
+          "Make coffee again and again",
+          "تحضير القهوة مرارًا",
+          [
+            "coffee"
+          ],
+          ""
+        ],
+        [
+          "Watch study videos instead",
+          "مشاهدة فيديوهات تحفيزية",
+          [
+            "motivation videos"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-tallest-waterfalls",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 tallest waterfalls in the world",
+        "ar": "أكبر 12 شلالًا في العالم من حيث الارتفاع"
+      },
+      "rankingBasis": {
+        "en": "Ranked by total height (World Waterfall Database figures as listed on Wikipedia); some heights are disputed.",
+        "ar": "مرتبة حسب الارتفاع الكلي (أرقام قاعدة بيانات الشلالات العالمية كما في ويكيبيديا)؛ بعض الارتفاعات محل خلاف."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Angel Falls in Venezuela drops about 979 m, roughly 16 times higher than Niagara Falls.",
+        "ar": "يسقط شلال أنجل في فنزويلا من ارتفاع نحو 979 مترًا، أي قرابة 16 ضعف ارتفاع شلالات نياغارا."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of waterfalls by height",
+          "url": "https://en.wikipedia.org/wiki/List_of_waterfalls_by_height"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Angel Falls (Venezuela)",
+          "شلال أنجل (فنزويلا)",
+          [
+            "angel"
+          ],
+          "~979 m"
+        ],
+        [
+          "Tugela Falls (South Africa)",
+          "شلالات توغيلا (جنوب أفريقيا)",
+          [
+            "tugela"
+          ],
+          "~948 m"
+        ],
+        [
+          "Tres Hermanas Falls (Peru)",
+          "شلالات تريس هيرماناس (بيرو)",
+          [
+            "tres hermanas"
+          ],
+          "~914 m"
+        ],
+        [
+          "Olo'upena Falls (Hawaii)",
+          "شلال أولوبينا (هاواي)",
+          [
+            "oloupena"
+          ],
+          "~900 m"
+        ],
+        [
+          "Yumbilla Falls (Peru)",
+          "شلال يومبيا (بيرو)",
+          [
+            "yumbilla"
+          ],
+          "~896 m"
+        ],
+        [
+          "Vinnufossen (Norway)",
+          "شلال فينوفوسن (النرويج)",
+          [
+            "vinnufossen"
+          ],
+          "~860 m"
+        ],
+        [
+          "Balåifossen (Norway)",
+          "شلال بالايفوسن (النرويج)",
+          [
+            "balaifossen"
+          ],
+          "~850 m"
+        ],
+        [
+          "Pu'uka'oku Falls (Hawaii)",
+          "شلال بوكاأوكو (هاواي)",
+          [
+            "puukaoku"
+          ],
+          "~840 m"
+        ],
+        [
+          "James Bruce Falls (Canada)",
+          "شلال جيمس بروس (كندا)",
+          [
+            "james bruce"
+          ],
+          "~840 m"
+        ],
+        [
+          "Browne Falls (New Zealand)",
+          "شلال براون (نيوزيلندا)",
+          [
+            "browne"
+          ],
+          "~836 m"
+        ],
+        [
+          "Strupenfossen (Norway)",
+          "شلال ستروبنفوسن (النرويج)",
+          [
+            "strupenfossen"
+          ],
+          "~820 m"
+        ],
+        [
+          "Ramnefjellsfossen (Norway)",
+          "شلال رامنيفيلسفوسن (النرويج)",
+          [
+            "ramnefjellsfossen"
+          ],
+          "~818 m"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-largest-seas",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 largest seas in the world by area",
+        "ar": "أكبر 12 بحرًا من حيث المساحة"
+      },
+      "rankingBasis": {
+        "en": "Ranked by surface area; gulfs, bays and the borderless Sargasso Sea excluded. Figures approximate.",
+        "ar": "مرتبة حسب المساحة؛ مع استثناء الخلجان وبحر سارغاسو غير محدد الحدود. الأرقام تقريبية."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The Philippine Sea covers about 5.7 million km², more than twice the size of the Mediterranean.",
+        "ar": "تغطي بحر الفلبين نحو 5.7 مليون كم²، أي أكثر من ضعف مساحة البحر الأبيض المتوسط."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of seas",
+          "url": "https://en.wikipedia.org/wiki/List_of_seas_on_Earth"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Philippine Sea",
+          "بحر الفلبين",
+          [],
+          "~5.7M km²"
+        ],
+        [
+          "Coral Sea",
+          "بحر المرجان",
+          [],
+          "~4.8M km²"
+        ],
+        [
+          "Arabian Sea",
+          "بحر العرب",
+          [],
+          "~3.9M km²"
+        ],
+        [
+          "South China Sea",
+          "بحر الصين الجنوبي",
+          [],
+          "~3.5M km²"
+        ],
+        [
+          "Weddell Sea",
+          "بحر ويدل",
+          [],
+          "~2.8M km²"
+        ],
+        [
+          "Caribbean Sea",
+          "البحر الكاريبي",
+          [
+            "caribbean"
+          ],
+          "~2.75M km²"
+        ],
+        [
+          "Mediterranean Sea",
+          "البحر الأبيض المتوسط",
+          [
+            "mediterranean",
+            "المتوسط"
+          ],
+          "~2.5M km²"
+        ],
+        [
+          "Tasman Sea",
+          "بحر تسمان",
+          [],
+          "~2.3M km²"
+        ],
+        [
+          "Bering Sea",
+          "بحر بيرنغ",
+          [],
+          "~2.0M km²"
+        ],
+        [
+          "Sea of Okhotsk",
+          "بحر أوخوتسك",
+          [
+            "okhotsk"
+          ],
+          "~1.6M km²"
+        ],
+        [
+          "Barents Sea",
+          "بحر بارنتس",
+          [
+            "barents"
+          ],
+          "~1.4M km²"
+        ],
+        [
+          "Norwegian Sea",
+          "بحر النرويج",
+          [],
+          "~1.4M km²"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-strongest-earthquakes",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 strongest earthquakes ever recorded",
+        "ar": "أقوى 12 زلزالًا تم تسجيلها في التاريخ"
+      },
+      "rankingBasis": {
+        "en": "Ranked by moment magnitude among instrumentally recorded earthquakes (USGS); ties at M8.6 listed by date.",
+        "ar": "مرتبة حسب قوة العزم بين الزلازل المسجلة بالأجهزة (هيئة المسح الجيولوجي الأمريكية)؛ التعادل عند 8.6 مرتب حسب التاريخ."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The 1960 Valdivia earthquake in Chile, magnitude 9.5, is the strongest ever recorded by instruments.",
+        "ar": "زلزال فالديفيا في تشيلي عام 1960 بقوة 9.5 هو الأقوى على الإطلاق منذ بدء التسجيل بالأجهزة."
+      },
+      "sources": [
+        {
+          "label": "USGS — 20 Largest Earthquakes in the World",
+          "url": "https://www.usgs.gov/programs/earthquake-hazards/science/20-largest-earthquakes-world"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Valdivia, Chile 1960",
+          "فالديفيا، تشيلي 1960",
+          [
+            "chile 1960",
+            "valdivia"
+          ],
+          "M9.5"
+        ],
+        [
+          "Alaska 1964",
+          "ألاسكا 1964",
+          [
+            "good friday earthquake"
+          ],
+          "M9.2"
+        ],
+        [
+          "Sumatra–Andaman 2004",
+          "سومطرة 2004 (تسونامي المحيط الهندي)",
+          [
+            "indian ocean tsunami",
+            "sumatra 2004"
+          ],
+          "M9.1–9.3"
+        ],
+        [
+          "Tōhoku, Japan 2011",
+          "توهوكو، اليابان 2011",
+          [
+            "japan 2011",
+            "fukushima"
+          ],
+          "M9.0–9.1"
+        ],
+        [
+          "Kamchatka 1952",
+          "كامتشاتكا 1952",
+          [
+            "kamchatka 1952"
+          ],
+          "M9.0"
+        ],
+        [
+          "Kamchatka 2025",
+          "كامتشاتكا 2025",
+          [
+            "kamchatka 2025"
+          ],
+          "M8.8"
+        ],
+        [
+          "Chile 2010",
+          "تشيلي 2010",
+          [
+            "maule"
+          ],
+          "M8.8"
+        ],
+        [
+          "Ecuador–Colombia 1906",
+          "الإكوادور وكولومبيا 1906",
+          [
+            "ecuador 1906"
+          ],
+          "M8.8"
+        ],
+        [
+          "Rat Islands, Alaska 1965",
+          "جزر رات، ألاسكا 1965",
+          [
+            "rat islands"
+          ],
+          "M8.7"
+        ],
+        [
+          "Assam–Tibet 1950",
+          "آسام والتبت 1950",
+          [
+            "assam"
+          ],
+          "M8.6"
+        ],
+        [
+          "Sumatra 2012",
+          "سومطرة 2012",
+          [
+            "indian ocean 2012"
+          ],
+          "M8.6"
+        ],
+        [
+          "Nias, Sumatra 2005",
+          "نياس، سومطرة 2005",
+          [
+            "nias"
+          ],
+          "M8.6"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-highest-temperatures-recorded",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 places with the highest temperatures ever recorded on Earth",
+        "ar": "أعلى 12 درجة حرارة سُجلت على الأرض"
+      },
+      "rankingBasis": {
+        "en": "Ranked by highest reliable recorded air temperature at each place (WMO archive and national records); lower places approximate.",
+        "ar": "مرتبة حسب أعلى درجة حرارة موثوقة سُجلت في كل مكان (أرشيف المنظمة العالمية للأرصاد والسجلات الوطنية)؛ المراتب الأدنى تقريبية."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Death Valley's 56.7°C in 1913 is the official world record, though some meteorologists doubt it.",
+        "ar": "تُعد درجة 56.7 مئوية في وادي الموت عام 1913 الرقم القياسي العالمي الرسمي، رغم تشكيك بعض علماء الأرصاد فيها."
+      },
+      "sources": [
+        {
+          "label": "WMO — World Weather and Climate Extremes Archive",
+          "url": "https://wmo.asu.edu/content/world-meteorological-organization-global-weather-climate-extremes-archive"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Death Valley, USA",
+          "وادي الموت، الولايات المتحدة",
+          [
+            "death valley"
+          ],
+          "56.7°C (1913)"
+        ],
+        [
+          "Kebili, Tunisia",
+          "قبلي، تونس",
+          [
+            "kebili"
+          ],
+          "55.0°C (1931)"
+        ],
+        [
+          "Mitribah, Kuwait",
+          "المطربة، الكويت",
+          [
+            "mitribah",
+            "kuwait"
+          ],
+          "53.9°C (2016)"
+        ],
+        [
+          "Basra, Iraq",
+          "البصرة، العراق",
+          [
+            "basra"
+          ],
+          "53.9°C (2016)"
+        ],
+        [
+          "Turbat, Pakistan",
+          "تُربت، باكستان",
+          [
+            "turbat"
+          ],
+          "53.7°C (2017)"
+        ],
+        [
+          "Ahvaz, Iran",
+          "الأهواز، إيران",
+          [
+            "ahvaz"
+          ],
+          "53.7°C (2017)"
+        ],
+        [
+          "Mohenjo-daro, Pakistan",
+          "موهينجو دارو، باكستان",
+          [
+            "mohenjo daro"
+          ],
+          "53.5°C (2010)"
+        ],
+        [
+          "Jacobabad, Pakistan",
+          "جاكوب آباد، باكستان",
+          [
+            "jacobabad"
+          ],
+          "52.8°C"
+        ],
+        [
+          "Sweihan, UAE",
+          "سويحان، الإمارات",
+          [
+            "sweihan",
+            "uae"
+          ],
+          "52.1°C"
+        ],
+        [
+          "Ouargla, Algeria",
+          "ورقلة، الجزائر",
+          [
+            "ouargla"
+          ],
+          "51.3°C"
+        ],
+        [
+          "Phalodi, India",
+          "فالودي، الهند",
+          [
+            "phalodi"
+          ],
+          "51.0°C (2016)"
+        ],
+        [
+          "Ghadames, Libya",
+          "غدامس، ليبيا",
+          [
+            "ghadames"
+          ],
+          "~51°C"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-lowest-temperatures-recorded",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 places with the lowest temperatures ever recorded on Earth",
+        "ar": "أقل 12 درجة حرارة سُجلت على الأرض"
+      },
+      "rankingBasis": {
+        "en": "Ranked by lowest recorded temperature at each place (WMO archive and national records).",
+        "ar": "مرتبة حسب أدنى درجة حرارة سُجلت في كل مكان (أرشيف المنظمة العالمية للأرصاد والسجلات الوطنية)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Vostok Station in Antarctica recorded −89.2°C in 1983, the lowest temperature ever measured by a thermometer.",
+        "ar": "سجلت محطة فوستوك في القارة القطبية الجنوبية −89.2 درجة مئوية عام 1983، وهي أدنى درجة قيست بميزان حرارة."
+      },
+      "sources": [
+        {
+          "label": "WMO — World Weather and Climate Extremes Archive",
+          "url": "https://wmo.asu.edu/content/world-meteorological-organization-global-weather-climate-extremes-archive"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "East Antarctic Plateau (satellite)",
+          "هضبة شرق القارة القطبية الجنوبية (بالأقمار الصناعية)",
+          [
+            "antarctic plateau"
+          ],
+          "about −93°C"
+        ],
+        [
+          "Vostok Station, Antarctica",
+          "محطة فوستوك، أنتاركتيكا",
+          [
+            "vostok"
+          ],
+          "−89.2°C (1983)"
+        ],
+        [
+          "South Pole Station",
+          "محطة القطب الجنوبي",
+          [
+            "south pole",
+            "amundsen scott"
+          ],
+          "−82.8°C"
+        ],
+        [
+          "Klinck, Greenland",
+          "كلينك، غرينلاند",
+          [
+            "klinck"
+          ],
+          "−69.6°C (1991)"
+        ],
+        [
+          "Verkhoyansk, Russia",
+          "فيرخويانسك، روسيا",
+          [
+            "verkhoyansk"
+          ],
+          "−67.8°C (1892)"
+        ],
+        [
+          "Oymyakon, Russia",
+          "أويمياكون، روسيا",
+          [
+            "oymyakon"
+          ],
+          "−67.7°C (1933)"
+        ],
+        [
+          "North Ice, Greenland",
+          "نورث آيس، غرينلاند",
+          [
+            "north ice"
+          ],
+          "−66.1°C"
+        ],
+        [
+          "Snag, Canada",
+          "سناغ، كندا",
+          [
+            "snag",
+            "yukon"
+          ],
+          "−63.0°C (1947)"
+        ],
+        [
+          "Prospect Creek, Alaska",
+          "بروسبكت كريك، ألاسكا",
+          [
+            "prospect creek"
+          ],
+          "−62.1°C (1971)"
+        ],
+        [
+          "Ust-Shchuger, Russia",
+          "أوست شوغر، روسيا",
+          [
+            "ust shchuger"
+          ],
+          "−58.1°C (Europe record)"
+        ],
+        [
+          "Rogers Pass, Montana",
+          "ممر روجرز، مونتانا",
+          [
+            "rogers pass"
+          ],
+          "−56.5°C"
+        ],
+        [
+          "Mohe, China",
+          "موخه، الصين",
+          [
+            "mohe"
+          ],
+          "−53°C"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-most-beautiful-natural-places",
+      "category": "nature",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most beautiful natural places in the world",
+        "ar": "أجمل 12 مكانًا طبيعيًا في العالم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Wadi Rum in Jordan has stood in for Mars in several Hollywood films, including The Martian.",
+        "ar": "ظهر وادي رم في الأردن على أنه كوكب المريخ في عدة أفلام هوليوودية، منها فيلم The Martian."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Grand Canyon",
+          "الأخدود العظيم",
+          [
+            "grand canyon"
+          ],
+          ""
+        ],
+        [
+          "Northern Lights",
+          "الشفق القطبي",
+          [
+            "aurora"
+          ],
+          ""
+        ],
+        [
+          "Victoria Falls",
+          "شلالات فيكتوريا",
+          [
+            "victoria"
+          ],
+          ""
+        ],
+        [
+          "Great Barrier Reef",
+          "الحاجز المرجاني العظيم",
+          [
+            "barrier reef"
+          ],
+          ""
+        ],
+        [
+          "Mount Everest",
+          "جبل إيفرست",
+          [
+            "everest"
+          ],
+          ""
+        ],
+        [
+          "Wadi Rum",
+          "وادي رم",
+          [
+            "wadi rum"
+          ],
+          ""
+        ],
+        [
+          "Swiss Alps",
+          "جبال الألب السويسرية",
+          [
+            "alps"
+          ],
+          ""
+        ],
+        [
+          "Iguazu Falls",
+          "شلالات إغوازو",
+          [
+            "iguazu"
+          ],
+          ""
+        ],
+        [
+          "Ha Long Bay",
+          "خليج ها لونغ",
+          [
+            "halong"
+          ],
+          ""
+        ],
+        [
+          "Maldives",
+          "جزر المالديف",
+          [
+            "maldives"
+          ],
+          ""
+        ],
+        [
+          "Salar de Uyuni",
+          "سهل أويوني الملحي",
+          [
+            "uyuni"
+          ],
+          ""
+        ],
+        [
+          "Mount Fuji",
+          "جبل فوجي",
+          [
+            "fuji"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-rainiest-places",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 rainiest places in the world",
+        "ar": "أكثر 12 منطقة هطولًا للأمطار في العالم"
+      },
+      "rankingBasis": {
+        "en": "Ranked by average annual rainfall; long-term station records, some estimated.",
+        "ar": "مرتبة حسب متوسط الأمطار السنوي؛ من سجلات المحطات طويلة الأمد وبعضها تقديري."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Mawsynram in India receives about 11.9 metres of rain a year, enough to cover a three-storey building.",
+        "ar": "يتلقى ماوسينرام في الهند نحو 11.9 مترًا من الأمطار سنويًا، ما يكفي لتغطية مبنى من ثلاثة طوابق."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — Wettest places on Earth",
+          "url": "https://en.wikipedia.org/wiki/List_of_weather_records#Rain"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Lloró, Colombia",
+          "يورو، كولومبيا",
+          [
+            "lloro"
+          ],
+          "~13,300 mm (estimate)"
+        ],
+        [
+          "López de Micay, Colombia",
+          "لوبيز دي ميكاي، كولومبيا",
+          [
+            "lopez de micay"
+          ],
+          "~12,900 mm"
+        ],
+        [
+          "Mawsynram, India",
+          "ماوسينرام، الهند",
+          [
+            "mawsynram"
+          ],
+          "~11,870 mm"
+        ],
+        [
+          "Cherrapunji, India",
+          "شيرابونجي، الهند",
+          [
+            "cherrapunji",
+            "sohra"
+          ],
+          "~11,780 mm"
+        ],
+        [
+          "Tutunendo, Colombia",
+          "توتونيندو، كولومبيا",
+          [
+            "tutunendo"
+          ],
+          "~11,770 mm"
+        ],
+        [
+          "Cropp River, New Zealand",
+          "نهر كروب، نيوزيلندا",
+          [
+            "cropp river"
+          ],
+          "~11,500 mm"
+        ],
+        [
+          "San Antonio de Ureca, Equatorial Guinea",
+          "سان أنطونيو دي أوريكا، غينيا الاستوائية",
+          [
+            "ureca"
+          ],
+          "~10,450 mm"
+        ],
+        [
+          "Debundscha, Cameroon",
+          "ديبوندشا، الكاميرون",
+          [
+            "debundscha"
+          ],
+          "~10,300 mm"
+        ],
+        [
+          "Big Bog, Hawaii",
+          "بيغ بوغ، هاواي",
+          [
+            "big bog"
+          ],
+          "~10,270 mm"
+        ],
+        [
+          "Mount Waiʻaleʻale, Hawaii",
+          "جبل وايالي، هاواي",
+          [
+            "waialeale"
+          ],
+          "~9,760 mm"
+        ],
+        [
+          "Kukui, Hawaii",
+          "كوكوي، هاواي",
+          [
+            "kukui"
+          ],
+          "~9,290 mm"
+        ],
+        [
+          "Mount Emei, China",
+          "جبل إمي، الصين",
+          [
+            "emeishan"
+          ],
+          "~8,170 mm"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-snowiest-places",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 snowiest places in the world",
+        "ar": "أكثر 12 منطقة تساقطًا للثلوج في العالم"
+      },
+      "rankingBasis": {
+        "en": "Expected ranking guided by record and average snowfall figures; order approximate.",
+        "ar": "ترتيب متوقع مستند إلى أرقام تساقط الثلوج القياسية والمتوسطة؛ الترتيب تقريبي."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Mount Baker in the US set the world record of about 29 metres of snow in one season (1998–99).",
+        "ar": "سجل جبل بيكر في الولايات المتحدة الرقم القياسي العالمي بنحو 29 مترًا من الثلج في موسم واحد (1998–1999)."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Mount Baker, USA",
+          "جبل بيكر، الولايات المتحدة",
+          [
+            "mount baker"
+          ],
+          ""
+        ],
+        [
+          "Mount Rainier (Paradise), USA",
+          "جبل رينييه، الولايات المتحدة",
+          [
+            "rainier",
+            "paradise"
+          ],
+          ""
+        ],
+        [
+          "Sukayu Onsen, Japan",
+          "سوكايو أونسن، اليابان",
+          [
+            "sukayu"
+          ],
+          ""
+        ],
+        [
+          "Tateyama, Japan",
+          "تاتيياما، اليابان",
+          [
+            "tateyama",
+            "snow corridor"
+          ],
+          ""
+        ],
+        [
+          "Mount Ibuki, Japan",
+          "جبل إيبوكي، اليابان",
+          [
+            "ibuki"
+          ],
+          ""
+        ],
+        [
+          "Thompson Pass, Alaska",
+          "ممر تومسون، ألاسكا",
+          [
+            "thompson pass"
+          ],
+          ""
+        ],
+        [
+          "Valdez, Alaska",
+          "فالديز، ألاسكا",
+          [
+            "valdez"
+          ],
+          ""
+        ],
+        [
+          "Aomori, Japan",
+          "أوموري، اليابان",
+          [
+            "aomori"
+          ],
+          ""
+        ],
+        [
+          "Alta, Utah",
+          "ألتا، يوتا",
+          [
+            "alta"
+          ],
+          ""
+        ],
+        [
+          "Sapporo, Japan",
+          "سابورو، اليابان",
+          [
+            "sapporo"
+          ],
+          ""
+        ],
+        [
+          "Toyama, Japan",
+          "توياما، اليابان",
+          [
+            "toyama"
+          ],
+          ""
+        ],
+        [
+          "Quebec City, Canada",
+          "مدينة كيبك، كندا",
+          [
+            "quebec"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-driest-places",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 driest places in the world",
+        "ar": "أكثر 12 منطقة جفافًا في العالم"
+      },
+      "rankingBasis": {
+        "en": "Expected ranking guided by average annual rainfall records; order approximate.",
+        "ar": "ترتيب متوقع مستند إلى سجلات الأمطار السنوية؛ الترتيب تقريبي."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Parts of Antarctica's McMurdo Dry Valleys have not seen rain for an estimated two million years.",
+        "ar": "يُقدَّر أن أجزاء من الوديان الجافة في القارة القطبية الجنوبية لم تشهد أمطارًا منذ نحو مليوني عام."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "McMurdo Dry Valleys, Antarctica",
+          "الوديان الجافة، أنتاركتيكا",
+          [
+            "dry valleys"
+          ],
+          ""
+        ],
+        [
+          "Atacama Desert, Chile",
+          "صحراء أتاكاما، تشيلي",
+          [
+            "atacama"
+          ],
+          ""
+        ],
+        [
+          "Arica, Chile",
+          "أريكا، تشيلي",
+          [
+            "arica"
+          ],
+          ""
+        ],
+        [
+          "Aswan, Egypt",
+          "أسوان، مصر",
+          [
+            "aswan"
+          ],
+          ""
+        ],
+        [
+          "Luxor, Egypt",
+          "الأقصر، مصر",
+          [
+            "luxor"
+          ],
+          ""
+        ],
+        [
+          "Wadi Halfa, Sudan",
+          "وادي حلفا، السودان",
+          [
+            "wadi halfa"
+          ],
+          ""
+        ],
+        [
+          "Dakhla Oasis, Egypt",
+          "الواحات الداخلة، مصر",
+          [
+            "dakhla"
+          ],
+          ""
+        ],
+        [
+          "Kufra, Libya",
+          "الكفرة، ليبيا",
+          [
+            "kufra"
+          ],
+          ""
+        ],
+        [
+          "Lut Desert, Iran",
+          "صحراء لوط، إيران",
+          [
+            "lut"
+          ],
+          ""
+        ],
+        [
+          "Rub' al Khali",
+          "الربع الخالي",
+          [
+            "empty quarter"
+          ],
+          ""
+        ],
+        [
+          "Namib Desert",
+          "صحراء ناميب",
+          [
+            "namib"
+          ],
+          ""
+        ],
+        [
+          "Lima, Peru",
+          "ليما، بيرو",
+          [
+            "lima"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-sunniest-places",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 sunniest places in the world",
+        "ar": "أكثر 12 منطقة تعرضًا لأشعة الشمس سنويًا"
+      },
+      "rankingBasis": {
+        "en": "Expected ranking guided by annual sunshine-hour records; order approximate.",
+        "ar": "ترتيب متوقع مستند إلى سجلات ساعات السطوع السنوية؛ الترتيب تقريبي."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Yuma in Arizona gets sunshine about 90% of daylight hours, around 4,000 hours a year.",
+        "ar": "تحصل يوما في أريزونا على الشمس في نحو 90% من ساعات النهار، أي قرابة 4,000 ساعة سنويًا."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Yuma, USA",
+          "يوما، الولايات المتحدة",
+          [
+            "yuma"
+          ],
+          ""
+        ],
+        [
+          "Calama, Chile",
+          "كالاما، تشيلي",
+          [
+            "calama"
+          ],
+          ""
+        ],
+        [
+          "Faya-Largeau, Chad",
+          "فايا لارجو، تشاد",
+          [
+            "faya"
+          ],
+          ""
+        ],
+        [
+          "Aswan, Egypt",
+          "أسوان، مصر",
+          [
+            "aswan"
+          ],
+          ""
+        ],
+        [
+          "Phoenix, USA",
+          "فينيكس، الولايات المتحدة",
+          [
+            "phoenix"
+          ],
+          ""
+        ],
+        [
+          "Las Vegas, USA",
+          "لاس فيغاس، الولايات المتحدة",
+          [
+            "las vegas"
+          ],
+          ""
+        ],
+        [
+          "Tucson, USA",
+          "توسون، الولايات المتحدة",
+          [
+            "tucson"
+          ],
+          ""
+        ],
+        [
+          "Dakhla, Egypt",
+          "الداخلة، مصر",
+          [
+            "dakhla"
+          ],
+          ""
+        ],
+        [
+          "Hurghada, Egypt",
+          "الغردقة، مصر",
+          [
+            "hurghada"
+          ],
+          ""
+        ],
+        [
+          "El Paso, USA",
+          "إل باسو، الولايات المتحدة",
+          [
+            "el paso"
+          ],
+          ""
+        ],
+        [
+          "Tamanrasset, Algeria",
+          "تمنراست، الجزائر",
+          [
+            "tamanrasset"
+          ],
+          ""
+        ],
+        [
+          "Keetmanshoop, Namibia",
+          "كيتمانسهوب، ناميبيا",
+          [
+            "keetmanshoop"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-most-consumed-natural-resources",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 most consumed natural resources in the world",
+        "ar": "أكثر 12 موردًا طبيعيًا استهلاكًا في العالم"
+      },
+      "rankingBasis": {
+        "en": "Ranked roughly by tonnes extracted per year (UNEP International Resource Panel); water by volume.",
+        "ar": "مرتبة تقريبًا حسب الأطنان المستخرجة سنويًا (الفريق الدولي للموارد التابع للأمم المتحدة)؛ والماء حسب الحجم."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "After water, sand and gravel are the most extracted materials on Earth, used for concrete, glass and roads.",
+        "ar": "بعد الماء، يعد الرمل والحصى أكثر المواد استخراجًا على الأرض، وتُستخدم في الخرسانة والزجاج والطرق."
+      },
+      "sources": [
+        {
+          "label": "UNEP International Resource Panel — Global Resources Outlook",
+          "url": "https://www.resourcepanel.org/reports/global-resources-outlook-2024"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Water",
+          "الماء",
+          [],
+          ""
+        ],
+        [
+          "Sand and gravel",
+          "الرمل والحصى",
+          [
+            "sand"
+          ],
+          ""
+        ],
+        [
+          "Crushed stone",
+          "الحجارة المكسرة",
+          [
+            "limestone",
+            "rock"
+          ],
+          ""
+        ],
+        [
+          "Crops and biomass",
+          "المحاصيل والكتلة الحيوية",
+          [
+            "crops"
+          ],
+          ""
+        ],
+        [
+          "Coal",
+          "الفحم",
+          [],
+          ""
+        ],
+        [
+          "Oil",
+          "النفط",
+          [
+            "petroleum"
+          ],
+          ""
+        ],
+        [
+          "Natural gas",
+          "الغاز الطبيعي",
+          [
+            "gas"
+          ],
+          ""
+        ],
+        [
+          "Wood",
+          "الخشب",
+          [
+            "timber"
+          ],
+          ""
+        ],
+        [
+          "Iron ore",
+          "خام الحديد",
+          [
+            "iron"
+          ],
+          ""
+        ],
+        [
+          "Clay",
+          "الطين",
+          [
+            "clay"
+          ],
+          ""
+        ],
+        [
+          "Salt",
+          "الملح",
+          [],
+          ""
+        ],
+        [
+          "Bauxite",
+          "البوكسيت",
+          [
+            "aluminium"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-tool-using-animals",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 animals best known for using tools to solve problems",
+        "ar": "أكثر 12 حيوانًا يستطيع استخدام الأدوات لحل المشكلات"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "New Caledonian crows bend twigs into hooks to pull insects out of holes.",
+        "ar": "تثني غربان كاليدونيا الجديدة الأغصان على شكل خطاف لإخراج الحشرات من الثقوب."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Chimpanzee",
+          "الشمبانزي",
+          [
+            "chimp"
+          ],
+          ""
+        ],
+        [
+          "Crow",
+          "الغراب",
+          [
+            "new caledonian crow",
+            "raven"
+          ],
+          ""
+        ],
+        [
+          "Orangutan",
+          "إنسان الغاب",
+          [
+            "orangutan"
+          ],
+          ""
+        ],
+        [
+          "Sea otter",
+          "ثعلب البحر",
+          [
+            "otter"
+          ],
+          ""
+        ],
+        [
+          "Dolphin",
+          "الدلفين",
+          [
+            "bottlenose"
+          ],
+          ""
+        ],
+        [
+          "Elephant",
+          "الفيل",
+          [],
+          ""
+        ],
+        [
+          "Capuchin monkey",
+          "قرد الكابوشين",
+          [
+            "capuchin"
+          ],
+          ""
+        ],
+        [
+          "Octopus",
+          "الأخطبوط",
+          [],
+          ""
+        ],
+        [
+          "Gorilla",
+          "الغوريلا",
+          [],
+          ""
+        ],
+        [
+          "Egyptian vulture",
+          "النسر المصري",
+          [
+            "vulture"
+          ],
+          ""
+        ],
+        [
+          "Macaque",
+          "قرد المكاك",
+          [
+            "macaque"
+          ],
+          ""
+        ],
+        [
+          "Woodpecker finch",
+          "عصفور نقار الخشب",
+          [
+            "finch"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-animals-that-regrow-body-parts",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 animals best able to regrow lost organs or limbs",
+        "ar": "أكثر 12 حيوانًا يستطيع تجديد أعضائه أو أطرافه المفقودة"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The axolotl can regrow legs, parts of its heart and even parts of its brain.",
+        "ar": "يستطيع الأكسولوتل تجديد أطرافه وأجزاء من قلبه وحتى أجزاء من دماغه."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Axolotl",
+          "الأكسولوتل",
+          [
+            "mexican salamander"
+          ],
+          ""
+        ],
+        [
+          "Starfish",
+          "نجم البحر",
+          [
+            "sea star"
+          ],
+          ""
+        ],
+        [
+          "Planarian flatworm",
+          "الدودة المسطحة",
+          [
+            "planaria"
+          ],
+          ""
+        ],
+        [
+          "Lizard",
+          "السحلية",
+          [
+            "gecko",
+            "tail"
+          ],
+          ""
+        ],
+        [
+          "Zebrafish",
+          "سمك الزرد",
+          [
+            "zebrafish"
+          ],
+          ""
+        ],
+        [
+          "Sea cucumber",
+          "خيار البحر",
+          [
+            "sea cucumber"
+          ],
+          ""
+        ],
+        [
+          "Octopus",
+          "الأخطبوط",
+          [],
+          ""
+        ],
+        [
+          "Crab",
+          "السلطعون",
+          [
+            "crayfish",
+            "lobster"
+          ],
+          ""
+        ],
+        [
+          "Hydra",
+          "الهيدرا",
+          [
+            "hydra"
+          ],
+          ""
+        ],
+        [
+          "Sponge",
+          "الإسفنج",
+          [
+            "sponges"
+          ],
+          ""
+        ],
+        [
+          "Deer",
+          "الغزال",
+          [
+            "antlers"
+          ],
+          ""
+        ],
+        [
+          "Spiny mouse",
+          "الفأر الشوكي",
+          [
+            "spiny mouse"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-longest-egg-incubation",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 animals that stay longest inside the egg before hatching",
+        "ar": "أكثر 12 حيوانًا يمتلك أطول فترة بقاء داخل البيضة قبل الفقس"
+      },
+      "rankingBasis": {
+        "en": "Ranked by typical incubation or egg-brooding time; values approximate.",
+        "ar": "مرتبة حسب مدة الحضانة المعتادة داخل البيضة؛ القيم تقريبية."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "A deep-sea octopus off California was watched guarding her eggs for about 53 months, the longest brooding period known.",
+        "ar": "رُصدت أنثى أخطبوط في أعماق البحر قبالة كاليفورنيا تحرس بيضها نحو 53 شهرًا، وهي أطول فترة حضانة معروفة."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Deep-sea octopus",
+          "أخطبوط أعماق البحار",
+          [
+            "graneledone"
+          ],
+          "~4.5 years"
+        ],
+        [
+          "Deep-sea skate",
+          "الراي العميق",
+          [
+            "skate"
+          ],
+          "up to ~3–4 years"
+        ],
+        [
+          "Parson's chameleon",
+          "حرباء بارسون",
+          [
+            "chameleon"
+          ],
+          "up to ~2 years"
+        ],
+        [
+          "Tuatara",
+          "التواتارا",
+          [
+            "tuatara"
+          ],
+          "~12–15 months"
+        ],
+        [
+          "Port Jackson shark",
+          "قرش بورت جاكسون",
+          [
+            "shark egg"
+          ],
+          "~10–12 months"
+        ],
+        [
+          "Komodo dragon",
+          "تنين كومودو",
+          [
+            "komodo"
+          ],
+          "~7–8 months"
+        ],
+        [
+          "Galápagos tortoise",
+          "سلحفاة غالاباغوس",
+          [
+            "tortoise"
+          ],
+          "~4–8 months"
+        ],
+        [
+          "Olm",
+          "سمندل الكهوف الأعمى",
+          [
+            "olm"
+          ],
+          "~4–5 months"
+        ],
+        [
+          "Crocodile",
+          "التمساح",
+          [
+            "crocodile"
+          ],
+          "~3 months"
+        ],
+        [
+          "Kiwi",
+          "طائر الكيوي",
+          [
+            "kiwi"
+          ],
+          "~2.5–3 months"
+        ],
+        [
+          "Royal albatross",
+          "القطرس الملكي",
+          [
+            "albatross"
+          ],
+          "~2.5 months"
+        ],
+        [
+          "Emperor penguin",
+          "البطريق الإمبراطوري",
+          [
+            "penguin"
+          ],
+          "~2 months"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-fastest-swimming-animals",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 fastest swimming animals",
+        "ar": "أسرع 12 حيوانًا في السباحة"
+      },
+      "rankingBasis": {
+        "en": "Ranked by commonly cited top burst speed; marine speed estimates vary widely.",
+        "ar": "مرتبة حسب أعلى سرعة خاطفة شائعة الذكر؛ تقديرات سرعة الكائنات البحرية متفاوتة كثيرًا."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The sailfish is often called the fastest fish, with bursts estimated at over 100 km/h, though exact speeds are debated.",
+        "ar": "يوصف سمك أبو شراع بأنه أسرع الأسماك، بسرعات خاطفة تُقدّر بأكثر من 100 كم/ساعة، رغم الخلاف حول دقتها."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Sailfish",
+          "سمك أبو شراع",
+          [
+            "sailfish"
+          ],
+          ""
+        ],
+        [
+          "Black marlin",
+          "المارلين الأسود",
+          [
+            "marlin"
+          ],
+          ""
+        ],
+        [
+          "Swordfish",
+          "سمك أبو سيف",
+          [
+            "swordfish"
+          ],
+          ""
+        ],
+        [
+          "Striped marlin",
+          "المارلين المخطط",
+          [
+            "striped marlin"
+          ],
+          ""
+        ],
+        [
+          "Wahoo",
+          "سمك الواهو",
+          [
+            "wahoo"
+          ],
+          ""
+        ],
+        [
+          "Shortfin mako shark",
+          "قرش الماكو",
+          [
+            "mako"
+          ],
+          ""
+        ],
+        [
+          "Bluefin tuna",
+          "التونة زرقاء الزعانف",
+          [
+            "bluefin"
+          ],
+          ""
+        ],
+        [
+          "Yellowfin tuna",
+          "التونة صفراء الزعانف",
+          [
+            "yellowfin"
+          ],
+          ""
+        ],
+        [
+          "Common dolphin",
+          "الدلفين الشائع",
+          [
+            "dolphin"
+          ],
+          ""
+        ],
+        [
+          "Orca",
+          "الحوت القاتل",
+          [
+            "killer whale",
+            "orca"
+          ],
+          ""
+        ],
+        [
+          "Dall's porpoise",
+          "خنزير البحر دال",
+          [
+            "porpoise"
+          ],
+          ""
+        ],
+        [
+          "Blue shark",
+          "القرش الأزرق",
+          [
+            "blue shark"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-largest-extinct-animals",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 largest extinct animals known",
+        "ar": "أكبر 12 حيوانًا منقرضًا عرفها التاريخ"
+      },
+      "rankingBasis": {
+        "en": "Ranked roughly by estimated body mass; fossil size estimates vary.",
+        "ar": "مرتبة تقريبًا حسب الكتلة المقدرة؛ تقديرات حجم الأحافير متفاوتة."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Argentinosaurus may have weighed 70 tonnes or more, about as much as ten elephants.",
+        "ar": "ربما بلغ وزن الأرجنتينوصور 70 طنًا أو أكثر، أي ما يعادل نحو عشرة فيلة."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Argentinosaurus",
+          "الأرجنتينوصور",
+          [
+            "argentinosaurus"
+          ],
+          ""
+        ],
+        [
+          "Patagotitan",
+          "باتاغوتيتان",
+          [
+            "patagotitan"
+          ],
+          ""
+        ],
+        [
+          "Megalodon",
+          "الميغالودون",
+          [
+            "megalodon"
+          ],
+          ""
+        ],
+        [
+          "Shastasaurus (giant ichthyosaur)",
+          "شاستاصور (الزاحف البحري العملاق)",
+          [
+            "ichthyosaur"
+          ],
+          ""
+        ],
+        [
+          "Livyatan",
+          "ليفياثان",
+          [
+            "livyatan"
+          ],
+          ""
+        ],
+        [
+          "Dreadnoughtus",
+          "دريدنوتوس",
+          [
+            "dreadnoughtus"
+          ],
+          ""
+        ],
+        [
+          "Palaeoloxodon (giant elephant)",
+          "الفيل العملاق القديم",
+          [
+            "palaeoloxodon"
+          ],
+          ""
+        ],
+        [
+          "Paraceratherium",
+          "باراسيراتيريوم",
+          [
+            "indricotherium"
+          ],
+          ""
+        ],
+        [
+          "Mammoth",
+          "الماموث",
+          [
+            "woolly mammoth"
+          ],
+          ""
+        ],
+        [
+          "Spinosaurus",
+          "السبينوصور",
+          [
+            "spinosaurus"
+          ],
+          ""
+        ],
+        [
+          "Tyrannosaurus rex",
+          "التيرانوصور ريكس",
+          [
+            "t rex"
+          ],
+          ""
+        ],
+        [
+          "Titanoboa",
+          "تيتانوبوا",
+          [
+            "titanoboa"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-oldest-living-animal-groups",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 oldest animal groups still alive today",
+        "ar": "أقدم 12 نوعًا من الحيوانات التي لا تزال موجودة حتى اليوم"
+      },
+      "rankingBasis": {
+        "en": "Ranked by approximate age of the animal group in the fossil record.",
+        "ar": "مرتبة حسب العمر التقريبي للمجموعة الحيوانية في السجل الأحفوري."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Horseshoe crabs have existed for about 450 million years, long before the dinosaurs.",
+        "ar": "وُجد سرطان حدوة الحصان منذ نحو 450 مليون سنة، أي قبل الديناصورات بكثير."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Sponges",
+          "الإسفنج",
+          [
+            "sponge"
+          ],
+          "~600M years"
+        ],
+        [
+          "Jellyfish",
+          "قناديل البحر",
+          [
+            "jellyfish"
+          ],
+          "~500M+ years"
+        ],
+        [
+          "Nautilus",
+          "النوتيلوس",
+          [
+            "nautilus"
+          ],
+          "~500M years"
+        ],
+        [
+          "Lingula",
+          "اللينغولا",
+          [
+            "brachiopod"
+          ],
+          "~500M years"
+        ],
+        [
+          "Horseshoe crab",
+          "سرطان حدوة الحصان",
+          [
+            "horseshoe crab"
+          ],
+          "~450M years"
+        ],
+        [
+          "Sharks",
+          "أسماك القرش",
+          [
+            "shark"
+          ],
+          "~450M years"
+        ],
+        [
+          "Coelacanth",
+          "سمكة السيلاكانث",
+          [
+            "coelacanth"
+          ],
+          "~400M years"
+        ],
+        [
+          "Lamprey",
+          "الجلكى",
+          [
+            "lamprey"
+          ],
+          "~360M years"
+        ],
+        [
+          "Cockroach",
+          "الصرصور",
+          [
+            "cockroach"
+          ],
+          "~300M years"
+        ],
+        [
+          "Sturgeon",
+          "سمك الحفش",
+          [
+            "sturgeon"
+          ],
+          "~200M years"
+        ],
+        [
+          "Tuatara",
+          "التواتارا",
+          [
+            "tuatara"
+          ],
+          "~200M years (lineage)"
+        ],
+        [
+          "Crocodile",
+          "التمساح",
+          [
+            "crocodile"
+          ],
+          "~95M years (modern group)"
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-animals-in-myths",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 animals most linked to myths and legends around the world",
+        "ar": "أكثر 12 حيوانًا ارتبطت بالأساطير والخرافات حول العالم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The black cat is a symbol of bad luck in some cultures but of good luck in others, like the UK and Japan.",
+        "ar": "القطة السوداء رمز للشؤم في بعض الثقافات، لكنها رمز للحظ السعيد في ثقافات أخرى مثل بريطانيا واليابان."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Snake",
+          "الأفعى",
+          [
+            "serpent"
+          ],
+          ""
+        ],
+        [
+          "Owl",
+          "البومة",
+          [
+            "owl"
+          ],
+          ""
+        ],
+        [
+          "Black cat",
+          "القطة السوداء",
+          [
+            "cat"
+          ],
+          ""
+        ],
+        [
+          "Wolf",
+          "الذئب",
+          [
+            "werewolf"
+          ],
+          ""
+        ],
+        [
+          "Raven and crow",
+          "الغراب",
+          [
+            "raven",
+            "crow"
+          ],
+          ""
+        ],
+        [
+          "Lion",
+          "الأسد",
+          [],
+          ""
+        ],
+        [
+          "Eagle",
+          "النسر",
+          [
+            "eagle"
+          ],
+          ""
+        ],
+        [
+          "Bull",
+          "الثور",
+          [
+            "minotaur"
+          ],
+          ""
+        ],
+        [
+          "Horse",
+          "الحصان",
+          [
+            "pegasus"
+          ],
+          ""
+        ],
+        [
+          "Fox",
+          "الثعلب",
+          [
+            "kitsune"
+          ],
+          ""
+        ],
+        [
+          "Tiger",
+          "النمر",
+          [],
+          ""
+        ],
+        [
+          "Elephant",
+          "الفيل",
+          [
+            "ganesha"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-animals-on-emblems-worldwide",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 animals that appear most on national emblems and logos worldwide",
+        "ar": "أكثر 12 حيوانًا يظهر في شعارات الدول والمؤسسات"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The eagle appears on more national coats of arms than any other animal, from Germany to Egypt and Mexico.",
+        "ar": "يظهر النسر على شعارات دول أكثر من أي حيوان آخر، من ألمانيا إلى مصر والمكسيك."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Eagle",
+          "النسر",
+          [
+            "eagle"
+          ],
+          ""
+        ],
+        [
+          "Lion",
+          "الأسد",
+          [],
+          ""
+        ],
+        [
+          "Horse",
+          "الحصان",
+          [
+            "stallion"
+          ],
+          ""
+        ],
+        [
+          "Falcon",
+          "الصقر",
+          [
+            "falcon"
+          ],
+          ""
+        ],
+        [
+          "Bear",
+          "الدب",
+          [],
+          ""
+        ],
+        [
+          "Bull",
+          "الثور",
+          [],
+          ""
+        ],
+        [
+          "Tiger",
+          "النمر",
+          [],
+          ""
+        ],
+        [
+          "Wolf",
+          "الذئب",
+          [],
+          ""
+        ],
+        [
+          "Elephant",
+          "الفيل",
+          [],
+          ""
+        ],
+        [
+          "Rooster",
+          "الديك",
+          [
+            "rooster"
+          ],
+          ""
+        ],
+        [
+          "Kangaroo",
+          "الكنغر",
+          [],
+          ""
+        ],
+        [
+          "Jaguar",
+          "اليغور",
+          [
+            "جاكوار"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-animals-used-in-research",
+      "category": "nature",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 animals most used in scientific experiments",
+        "ar": "أكثر 12 حيوانًا يتم استخدامه في التجارب العلمية"
+      },
+      "rankingBasis": {
+        "en": "Ranked roughly by numbers used in EU statistical reports on animals in science.",
+        "ar": "مرتبة تقريبًا حسب الأعداد في التقارير الإحصائية للاتحاد الأوروبي عن الحيوانات في البحث العلمي."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Mice make up about half of all animals used in research in the EU.",
+        "ar": "تشكّل الفئران نحو نصف الحيوانات المستخدمة في الأبحاث العلمية في الاتحاد الأوروبي."
+      },
+      "sources": [
+        {
+          "label": "European Commission — Animals used for scientific purposes: statistics",
+          "url": "https://environment.ec.europa.eu/topics/chemicals/animals-science/statistics_en"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Mice",
+          "الفئران",
+          [
+            "mouse"
+          ],
+          ""
+        ],
+        [
+          "Zebrafish",
+          "سمك الزرد",
+          [
+            "fish"
+          ],
+          ""
+        ],
+        [
+          "Rats",
+          "الجرذان",
+          [
+            "rat"
+          ],
+          ""
+        ],
+        [
+          "Chickens",
+          "الدجاج",
+          [
+            "birds"
+          ],
+          ""
+        ],
+        [
+          "Rabbits",
+          "الأرانب",
+          [
+            "rabbit"
+          ],
+          ""
+        ],
+        [
+          "Guinea pigs",
+          "خنازير غينيا",
+          [
+            "guinea pig"
+          ],
+          ""
+        ],
+        [
+          "Frogs",
+          "الضفادع",
+          [
+            "xenopus"
+          ],
+          ""
+        ],
+        [
+          "Hamsters",
+          "الهامستر",
+          [
+            "hamster"
+          ],
+          ""
+        ],
+        [
+          "Pigs",
+          "الخنازير",
+          [
+            "pig"
+          ],
+          ""
+        ],
+        [
+          "Sheep",
+          "الأغنام",
+          [
+            "sheep"
+          ],
+          ""
+        ],
+        [
+          "Monkeys",
+          "القرود",
+          [
+            "macaques",
+            "primates"
+          ],
+          ""
+        ],
+        [
+          "Dogs",
+          "الكلاب",
+          [
+            "beagles"
+          ],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "nature-most-common-zoo-animals",
+      "category": "nature",
+      "difficulty": 1,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 animals found in most zoos around the world",
+        "ar": "أكثر 12 حيوانًا تمتلكه حدائق الحيوان حول العالم"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers, ranked by how commonly people would name them.",
+        "ar": "إجابات شائعة متوقعة، مرتبة حسب مدى تكرار ذكرها بين الناس."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Lions, giraffes and zebras are among the 'big draw' animals that most large zoos keep.",
+        "ar": "الأسود والزرافات والحمير الوحشية من الحيوانات الجاذبة للزوار التي تقتنيها معظم حدائق الحيوان الكبيرة."
+      },
+      "sources": [
+        {
+          "label": "Outrank editorial: expected popular answers (no formal source)"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Lion",
+          "الأسد",
+          [],
+          ""
+        ],
+        [
+          "Giraffe",
+          "الزرافة",
+          [],
+          ""
+        ],
+        [
+          "Zebra",
+          "الحمار الوحشي",
+          [],
+          ""
+        ],
+        [
+          "Elephant",
+          "الفيل",
+          [],
+          ""
+        ],
+        [
+          "Tiger",
+          "النمر",
+          [],
+          ""
+        ],
+        [
+          "Monkeys",
+          "القرود",
+          [
+            "monkey"
+          ],
+          ""
+        ],
+        [
+          "Penguin",
+          "البطريق",
+          [],
+          ""
+        ],
+        [
+          "Bear",
+          "الدب",
+          [],
+          ""
+        ],
+        [
+          "Flamingo",
+          "النحام",
+          [
+            "flamingo",
+            "الفلامنجو"
+          ],
+          ""
+        ],
+        [
+          "Meerkat",
+          "السرقاط",
+          [
+            "meerkat"
+          ],
+          ""
+        ],
+        [
+          "Hippopotamus",
+          "فرس النهر",
+          [
+            "hippo"
+          ],
+          ""
+        ],
+        [
+          "Gorilla",
+          "الغوريلا",
+          [],
+          ""
+        ]
+      ],
+      "lastVerified": "2026-12-02",
+      "status": "active"
     }
   ]
 }

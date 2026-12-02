@@ -46,11 +46,11 @@ test('only the server clock can time a turn out; a stale timeout is ignored', ()
   assert.equal(r.ok, false);
 });
 
-test('Streak decision has its own 10 s countdown; at zero the turn ends with the points kept', () => {
+test('Streak decision has its own 5 s countdown; at zero the turn ends with the points kept', () => {
   const g = newGame(['A', 'B']);
   g.confirm(6);
   assert.equal(g.state.timer!.kind, 'streak');
-  assert.equal(g.state.timer!.totalMs, 10_000);
+  assert.equal(g.state.timer!.totalMs, 5_000);
   timeout(g, g.state.timer!.deadline!);
   assert.equal(g.turnPlayer, 'B');
   assert.equal(g.score('A'), 6);

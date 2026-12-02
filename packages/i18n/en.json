@@ -243,7 +243,8 @@
     "zipWho": "Who do you silence?",
     "zippedMe": "You're zipped: you sit out the rest of this question.",
     "streakReady": "Streak ready",
-    "armedChip": "×{{n}} armed"
+    "armedChip": "×{{n}} armed",
+    "tapAgain": "Tap again"
   },
   "feed": {
     "correct": "{{name}} · #{{rank}} {{answer}}",
@@ -445,7 +446,9 @@
     "confirmMatch": "Correct: #{{rank}} {{answer}}",
     "matchClaimed": "#{{rank}} is already claimed",
     "noMatch": "No exact match on the list — tap the right answer below, or Wrong.",
-    "toast": "{{name}} answered: “{{text}}”"
+    "toast": "{{name}} answered: “{{text}}”",
+    "sentTitle": "Answer sent",
+    "sentSub": "The host is checking it"
   },
   "reveal": {
     "title": "The answers",

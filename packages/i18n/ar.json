@@ -243,7 +243,8 @@
     "zipWho": "مين بدك تسكّت؟",
     "zippedMe": "تم إسكاتك: أنت خارج بقية هذا السؤال.",
     "streakReady": "ستريك جاهز",
-    "armedChip": "×{{n}} مفعّل"
+    "armedChip": "×{{n}} مفعّل",
+    "tapAgain": "اضغط مجددًا"
   },
   "feed": {
     "correct": "{{name}} · #{{rank}} {{answer}}",
@@ -445,7 +446,9 @@
     "confirmMatch": "صحيحة: #{{rank}} {{answer}}",
     "matchClaimed": "المرتبة #{{rank}} مأخوذة سابقاً",
     "noMatch": "لا تطابق تاماً في القائمة — اضغط الإجابة الصحيحة أدناه أو «خطأ».",
-    "toast": "أجاب {{name}}: «{{text}}»"
+    "toast": "أجاب {{name}}: «{{text}}»",
+    "sentTitle": "تم إرسال إجابتك",
+    "sentSub": "المضيف يتحقق منها"
   },
   "reveal": {
     "title": "الإجابات",

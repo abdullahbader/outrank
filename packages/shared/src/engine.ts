@@ -14,7 +14,7 @@ export const DEFAULT_CONFIG: GameConfig = {
   maxPlayers: 16,
   minQuestions: 15,
   answerSeconds: 30,
-  streakSeconds: 10,
+  streakSeconds: 5,
   nextSeconds: 10,
 };
 
@@ -136,6 +136,7 @@ function wantedTimer(s: GameState): { kind: 'answer' | 'streak' | 'next'; second
   }
   if (s.phase !== 'question' || !round?.turn || round.open) return null; // open question: no countdown
   if (round.turn.awaitingStreakDecision) return { kind: 'streak', seconds: s.config.streakSeconds };
+  if (round.turn.typed) return null; // the player has sent the answer: their clock stops while the host checks it
   return { kind: 'answer', seconds: s.config.answerSeconds };
 }
 

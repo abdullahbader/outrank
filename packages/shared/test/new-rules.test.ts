@@ -158,3 +158,17 @@ test('countdowns wait for the big moments: answers #10-#12 (7 s) and Wild (3 s)'
   assert.equal(tm.kind, 'streak');
   assert.equal(tm.totalMs, g.state.config.streakSeconds * 1000 + BIG_ANSWER_MS);
 });
+
+test('a sent answer stops the player clock; the next turn gets a fresh one', () => {
+  const g = newGame(['A', 'B']);
+  assert.equal(g.state.timer!.kind, 'answer');
+  g.do(P('A'), { type: 'submit_answer', text: 'something', turnSerial: g.serial });
+  assert.equal(g.state.timer, null);
+  g.answer(null); // the host rules: wrong → B's turn
+  assert.equal(g.turnPlayer, 'B');
+  assert.equal(g.state.timer!.kind, 'answer');
+});
+
+test('the Streak choice lasts 5 seconds', () => {
+  assert.equal(createGame({ now: 0, categories: ['x'], config: {} }).config.streakSeconds, 5);
+});

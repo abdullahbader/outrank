@@ -17,7 +17,7 @@ import { TvButton } from './TvButton';
 import { useSpeaking, VoiceButton } from './Voice';
 import { ChatButton } from './Social';
 import { has3D, Icon3D, type Icon3DName } from '../icons3d';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Circle, Line } from 'react-native-svg';
 import { people, turnStates } from './helpers';
 
 type Act = (a: ActionInput) => Promise<ActResult>;
@@ -72,7 +72,7 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
 
   return (
     <View style={{ flex: 1, backgroundColor: color.bg }}>
-      {myTurn ? <MyTurnBar view={view} top={insets.top} onType={answering && !popup ? () => setPopup(true) : undefined} /> : null}
+      {myTurn ? <MyTurnBar view={view} top={insets.top} onType={answering && !popup && !view.round?.turn?.typed ? () => setPopup(true) : undefined} /> : null}
       <ScrollView contentContainerStyle={{ paddingHorizontal: space(5), paddingTop: myTurn ? space(4) : insets.top + space(3), paddingBottom: host ? 260 : space(20) }}>
         <View style={styles.max}>
           <QuestionHeader view={view} categoryName={categoryName} onMenu={host ? () => setMenu(true) : undefined} sound={sound} />
@@ -105,10 +105,11 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
 function MyTurnBar({ view, top, onType }: { view: LiveView; top: number; onType?: () => void }) {
   const { t } = useApp();
   const turn = view.round?.turn;
-  const title = turn?.awaitingStreakDecision ? t('game.streakOfferedMe') : turn?.attemptNo === 2 ? t('game.secondAttempt') : t('game.yourTurnBig');
-  const sub = turn?.awaitingStreakDecision ? '' : turn?.attemptNo === 2 ? t('game.secondAttemptMe') : t('game.yourTurnSub');
+  const sent = !!turn?.typed && !turn.awaitingStreakDecision; // answer sent: waiting for the host only
+  const title = sent ? t('answer.sentTitle') : turn?.awaitingStreakDecision ? t('game.streakOfferedMe') : turn?.attemptNo === 2 ? t('game.secondAttempt') : t('game.yourTurnBig');
+  const sub = sent ? `“${turn!.typed}” · ${t('answer.sentSub')}` : turn?.awaitingStreakDecision ? '' : turn?.attemptNo === 2 ? t('game.secondAttemptMe') : t('game.yourTurnSub');
   return (
-    <Pulse active={!turn?.awaitingStreakDecision}>
+    <Pulse active={!turn?.awaitingStreakDecision && !sent}>
       <View style={[styles.turnBar, { paddingTop: top + space(3) }]} accessibilityRole="alert" accessibilityLiveRegion="assertive">
         <View style={styles.turnBarIcon}><Icon3D name="microphone" size={38} /></View>
         <View style={{ flex: 1 }}>
@@ -152,6 +153,7 @@ function AnswerPopup({ view, act, onError, onHide }: { view: LiveView; act: Act;
     const r = await act({ type: 'submit_answer', text: value, turnSerial: view.turnSerial });
     setBusy(false);
     if (!r.ok) onError(r.error);
+    else onHide(); // sent: the turn is done for this player, the host rules on it
   };
 
   return (
@@ -300,26 +302,82 @@ function Seat({ view, id, size, status, current, zipped, pickable, picked, onPre
 }
 
 /** A power card tile in the circle: emoji, a count badge, the name under it. Lip in the card colour. */
+const CARD_W = 42, CARD_H = 58;
+
+/**
+ * A card (Wild, Streak, Zip It) drawn as a playing card. It lies face down; the first tap turns it
+ * over, the second tap plays it (it turns back by itself after a few seconds).
+ */
 function PowerCard({ emoji, label, tint, soft, badge, onPress, busy, state }: {
   emoji: Icon3DName; label: string; tint: string; soft: string; badge: string; onPress?: () => void; busy?: boolean; state: 'available' | 'armed' | 'used';
 }) {
+  const { t } = useApp();
+  const reduced = useReducedMotion();
   const used = state === 'used';
+  const live = !!onPress && !busy;
+  const [flipped, setFlipped] = useState(false);
+  useEffect(() => { if (!onPress) setFlipped(false); }, [onPress]);
+  useEffect(() => {
+    if (!flipped) return;
+    const id = setTimeout(() => setFlipped(false), 4000);
+    return () => clearTimeout(id);
+  }, [flipped]);
+  // Face up while turned over, or while a Wild is on for this answer.
+  const want = flipped || (state === 'armed' && !onPress);
+  const [shown, setShown] = useState(want);
+  const sx = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (want === shown) return;
+    if (reduced) { setShown(want); return; }
+    const nd = Platform.OS !== 'web';
+    Animated.timing(sx, { toValue: 0, duration: 110, easing: Easing.in(Easing.quad), useNativeDriver: nd }).start(() => {
+      setShown(want);
+      Animated.timing(sx, { toValue: 1, duration: 150, easing: Easing.out(Easing.quad), useNativeDriver: nd }).start();
+    });
+  }, [want]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const press = () => {
+    if (!live) return;
+    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+    if (!flipped) setFlipped(true);
+    else { setFlipped(false); onPress!(); }
+  };
+
+  const face = (
+    <View style={[styles.cardFace, { borderColor: tint }]}>
+      <View style={[styles.cardFrame, { borderColor: soft }]} />
+      <Txt v="number" color={tint} style={[styles.cardIndex, { top: 3, start: 4 }]}>{badge}</Txt>
+      <Txt v="number" color={tint} style={[styles.cardIndex, { bottom: 3, end: 4, transform: [{ rotate: '180deg' }] }]}>{badge}</Txt>
+      <Icon3D name={emoji} size={24} />
+    </View>
+  );
+  const back = (
+    <View style={[styles.cardBack, { backgroundColor: used ? color.line : tint }]}>
+      <Svg width={CARD_W} height={CARD_H} style={StyleSheet.absoluteFill}>
+        {Array.from({ length: 14 }, (_, i) => (
+          <Line key={i} x1={i * 9 - CARD_H} y1={CARD_H} x2={i * 9} y2={0} stroke="#FFFFFF" strokeOpacity={0.16} strokeWidth={3} />
+        ))}
+      </Svg>
+      <View style={styles.cardBackFrame} />
+      <View style={[styles.cardBackSeal, { backgroundColor: used ? color.sunk : '#FFFFFF' }]}>
+        <Icon3D name={emoji} size={20} style={used ? { opacity: 0.4 } : null} />
+      </View>
+    </View>
+  );
+
   return (
-    <Pressable disabled={!onPress || busy} onPress={onPress} accessibilityRole={onPress ? 'button' : 'text'} accessibilityLabel={label}
-      style={{ alignItems: 'center', gap: 6 }}>
+    <Pressable disabled={!live} onPress={press} accessibilityRole={live ? 'button' : 'text'} accessibilityLabel={label}
+      accessibilityHint={flipped ? t('cards.tapAgain') : undefined} style={{ alignItems: 'center', gap: 5 }}>
       {({ pressed }) => (
         <>
-          <View style={[state === 'armed' ? { padding: 3, borderRadius: 21, borderWidth: 3, borderColor: tint, margin: -6 } : null]}>
-            <View style={{ borderRadius: 16, backgroundColor: used ? color.line : tint, paddingBottom: pressed ? 1 : 4, marginTop: pressed ? 3 : 0 }}>
-              <View style={[styles.power, { backgroundColor: used ? color.sunk : soft, borderColor: used ? color.line : tint }]}>
-                <Icon3D name={emoji} size={33} style={used ? { opacity: 0.4 } : null} />
-                <View style={[styles.powerBadge, { backgroundColor: used ? color.surface : tint }]}>
-                  <Txt v="number" color={used ? color.textFaint : '#FFFFFF'} style={{ fontSize: 11, lineHeight: 13 }}>{badge}</Txt>
-                </View>
-              </View>
-            </View>
+          <View style={[styles.cardGlow, { borderColor: live || state === 'armed' ? tint : 'transparent' }]}>
+            <Animated.View style={[styles.card, { opacity: used ? 0.5 : 1, transform: [{ scaleX: sx }, { translateY: pressed ? 2 : 0 }, { rotate: flipped ? '-4deg' : '0deg' }] }]}>
+              {shown ? face : back}
+            </Animated.View>
           </View>
-          <Txt v="small" color={used ? color.textFaint : tint} style={{ fontSize: 11.5, lineHeight: 14, fontWeight: '700' }}>{label}</Txt>
+          <Txt v="small" color={used ? color.textFaint : tint} numberOfLines={1} style={{ fontSize: 10.5, lineHeight: 13, fontWeight: '800', maxWidth: CARD_W + 22, textAlign: 'center' }}>
+            {flipped ? t('cards.tapAgain') : used ? t('cards.used') : label}
+          </Txt>
         </>
       )}
     </Pressable>
@@ -380,9 +438,9 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
   };
 
   const cardRow = cards ? (
-    <Row gap={3.5} style={{ marginTop: space(2), justifyContent: 'center' }}>
+    <Row gap={2.5} style={{ marginTop: space(1), justifyContent: 'center' }}>
       {!turn?.awaitingStreakDecision ? (
-        <PowerCard emoji="joker" label={t('cards.wild')} tint={color.wild} soft={color.wildSoft} badge={ltr(`×${view.wildMultiplier}`)}
+        <PowerCard emoji="joker" label={cards.wild === 'armed' ? t('cards.armed') : t('cards.wild')} tint={color.wild} soft={color.wildSoft} badge={ltr(`×${view.wildMultiplier}`)}
           state={cards.wild} busy={busy} onPress={canWild ? () => run({ type: 'activate_wild', turnSerial: view.turnSerial }) : undefined} />
       ) : null}
       <PowerCard emoji="fire" label={turn?.awaitingStreakDecision && canStreak ? t('cards.streakReady') : t('cards.streak')} tint={color.streak} soft={color.streakSoft} badge="1"
@@ -432,13 +490,11 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
         <Txt v="h2" center numberOfLines={1} style={{ fontSize: 24, lineHeight: 30 }}>{mine ? t('common.you') : p.name(current)}</Txt>
         {secs !== null ? (
           <Row gap={1} style={{ alignItems: 'baseline', direction: 'ltr' }}>
-            <Txt v="number" color={timeTint(secs)} style={{ fontSize: 40, lineHeight: 44 }}>{secs}</Txt>
+            <Txt v="number" color={timeTint(secs)} style={{ fontSize: 34, lineHeight: 38 }}>{secs}</Txt>
             <Txt v="number" color={color.textDim} style={{ fontSize: 16, lineHeight: 20 }}>{t('game.sec')}</Txt>
           </Row>
         ) : null}
-        {cards?.wild === 'armed' ? (
-          <View style={[styles.armedChip]}><Icon3D name="joker" size={16} /><Txt v="small" color="#FFFFFF" style={styles.chipText}>{t('cards.armedChip', { n: view.wildMultiplier })}</Txt></View>
-        ) : null}
+        {/* a Wild that is on shows face up in the row below */}
         {cardRow}
       </>
     );
@@ -889,8 +945,15 @@ const styles = StyleSheet.create({
   centre: { position: 'absolute', alignItems: 'center', justifyContent: 'center', gap: 2 },
   namePill: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 22, maxWidth: 72, paddingHorizontal: 8, borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line, marginTop: 6 },
   power: { width: 50, height: 48, borderRadius: 16, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  card: { width: CARD_W, height: CARD_H, borderRadius: 9, ...shadow.card },
+  cardGlow: { padding: 1.5, borderRadius: 11, borderWidth: 2 },
+  cardFace: { flex: 1, borderRadius: 9, borderWidth: 2, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  cardFrame: { position: 'absolute', top: 3, bottom: 3, left: 3, right: 3, borderRadius: 6, borderWidth: 1 },
+  cardIndex: { position: 'absolute', fontSize: 10, lineHeight: 12 },
+  cardBack: { flex: 1, borderRadius: 9, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  cardBackFrame: { position: 'absolute', top: 4, bottom: 4, left: 4, right: 4, borderRadius: 6, borderWidth: 1.5, borderColor: '#FFFFFFAA' },
+  cardBackSeal: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   powerBadge: { position: 'absolute', top: -8, end: -10, minWidth: 20, height: 20, paddingHorizontal: 5, borderRadius: 10, borderWidth: 1.5, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
-  armedChip: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 24, paddingHorizontal: 10, borderRadius: radius.pill, backgroundColor: color.wild, marginTop: 4 },
   keyChip: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 24, paddingHorizontal: 8, borderRadius: radius.pill },
   claimedLink: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', marginTop: space(2), height: 32, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: color.tint },
   dock: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: space(5), paddingTop: space(3.5), backgroundColor: color.surface, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, borderTopWidth: 1.5, borderColor: color.lineSoft, ...shadow.dock },

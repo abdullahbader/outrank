@@ -3,7 +3,7 @@
     "name": "Outrank",
     "slug": "outrank",
     "scheme": "outrank",
-    "version": "0.2.6",
+    "version": "0.2.7",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F5FAF6",
@@ -27,7 +27,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F5FAF6"
       },
-      "versionCode": 8
+      "versionCode": 9
     },
     "web": {
       "bundler": "metro",
@@ -53,8 +53,8 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash.png",
-          "imageWidth": 260,
-          "backgroundColor": "#F5FAF6",
+          "imageWidth": 288,
+          "backgroundColor": "#F3F6EF",
           "resizeMode": "contain"
         }
       ],
