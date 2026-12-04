@@ -67,12 +67,12 @@ export function Board({ view, onPick, disabled, selectedRank }: { view: LiveView
             <View style={{ flex: 1, minWidth: 0 }}>
               {text ? (
                 <Pop trigger={s.claimedBy}>
-                  <Txt v="small" numberOfLines={1} color={claimed || host ? color.text : color.textDim} style={[{ fontSize: 13, lineHeight: 17, fontWeight: claimed ? '700' : '600' }, !claimed && round.finished && !host ? { opacity: 0.7 } : null]}>{text}</Txt>
+                  <Txt v="small" color={claimed || host ? color.text : color.textDim} style={[{ fontSize: 13, lineHeight: 17, fontWeight: claimed ? '700' : '600' }, !claimed && round.finished && !host ? { opacity: 0.7 } : null]}>{text}</Txt>
                 </Pop>
               ) : (
                 <Feather name="lock" size={14} color={color.textFaint} />
               )}
-              {s.valueNote && (claimed || host || round.finished) ? <Txt v="small" dim numberOfLines={1} style={{ fontSize: 11, lineHeight: 14 }}>{ltr(s.valueNote)}</Txt> : null}
+              {s.valueNote && (claimed || host || round.finished) ? <Txt v="small" dim style={{ fontSize: 11, lineHeight: 14 }}>{ltr(s.valueNote)}</Txt> : null}
             </View>
             <Txt v="number" color={pal.points} style={{ fontSize: 13, lineHeight: 16 }}>{pts(s.points)}</Txt>
           </Pressable>
@@ -89,7 +89,7 @@ export function Board({ view, onPick, disabled, selectedRank }: { view: LiveView
 }
 
 const styles = StyleSheet.create({
-  slot: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 50, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 14, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
+  slot: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 50, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 14, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
   rank: { width: 30, height: 30, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   finder: { position: 'absolute', bottom: -5, end: -6, borderRadius: 12, borderWidth: 2, borderColor: color.surface },
 });

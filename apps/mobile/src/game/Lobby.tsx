@@ -16,6 +16,8 @@ import { people } from './helpers';
 import { TvButton } from './TvButton';
 import { useSpeaking, VoiceCard } from './Voice';
 import { ChatButton } from './Social';
+import { DragList } from './DragList';
+import { RemovePlayerDialog } from './RemovePlayer';
 
 export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionInput) => Promise<ActResult>; onError: (code: string) => void }) {
   const { t, errorText, locale } = useApp();
@@ -74,13 +76,19 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
   const enough = view.players.length >= 2;
   const ids = view.players.map((x) => x.id);
   // Seating order: turns go round the table in this order (the starter of each question is random).
-  const move = (i: number, d: -1 | 1) => {
-    const j = i + d;
-    if (j < 0 || j >= ids.length) return;
-    const next = [...ids];
-    [next[i], next[j]] = [next[j], next[i]];
+  // The host holds a player and drags them up or down. The new order shows at once (before the server answers).
+  const [order, setOrder] = useState<string[] | null>(null);
+  useEffect(() => { setOrder(null); }, [ids.join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shown = (order ?? ids).map((id) => view.players.find((x) => x.id === id)).filter((x): x is LiveView['players'][number] => !!x);
+  const move = (from: number, to: number) => {
+    const next = shown.map((x) => x.id);
+    const [it] = next.splice(from, 1);
+    next.splice(to, 0, it);
+    setOrder(next);
     run({ type: 'reorder_players', playerIds: next });
   };
+  const [dragging, setDragging] = useState(false);
+  const [removing, setRemoving] = useState<string | null>(null);
   const shuffleSeats = () => {
     const next = [...ids];
     for (let i = next.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [next[i], next[j]] = [next[j], next[i]]; }
@@ -106,10 +114,16 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
           </Row>
         ) : <Txt dim center style={{ marginTop: space(3) }}>{one ? t('lobby.noPlayersYet') : t('lobby.waiting')}</Txt>}
       </Card>
-      <View style={{ gap: 8, marginTop: 12 }}>
-        {view.players.map((pl, i) => (
-          <FadeIn key={pl.id} index={i}>
-            <View style={[styles.playerRow, pl.id === me ? { borderColor: color.accent, backgroundColor: color.tint } : null]}>
+      <View style={{ marginTop: 12 }}>
+        <DragList
+          items={shown}
+          keyOf={(pl) => pl.id}
+          enabled={host && ids.length > 1 && !busy}
+          onMove={move}
+          onDragging={setDragging}
+          a11y={{ earlier: t('lobby.moveEarlier'), later: t('lobby.moveLater') }}
+          render={(pl, i, lifted) => (
+            <View style={[styles.playerRow, pl.id === me ? { borderColor: color.accent, backgroundColor: color.tint } : null, lifted ? { borderColor: color.accent, backgroundColor: color.bgRaised } : null]}>
               <Txt v="number" color={color.textDim} style={{ width: 18, fontSize: 15, textAlign: 'center' }}>{i + 1}</Txt>
               <View>
                 <Pop trigger={pl.id}><Avatar name={pl.name} tint={p.tint(pl.id)} emoji={p.emoji(pl.id)} size={38} /></Pop>
@@ -120,29 +134,24 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
                 {pl.id === me ? <Txt v="small" color={color.accentDeep} style={{ fontSize: 11, fontWeight: '700' }}>{t('common.you')}</Txt> : null}
               </View>
               <Talking id={pl.id} />
-              {host && ids.length > 1 ? (
-                <>
-                  {i > 0 ? <Pressable disabled={busy} onPress={() => move(i, -1)} accessibilityRole="button" accessibilityLabel={`${t('lobby.moveEarlier')} ${pl.name}`}
-                    style={({ pressed }) => [styles.rowBtn, { opacity: pressed ? 0.6 : 1 }]}><Feather name="chevron-up" size={22} color={color.text} /></Pressable> : <View style={{ width: 44 }} />}
-                  {i < ids.length - 1 ? <Pressable disabled={busy} onPress={() => move(i, 1)} accessibilityRole="button" accessibilityLabel={`${t('lobby.moveLater')} ${pl.name}`}
-                    style={({ pressed }) => [styles.rowBtn, { opacity: pressed ? 0.6 : 1 }]}><Feather name="chevron-down" size={22} color={color.text} /></Pressable> : <View style={{ width: 44 }} />}
-                </>
-              ) : null}
+              {host && ids.length > 1 ? <View style={styles.grip} accessibilityElementsHidden importantForAccessibility="no"><Feather name="drag" size={22} color={lifted ? color.accent : color.textFaint} /></View> : null}
               {host ? (
-                <Pressable onPress={() => run({ type: 'remove_player', playerId: pl.id })} accessibilityRole="button" accessibilityLabel={`${t('lobby.remove')} ${pl.name}`}
+                <Pressable onPress={() => setRemoving(pl.id)} accessibilityRole="button" accessibilityLabel={`${t('lobby.remove')} ${pl.name}`}
                   style={({ pressed }) => [styles.rowBtn, { backgroundColor: color.badSoft, opacity: pressed ? 0.6 : 1 }]}>
                   <Feather name="x" size={18} color={color.badInk} />
                 </Pressable>
               ) : null}
             </View>
-          </FadeIn>
-        ))}
+          )}
+        />
       </View>
+      <RemovePlayerDialog view={view} playerId={removing} busy={busy} onCancel={() => setRemoving(null)}
+        onConfirm={(id) => { setRemoving(null); run({ type: 'remove_player', playerId: id }); }} />
     </>
   );
 
   return (
-    <Screen footer={host ? (
+    <Screen scrollEnabled={!dragging} footer={host ? (
       <View style={{ gap: 12 }}>
         <Row gap={1.5} wrap>
           {one ? <InfoChip icon="cellphone" label={t('lobby.oneChip')} /> : null}
@@ -292,6 +301,7 @@ const styles = StyleSheet.create({
   infoChip: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 30, paddingHorizontal: 10, borderRadius: 999, backgroundColor: color.tint },
   playerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 60, paddingStart: 12, paddingEnd: 6, borderRadius: 18, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
   rowBtn: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  grip: { width: 32, height: 44, alignItems: 'center', justifyContent: 'center' },
   dot: { position: 'absolute', bottom: 0, right: 0, width: 12, height: 12, borderRadius: 6, borderWidth: 2, borderColor: color.surface },
   table: { position: 'absolute', left: 31, top: 31, width: 88, height: 88, borderRadius: 44, backgroundColor: color.surface, borderWidth: 2, borderStyle: 'dashed', borderColor: color.surface2, alignItems: 'center', justifyContent: 'center' },
   seatNo: { position: 'absolute', top: -6, left: -8, minWidth: 20, height: 20, paddingHorizontal: 5, borderRadius: 10, backgroundColor: color.text, borderWidth: 2, borderColor: color.surface, alignItems: 'center', justifyContent: 'center' },

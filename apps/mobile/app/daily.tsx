@@ -156,7 +156,7 @@ export default function Daily() {
                   </View>
                   {visible ? (
                     <Pop trigger={found} style={{ flex: 1, minWidth: 0 }}>
-                      <Txt numberOfLines={2} color={found ? color.text : color.textDim} style={{ fontSize: 13, lineHeight: 16, fontWeight: found ? '700' : '600' }}>{L(a.text)}</Txt>
+                      <Txt color={found ? color.text : color.textDim} style={{ fontSize: 13, lineHeight: 16, fontWeight: found ? '700' : '600' }}>{L(a.text)}</Txt>
                     </Pop>
                   ) : <Feather name="lock" size={14} color={color.textFaint} style={{ flex: 1 }} />}
                   <Txt v="number" color={pal.points} style={{ fontSize: 13, lineHeight: 16 }}>{ltr(pts > 0 ? `+${pts}` : `${pts}`.replace('-', '−'))}</Txt>

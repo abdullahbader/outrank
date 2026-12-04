@@ -144,7 +144,7 @@
     "add": "Add",
     "oneChip": "One phone",
     "noPlayersYet": "No players yet. Add at least 2 names.",
-    "seatsHint": "Put players in the order they sit. Turns go round in this order; who starts each question is random.",
+    "seatsHint": "Hold a player and drag up or down to match where people sit. Turns go round in this order; who starts each question is random.",
     "shuffle": "Shuffle",
     "moveEarlier": "Move earlier",
     "moveLater": "Move later",
@@ -231,7 +231,8 @@
     "streakGives": "Streak gives one more answer now",
     "useStreakMore": "Use Streak · another answer",
     "addedToScore": "Added to their points",
-    "zippedNote": "{{name}} is zipped this question"
+    "zippedNote": "{{name}} is zipped this question",
+    "nextShort": "next"
   },
   "cards": {
     "wild": "Wild",
@@ -387,6 +388,7 @@
     "NOTHING_CLAIMED": "No answer has been claimed yet",
     "HOST_ONLY_GAME": "This game is run on the host's phone only. No need to join.",
     "NOT_HOST_ONLY": "Players join this game with their own phones",
+    "LAST_PLAYER": "You cannot remove the last player. End the game instead.",
     "BAD_ORDER": "That order does not match the players.",
     "ALREADY_ZIPPED": "This player has already been silenced once this game.",
     "PLAYER_ZIPPED": "This player is silenced for this question.",
@@ -634,5 +636,15 @@
     "delete": "Delete my data",
     "deleteWarn": "This deletes your name, picture, stats and chat messages from Outrank, and leaves any game you are in. It cannot be undone.",
     "deleteYes": "Yes, delete"
+  },
+  "remove": {
+    "title": "Remove {{name}}?",
+    "bodyLobby": "They will be taken out of this room.",
+    "bodyPlaying": "Use this when someone had to leave. Their turns stop and their score leaves the leaderboard. Answers they already found stay on the board.",
+    "yes": "Yes, remove",
+    "toast": "{{name}} left the game",
+    "menu": "Remove a player",
+    "menuHint": "Tap the player who had to leave.",
+    "seatHint": "Host: tap a player to remove them"
   }
 }

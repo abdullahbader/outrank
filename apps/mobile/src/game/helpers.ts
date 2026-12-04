@@ -2,9 +2,11 @@ import type { LiveView } from '../useGame';
 import { avatarColor } from '../theme';
 
 export function people(view: LiveView) {
-  const names = new Map(view.players.map((p) => [p.id, p.name]));
-  const colors = new Map(view.players.map((p) => [p.id, p.color]));
-  const emojis = new Map(view.players.map((p) => [p.id, p.emoji]));
+  // Players the host removed mid-game still show on the answers they found.
+  const all = [...(view.departed ?? []), ...view.players];
+  const names = new Map(all.map((p) => [p.id, p.name]));
+  const colors = new Map(all.map((p) => [p.id, p.color]));
+  const emojis = new Map(all.map((p) => [p.id, p.emoji]));
   return {
     name: (id: string | null | undefined) => (id ? names.get(id) ?? '?' : '?'),
     tint: (id: string) => colors.get(id) ?? avatarColor(id),

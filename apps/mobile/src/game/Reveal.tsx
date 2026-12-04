@@ -119,7 +119,7 @@ export function Reveal({ view, big = false, loud: loudProp }: { view: LiveView; 
                 </View>
                 {visible ? (
                   <Flip on={!claimed}>
-                    <Txt numberOfLines={1} style={{ fontSize: 15 * k, lineHeight: 20 * k, fontWeight: claimed ? '700' : '600' }} color={claimed ? color.text : color.textDim}>{L(s.text)}</Txt>
+                    <Txt numberOfLines={3} style={{ fontSize: 15 * k, lineHeight: 20 * k, fontWeight: claimed ? '700' : '600' }} color={claimed ? color.text : color.textDim}>{L(s.text)}</Txt>
                     <Txt v="small" dim numberOfLines={1} style={{ fontSize: 11 * k, lineHeight: 14 * k }}>{claimed ? (s.valueNote ? ltr(s.valueNote) : p.name(s.claimedBy)) : t('reveal.nobody')}</Txt>
                   </Flip>
                 ) : drum ? (

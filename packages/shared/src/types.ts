@@ -101,6 +101,8 @@ export interface GameState {
   paused: boolean;
   categories: string[];
   players: Player[];
+  /** Players the host removed during the game (names kept so their answers still show who found them). */
+  departed?: { id: string; name: string; color?: string; emoji?: string }[];
   rotation: string[];
   queue: string[];
   rounds: Round[];
@@ -153,7 +155,7 @@ export type ErrorCode =
   | 'NAME_TAKEN' | 'NAME_INVALID' | 'GAME_FULL' | 'ALREADY_JOINED' | 'NOT_ENOUGH_PLAYERS'
   | 'NOT_ENOUGH_QUESTIONS' | 'NO_CATEGORIES' | 'UNKNOWN_PLAYER' | 'UNKNOWN_ATTEMPT'
   | 'CANNOT_REPLAY' | 'ANSWER_INVALID' | 'TOO_EARLY' | 'NO_TIMER' | 'NOTHING_CLAIMED' | 'ALREADY_VOIDED' | 'NOT_CURRENT_QUESTION' | 'GAME_FINISHED' | 'NOT_PAUSED' | 'UNKNOWN_ACTION'
-  | 'BAD_ORDER' | 'ALREADY_ZIPPED' | 'PLAYER_ZIPPED' | 'NOT_OPEN';
+  | 'BAD_ORDER' | 'LAST_PLAYER' | 'ALREADY_ZIPPED' | 'PLAYER_ZIPPED' | 'NOT_OPEN';
 
 export interface GameEvent {
   type: string;

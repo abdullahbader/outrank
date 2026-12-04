@@ -39,7 +39,7 @@ test('start: needs players, categories and enough questions; list then fixed', (
   g.do(HOST, { type: 'start', questionIds: ids });
   assert.equal(g.state.phase, 'question');
   g.fail(P('c'), { type: 'join', playerId: 'c', name: 'C' }, 'WRONG_PHASE');
-  g.fail(HOST, { type: 'remove_player', playerId: 'a' }, 'WRONG_PHASE');
+  g.fail(HOST, { type: 'remove_player', playerId: 'zz' }, 'UNKNOWN_PLAYER'); // mid-game removal: see remove-midgame.test.ts
 });
 
 // ── views: hidden answers

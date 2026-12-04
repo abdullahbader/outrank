@@ -49,11 +49,11 @@ export const ltr = (s: string | number) => `⁦${s}⁩`;
 
 // ───────────── layout
 
-export function Screen({ children, scroll = true, footer, padded = true }: { children: ReactNode; scroll?: boolean; footer?: ReactNode; padded?: boolean }) {
+export function Screen({ children, scroll = true, footer, padded = true, scrollEnabled = true }: { children: ReactNode; scroll?: boolean; footer?: ReactNode; padded?: boolean; scrollEnabled?: boolean }) {
   const insets = useSafeAreaInsets();
   const pad = padded ? space(4) : 0;
   const body = scroll ? (
-    <ScrollView contentContainerStyle={{ padding: pad, paddingTop: insets.top + space(3), paddingBottom: insets.bottom + space(8) }} keyboardShouldPersistTaps="handled">
+    <ScrollView scrollEnabled={scrollEnabled} contentContainerStyle={{ padding: pad, paddingTop: insets.top + space(3), paddingBottom: insets.bottom + space(8) }} keyboardShouldPersistTaps="handled">
       <View style={styles.maxWidth}>{children}</View>
     </ScrollView>
   ) : (

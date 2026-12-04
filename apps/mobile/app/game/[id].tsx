@@ -157,6 +157,8 @@ function describe(events: GameEvent[], view: LiveView, t: (k: string, v?: Record
   if (timeUp) return { text: t('feed.timeUp', { name: p.name(timeUp.playerId) }), tone: color.bad };
   const skipped = ev('turn_skipped');
   if (skipped) return { text: t('feed.skipped', { name: p.name(skipped.playerId) }), tone: color.textDim };
+  const removed = ev('player_removed');
+  if (removed && view.phase !== 'lobby') return { text: t('remove.toast', { name: p.name(removed.playerId) }), tone: color.textDim };
   if (ev('card_activated')) return null; // shown as the full-screen power-up instead
   if (ev('attempt_voided')) return { text: t('feed.voided'), tone: color.warn };
   return null;

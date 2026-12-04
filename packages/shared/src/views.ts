@@ -212,6 +212,7 @@ export function buildView(s: GameState, questions: Record<string, QuestionConten
     wildMultiplier: s.config.wildMultiplier,
     turnSerial: s.turnSerial,
     players: s.players.map((p) => ({ id: p.id, name: p.name, color: p.color ?? null, emoji: p.emoji ?? null })),
+    departed: (s.departed ?? []).map((p) => ({ id: p.id, name: p.name, color: p.color ?? null, emoji: p.emoji ?? null })),
     leaderboard: leaderboard(s),
     rotation: s.rotation,
     questionsPlayed: s.rounds.filter((r) => r.finished).length,

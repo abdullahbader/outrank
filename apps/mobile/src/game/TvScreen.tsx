@@ -103,7 +103,7 @@ function TvQuestion({ view, k, categoryName }: { view: LiveView; k: number; cate
             </View>
             {text ? (
               <Pop trigger={s.claimedBy} style={{ flex: 1, minWidth: 0 }}>
-                <Txt numberOfLines={1} color={claimed ? color.text : color.textDim} style={{ fontSize: 21 * k, lineHeight: 26 * k, fontWeight: '700' }}>{text}</Txt>
+                <Txt numberOfLines={2} color={claimed ? color.text : color.textDim} style={{ fontSize: 21 * k, lineHeight: 26 * k, fontWeight: '700' }}>{text}</Txt>
                 {s.valueNote && claimed ? <Txt v="small" dim numberOfLines={1} style={{ fontSize: 14 * k, lineHeight: 18 * k }}>{ltr(s.valueNote)}</Txt> : null}
               </Pop>
             ) : <Txt v="number" style={{ flex: 1, fontSize: 28 * k, lineHeight: 34 * k }} color={color.textFaint}>?</Txt>}

@@ -333,6 +333,48 @@ function endTurn(s: GameState, events: GameEvent[]): void {
   events.push({ type: 'turn_started', roundIndex: round.index, playerId: pid, attemptNo: 1 });
 }
 
+/**
+ * The host removes a player during the game (they had to leave). Their answers stay on the board
+ * (their name is kept in `departed`), their score leaves the leaderboard, and the turns go on
+ * round the remaining players: if it was their turn, the next player's turn starts now.
+ */
+function removeMidGame(s: GameState, gone: Player, events: GameEvent[]): void {
+  const id = gone.id;
+  s.departed = [...(s.departed ?? []).filter((d) => d.id !== id), { id, name: gone.name, ...(gone.color ? { color: gone.color } : {}), ...(gone.emoji ? { emoji: gone.emoji } : {}) }];
+  s.players = s.players.filter((p) => p.id !== id);
+  s.rotation = s.rotation.filter((x) => x !== id);
+  s.tiedPlayerIds = s.tiedPlayerIds.filter((x) => x !== id);
+  events.push({ type: 'player_removed', playerId: id });
+  const round = currentRound(s);
+  if (round && !round.finished && round.participants.includes(id)) {
+    const oldLen = round.participants.length;
+    const lap = Math.floor(round.turnIndex / oldLen);
+    const cur = round.turnIndex % oldLen;
+    const at = round.participants.indexOf(id);
+    const wasTurn = !!round.turn && round.turn.playerId === id;
+    round.participants = round.participants.filter((x) => x !== id);
+    round.zipped = (round.zipped ?? []).filter((x) => x !== id);
+    if (!round.participants.length) { finishRound(s, events); return; }
+    const newLen = round.participants.length;
+    if (wasTurn) {
+      // The player after them is now at their seat number.
+      round.turnIndex = nextTurnIndex(round, lap * newLen + at);
+      const pid = playerAt(round, round.turnIndex);
+      round.turn = newTurn(pid);
+      s.turnSerial += 1;
+      events.push({ type: 'turn_started', roundIndex: round.index, playerId: pid, attemptNo: 1 });
+    } else {
+      round.turnIndex = lap * newLen + (cur > at ? cur - 1 : cur);
+    }
+  }
+  if (s.phase === 'results') {
+    // The tie-break / winner decision may change without them.
+    const d = decide(s);
+    s.nextStep = d.nextStep;
+    s.tiedPlayerIds = d.tied;
+  }
+}
+
 /** Records an answer for whoever's turn it is, or (open question) for the player the host named. */
 function record(s: GameState, round: Round, outcome: AttemptOutcome, rank: number | null, now: number, openFor?: string): Attempt {
   const turn = openFor ? { playerId: openFor, attemptNo: 1 as const } : round.turn!;
@@ -452,10 +494,15 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
     }
     case 'remove_player': {
       if (!isHost(actor)) return 'NOT_HOST';
-      if (s.phase !== 'lobby') return 'WRONG_PHASE';
-      if (!player(s, action.playerId)) return 'UNKNOWN_PLAYER';
-      s.players = s.players.filter((p) => p.id !== action.playerId);
-      events.push({ type: 'player_removed', playerId: action.playerId });
+      const gone = player(s, action.playerId);
+      if (!gone) return 'UNKNOWN_PLAYER';
+      if (s.phase === 'lobby') {
+        s.players = s.players.filter((p) => p.id !== action.playerId);
+        events.push({ type: 'player_removed', playerId: action.playerId });
+        return null;
+      }
+      if (s.players.length <= 1) return 'LAST_PLAYER';
+      removeMidGame(s, gone, events);
       return null;
     }
     case 'reorder_players': {
