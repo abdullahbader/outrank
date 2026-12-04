@@ -2,12 +2,15 @@
  * Sends the 6-digit sign-in code by email through Resend (https://resend.com), using plain HTTPS,
  * so no extra package. Settings on the server: RESEND_API_KEY and MAIL_FROM
  * (for example "Outrank <no-reply@your-domain.com>"; the domain must be verified in Resend).
- * Without a key, test servers (DEV_TOOLS) print the code in the log instead.
+ * Without a key, a developer's own computer prints the code (and the app shows it); servers refuse.
  */
 export async function sendCodeEmail(to: string, code: string, locale: 'ar' | 'en'): Promise<'sent' | 'logged'> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
-    if (process.env.DEV_TOOLS === '1' || process.env.NODE_ENV !== 'production') {
+    // Only on a developer's own computer (never on Render, even the test server): anyone could
+    // otherwise sign in to any email.
+    const local = !process.env.NODE_ENV || process.env.NODE_ENV === 'development';
+    if (local && !process.env.RENDER) {
       console.log(`[mail] sign-in code for ${to}: ${code}`);
       return 'logged';
     }
