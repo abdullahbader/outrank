@@ -105,7 +105,7 @@
     "rank": "#{{rank}}",
     "winner": "Winner",
     "picture": "Profile picture",
-    "pictureHint": "Pick an emoji — everyone sees it in the game",
+    "pictureHint": "Use a photo or pick an emoji — everyone sees it in the game",
     "initials": "My initials"
   },
   "lobby": {
@@ -258,6 +258,35 @@
     "laugh": "Laugh",
     "slide": "Whistle"
   },
+  "account": {
+    "title": "Account",
+    "why": "Optional. Create an account to keep your name, picture and stats on any phone. You can still play without one.",
+    "new": "New account",
+    "signin": "Sign in",
+    "email": "Email",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "phone": "Phone number (optional)",
+    "phoneBad": "Check the phone number",
+    "sendCode": "Send code",
+    "codeSent": "We sent a 6-digit code to {{email}}.",
+    "testCode": "Test server: your code is {{code}}",
+    "create": "Create account",
+    "resend": "Send a new code",
+    "alreadyHave": "This email already has an account — enter the code to sign in.",
+    "noAccountYet": "No account with this email yet — fill in your details to create one.",
+    "privacy": "We use your email only to sign you in. Gender and phone stay private and are never shown to other players.",
+    "signedInAs": "Signed in as",
+    "signOut": "Sign out",
+    "cta": "Create account or sign in"
+  },
+  "photo": {
+    "choose": "Choose photo",
+    "take": "Take photo",
+    "mine": "My photo",
+    "cameraDenied": "Allow camera access in your phone settings to take a photo."
+  },
   "feed": {
     "correct": "{{name}} · #{{rank}} {{answer}}",
     "wrong": "{{name}} · wrong answer",
@@ -338,6 +367,13 @@
     "CHAT_TOO_LONG": "Messages can be up to 200 characters",
     "CHAT_TOO_FAST": "Slow down a little",
     "FUN_LIMIT": "You used your funny sounds for this game",
+    "CODE_TOO_SOON": "Wait a minute before asking for a new code",
+    "CODE_TOO_MANY": "Too many tries. Try again in an hour",
+    "CODE_EXPIRED": "This code has expired. Send a new one",
+    "CODE_WRONG": "Wrong code. Check it and try again",
+    "MAIL_FAILED": "We could not send the email. Try again later",
+    "ACCOUNT_DETAILS_NEEDED": "Fill in your name and gender to create the account",
+    "NO_ACCOUNT": "You are not signed in",
     "CHAT_MUTED": "The host has muted you",
     "UNKNOWN_MESSAGE": "That message is gone",
     "NOTHING_CLAIMED": "No answer has been claimed yet",

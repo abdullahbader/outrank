@@ -5,7 +5,7 @@ import { Controller, Get, Header } from '@nestjs/common';
  * here and so do the Google Play and App Store listings (both stores require a public link).
  * The contact address comes from SUPPORT_EMAIL.
  */
-const UPDATED = '2026-12-02';
+const UPDATED = '2026-12-04';
 
 function page(title: string, ar: string, en: string): string {
   const email = process.env.SUPPORT_EMAIL;
@@ -49,6 +49,8 @@ const PRIVACY_AR = `
 <li><b>الاسم والصورة الرمزية واللغة:</b> ما تختاره أنت في ملفك الشخصي، ويظهر للاعبين معك.</li>
 <li><b>بيانات اللعب:</b> الألعاب التي تستضيفها أو تنضم إليها، والإجابات والنقاط، لعرض النتائج وإحصاءاتك.</li>
 <li><b>رسائل الدردشة:</b> ما تكتبه في دردشة اللعبة، ويراه من في اللعبة نفسها فقط.</li>
+<li><b>الصورة الشخصية (اختيارية):</b> إن اخترت صورة تُصغَّر على جوالك ثم تُرفع، ويراها اللاعبون معك.</li>
+<li><b>الحساب (اختياري):</b> إن أنشأت حسابًا نحفظ بريدك الإلكتروني والجنس ورقم الجوال إن أضفته. نستخدم البريد فقط لإرسال رمز الدخول عبر خدمة Resend. الجنس ورقم الجوال لا يظهران لأي لاعب ولا نشاركهما مع أحد.</li>
 </ul>
 <h2>الميكروفون والكاميرا</h2>
 <ul>
@@ -56,9 +58,9 @@ const PRIVACY_AR = `
 <li><b>الكاميرا:</b> تُستخدم فقط لمسح رمز QR للانضمام إلى لعبة. تُعالج الصورة على جوالك ولا تُرفع.</li>
 </ul>
 <h2>أين تُحفظ البيانات ومن يعالجها</h2>
-<p>تعمل اللعبة على خوادم Render، وتُحفظ البيانات في قاعدة بيانات Neon، وتمر المحادثة الصوتية عبر LiveKit. قد تكون هذه الخوادم خارج بلدك. تنتقل البيانات مشفرة (HTTPS).</p>
+<p>تعمل اللعبة على خوادم Render، وتُحفظ البيانات في قاعدة بيانات Neon، وتمر المحادثة الصوتية عبر LiveKit، وتُرسَل رسائل رمز الدخول عبر Resend. قد تكون هذه الخوادم خارج بلدك. تنتقل البيانات مشفرة (HTTPS).</p>
 <h2>مدة الحفظ والحذف</h2>
-<p>نحتفظ بسجلات الألعاب لعرض النتائج والإحصاءات. يمكنك حذف بياناتك في أي وقت من التطبيق: <b>الملف الشخصي ← حذف بياناتي</b>. يحذف ذلك اسمك وصورتك وإحصاءاتك ورسائلك، ويستبدل اسمك بكلمة «لاعب» في الألعاب السابقة. حذف التطبيق من جوالك يزيل البيانات المحفوظة عليه.</p>
+<p>نحتفظ بسجلات الألعاب لعرض النتائج والإحصاءات. يمكنك حذف بياناتك في أي وقت من التطبيق: <b>الملف الشخصي ← حذف بياناتي</b>. يحذف ذلك اسمك وصورتك وإحصاءاتك ورسائلك وحسابك (البريد والجنس ورقم الجوال)، ويستبدل اسمك بكلمة «لاعب» في الألعاب السابقة. حذف التطبيق من جوالك يزيل البيانات المحفوظة عليه.</p>
 <h2>الأطفال</h2>
 <p>اللعبة غير موجهة للأطفال دون 13 عامًا، ولا نجمع بيانات منهم عن قصد.</p>
 <h2>التواصل</h2>
@@ -75,6 +77,8 @@ const PRIVACY_EN = `
 <li><b>Name, picture and language:</b> what you choose in your profile. Other players in your games see your name and picture.</li>
 <li><b>Game data:</b> the games you host or join, your answers and scores, to show results and your stats.</li>
 <li><b>Chat messages:</b> what you write in a game's chat. Only people in that game can see them.</li>
+<li><b>Profile photo (optional):</b> if you choose one, it is made small on your phone, then uploaded. Players in your games see it.</li>
+<li><b>Account (optional):</b> if you create one, we keep your email, gender, and phone number if you add it. The email is used only to send your sign-in code, through the Resend email service. Gender and phone are never shown to other players or shared with anyone.</li>
 </ul>
 <h2>Microphone and camera</h2>
 <ul>
@@ -82,9 +86,9 @@ const PRIVACY_EN = `
 <li><b>Camera:</b> used only to scan a game's QR code. The picture is read on your phone and never uploaded.</li>
 </ul>
 <h2>Where data is kept and who handles it</h2>
-<p>The game runs on Render servers, data is kept in a Neon database, and voice chat goes through LiveKit. These servers may be outside your country. Data travels encrypted (HTTPS).</p>
+<p>The game runs on Render servers, data is kept in a Neon database, voice chat goes through LiveKit, and sign-in emails are sent through Resend. These servers may be outside your country. Data travels encrypted (HTTPS).</p>
 <h2>How long we keep it, and deleting it</h2>
-<p>We keep game records to show results and stats. You can delete your data at any time in the app: <b>Profile → Delete my data</b>. This removes your name, picture, stats and chat messages, and replaces your name with "Player" in past games. Removing the app deletes what it saved on your phone.</p>
+<p>We keep game records to show results and stats. You can delete your data at any time in the app: <b>Profile → Delete my data</b>. This removes your name, picture, stats, chat messages and account (email, gender, phone), and replaces your name with "Player" in past games. Removing the app deletes what it saved on your phone.</p>
 <h2>Children</h2>
 <p>Outrank is not meant for children under 13, and we do not knowingly collect their data.</p>
 <h2>Contact</h2>

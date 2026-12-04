@@ -3,12 +3,13 @@ import { has3D, Icon3D } from './icons3d';
 import QRCode from 'qrcode';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  AccessibilityInfo, ActivityIndicator, Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View,
+  AccessibilityInfo, ActivityIndicator, Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View,
   type StyleProp, type TextStyle, type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { useApp } from './app-context';
+import { API_URL } from './config';
 import { color, font, inkOn, ladderHeight, lipOf, radius, readableText, shadow, space } from './theme';
 
 export type IconName = string;
@@ -152,9 +153,18 @@ export function Chip({ label, selected, onPress, icon, sub }: { label: string; s
   );
 }
 
+/** A profile photo is stored as the avatar value "photo:<id>"; this gives its web address. */
+export function photoUrl(emoji?: string | null): string | null {
+  return emoji && emoji.startsWith('photo:') ? `${API_URL}/photos/${emoji.slice(6)}` : null;
+}
+
 export function Avatar({ name, tint, size = 36, ring, dim, emoji }: { name: string; tint: string; size?: number; ring?: string; dim?: boolean; emoji?: string | null }) {
   const initials = name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
-  const face = (
+  const photo = photoUrl(emoji);
+  const face = photo ? (
+    <Image source={{ uri: photo }} accessibilityIgnoresInvertColors
+      style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 1.5, borderColor: tint, backgroundColor: tint + '33' }} />
+  ) : (
     <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: emoji ? tint + '33' : tint, borderWidth: 1.5, borderColor: emoji ? tint + '55' : tint, alignItems: 'center', justifyContent: 'center' }}>
       {emoji
         ? has3D(emoji) ? <Icon3D name={emoji} size={size * 0.74} /> : <Text style={{ fontSize: size * 0.56, lineHeight: size * 0.72 }}>{emoji}</Text>

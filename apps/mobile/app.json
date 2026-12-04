@@ -3,7 +3,7 @@
     "name": "Outrank",
     "slug": "outrank",
     "scheme": "outrank",
-    "version": "0.2.8",
+    "version": "0.2.9",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F5FAF6",
@@ -11,7 +11,7 @@
       "bundleIdentifier": "com.outrank.app",
       "supportsTablet": false,
       "infoPlist": {
-        "NSCameraUsageDescription": "The camera is used only to scan a game's QR code so you can join it.",
+        "NSCameraUsageDescription": "The camera is used to scan a game's QR code, or to take your profile photo if you choose to.",
         "NSMicrophoneUsageDescription": "The microphone is used only when you join a game's voice chat, so the other players can hear you."
       },
       "config": {
@@ -29,7 +29,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F5FAF6"
       },
-      "versionCode": 10,
+      "versionCode": 11,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -57,10 +57,11 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "The camera is used only to scan a game's QR code so you can join it.",
+          "cameraPermission": "The camera is used to scan a game's QR code, or to take your profile photo if you choose to.",
           "recordAudioAndroid": false
         }
       ],
+      ["expo-image-picker", { "photosPermission": "Your photos are used only if you choose a profile picture.", "cameraPermission": "The camera is used to scan a game's QR code, or to take your profile photo if you choose to.", "microphonePermission": false }],
       "expo-status-bar",
       [
         "expo-splash-screen",

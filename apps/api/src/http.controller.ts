@@ -54,6 +54,12 @@ export class HttpController {
   async updateDevice(@CurrentDevice() dev: AuthedDevice, @Body() body: unknown) {
     const b = parse(deviceBody, body);
     const d = await this.prisma.device.update({ where: { id: dev.id }, data: b });
+    // Signed in: keep the account (and its other phones) in step.
+    if (d.accountId && (b.displayName || b.avatarColor || b.avatarEmoji)) {
+      const sync = { ...(b.displayName ? { name: b.displayName } : {}), ...(b.avatarColor ? { avatarColor: b.avatarColor } : {}), ...(b.avatarEmoji ? { avatarEmoji: b.avatarEmoji } : {}) };
+      await this.prisma.account.update({ where: { id: d.accountId }, data: sync });
+      await this.prisma.device.updateMany({ where: { accountId: d.accountId, id: { not: d.id } }, data: { ...(b.displayName ? { displayName: b.displayName } : {}), ...(b.avatarColor ? { avatarColor: b.avatarColor } : {}), ...(b.avatarEmoji ? { avatarEmoji: b.avatarEmoji } : {}) } });
+    }
     return { deviceId: d.id, displayName: d.displayName, avatarColor: d.avatarColor, avatarEmoji: d.avatarEmoji, locale: d.locale };
   }
 
@@ -61,7 +67,7 @@ export class HttpController {
   @UseGuards(DeviceGuard)
   async me(@CurrentDevice() dev: AuthedDevice) {
     const d = await this.prisma.device.findUniqueOrThrow({ where: { id: dev.id } });
-    return { deviceId: d.id, displayName: d.displayName, avatarColor: d.avatarColor, avatarEmoji: d.avatarEmoji, locale: d.locale };
+    return { deviceId: d.id, displayName: d.displayName, avatarColor: d.avatarColor, avatarEmoji: d.avatarEmoji, locale: d.locale, signedIn: !!d.accountId };
   }
 
   /** Deletes this phone's data (name, picture, stats, chat messages). The app then starts fresh. */

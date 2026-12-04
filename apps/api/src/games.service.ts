@@ -227,6 +227,15 @@ export class GamesService implements OnModuleInit {
    * makes its sign-in token useless. The empty record stays only so other players' games still add up.
    */
   async deleteDeviceData(deviceId: string) {
+    // Signed in: the account (email, gender, phone) is deleted too; its other phones become guests.
+    const dev = await this.prisma.device.findUnique({ where: { id: deviceId }, select: { accountId: true } });
+    if (dev?.accountId) {
+      const acc = await this.prisma.account.findUnique({ where: { id: dev.accountId }, select: { email: true } });
+      await this.prisma.device.updateMany({ where: { accountId: dev.accountId }, data: { accountId: null } });
+      await this.prisma.account.delete({ where: { id: dev.accountId } });
+      if (acc) await this.prisma.emailCode.deleteMany({ where: { email: acc.email } });
+    }
+    await this.prisma.photo.deleteMany({ where: { deviceId } });
     await this.closeOtherGames(deviceId);
     await this.prisma.gameMessage.updateMany({ where: { deviceId }, data: { text: '', name: 'Player', deletedAt: new Date() } });
     await this.prisma.gameResult.deleteMany({ where: { deviceId } });
@@ -458,7 +467,10 @@ export class GamesService implements OnModuleInit {
   // ───────────── stats
 
   async stats(deviceId: string) {
-    const rows = await this.prisma.gameResult.findMany({ where: { deviceId }, orderBy: { at: 'desc' } });
+    // Signed in: every phone linked to the account counts.
+    const d = await this.prisma.device.findUnique({ where: { id: deviceId }, select: { accountId: true } });
+    const ids = d?.accountId ? (await this.prisma.device.findMany({ where: { accountId: d.accountId }, select: { id: true } })).map((x) => x.id) : [deviceId];
+    const rows = await this.prisma.gameResult.findMany({ where: { deviceId: { in: ids } }, orderBy: { at: 'desc' } });
     const played = rows.length;
     const won = rows.filter((r) => r.won).length;
     return {

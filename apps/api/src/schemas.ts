@@ -48,7 +48,7 @@ export const recoverBody = z.object({ recoveryCode: z.string().min(4).max(20) })
 export const deviceBody = z.object({
   displayName: z.string().trim().min(1).max(20).optional(),
   avatarColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-  avatarEmoji: z.string().min(1).max(16).optional(),
+  avatarEmoji: z.string().min(1).max(16).or(z.string().regex(/^photo:[0-9a-f-]{36}$/)).optional(),
   locale: z.enum(['en', 'ar']).optional(),
 });
 export const botsBody = z.object({ count: z.number().int().min(1).max(15) });

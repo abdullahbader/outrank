@@ -33,7 +33,7 @@ hide in chat, delete my data, permissions) is already built — see the end of t
 • سؤال اليوم: تحدٍّ يومي جديد
 • أكثر من 450 سؤالًا في التاريخ والجغرافيا والطبيعة والمجتمع والدين وغيرها، بالعربية والإنجليزية
 
-بدون حساب وبدون إعلانات. اكتب اسمك وابدأ اللعب!
+بدون إعلانات، والحساب اختياري. اكتب اسمك وابدأ اللعب!
 
 ### English
 
@@ -52,7 +52,7 @@ Outrank is a party game: every question has 12 ranked answers, and you race to n
 • Daily question: a new challenge every day
 • 450+ questions in history, geography, nature, society, religion and more — in Arabic and English
 
-No account, no ads. Type your name and play!
+No ads, and an account is optional. Type your name and play!
 
 ### Graphics (Play Console → Main store listing)
 
@@ -73,7 +73,7 @@ No account, no ads. Type your name and play!
 **No**, the app has no ads.
 
 ### App content → App access
-"All functionality is available without special access" (no login).
+"All functionality is available without special access" (an account is optional; guests can play everything).
 
 ### App content → Target audience and content
 - Age groups: **13–15, 16–17, 18+** (do NOT tick under-13 — that brings the Families policy).
@@ -93,12 +93,16 @@ No account, no ads. Type your name and play!
 
 | Data type | Collected | Shared | Required? | Purpose |
 |---|---|---|---|---|
-| Personal info → Name (nickname) | Yes | No | Optional (needed to join games) | App functionality |
+| Personal info → Name (nickname) | Yes | No | Optional (needed to join games) | App functionality, Account management |
+| Personal info → Email address | Yes | No | Optional (only with an account) | Account management |
+| Personal info → Phone number | Yes | No | Optional | Account management |
+| Personal info → Other info (gender) | Yes | No | Optional (only with an account) | Account management |
+| Photos and videos → Photos (profile picture) | Yes | No | Optional | App functionality |
 | Messages → Other in-app messages (game chat) | Yes | No | Optional | App functionality |
 | Audio → Voice or sound recordings | **No** — voice is streamed live, never stored | — | — | — |
 | App activity → Other actions (games played, answers, scores) | Yes | No | Required | App functionality, analytics of own stats |
 | Device or other IDs (random app ID) | Yes | No | Required | App functionality |
-| Photos / camera | **No** — QR scan stays on the phone | — | — | — |
+| Camera for QR | **No** — the QR scan stays on the phone | — | — | — |
 | Location, contacts, financial, health | No | — | — | — |
 
 Processed ephemerally? Voice: yes (not stored). Everything else: stored.
@@ -119,7 +123,8 @@ Not applicable → **No**.
 ## 5. What the app already does for the store rules
 
 - Privacy policy and terms pages (Arabic and English), linked in Profile → Privacy and data.
-- **Delete my data** in Profile: deletes name, picture, stats and chat messages; the app starts fresh.
+- **Delete my data** in Profile: deletes name, picture, stats, chat messages and the account (email, gender, phone); the app starts fresh.
+- **Optional account:** sign in with a 6-digit email code (no password). Needs `RESEND_API_KEY` and `MAIL_FROM` on Render.
 - Chat moderation: anyone can **report** a message or **hide** a player's messages; two reports hide a
   message for everyone; the host can delete messages and mute players; common bad words show as ***.
 - Only the permissions it needs: internet, camera (QR), microphone (voice chat), audio settings.

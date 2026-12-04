@@ -85,11 +85,53 @@ model Device {
   locale       String?
   createdAt    DateTime          @default(now()) @map("created_at")
   lastSeenAt   DateTime          @default(now()) @map("last_seen_at")
+  /// Set when the player signed in with an email account (optional; guests have none).
+  accountId    String?           @map("account_id")
+  account      Account?          @relation(fields: [accountId], references: [id], onDelete: SetNull)
   hosted       Game[]
   participants GameParticipant[]
   results      GameResult[]
 
   @@map("devices")
+}
+
+/// An optional player account: sign in with an email code to keep your profile and stats on any phone.
+model Account {
+  id          String   @id @default(uuid())
+  email       String   @unique
+  name        String
+  gender      String?
+  phone       String?
+  avatarColor String?  @map("avatar_color")
+  avatarEmoji String?  @map("avatar_emoji")
+  createdAt   DateTime @default(now()) @map("created_at")
+  devices     Device[]
+
+  @@map("accounts")
+}
+
+/// A 6-digit sign-in code sent by email. Only its hash is kept; it expires after 10 minutes.
+model EmailCode {
+  id        Int      @id @default(autoincrement())
+  email     String
+  codeHash  String   @map("code_hash")
+  attempts  Int      @default(0)
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([email])
+  @@map("email_codes")
+}
+
+/// A profile picture (small JPEG made on the phone). Players point to it as avatarEmoji "photo:<id>".
+model Photo {
+  id        String   @id @default(uuid())
+  deviceId  String   @map("device_id")
+  data      Bytes
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([deviceId])
+  @@map("photos")
 }
 
 model Game {

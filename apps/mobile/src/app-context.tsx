@@ -51,16 +51,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const l = stored === 'en' || stored === 'ar' ? stored : device;
       setLocaleState(l);
       applyDirection(l);
-      const name = (await storage.get(K.name)) ?? '';
-      const emojiStored = (await storage.get(K.emoji)) ?? '';
-      const colorStored = (await storage.get(K.color)) ?? avatarColors[Math.floor(Math.random() * avatarColors.length)];
+      let name = (await storage.get(K.name)) ?? '';
+      let emojiStored = (await storage.get(K.emoji)) ?? '';
+      let colorStored = (await storage.get(K.color)) ?? avatarColors[Math.floor(Math.random() * avatarColors.length)];
       let token = await storage.get(K.token);
       let deviceId: string | null = null;
       try {
         if (token) {
           setApiToken(token);
           try {
-            deviceId = (await api<{ deviceId: string }>('GET', '/devices/me')).deviceId;
+            const me = await api<{ deviceId: string; signedIn?: boolean; displayName: string | null; avatarColor: string | null; avatarEmoji: string | null }>('GET', '/devices/me');
+            deviceId = me.deviceId;
+            // Signed in: the account's profile wins (it may have changed on another phone).
+            if (me.signedIn) {
+              if (me.displayName) { name = me.displayName; await storage.set(K.name, name); }
+              if (me.avatarColor) colorStored = me.avatarColor;
+              if (me.avatarEmoji) { emojiStored = me.avatarEmoji; await storage.set(K.emoji, emojiStored); }
+            }
           } catch (e) {
             if (e instanceof ApiError && e.status === 401) token = null; // server forgot us: start fresh
             else throw e;

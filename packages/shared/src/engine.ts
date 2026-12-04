@@ -437,7 +437,7 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
       if (s.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return 'NAME_TAKEN';
       if (s.players.length >= s.config.maxPlayers) return 'GAME_FULL';
       const color = typeof action.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(action.color) ? action.color : undefined;
-      const emoji = typeof action.emoji === 'string' && action.emoji.length > 0 && action.emoji.length <= 16 ? action.emoji : undefined;
+      const emoji = typeof action.emoji === 'string' && action.emoji.length > 0 && (action.emoji.length <= 16 || /^photo:[0-9a-f-]{36}$/.test(action.emoji)) ? action.emoji : undefined;
       s.players.push({ id: action.playerId, name, ...(color ? { color } : {}), ...(emoji ? { emoji } : {}), score: 0, wild: 'available', streak: 'available', zip: 'available' });
       events.push({ type: 'player_joined', playerId: action.playerId, name });
       return null;
