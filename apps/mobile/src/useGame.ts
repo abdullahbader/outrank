@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import { io, type Socket } from 'socket.io-client';
 import { getApiToken } from './api';
 import { API_URL } from './config';
+import { funSound } from './game/sound';
 import { actLocal, isLocalGame, subscribeLocal } from './offline';
 
 /** What the server sends: the engine view for this phone, plus who is online. */
@@ -12,6 +13,12 @@ export type LiveView = GameView & { gameId: string; code: string; version: numbe
 export interface ChatMessage { id: number; role: 'host' | 'player'; playerId: string | null; name: string; text: string; at: string }
 export interface Reaction { key: number; emoji: string; name: string; playerId: string | null; role: 'host' | 'player' }
 export const REACTIONS = ['😂', '🔥', '😱', '👏', '🤯', '😭', '🎯', '🙈'];
+/** Funny sounds (2 per player per game), with the emoji that floats up when one plays. */
+export const FUN = [
+  { id: 'boing', emoji: '🦘' }, { id: 'rimshot', emoji: '🥁' }, { id: 'horn', emoji: '📯' },
+  { id: 'trombone', emoji: '🎺' }, { id: 'laugh', emoji: '🤣' }, { id: 'slide', emoji: '🎢' },
+] as const;
+export const FUN_PER_GAME = 2;
 
 export type ActionInput = Record<string, unknown> & { type: string };
 export type ActResult = { ok: true; version: number } | { ok: false; error: string };
@@ -82,6 +89,14 @@ export function useGame(gameId: string | undefined) {
       setReactions((list) => [...list.slice(-12), { ...r, key }]);
       setTimeout(() => setReactions((list) => list.filter((x) => x.key !== key)), 3200);
     });
+    socket.on('fun:sound', (r: { sound: string; name: string; playerId: string | null; role: 'host' | 'player' }) => {
+      funSound(r.sound);
+      reactionKey.current += 1;
+      const key = reactionKey.current;
+      const emoji = FUN.find((f) => f.id === r.sound)?.emoji ?? '🔊';
+      setReactions((list) => [...list.slice(-12), { key, emoji, name: r.name, playerId: r.playerId, role: r.role }]);
+      setTimeout(() => setReactions((list) => list.filter((x) => x.key !== key)), 3200);
+    });
     const sub = AppState.addEventListener('change', (s) => { if (s === 'active' && socket.connected) subscribe(); });
     return () => { sub.remove(); socket.disconnect(); socketRef.current = null; };
   }, [gameId, local, accept]);
@@ -112,6 +127,8 @@ export function useGame(gameId: string | undefined) {
     mute: (playerId: string, on: boolean) => emit<{ ok: boolean; error?: string }>('chat:mute', { playerId, muted: on }),
     report: (messageId: number) => emit<{ ok: boolean; error?: string }>('chat:report', { messageId }),
     react: (emoji: string) => emit<{ ok: boolean; error?: string }>('react', { emoji }),
+    fun: (sound: string) => emit<{ ok: boolean; error?: string; left?: number }>('fun:play', { sound }),
+    funLeft: () => emit<{ ok: boolean; error?: string; left?: number }>('fun:status', {}),
   };
 
   return { view, connected, error, act, lastEvents, chat, movedTo };

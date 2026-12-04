@@ -8,7 +8,7 @@ import { useApp, useLocalized } from '@/app-context';
 import { Icon3D, type Icon3DName } from '@/icons3d';
 import { CategoryCard } from '@/photos';
 import { dayKey, liveStreak, loadDaily, questionFor, runScore, type DailyStore } from '@/daily';
-import { loadCategories, savedLocalGame } from '@/offline';
+import { discardLocalGame, isLocalGame, loadCategories, savedLocalGame } from '@/offline';
 import { color, lipOf, radius, space } from '@/theme';
 import { Avatar, Banner, Button, FadeIn, Gap, IconButton, Ladder, ltr, Row, Screen, SectionTitle, Txt } from '@/ui';
 
@@ -34,6 +34,8 @@ export default function Home() {
   const [page, setPage] = useState(0);
   const [devTools, setDevTools] = useState(false);
   const [practising, setPractising] = useState(false);
+  const [asking, setAsking] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const cardW = Math.min(Dimensions.get('window').width, 560) - space(10);
 
   useFocusEffect(useCallback(() => {
@@ -54,6 +56,18 @@ export default function Home() {
       const g = await api<{ gameId: string }>('POST', '/dev/practice');
       router.push(`/game/${g.gameId}`);
     } catch {} finally { setPractising(false); }
+  };
+
+  // Delete a game from the list: a one-phone game is thrown away; an online game is ended for
+  // everyone (host) or left (player).
+  const remove = async (g: ActiveGame) => {
+    setDeleting(true);
+    try {
+      if (isLocalGame(g.gameId)) await discardLocalGame();
+      else await api('DELETE', `/devices/me/games/${g.gameId}`);
+      setActive((list) => list.filter((x) => x.gameId !== g.gameId));
+      setAsking(null);
+    } catch {} finally { setDeleting(false); }
   };
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => setPage(Math.round(Math.abs(e.nativeEvent.contentOffset.x) / (cardW + space(3))));
@@ -140,8 +154,19 @@ export default function Home() {
                     <Txt v="small" dim style={{ fontSize: 12, fontWeight: '600' }}>{g.role === 'host' ? t('common.host') : t('common.you')} · {g.status === 'lobby' ? t('home2.lobby') : t('home2.playing')}</Txt>
                   </Row>
                 </View>
-                <Button label={t('home3.resume')} size="sm" onPress={() => router.push(`/game/${g.gameId}`)} />
+                {asking === g.gameId ? (
+                  <Button label={t('home2.deleteYes')} kind="danger" size="sm" busy={deleting} onPress={() => remove(g)} />
+                ) : (
+                  <Button label={t('home3.resume')} size="sm" onPress={() => router.push(`/game/${g.gameId}`)} />
+                )}
+                <IconButton icon={asking === g.gameId ? 'x' : 'trash-2'} tint={asking === g.gameId ? color.text : color.bad}
+                  label={asking === g.gameId ? t('common.cancel') : t('home2.deleteGame')} onPress={() => setAsking(asking === g.gameId ? null : g.gameId)} />
               </View>
+              {asking === g.gameId ? (
+                <Txt v="small" color={color.bad} style={{ marginTop: -4, marginBottom: 10, paddingHorizontal: 6 }}>
+                  {isLocalGame(g.gameId) ? t('home2.deleteLocal') : g.role === 'host' ? t('home2.deleteHost') : t('home2.deletePlayer')}
+                </Txt>
+              ) : null}
             </FadeIn>
           ))}
           {devTools ? (

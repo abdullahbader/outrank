@@ -15,7 +15,7 @@ import { useCountdownSound, useSoundSetting } from './sound';
 import { useTv } from '../tv';
 import { TvButton } from './TvButton';
 import { useSpeaking, VoiceButton } from './Voice';
-import { ChatButton } from './Social';
+import { ChatButton, FunButton } from './Social';
 import { has3D, Icon3D, type Icon3DName } from '../icons3d';
 import Svg, { Circle, Line } from 'react-native-svg';
 import { people, turnStates } from './helpers';
@@ -219,6 +219,7 @@ export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: Li
         <Row gap={2}>
           <VoiceButton view={view} />
           <TvButton view={view} />
+          <FunButton />
           <ChatButton />
           <IconButton icon="e:trophy" label={t('game.leaderboard')} onPress={() => setBoard(true)} />
           {sound && !onMenu ? <IconButton icon={sound.on ? 'volume-high' : 'volume-off'} label={sound.on ? t('game.soundOff') : t('game.soundOn')} onPress={sound.toggle} tint={sound.on ? color.text : color.textFaint} /> : null}
@@ -718,10 +719,12 @@ function TypedCard({ view, run, busy }: { view: LiveView; run: (a: ActionInput) 
 
 function PlayerPanel({ view, run, busy, onZip }: { view: LiveView; run: (a: ActionInput) => void; busy: boolean; onZip: () => void }) {
   const { t } = useApp();
+  const { width } = useWindowDimensions();
   const me = view.me;
   if (!me) return null;
   const turn = view.round?.turn;
   const mine = me.isMyTurn && !!turn;
+  const cardW = Math.min(84, Math.floor((width - space(10) - space(6)) / 3));
   return (
     <View>
       {view.round?.open && !view.round.finished ? <><Banner tone="info" icon="account-group" text={t('game.openPlayerHint')} /><Gap h={2} /></> : null}
@@ -745,17 +748,20 @@ function PlayerPanel({ view, run, busy, onZip }: { view: LiveView; run: (a: Acti
       ) : null}
       {mine && view.practice && !turn!.awaitingStreakDecision ? <PracticeHost view={view} /> : null}
       <Gap h={3} />
-      <Row gap={2}>
-        <GameCard
-          title={t('cards.wild')} effect={t('cards.wildEffect', { n: view.wildMultiplier })} tint={color.wild} icon="wild" state={me.wild}
+      <Row style={{ justifyContent: 'center', gap: space(3) }}>
+        <HandCard
+          title={t('cards.wild')} effect={t('cards.wildEffect', { n: view.wildMultiplier })} tint={color.wild} soft={color.wildSoft} emoji="joker"
+          badge={ltr(`×${view.wildMultiplier}`)} state={me.wild} w={cardW}
           canUse={me.canActivateWild} busy={busy} onUse={() => run({ type: 'activate_wild', turnSerial: view.turnSerial })}
         />
-        <GameCard
-          title={t('cards.streak')} effect={t('cards.streakEffect')} tint={color.streak} icon="streak" state={me.streak}
+        <HandCard
+          title={t('cards.streak')} effect={t('cards.streakEffect')} tint={color.streak} soft={color.streakSoft} emoji="fire"
+          badge="1" state={me.streak} w={cardW}
           canUse={me.canActivateStreak} busy={busy} onUse={() => run({ type: 'activate_streak', turnSerial: view.turnSerial })}
         />
-        <GameCard
-          title={t('cards.zip')} effect={t('cards.zipEffect')} tint={color.text} icon="account-voice-off" state={me.zip}
+        <HandCard
+          title={t('cards.zip')} effect={t('cards.zipEffect')} tint={color.zip} soft={color.zipSoft} emoji="zip"
+          badge="1" state={me.zip} w={cardW}
           canUse={me.canZip} busy={busy} onUse={onZip}
         />
       </Row>
@@ -803,36 +809,101 @@ function PracticeHost({ view }: { view: LiveView }) {
   );
 }
 
-function GameCard({ title, effect, tint, icon, state, canUse, onUse, busy }: {
-  title: string; effect: string; tint: string; icon: string; state: 'available' | 'armed' | 'used'; canUse: boolean; onUse: () => void; busy: boolean;
+/**
+ * A card in your hand (your own phone), drawn as a trading card: name bar, picture window, effect
+ * text. It lies face down; the first tap turns it over so you can read it, the second tap plays it
+ * (on your turn). It turns back by itself after a few seconds.
+ */
+function HandCard({ title, effect, tint, soft, emoji, badge, state, canUse, onUse, busy, w }: {
+  title: string; effect: string; tint: string; soft: string; emoji: Icon3DName; badge: string;
+  state: 'available' | 'armed' | 'used'; canUse: boolean; onUse: () => void; busy: boolean; w: number;
 }) {
   const { t } = useApp();
+  const reduced = useReducedMotion();
   const used = state === 'used';
   const armed = state === 'armed';
-  return (
-    <View style={[styles.gameCard, { borderColor: used ? color.line : tint, backgroundColor: armed ? tint : used ? color.surface : tint + '14' }]}
-      accessibilityLabel={used ? `${title}: ${t('cards.used')}` : undefined}>
-      <View style={{ flex: 1, opacity: used ? 0.35 : 1 }}>
-      <Row style={{ justifyContent: 'space-between' }}>
-        {has3D(icon) ? <Icon3D name={icon} size={32} /> : <Feather name={icon} size={22} color={armed ? inkOn(tint) : tint} />}
-        <Txt v="label" color={armed ? inkOn(tint) : tint} style={{ fontSize: 9 }}>{used ? t('cards.used') : armed ? t('cards.armed') : t('cards.available')}</Txt>
-      </Row>
-      <Txt v="h2" numberOfLines={1} color={armed ? inkOn(tint) : color.text} style={{ marginTop: space(1), fontSize: 16 }}>{title}</Txt>
-      <Txt v="small" color={armed ? inkOn(tint) : color.textDim} numberOfLines={3} style={{ fontSize: 11, lineHeight: 14 }}>{effect}</Txt>
-      {!used && !armed ? (
-        <Pressable disabled={!canUse || busy} onPress={onUse} accessibilityRole="button" accessibilityLabel={`${t('cards.activate')} ${title}`}
-          style={({ pressed }) => [styles.cardBtn, { backgroundColor: canUse ? tint : 'transparent', borderColor: tint, opacity: pressed ? 0.8 : 1 }]}>
-          <Txt v="small" color={canUse ? inkOn(tint) : color.textFaint}>{canUse ? t('cards.activate') : t('cards.onlyYourTurn')}</Txt>
-        </Pressable>
-      ) : null}
+  const h = Math.round(w * 1.42);
+  const [flipped, setFlipped] = useState(false);
+  useEffect(() => { if (used) setFlipped(false); }, [used]);
+  useEffect(() => {
+    if (!flipped) return;
+    const id = setTimeout(() => setFlipped(false), 5000);
+    return () => clearTimeout(id);
+  }, [flipped]);
+  const want = flipped || armed;
+  const [shown, setShown] = useState(want);
+  const sx = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (want === shown) return;
+    if (reduced) { setShown(want); return; }
+    const nd = Platform.OS !== 'web';
+    Animated.timing(sx, { toValue: 0, duration: 120, easing: Easing.in(Easing.quad), useNativeDriver: nd }).start(() => {
+      setShown(want);
+      Animated.timing(sx, { toValue: 1, duration: 160, easing: Easing.out(Easing.quad), useNativeDriver: nd }).start();
+    });
+  }, [want]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const live = !used && !armed && !busy;
+  const press = () => {
+    if (!live) return;
+    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+    if (!flipped) { setFlipped(true); return; }
+    setFlipped(false);
+    if (canUse) onUse();
+  };
+  const caption = used ? t('cards.used') : armed ? t('cards.armed') : flipped ? (canUse ? t('cards.tapAgain') : t('cards.onlyYourTurn')) : title;
+
+  const face = (
+    <View style={[styles.hcFace, { backgroundColor: tint }]}>
+      <View style={styles.hcInner}>
+        <View style={[styles.hcName, { backgroundColor: tint }]}>
+          <Txt numberOfLines={1} color={inkOn(tint)} style={{ flex: 1, fontSize: 11.5, lineHeight: 14, fontWeight: '900' }}>{title}</Txt>
+          <View style={[styles.hcBadge, { borderColor: tint }]}><Txt v="number" color={tint} style={{ fontSize: 9.5, lineHeight: 11 }}>{badge}</Txt></View>
+        </View>
+        <View style={[styles.hcArt, { backgroundColor: soft, borderColor: tint }]}>
+          <Icon3D name={emoji} size={Math.round(w * 0.38)} />
+        </View>
+        <View style={[styles.hcText, { borderColor: soft }]}>
+          <Txt numberOfLines={4} center color={color.text} style={{ fontSize: 9, lineHeight: 11.5 }}>{effect}</Txt>
+        </View>
+      </View>
+    </View>
+  );
+  const back = (
+    <View style={[styles.hcBack, { backgroundColor: used ? color.line : tint }]}>
+      <Svg width={w} height={h} style={StyleSheet.absoluteFill}>
+        {Array.from({ length: 22 }, (_, i) => (
+          <Line key={i} x1={i * 11 - h} y1={h} x2={i * 11} y2={0} stroke="#FFFFFF" strokeOpacity={0.15} strokeWidth={4} />
+        ))}
+      </Svg>
+      <View style={styles.hcBackFrame} />
+      <View style={[styles.hcSeal, { backgroundColor: used ? color.sunk : '#FFFFFF', borderColor: used ? color.line : soft }]}>
+        <Icon3D name={emoji} size={Math.round(w * 0.3)} style={used ? { opacity: 0.4 } : null} />
       </View>
       {used ? (
-        // A used card is crossed out with a big X for the rest of the game.
-        <View pointerEvents="none" style={styles.usedX}>
-          <View style={styles.usedXCircle}><Feather name="close-thick" size={40} color="#FFFFFF" /></View>
-        </View>
+        <View pointerEvents="none" style={styles.hcUsed}><Feather name="close-thick" size={16} color="#FFFFFF" /></View>
       ) : null}
     </View>
+  );
+
+  return (
+    <Pressable disabled={!live} onPress={press} accessibilityRole={live ? 'button' : 'text'}
+      accessibilityLabel={`${title}: ${effect}`} accessibilityHint={flipped && canUse ? t('cards.tapAgain') : undefined}
+      style={{ alignItems: 'center', gap: 6 }}>
+      {({ pressed }) => (
+        <>
+          <View style={[styles.hcGlow, { borderColor: armed || (flipped && canUse) ? tint : 'transparent' }]}>
+            <Animated.View style={{ width: w, height: h, borderRadius: 10, opacity: used ? 0.55 : 1, ...shadow.card,
+              transform: [{ scaleX: sx }, { translateY: pressed ? 2 : flipped ? -6 : 0 }, { rotate: flipped ? '-3deg' : '0deg' }] }}>
+              {shown ? face : back}
+            </Animated.View>
+          </View>
+          <Txt v="small" numberOfLines={1} color={used ? color.textFaint : tint} style={{ fontSize: 11, lineHeight: 14, fontWeight: '800', maxWidth: w + 12, textAlign: 'center' }}>
+            {caption}
+          </Txt>
+        </>
+      )}
+    </Pressable>
   );
 }
 
@@ -972,16 +1043,23 @@ const styles = StyleSheet.create({
   tag: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: color.bg + 'AA' },
   myScore: { alignItems: 'center', paddingHorizontal: 12, paddingVertical: 4, borderRadius: radius.md, backgroundColor: color.bg + 'AA', marginEnd: 4 },
   badge: { position: 'absolute', bottom: -4, end: -4, width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' },
-  gameCard: { flex: 1, borderRadius: radius.lg, borderWidth: 1.5, padding: space(2.5), minHeight: 132 },
+  hcGlow: { padding: 2, borderRadius: 13, borderWidth: 2 },
+  hcFace: { flex: 1, borderRadius: 10, padding: 3.5 },
+  hcInner: { flex: 1, borderRadius: 7, backgroundColor: '#FFFBF0', overflow: 'hidden', padding: 3, gap: 3 },
+  hcName: { flexDirection: 'row', alignItems: 'center', gap: 3, borderRadius: 4, paddingHorizontal: 5, paddingVertical: 2.5 },
+  hcBadge: { minWidth: 20, height: 16, paddingHorizontal: 3, borderRadius: 8, backgroundColor: '#FFFFFF', borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  hcArt: { flex: 1.15, borderRadius: 4, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  hcText: { flex: 1, borderRadius: 4, borderWidth: 1, backgroundColor: '#FFFFFF', paddingHorizontal: 3, justifyContent: 'center' },
+  hcBack: { flex: 1, borderRadius: 10, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  hcBackFrame: { position: 'absolute', top: 5, bottom: 5, left: 5, right: 5, borderRadius: 7, borderWidth: 1.5, borderColor: '#FFFFFFAA' },
+  hcSeal: { width: '58%', aspectRatio: 1, borderRadius: 999, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
+  hcUsed: { position: 'absolute', top: 6, end: 6, width: 24, height: 24, borderRadius: 12, backgroundColor: color.bad, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' },
   bigCircle: { position: 'absolute', borderWidth: 4, alignItems: 'center', justifyContent: 'center', padding: space(3), gap: 2, shadowColor: '#193B2A', shadowOpacity: 0.1, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
   seatCurrent: { padding: 4, backgroundColor: color.accent + '33' },
   zipBadge: { backgroundColor: color.text, width: 20, height: 20, borderRadius: 10 },
   circleCard: { width: 46, height: 46, borderRadius: 23, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   cardDot: { width: 28, height: 28, borderRadius: 14, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   cancelChip: { marginTop: space(1), paddingHorizontal: 14, height: 30, borderRadius: radius.pill, backgroundColor: color.surface2, alignItems: 'center', justifyContent: 'center' },
-  usedX: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
-  usedXCircle: { width: 64, height: 64, borderRadius: 32, backgroundColor: color.bad, alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: '#FFFFFF', shadowColor: '#193B2A', shadowOpacity: 0.2, shadowRadius: 10, elevation: 4 },
-  cardBtn: { marginTop: 'auto', height: 34, borderRadius: radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   feedRow: { paddingVertical: space(2), borderBottomWidth: 1, borderBottomColor: color.line },
   undo: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: color.surface },
   backdrop: { flex: 1, backgroundColor: '#193B2A66', alignItems: 'center', justifyContent: 'center', padding: space(4) },

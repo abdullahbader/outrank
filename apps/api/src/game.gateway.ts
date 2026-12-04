@@ -134,6 +134,16 @@ export class GameGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     try { await this.chat.react(identOf(socket, body?.gameId), body?.emoji); return { ok: true }; } catch (e) { return { ok: false, error: errorCode(e) }; }
   }
 
+  @SubscribeMessage('fun:play')
+  async funPlay(@ConnectedSocket() socket: Socket, @MessageBody() body: { gameId?: string; sound?: unknown }) {
+    try { return { ok: true, ...(await this.chat.fun(identOf(socket, body?.gameId), body?.sound)) }; } catch (e) { return { ok: false, error: errorCode(e) }; }
+  }
+
+  @SubscribeMessage('fun:status')
+  funStatus(@ConnectedSocket() socket: Socket, @MessageBody() body: { gameId?: string }) {
+    try { return { ok: true, ...this.chat.funLeft(identOf(socket, body?.gameId)) }; } catch (e) { return { ok: false, error: errorCode(e) }; }
+  }
+
   // ───────────── TV screen (see tvSessions above)
 
   /** Host phone: start (or keep) a TV session. Returns its code. */

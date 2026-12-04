@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 import { api } from '@/api';
+import { discardLocalGame } from '@/offline';
 import { recoveryKey, useApp } from '@/app-context';
 import { storage } from '@/storage';
 import { color, font, radius, space } from '@/theme';
@@ -39,6 +40,7 @@ export default function JoinGame() {
     try {
       await api('POST', `/games/${preview.gameId}/join`, { name: name.trim() });
       if (name.trim() !== profile.name) await saveProfile({ name: name.trim() });
+      await discardLocalGame();
       router.replace(`/game/${preview.gameId}`);
     } catch (e) {
       setError(errorText(e));
@@ -53,6 +55,7 @@ export default function JoinGame() {
     try {
       await api('POST', `/games/${preview.gameId}/host/recover`, { recoveryCode: recovery });
       await storage.set(recoveryKey(preview.gameId), recovery);
+      await discardLocalGame();
       router.replace(`/game/${preview.gameId}`);
     } catch (e) {
       setError(errorText(e));

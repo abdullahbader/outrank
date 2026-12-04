@@ -159,6 +159,16 @@ export function createLocalGame(opts: { categories: string[]; answerSeconds: num
   return g.id;
 }
 
+/** Throw away the one-phone game on this phone (Home's delete button, or starting an online game). */
+export async function discardLocalGame() {
+  if (game) {
+    if (game.alarm) clearTimeout(game.alarm);
+    if (game.saveTimer) clearTimeout(game.saveTimer);
+    game = null;
+  }
+  await storage.removeLarge(SAVE_KEY);
+}
+
 /** The unfinished one-phone game saved on this phone, if any (for "continue" on Home). */
 export async function savedLocalGame(): Promise<{ gameId: string; status: 'lobby' | 'playing' } | null> {
   const status = (s: GameState) => (s.phase === 'lobby' ? 'lobby' as const : 'playing' as const);

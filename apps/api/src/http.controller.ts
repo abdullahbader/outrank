@@ -94,6 +94,22 @@ export class HttpController {
     return all.slice(0, 1).map(({ at: _at, ...g }) => g);
   }
 
+  /** Home's delete button: end a game this phone hosts, or leave one it joined. */
+  @Delete('devices/me/games/:id')
+  @UseGuards(DeviceGuard)
+  async closeGame(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string) {
+    await this.games.closeOtherGames(dev.id, undefined, id);
+    return { ok: true };
+  }
+
+  /** Starting a one-phone game: leave every online game first (one game at a time). */
+  @Delete('devices/me/games')
+  @UseGuards(DeviceGuard)
+  async closeAllGames(@CurrentDevice() dev: AuthedDevice) {
+    await this.games.closeOtherGames(dev.id);
+    return { ok: true };
+  }
+
   // ── content
 
   @Get('categories')

@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DirectionRoot, useApp } from '../app-context';
 import { avatarColor, color, radius, space } from '../theme';
 import { Avatar, IconButton, Row, Txt, useReducedMotion } from '../ui';
-import { REACTIONS, type ChatMessage, type LiveView, type Reaction } from '../useGame';
+import { FUN, FUN_PER_GAME, REACTIONS, type ChatMessage, type LiveView, type Reaction } from '../useGame';
 
 type Res = Promise<{ ok: boolean; error?: string }>;
 export interface ChatApi {
@@ -19,13 +19,15 @@ export interface ChatApi {
   mute: (playerId: string, on: boolean) => Res;
   report: (messageId: number) => Res;
   react: (emoji: string) => Res;
+  fun: (sound: string) => Promise<{ ok: boolean; error?: string; left?: number }>;
+  funLeft: () => Promise<{ ok: boolean; error?: string; left?: number }>;
 }
 
 const MAX = 200;
 const native = Platform.OS !== 'web';
 
 /** Links the top-bar ChatButton to the game's chat (which lives once per game screen). */
-const bridge = { open: null as null | (() => void), unread: 0 };
+const bridge = { open: null as null | (() => void), unread: 0, openFun: null as null | (() => void), funLeft: null as null | number };
 const bridgeListeners = new Set<() => void>();
 const ping = () => bridgeListeners.forEach((l) => l());
 
@@ -39,6 +41,23 @@ export function ChatButton() {
     <View>
       <IconButton icon="message-circle" label={t('chat.title')} onPress={() => bridge.open?.()} />
       {bridge.unread ? <View pointerEvents="none" style={styles.badge}><Text style={styles.badgeText}>{bridge.unread > 9 ? '9+' : bridge.unread}</Text></View> : null}
+    </View>
+  );
+}
+
+/** Funny sounds button for the game's top bar: opens the sounds; a badge shows how many are left. */
+export function FunButton() {
+  const { t } = useApp();
+  const [, force] = useState(0);
+  useEffect(() => { const l = () => force((n) => n + 1); bridgeListeners.add(l); return () => { bridgeListeners.delete(l); }; }, []);
+  if (!bridge.openFun) return null; // online games only
+  const left = bridge.funLeft;
+  return (
+    <View>
+      <IconButton icon="e:party" label={t('fun.title')} onPress={() => bridge.openFun?.()} />
+      {left !== null ? (
+        <View pointerEvents="none" style={[styles.badge, { backgroundColor: left ? color.streak : color.textFaint }]}><Text style={[styles.badgeText, { color: '#FFFFFF' }]}>{left}</Text></View>
+      ) : null}
     </View>
   );
 }
@@ -87,13 +106,37 @@ export function Social({ view, chat: all, onError, lift = 0 }: { view: LiveView;
   };
 
   const amMuted = !!myId && chat.muted.includes(myId);
+
+  // Funny sounds: each phone may send FUN_PER_GAME per game (the server counts).
+  const [funOpen, setFunOpen] = useState(false);
+  const [funLeft, setFunLeft] = useState<number | null>(null);
+  const [funBusy, setFunBusy] = useState(false);
+  useEffect(() => {
+    let live = true;
+    const ask = () => chat.funLeft().then((r) => { if (live && r.ok && typeof r.left === 'number') setFunLeft(r.left); });
+    ask();
+    const id = setTimeout(ask, 2500); // the socket may still be joining the game
+    return () => { live = false; clearTimeout(id); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view.gameId]);
+  useEffect(() => { bridge.funLeft = funLeft; ping(); }, [funLeft]);
+  const playFun = async (id: string) => {
+    if (funBusy) return;
+    setFunBusy(true);
+    const r = await chat.fun(id);
+    setFunBusy(false);
+    if (r.ok) { setFunLeft(r.left ?? 0); setFunOpen(false); }
+    else if (r.error === 'FUN_LIMIT') setFunLeft(0);
+    else if (r.error && r.error !== 'CHAT_TOO_FAST') onError(r.error);
+  };
   void lift; void picker; void setPicker;
 
   // The top-bar ChatButton opens this chat and shows the unread count.
   useEffect(() => {
     bridge.open = () => setOpen(true);
+    bridge.openFun = () => setFunOpen(true);
     ping();
-    return () => { bridge.open = null; bridge.unread = 0; ping(); };
+    return () => { bridge.open = null; bridge.openFun = null; bridge.funLeft = null; bridge.unread = 0; ping(); };
   }, []);
   useEffect(() => { bridge.unread = unread; ping(); }, [unread]);
 
@@ -109,9 +152,45 @@ export function Social({ view, chat: all, onError, lift = 0 }: { view: LiveView;
           </Pressable>
         </View>
       ) : null}
+      <FunSheet open={funOpen} onClose={() => setFunOpen(false)} left={funLeft} busy={funBusy} muted={amMuted} onPlay={playFun} />
       <ChatSheet view={view} chat={chat} open={open} onClose={() => setOpen(false)} onError={onError} mine={mine} amMuted={amMuted} react={react}
         hiddenCount={hidden.length} onHide={(key) => hide(key, true)} onShowAll={() => setHidden([])} />
     </>
+  );
+}
+
+/** The funny sounds: six big buttons; each one plays on every phone in the game. */
+function FunSheet({ open, onClose, left, busy, muted, onPlay }: {
+  open: boolean; onClose: () => void; left: number | null; busy: boolean; muted: boolean; onPlay: (id: string) => void;
+}) {
+  const { t } = useApp();
+  const insets = useSafeAreaInsets();
+  const out = left === 0 || muted;
+  return (
+    <Modal visible={open} animationType="slide" transparent onRequestClose={onClose}>
+      <DirectionRoot>
+        <Pressable style={styles.backdrop} onPress={onClose} />
+        <View style={[styles.sheet, { paddingBottom: insets.bottom + space(4) }]}>
+          <Row style={{ justifyContent: 'space-between', marginBottom: space(1) }}>
+            <Txt v="h2">{t('fun.title')}</Txt>
+            <IconButton icon="x" label={t('common.close')} onPress={onClose} />
+          </Row>
+          <Txt v="small" color={out ? color.bad : color.textDim} style={{ marginBottom: space(3) }}>
+            {muted ? t('chat.youAreMuted') : left === 0 ? t('fun.none') : t('fun.left', { n: left ?? FUN_PER_GAME, max: FUN_PER_GAME })}
+          </Txt>
+          <View style={styles.funGrid}>
+            {FUN.map((f) => (
+              <Pressable key={f.id} disabled={out || busy} onPress={() => onPlay(f.id)} accessibilityRole="button" accessibilityLabel={t(`fun.${f.id}`)}
+                style={({ pressed }) => [styles.funTile, { opacity: out ? 0.4 : 1, transform: [{ scale: pressed ? 0.95 : 1 }] }]}>
+                <Text style={{ fontSize: 34 }}>{f.emoji}</Text>
+                <Txt v="small" numberOfLines={1} style={{ fontWeight: '800' }}>{t(`fun.${f.id}`)}</Txt>
+              </Pressable>
+            ))}
+          </View>
+          <Txt v="small" dim center style={{ marginTop: space(3) }}>{t('fun.hint')}</Txt>
+        </View>
+      </DirectionRoot>
+    </Modal>
   );
 }
 
@@ -277,6 +356,8 @@ const styles = StyleSheet.create({
   picker: { flexDirection: 'row', flexWrap: 'wrap', width: 220, justifyContent: 'center', gap: 4, padding: space(2), borderRadius: radius.lg, backgroundColor: color.bgRaised, borderWidth: 1, borderColor: color.line },
   emojiBtn: { width: 46, height: 46, alignItems: 'center', justifyContent: 'center' },
   emoji: { fontSize: 28 },
+  funGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: space(2), justifyContent: 'center' },
+  funTile: { width: '31%', paddingVertical: space(3), borderRadius: radius.lg, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line, alignItems: 'center', gap: 4 },
   emojiSmall: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   preview: { maxWidth: 260, padding: space(3), borderRadius: radius.lg, borderBottomEndRadius: 4, backgroundColor: color.bgRaised, borderWidth: 1, borderColor: color.streak },
   backdrop: { flex: 1, backgroundColor: '#193B2A66' },

@@ -203,14 +203,16 @@ export class GamesService implements OnModuleInit {
   /**
    * One game at a time per phone. The games this phone hosts are ended (players see the final
    * screen), and the games it joined are left: removed from the lobby, or, mid-game, the phone
-   * simply stops being part of it. `keep` is the game the phone is going to.
+   * simply stops being part of it. `keep` is the game the phone is going to; `only` closes just that
+   * one game (the delete button on Home).
    */
-  async closeOtherGames(deviceId: string, keep?: string) {
+  async closeOtherGames(deviceId: string, keep?: string, only?: string) {
     const active = { in: ['lobby', 'playing'] };
-    const hosted = await this.prisma.game.findMany({ where: { hostDeviceId: deviceId, status: active, ...(keep ? { id: { not: keep } } : {}) }, select: { id: true } });
+    const pick = only ? { gameId: only } : keep ? { gameId: { not: keep } } : {};
+    const hosted = await this.prisma.game.findMany({ where: { hostDeviceId: deviceId, status: active, ...(only ? { id: only } : keep ? { id: { not: keep } } : {}) }, select: { id: true } });
     for (const g of hosted) await this.runAction(g.id, { role: 'host' }, { type: 'end_game' }, null).catch(() => {});
     const joined = await this.prisma.gameParticipant.findMany({
-      where: { deviceId, removedAt: null, ...(keep ? { gameId: { not: keep } } : {}), game: { status: active } },
+      where: { deviceId, removedAt: null, ...pick, game: { status: active } },
       select: { gameId: true, playerId: true, game: { select: { status: true } } },
     });
     for (const j of joined) {

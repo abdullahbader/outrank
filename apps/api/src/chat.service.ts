@@ -7,6 +7,11 @@ import { RealtimeService, type SocketIdentity } from './realtime.service';
 /** One-tap reactions everyone sees float across their screen. Not stored. */
 export const REACTIONS = ['😂', '🔥', '😱', '👏', '🤯', '😭', '🎯', '🙈'] as const;
 
+/** Funny sounds a player can send to everyone's phone (test sounds for now). */
+export const FUN_SOUNDS = ['boing', 'rimshot', 'horn', 'trombone', 'laugh', 'slide'] as const;
+/** Each player (and the host) may send this many per game. */
+export const FUN_PER_GAME = 2;
+
 export const CHAT_MAX_LENGTH = 200;
 const CHAT_PER_10S = 5;
 const REACTION_GAP_MS = 700;
@@ -31,6 +36,8 @@ export interface ChatMessage {
 export class ChatService {
   private sent = new Map<string, number[]>();
   private lastReaction = new Map<string, number>();
+  /** Funny sounds sent so far, per game and phone. Kept in memory: a server restart resets it. */
+  private funUsed = new Map<string, number>();
 
   constructor(private readonly prisma: PrismaService, private readonly realtime: RealtimeService) {}
 
@@ -116,7 +123,30 @@ export class ChatService {
     this.lastReaction.set(id.deviceId, now);
     this.realtime.server?.to(this.realtime.room(id.gameId)).emit('reaction', { emoji, role: id.role, playerId: id.playerId, name: a.name, at: now });
   }
+
+  /** How many funny sounds this phone can still send in this game. */
+  funLeft(id: SocketIdentity): FunResult {
+    return { left: Math.max(0, FUN_PER_GAME - (this.funUsed.get(`${id.gameId}:${id.deviceId}`) ?? 0)) };
+  }
+
+  /** Play a funny sound on every phone in the game. Limited to FUN_PER_GAME per player per game. */
+  async fun(id: SocketIdentity, sound: unknown): Promise<FunResult> {
+    if (typeof sound !== 'string' || !(FUN_SOUNDS as readonly string[]).includes(sound)) throw new GameError('INVALID_INPUT');
+    const key = `${id.gameId}:${id.deviceId}`;
+    const used = this.funUsed.get(key) ?? 0;
+    if (used >= FUN_PER_GAME) throw new GameError('FUN_LIMIT');
+    const now = Date.now();
+    if (now - (this.lastReaction.get(id.deviceId) ?? 0) < REACTION_GAP_MS) throw new GameError('CHAT_TOO_FAST');
+    const a = await this.author(id);
+    if (a.muted) throw new GameError('CHAT_MUTED');
+    this.lastReaction.set(id.deviceId, now);
+    this.funUsed.set(key, used + 1);
+    this.realtime.server?.to(this.realtime.room(id.gameId)).emit('fun:sound', { sound, role: id.role, playerId: id.playerId, name: a.name, at: now });
+    return { left: FUN_PER_GAME - used - 1 };
+  }
 }
+
+export interface FunResult { left: number }
 
 function toMessage(r: { id: number; role: string; playerId: string | null; name: string; text: string; at: Date }): ChatMessage {
   return { id: r.id, role: r.role === 'host' ? 'host' : 'player', playerId: r.playerId, name: r.name, text: r.text, at: r.at.toISOString() };

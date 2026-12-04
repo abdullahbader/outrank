@@ -5,7 +5,7 @@ import { wildForTarget } from '@outrank/shared';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { api, type Category } from '@/api';
 import { recoveryKey, useApp, useLocalized } from '@/app-context';
-import { createLocalGame, localCategories } from '@/offline';
+import { createLocalGame, discardLocalGame, localCategories } from '@/offline';
 import { CategoryCard } from '@/photos';
 import { Icon3D, type Icon3DName } from '@/icons3d';
 import { storage } from '@/storage';
@@ -67,11 +67,14 @@ export default function CreateGame() {
     try {
       if (name.trim() && name.trim() !== profile.name) await saveProfile({ name: name.trim() });
       if (hostOnly) {
+        // One game at a time: leave any online game (skipped quietly when offline).
+        api('DELETE', '/devices/me/games').catch(() => {});
         router.replace(`/game/${createLocalGame({ categories: picked, answerSeconds: seconds, targetScore: target })}`);
         return;
       }
       const g = await api<{ gameId: string; code: string; hostRecoveryCode: string }>('POST', '/games', { categories: picked, answerSeconds: seconds, hostOnly, targetScore: target });
       await storage.set(recoveryKey(g.gameId), g.hostRecoveryCode);
+      await discardLocalGame();
       router.replace(`/game/${g.gameId}`);
     } catch (e) {
       setError(errorText(e));

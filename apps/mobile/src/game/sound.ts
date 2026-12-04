@@ -45,6 +45,29 @@ const SFX = {
   correct: require('../../assets/sounds/correct.wav'),
   wrong: require('../../assets/sounds/wrong.wav'),
 };
+/** Funny sounds players send to the whole game (test sounds for now; the owner will send real ones). */
+const FUN_SOURCES = {
+  boing: require('../../assets/sounds/fun/boing.wav'),
+  rimshot: require('../../assets/sounds/fun/rimshot.wav'),
+  horn: require('../../assets/sounds/fun/horn.wav'),
+  trombone: require('../../assets/sounds/fun/trombone.wav'),
+  laugh: require('../../assets/sounds/fun/laugh.wav'),
+  slide: require('../../assets/sounds/fun/slide.wav'),
+};
+export type FunSound = keyof typeof FUN_SOURCES;
+const funPlayers: Partial<Record<FunSound, AudioPlayer>> = {};
+/** Plays a funny sound on this phone, unless its sound switch is off. */
+export function funSound(name: string) {
+  if (!soundOn || !(name in FUN_SOURCES)) return;
+  try {
+    if (!modeSet) { modeSet = true; setAudioModeAsync({ playsInSilentMode: true }).catch(() => {}); }
+    const p = (funPlayers[name as FunSound] ??= createAudioPlayer(FUN_SOURCES[name as FunSound]));
+    p.volume = 0.9;
+    p.seekTo(0);
+    p.play();
+  } catch {}
+}
+
 /** How long the suspense sound lasts before the ending plays. */
 export const SUSPENSE_MS = 5000;
 const sfxPlayers: Partial<Record<keyof typeof SFX, AudioPlayer>> = {};
