@@ -119,6 +119,11 @@ export class GameGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     try { await this.chat.remove(identOf(socket, body?.gameId), body?.messageId); return { ok: true }; } catch (e) { return { ok: false, error: errorCode(e) }; }
   }
 
+  @SubscribeMessage('chat:report')
+  async chatReport(@ConnectedSocket() socket: Socket, @MessageBody() body: { gameId?: string; messageId?: unknown }) {
+    try { await this.chat.report(identOf(socket, body?.gameId), body?.messageId); return { ok: true }; } catch (e) { return { ok: false, error: errorCode(e) }; }
+  }
+
   @SubscribeMessage('chat:mute')
   async chatMute(@ConnectedSocket() socket: Socket, @MessageBody() body: { gameId?: string; playerId?: unknown; muted?: unknown }) {
     try { await this.chat.mute(identOf(socket, body?.gameId), body?.playerId, body?.muted); return { ok: true }; } catch (e) { return { ok: false, error: errorCode(e) }; }

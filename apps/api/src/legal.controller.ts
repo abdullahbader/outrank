@@ -1,0 +1,140 @@
+import { Controller, Get, Header } from '@nestjs/common';
+
+/**
+ * The privacy policy and terms of use, in Arabic and English, as plain web pages. The app links
+ * here and so do the Google Play and App Store listings (both stores require a public link).
+ * The contact address comes from SUPPORT_EMAIL.
+ */
+const UPDATED = '2026-12-02';
+
+function page(title: string, ar: string, en: string): string {
+  const email = process.env.SUPPORT_EMAIL;
+  const contactAr = email ? `<a href="mailto:${email}">${email}</a>` : 'خيارات الدعم داخل التطبيق (الملف الشخصي)';
+  const contactEn = email ? `<a href="mailto:${email}">${email}</a>` : 'the support options in the app (Profile)';
+  return `<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #F5FAF6; color: #17301F; font: 16px/1.7 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  section { background: #fff; border: 1px solid #DCE8DF; border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  h1 { font-size: 26px; margin: 0 0 4px; color: #237A50; }
+  h2 { font-size: 18px; margin: 24px 0 6px; }
+  p, li { margin: 6px 0; }
+  .muted { color: #5B6F62; font-size: 14px; }
+  a { color: #237A50; }
+  nav { text-align: center; margin-bottom: 20px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#ar">العربية</a> · <a href="#en">English</a></nav>
+<section id="ar" dir="rtl" lang="ar">${ar.replaceAll('{contact}', contactAr)}<p class="muted">آخر تحديث: ${UPDATED}</p></section>
+<section id="en" dir="ltr" lang="en">${en.replaceAll('{contact}', contactEn)}<p class="muted">Last updated: ${UPDATED}</p></section>
+</main>
+</body>
+</html>`;
+}
+
+const PRIVACY_AR = `
+<h1>سياسة الخصوصية — أوت رانك</h1>
+<p>أوت رانك لعبة جماعية. نجمع أقل قدر ممكن من البيانات لتعمل اللعبة، ولا نبيع بياناتك ولا نعرض إعلانات ولا نتتبعك بين التطبيقات.</p>
+<h2>ما الذي نجمعه</h2>
+<ul>
+<li><b>معرّف عشوائي للجوال:</b> يُنشأ عند أول تشغيل ليعرفك الخادم دون حساب أو بريد أو رقم هاتف.</li>
+<li><b>الاسم والصورة الرمزية واللغة:</b> ما تختاره أنت في ملفك الشخصي، ويظهر للاعبين معك.</li>
+<li><b>بيانات اللعب:</b> الألعاب التي تستضيفها أو تنضم إليها، والإجابات والنقاط، لعرض النتائج وإحصاءاتك.</li>
+<li><b>رسائل الدردشة:</b> ما تكتبه في دردشة اللعبة، ويراه من في اللعبة نفسها فقط.</li>
+</ul>
+<h2>الميكروفون والكاميرا</h2>
+<ul>
+<li><b>الميكروفون:</b> يُستخدم فقط عندما تنضم إلى المحادثة الصوتية. ينتقل صوتك مباشرة إلى اللاعبين في اللعبة عبر خدمة LiveKit، ولا نسجله ولا نحفظه.</li>
+<li><b>الكاميرا:</b> تُستخدم فقط لمسح رمز QR للانضمام إلى لعبة. تُعالج الصورة على جوالك ولا تُرفع.</li>
+</ul>
+<h2>أين تُحفظ البيانات ومن يعالجها</h2>
+<p>تعمل اللعبة على خوادم Render، وتُحفظ البيانات في قاعدة بيانات Neon، وتمر المحادثة الصوتية عبر LiveKit. قد تكون هذه الخوادم خارج بلدك. تنتقل البيانات مشفرة (HTTPS).</p>
+<h2>مدة الحفظ والحذف</h2>
+<p>نحتفظ بسجلات الألعاب لعرض النتائج والإحصاءات. يمكنك حذف بياناتك في أي وقت من التطبيق: <b>الملف الشخصي ← حذف بياناتي</b>. يحذف ذلك اسمك وصورتك وإحصاءاتك ورسائلك، ويستبدل اسمك بكلمة «لاعب» في الألعاب السابقة. حذف التطبيق من جوالك يزيل البيانات المحفوظة عليه.</p>
+<h2>الأطفال</h2>
+<p>اللعبة غير موجهة للأطفال دون 13 عامًا، ولا نجمع بيانات منهم عن قصد.</p>
+<h2>التواصل</h2>
+<p>لأي سؤال أو طلب بخصوص بياناتك: {contact}.</p>
+<h2>التغييرات</h2>
+<p>قد نحدّث هذه السياسة، وسنغيّر تاريخ آخر تحديث أدناه.</p>`;
+
+const PRIVACY_EN = `
+<h1>Privacy policy — Outrank</h1>
+<p>Outrank is a party game. We collect as little as possible to make the game work. We do not sell your data, show ads, or track you across apps.</p>
+<h2>What we collect</h2>
+<ul>
+<li><b>A random phone ID:</b> created the first time you open the app, so the server knows you without an account, email or phone number.</li>
+<li><b>Name, picture and language:</b> what you choose in your profile. Other players in your games see your name and picture.</li>
+<li><b>Game data:</b> the games you host or join, your answers and scores, to show results and your stats.</li>
+<li><b>Chat messages:</b> what you write in a game's chat. Only people in that game can see them.</li>
+</ul>
+<h2>Microphone and camera</h2>
+<ul>
+<li><b>Microphone:</b> used only when you join a game's voice chat. Your voice goes live to the other players through LiveKit. We do not record or store it.</li>
+<li><b>Camera:</b> used only to scan a game's QR code. The picture is read on your phone and never uploaded.</li>
+</ul>
+<h2>Where data is kept and who handles it</h2>
+<p>The game runs on Render servers, data is kept in a Neon database, and voice chat goes through LiveKit. These servers may be outside your country. Data travels encrypted (HTTPS).</p>
+<h2>How long we keep it, and deleting it</h2>
+<p>We keep game records to show results and stats. You can delete your data at any time in the app: <b>Profile → Delete my data</b>. This removes your name, picture, stats and chat messages, and replaces your name with "Player" in past games. Removing the app deletes what it saved on your phone.</p>
+<h2>Children</h2>
+<p>Outrank is not meant for children under 13, and we do not knowingly collect their data.</p>
+<h2>Contact</h2>
+<p>For any question or request about your data: {contact}.</p>
+<h2>Changes</h2>
+<p>We may update this policy and will change the date below when we do.</p>`;
+
+const TERMS_AR = `
+<h1>شروط الاستخدام — أوت رانك</h1>
+<p>باستخدامك أوت رانك فإنك توافق على هذه الشروط.</p>
+<h2>الاحترام</h2>
+<ul>
+<li>لا تكتب أو تقل في الدردشة أو المحادثة الصوتية ما هو مسيء أو عنصري أو مهدد أو غير لائق، ولا تستخدم اسمًا مسيئًا.</li>
+<li>يمكن لأي لاعب الإبلاغ عن رسالة أو إخفاء رسائل لاعب آخر، ويمكن للمضيف حذف الرسائل وكتم اللاعبين. تُخفى الرسالة تلقائيًا إذا أبلغ عنها أكثر من لاعب.</li>
+<li>قد نحذف المحتوى المسيء أو نمنع من يسيء الاستخدام.</li>
+</ul>
+<h2>المضيف</h2>
+<p>المضيف يدير اللعبة ويحكم على الإجابات. النتائج للتسلية فقط ولا جوائز مالية.</p>
+<h2>الأسئلة</h2>
+<p>نجتهد في دقة الأسئلة والترتيب ومصادرها، لكنها قد تحتوي أخطاء أو تتغير مع الوقت. إن وجدت خطأ فأخبرنا.</p>
+<h2>الخدمة</h2>
+<p>نقدم اللعبة «كما هي» وقد تتوقف أو تتغير أحيانًا. لا نتحمل مسؤولية أي خسارة ناتجة عن استخدامها في حدود ما يسمح به القانون.</p>
+<h2>التواصل</h2>
+<p>{contact}</p>`;
+
+const TERMS_EN = `
+<h1>Terms of use — Outrank</h1>
+<p>By using Outrank you agree to these terms.</p>
+<h2>Be respectful</h2>
+<ul>
+<li>Do not write or say anything abusive, racist, threatening or inappropriate in chat or voice chat, and do not use an offensive name.</li>
+<li>Any player can report a message or hide another player's messages, and the host can delete messages and mute players. A message is hidden automatically when more than one player reports it.</li>
+<li>We may remove offensive content and block people who misuse the game.</li>
+</ul>
+<h2>The host</h2>
+<p>The host runs the game and rules on answers. Scores are for fun only; there are no money prizes.</p>
+<h2>Questions</h2>
+<p>We work to keep the questions, rankings and sources accurate, but they may contain mistakes or change over time. Tell us if you find one.</p>
+<h2>The service</h2>
+<p>The game is provided "as is" and may sometimes stop or change. To the extent the law allows, we are not liable for any loss from using it.</p>
+<h2>Contact</h2>
+<p>{contact}</p>`;
+
+@Controller()
+export class LegalController {
+  @Get('privacy')
+  @Header('content-type', 'text/html; charset=utf-8')
+  privacy() { return page('Outrank — Privacy policy | سياسة الخصوصية', PRIVACY_AR, PRIVACY_EN); }
+
+  @Get('terms')
+  @Header('content-type', 'text/html; charset=utf-8')
+  terms() { return page('Outrank — Terms of use | شروط الاستخدام', TERMS_AR, TERMS_EN); }
+}

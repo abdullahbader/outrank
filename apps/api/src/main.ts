@@ -6,6 +6,7 @@ import { ChatService } from './chat.service';
 import { ContentService } from './content.service';
 import { GameGateway } from './game.gateway';
 import { GamesService } from './games.service';
+import { LegalController } from './legal.controller';
 import { HttpController } from './http.controller';
 import { PrismaService } from './prisma.service';
 import { RealtimeService } from './realtime.service';
@@ -13,7 +14,7 @@ import { DeviceGuard } from './auth';
 import { VoiceService } from './voice.service';
 
 @Module({
-  controllers: [HttpController],
+  controllers: [HttpController, LegalController],
   providers: [PrismaService, ContentService, RealtimeService, GamesService, ChatService, GameGateway, DeviceGuard, VoiceService],
 })
 class AppModule {}

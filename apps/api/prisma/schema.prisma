@@ -200,7 +200,21 @@ model GameMessage {
   text      String
   at        DateTime  @default(now())
   deletedAt DateTime? @map("deleted_at")
+  reports   ChatReport[]
 
   @@index([gameId, id])
   @@map("game_messages")
+}
+
+/// A player reported a chat message (store rules: users can flag offensive content).
+model ChatReport {
+  id               Int         @id @default(autoincrement())
+  messageId        Int         @map("message_id")
+  message          GameMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  gameId           String      @map("game_id")
+  reporterDeviceId String      @map("reporter_device_id")
+  at               DateTime    @default(now())
+
+  @@unique([messageId, reporterDeviceId])
+  @@map("chat_reports")
 }

@@ -110,6 +110,7 @@ export function useGame(gameId: string | undefined) {
     send: (text: string) => emit<{ ok: boolean; error?: string }>('chat:send', { text }),
     remove: (messageId: number) => emit<{ ok: boolean; error?: string }>('chat:delete', { messageId }),
     mute: (playerId: string, on: boolean) => emit<{ ok: boolean; error?: string }>('chat:mute', { playerId, muted: on }),
+    report: (messageId: number) => emit<{ ok: boolean; error?: string }>('chat:report', { messageId }),
     react: (emoji: string) => emit<{ ok: boolean; error?: string }>('react', { emoji }),
   };
 

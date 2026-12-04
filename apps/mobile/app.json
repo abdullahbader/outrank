@@ -3,7 +3,7 @@
     "name": "Outrank",
     "slug": "outrank",
     "scheme": "outrank",
-    "version": "0.2.7",
+    "version": "0.2.8",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F5FAF6",
@@ -13,12 +13,14 @@
       "infoPlist": {
         "NSCameraUsageDescription": "The camera is used only to scan a game's QR code so you can join it.",
         "NSMicrophoneUsageDescription": "The microphone is used only when you join a game's voice chat, so the other players can hear you."
+      },
+      "config": {
+        "usesNonExemptEncryption": false
       }
     },
     "android": {
       "package": "com.outrank.app",
       "permissions": [
-        "CAMERA",
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
@@ -27,7 +29,13 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F5FAF6"
       },
-      "versionCode": 9
+      "versionCode": 10,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -38,7 +46,12 @@
     },
     "plugins": [
       "expo-router",
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       "expo-localization",
       "expo-font",
       [
@@ -58,7 +71,12 @@
           "resizeMode": "contain"
         }
       ],
-      "expo-audio",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": false
+        }
+      ],
       "expo-video",
       "@livekit/react-native-expo-plugin",
       "@config-plugins/react-native-webrtc"

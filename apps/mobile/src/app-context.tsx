@@ -19,6 +19,8 @@ interface AppState {
   setLocale: (l: AppLocale) => void;
   profile: Profile;
   saveProfile: (p: Partial<Pick<Profile, 'name' | 'color' | 'emoji'>>) => Promise<void>;
+  /** Deletes this phone's data on the server and here, then starts fresh as a new guest. */
+  deleteMyData: () => Promise<void>;
   errorText: (e: unknown) => string;
   retry: () => void;
 }
@@ -99,6 +101,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     await api('PATCH', '/devices/me', { ...(name ? { displayName: name.slice(0, 20) } : {}), ...(p.color ? { avatarColor: p.color } : {}), ...(p.emoji ? { avatarEmoji: p.emoji } : {}) }).catch(() => {});
   }, []);
 
+  const deleteMyData = useCallback(async () => {
+    await api('DELETE', '/devices/me');
+    for (const k of [K.token, K.name, K.emoji, K.color, 'outrank.daily', 'outrank.playedQuestions', 'outrank.tvCode']) await storage.remove(k);
+    await storage.removeLarge('outrank.localGame');
+    setApiToken(null);
+    setProfile({ deviceId: null, name: '', color: avatarColors[0], emoji: '' });
+    setReady(false);
+    setAttempt((n) => n + 1);
+  }, []);
+
   const errorText = useCallback((e: unknown) => {
     const code = e instanceof ApiError ? e.code : typeof e === 'string' ? e : null;
     if (code === 'OFFLINE') return t('common.offline');
@@ -110,9 +122,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [t]);
 
   const value = useMemo<AppState>(() => ({
-    ready, online, locale, rtl: isRtl(locale), t, setLocale, profile, saveProfile, errorText,
+    ready, online, locale, rtl: isRtl(locale), t, setLocale, profile, saveProfile, deleteMyData, errorText,
     retry: () => { setReady(false); setAttempt((n) => n + 1); },
-  }), [ready, online, locale, t, setLocale, profile, saveProfile, errorText]);
+  }), [ready, online, locale, t, setLocale, profile, saveProfile, deleteMyData, errorText]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

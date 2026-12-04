@@ -219,6 +219,32 @@ export class GamesService implements OnModuleInit {
     }
   }
 
+  /**
+   * "Delete my data" (store rules): ends or leaves this phone's open games, removes its stats and
+   * chat messages, replaces its name with "Player" in every game it was in, clears its profile and
+   * makes its sign-in token useless. The empty record stays only so other players' games still add up.
+   */
+  async deleteDeviceData(deviceId: string) {
+    await this.closeOtherGames(deviceId);
+    await this.prisma.gameMessage.updateMany({ where: { deviceId }, data: { text: '', name: 'Player', deletedAt: new Date() } });
+    await this.prisma.gameResult.deleteMany({ where: { deviceId } });
+    const parts = await this.prisma.gameParticipant.findMany({ where: { deviceId }, select: { gameId: true, playerId: true } });
+    for (const p of parts) {
+      await this.prisma.gameParticipant.update({ where: { gameId_playerId: { gameId: p.gameId, playerId: p.playerId } }, data: { displayName: 'Player' } });
+      const g = await this.prisma.game.findUnique({ where: { id: p.gameId }, select: { state: true } });
+      const s = g?.state as unknown as GameState | undefined;
+      const pl = s?.players.find((x) => x.id === p.playerId);
+      if (s && pl) {
+        pl.name = 'Player'; delete pl.emoji;
+        await this.prisma.game.update({ where: { id: p.gameId }, data: { state: s as unknown as Prisma.InputJsonValue } });
+      }
+    }
+    await this.prisma.device.update({
+      where: { id: deviceId },
+      data: { displayName: null, avatarColor: null, avatarEmoji: null, locale: null, tokenHash: hashToken(newToken()) },
+    });
+  }
+
   /** Who is this device in this game? */
   async actorFor(gameId: string, deviceId: string): Promise<{ actor: Actor; viewer: Viewer }> {
     const game = await this.prisma.game.findUnique({ where: { id: gameId }, select: { hostDeviceId: true } });

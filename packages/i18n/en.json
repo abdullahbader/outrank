@@ -349,7 +349,11 @@
     "mute": "Mute {{name}}",
     "unmute": "Unmute {{name}}",
     "youAreMuted": "The host has muted you in the chat.",
-    "minimise": "Minimise chat"
+    "minimise": "Minimise chat",
+    "report": "Report message",
+    "reported": "Thanks. The message was reported.",
+    "hide": "Hide messages from {{name}}",
+    "hiddenN": "Messages hidden from {{n}} · Show all"
   },
   "nav": {
     "home": "Home",
@@ -554,5 +558,13 @@
     "unavailable": "Voice is not available right now.",
     "failed": "Could not join voice.",
     "privacy": "Voice goes live to the players in this game only. Nothing is recorded."
+  },
+  "legal": {
+    "title": "Privacy and data",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "delete": "Delete my data",
+    "deleteWarn": "This deletes your name, picture, stats and chat messages from Outrank, and leaves any game you are in. It cannot be undone.",
+    "deleteYes": "Yes, delete"
   }
 }

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { GameError } from './auth';
+import { cleanText } from './bad-words';
 import { PrismaService } from './prisma.service';
 import { RealtimeService, type SocketIdentity } from './realtime.service';
 
@@ -9,6 +10,8 @@ export const REACTIONS = ['😂', '🔥', '😱', '👏', '🤯', '😭', '🎯'
 export const CHAT_MAX_LENGTH = 200;
 const CHAT_PER_10S = 5;
 const REACTION_GAP_MS = 700;
+/** Reports from this many different people hide a message for everyone. */
+const REPORTS_TO_HIDE = 2;
 
 export interface ChatMessage {
   id: number;
@@ -59,7 +62,7 @@ export class ChatService {
     recent.push(now);
     this.sent.set(id.deviceId, recent);
     const row = await this.prisma.gameMessage.create({
-      data: { gameId: id.gameId, deviceId: id.deviceId, role: id.role, playerId: id.playerId, name: a.name, text },
+      data: { gameId: id.gameId, deviceId: id.deviceId, role: id.role, playerId: id.playerId, name: a.name, text: cleanText(text) },
     });
     const msg = toMessage(row);
     this.realtime.server?.to(this.realtime.room(id.gameId)).emit('chat:message', msg);
@@ -72,6 +75,28 @@ export class ChatService {
     const r = await this.prisma.gameMessage.updateMany({ where: { id: messageId, gameId: id.gameId, deletedAt: null }, data: { deletedAt: new Date() } });
     if (!r.count) throw new GameError('UNKNOWN_MESSAGE');
     this.realtime.server?.to(this.realtime.room(id.gameId)).emit('chat:deleted', { id: messageId });
+  }
+
+  /**
+   * Anyone in the game can report someone else's message. It is kept for review, and once
+   * REPORTS_TO_HIDE different people report it, it is hidden for everyone (the host can also delete it).
+   */
+  async report(id: SocketIdentity, messageId: unknown) {
+    if (typeof messageId !== 'number') throw new GameError('INVALID_INPUT');
+    await this.author(id); // must be in this game
+    const msg = await this.prisma.gameMessage.findFirst({ where: { id: messageId, gameId: id.gameId } });
+    if (!msg) throw new GameError('UNKNOWN_MESSAGE');
+    if (msg.deviceId === id.deviceId) throw new GameError('INVALID_INPUT');
+    await this.prisma.chatReport.upsert({
+      where: { messageId_reporterDeviceId: { messageId, reporterDeviceId: id.deviceId } },
+      create: { messageId, gameId: id.gameId, reporterDeviceId: id.deviceId },
+      update: {},
+    });
+    const count = await this.prisma.chatReport.count({ where: { messageId } });
+    if (count >= REPORTS_TO_HIDE && !msg.deletedAt) {
+      await this.prisma.gameMessage.update({ where: { id: messageId }, data: { deletedAt: new Date() } });
+      this.realtime.server?.to(this.realtime.room(id.gameId)).emit('chat:deleted', { id: messageId });
+    }
   }
 
   async mute(id: SocketIdentity, playerId: unknown, muted: unknown) {

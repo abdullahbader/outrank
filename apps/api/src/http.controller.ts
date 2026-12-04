@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import type { ZodSchema } from 'zod';
 import { CurrentDevice, DeviceGuard, GameError, hashToken, newToken, type AuthedDevice } from './auth';
 import { config } from './config';
@@ -62,6 +62,14 @@ export class HttpController {
   async me(@CurrentDevice() dev: AuthedDevice) {
     const d = await this.prisma.device.findUniqueOrThrow({ where: { id: dev.id } });
     return { deviceId: d.id, displayName: d.displayName, avatarColor: d.avatarColor, avatarEmoji: d.avatarEmoji, locale: d.locale };
+  }
+
+  /** Deletes this phone's data (name, picture, stats, chat messages). The app then starts fresh. */
+  @Delete('devices/me')
+  @UseGuards(DeviceGuard)
+  async deleteMe(@CurrentDevice() dev: AuthedDevice) {
+    await this.games.deleteDeviceData(dev.id);
+    return { ok: true };
   }
 
   @Get('devices/me/stats')

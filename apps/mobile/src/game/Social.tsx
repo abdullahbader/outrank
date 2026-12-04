@@ -17,6 +17,7 @@ export interface ChatApi {
   send: (text: string) => Res;
   remove: (id: number) => Res;
   mute: (playerId: string, on: boolean) => Res;
+  report: (messageId: number) => Res;
   react: (emoji: string) => Res;
 }
 
@@ -46,9 +47,20 @@ export function ChatButton() {
  * Talk and react during the game: a chat everyone in the game sees (host included), one-tap
  * reactions that float across every screen, and host moderation (delete a message, mute a player).
  */
-export function Social({ view, chat, onError, lift = 0 }: { view: LiveView; chat: ChatApi; onError: (code: string) => void; lift?: number }) {
+/** Who wrote a message or sent a reaction: the player, or the host. */
+const authorKey = (m: { role: string; playerId: string | null }) => m.playerId ?? 'host';
+
+export function Social({ view, chat: all, onError, lift = 0 }: { view: LiveView; chat: ChatApi; onError: (code: string) => void; lift?: number }) {
   const insets = useSafeAreaInsets();
   const { t } = useApp();
+  // People this phone chose to hide (block): their messages and reactions are not shown here.
+  const [hidden, setHidden] = useState<string[]>([]);
+  const chat: ChatApi = useMemo(() => (hidden.length ? {
+    ...all,
+    messages: all.messages.filter((m) => !hidden.includes(authorKey(m))),
+    reactions: all.reactions.filter((r) => !hidden.includes(authorKey(r))),
+  } : all), [all, hidden]);
+  const hide = (key: string, on: boolean) => setHidden((h) => (on ? [...new Set([...h, key])] : h.filter((x) => x !== key)));
   const [open, setOpen] = useState(false);
   const [picker, setPicker] = useState(false);
   const [seen, setSeen] = useState(chat.messages.length ? chat.messages[chat.messages.length - 1].id : 0);
@@ -97,13 +109,15 @@ export function Social({ view, chat, onError, lift = 0 }: { view: LiveView; chat
           </Pressable>
         </View>
       ) : null}
-      <ChatSheet view={view} chat={chat} open={open} onClose={() => setOpen(false)} onError={onError} mine={mine} amMuted={amMuted} react={react} />
+      <ChatSheet view={view} chat={chat} open={open} onClose={() => setOpen(false)} onError={onError} mine={mine} amMuted={amMuted} react={react}
+        hiddenCount={hidden.length} onHide={(key) => hide(key, true)} onShowAll={() => setHidden([])} />
     </>
   );
 }
 
-function ChatSheet({ view, chat, open, onClose, onError, mine, amMuted, react }: {
+function ChatSheet({ view, chat, open, onClose, onError, mine, amMuted, react, hiddenCount, onHide, onShowAll }: {
   view: LiveView; chat: ChatApi; open: boolean; onClose: () => void; onError: (c: string) => void; mine: (m: ChatMessage) => boolean; amMuted: boolean; react: (e: string) => void;
+  hiddenCount: number; onHide: (key: string) => void; onShowAll: () => void;
 }) {
   const { t, locale } = useApp();
   const insets = useSafeAreaInsets();
@@ -112,6 +126,8 @@ function ChatSheet({ view, chat, open, onClose, onError, mine, amMuted, react }:
   const [menu, setMenu] = useState<ChatMessage | null>(null);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const host = view.role === 'host';
+  const [notice, setNotice] = useState('');
+  useEffect(() => { if (!notice) return; const id = setTimeout(() => setNotice(''), 3000); return () => clearTimeout(id); }, [notice]);
 
   useEffect(() => { if (open) setTimeout(() => scroll.current?.scrollToEnd({ animated: false }), 50); }, [open, chat.messages.length]);
 
@@ -142,7 +158,7 @@ function ChatSheet({ view, chat, open, onClose, onError, mine, amMuted, react }:
               const tint = m.role === 'host' ? color.gold : avatarColor(m.playerId ?? m.name);
               const isMuted = !!m.playerId && chat.muted.includes(m.playerId);
               return (
-                <Pressable key={m.id} onLongPress={host ? () => setMenu(m) : undefined} delayLongPress={350}
+                <Pressable key={m.id} onLongPress={!me ? () => setMenu(m) : undefined} delayLongPress={350}
                   style={[styles.msgRow, me ? { flexDirection: 'row-reverse' } : null]}>
                   {!me ? <Avatar name={m.name} tint={tint} size={28} /> : null}
                   <View style={[styles.bubble, me ? styles.bubbleMe : null]}>
@@ -156,7 +172,7 @@ function ChatSheet({ view, chat, open, onClose, onError, mine, amMuted, react }:
                     <Txt auto color={me ? color.accentInk : color.text}>{m.text}</Txt>
                     <Txt v="small" color={me ? color.accentInk : color.textFaint} style={{ fontSize: 11, opacity: 0.8 }}>{time(m.at)}</Txt>
                   </View>
-                  {host ? (
+                  {!me ? (
                     <Pressable onPress={() => setMenu(m)} accessibilityRole="button" accessibilityLabel={t('chat.options')} hitSlop={8} style={styles.more}>
                       <Feather name="more-horizontal" size={16} color={color.textFaint} />
                     </Pressable>
@@ -165,6 +181,12 @@ function ChatSheet({ view, chat, open, onClose, onError, mine, amMuted, react }:
               );
             })}
           </ScrollView>
+          {notice ? <Txt v="small" color={color.good} center>{notice}</Txt> : null}
+          {hiddenCount ? (
+            <Pressable onPress={onShowAll} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'center', marginTop: space(1) }}>
+              <Txt v="small" color={color.accent}>{t('chat.hiddenN', { n: hiddenCount })}</Txt>
+            </Pressable>
+          ) : null}
           <Row gap={1} style={{ justifyContent: 'center', marginVertical: space(2), opacity: amMuted ? 0.4 : 1 }}>
             {REACTIONS.map((e) => (
               <Pressable key={e} disabled={amMuted} onPress={() => react(e)} accessibilityRole="button" accessibilityLabel={e} style={styles.emojiSmall}><Text style={{ fontSize: 20 }}>{e}</Text></Pressable>
@@ -193,8 +215,10 @@ function ChatSheet({ view, chat, open, onClose, onError, mine, amMuted, react }:
             <Pressable style={[styles.backdrop, { alignItems: 'center', justifyContent: 'center', padding: space(6) }]} onPress={() => setMenu(null)}>
               <View style={styles.menu}>
                 <Txt v="small" dim numberOfLines={2}>{menu?.name}: {menu?.text}</Txt>
-                <MenuItem icon="trash-2" label={t('chat.delete')} tint={color.bad} onPress={async () => { const m = menu; setMenu(null); if (m) { const r = await chat.remove(m.id); if (!r.ok && r.error) onError(r.error); } }} />
-                {menu?.playerId ? (
+                <MenuItem icon="alert-octagon" label={t('chat.report')} tint={color.bad} onPress={async () => { const m = menu; setMenu(null); if (m) { const r = await chat.report(m.id); if (!r.ok && r.error) onError(r.error); else setNotice(t('chat.reported')); } }} />
+                <MenuItem icon="eye-off" label={t('chat.hide', { name: menu?.name ?? '' })} onPress={() => { const m = menu; setMenu(null); if (m) onHide(authorKey(m)); }} />
+                {host ? <MenuItem icon="trash-2" label={t('chat.delete')} tint={color.bad} onPress={async () => { const m = menu; setMenu(null); if (m) { const r = await chat.remove(m.id); if (!r.ok && r.error) onError(r.error); } }} /> : null}
+                {host && menu?.playerId ? (
                   chat.muted.includes(menu.playerId)
                     ? <MenuItem icon="mic" label={t('chat.unmute', { name: menu.name })} onPress={async () => { const m = menu; setMenu(null); if (m?.playerId) await chat.mute(m.playerId, false); }} />
                     : <MenuItem icon="mic-off" label={t('chat.mute', { name: menu.name })} onPress={async () => { const m = menu; setMenu(null); if (m?.playerId) await chat.mute(m.playerId, true); }} />
