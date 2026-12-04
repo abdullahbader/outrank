@@ -132,6 +132,46 @@ const TERMS_EN = `
 <h2>Contact</h2>
 <p>{contact}</p>`;
 
+const DELETE_AR = `
+<h1>حذف حسابك وبياناتك — أوت رانك</h1>
+<p>يمكنك حذف بياناتك في أي وقت، كلها أو جزءًا منها.</p>
+<h2>من داخل التطبيق (أسرع طريقة)</h2>
+<ol>
+<li>افتح أوت رانك واضغط على <b>الملف الشخصي</b>.</li>
+<li>اضغط <b>حذف بياناتي</b> ثم أكّد.</li>
+</ol>
+<p>يحذف ذلك فورًا: اسمك، صورتك، إحصاءاتك، رسائل الدردشة، وحسابك (البريد الإلكتروني والجنس ورقم الجوال). يبقى اسمك في الألعاب السابقة مستبدلًا بكلمة «لاعب» حتى تبقى نتائج اللاعبين الآخرين صحيحة.</p>
+<h2>حذف جزء من بياناتك فقط</h2>
+<ul>
+<li><b>الصورة الشخصية:</b> الملف الشخصي ← إزالة الصورة.</li>
+<li><b>رقم الجوال:</b> الملف الشخصي ← امسح الرقم ثم احفظ.</li>
+<li><b>أي شيء آخر</b> (مثل رسائل الدردشة أو الإحصاءات): راسلنا على {contact} واذكر ما تريد حذفه.</li>
+</ul>
+<h2>إن لم يعد التطبيق لديك</h2>
+<p>راسلنا على {contact} من البريد المرتبط بحسابك واكتب «احذف حسابي». نحذف الحساب وكل بياناته خلال 30 يومًا ونؤكد لك ذلك بالبريد.</p>
+<h2>ما الذي قد نحتفظ به</h2>
+<p>لا نحتفظ بأي بيانات شخصية بعد الحذف. تبقى نتائج الألعاب السابقة دون اسمك (باسم «لاعب»).</p>`;
+
+const DELETE_EN = `
+<h1>Delete your account and data — Outrank</h1>
+<p>You can delete your data at any time, all of it or only part of it.</p>
+<h2>In the app (fastest)</h2>
+<ol>
+<li>Open Outrank and tap <b>Profile</b>.</li>
+<li>Tap <b>Delete my data</b> and confirm.</li>
+</ol>
+<p>This deletes right away: your name, picture, stats, chat messages and your account (email, gender, phone number). Past games keep a "Player" in your place so other players' results still add up.</p>
+<h2>Delete only some of your data</h2>
+<ul>
+<li><b>Profile photo:</b> Profile → Remove photo.</li>
+<li><b>Phone number:</b> Profile → clear the number and save.</li>
+<li><b>Anything else</b> (such as chat messages or stats): email {contact} and tell us what to delete.</li>
+</ul>
+<h2>If you no longer have the app</h2>
+<p>Email {contact} from the address linked to your account and write "Delete my account". We delete the account and all its data within 30 days and confirm by email.</p>
+<h2>What we may keep</h2>
+<p>No personal data is kept after deletion. Past game results stay, without your name (shown as "Player").</p>`;
+
 @Controller()
 export class LegalController {
   @Get('privacy')
@@ -141,4 +181,9 @@ export class LegalController {
   @Get('terms')
   @Header('content-type', 'text/html; charset=utf-8')
   terms() { return page('Outrank — Terms of use | شروط الاستخدام', TERMS_AR, TERMS_EN); }
+
+  /** Google Play asks for a web link where people can ask to delete their account and data. */
+  @Get(['delete-account', 'delete-data'])
+  @Header('content-type', 'text/html; charset=utf-8')
+  deleteAccount() { return page('Outrank — Delete your data | حذف بياناتك', DELETE_AR, DELETE_EN); }
 }

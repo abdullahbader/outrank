@@ -157,6 +157,10 @@ export class AccountsController {
   @UseGuards(DeviceGuard)
   async removePhoto(@CurrentDevice() dev: AuthedDevice) {
     await this.prisma.photo.deleteMany({ where: { deviceId: dev.id } });
+    // The profile no longer points at the deleted photo (back to initials).
+    await this.prisma.device.updateMany({ where: { id: dev.id, avatarEmoji: { startsWith: 'photo:' } }, data: { avatarEmoji: null } });
+    const d = await this.prisma.device.findUnique({ where: { id: dev.id }, select: { accountId: true } });
+    if (d?.accountId) await this.prisma.account.updateMany({ where: { id: d.accountId, avatarEmoji: { startsWith: 'photo:' } }, data: { avatarEmoji: null } });
     return { ok: true };
   }
 }

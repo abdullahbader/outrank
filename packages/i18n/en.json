@@ -293,7 +293,8 @@
     "choose": "Choose photo",
     "take": "Take photo",
     "mine": "My photo",
-    "cameraDenied": "Allow camera access in your phone settings to take a photo."
+    "cameraDenied": "Allow camera access in your phone settings to take a photo.",
+    "remove": "Remove photo"
   },
   "feed": {
     "correct": "{{name}} · #{{rank}} {{answer}}",

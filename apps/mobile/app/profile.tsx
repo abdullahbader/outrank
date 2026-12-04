@@ -79,6 +79,17 @@ export default function Profile() {
     } catch (e) { setPhotoError(errorText(e)); }
     setPhotoBusy(false);
   };
+  // Deletes the photo from the server; the picture goes back to initials.
+  const removePhoto = async () => {
+    setPhotoError('');
+    setPhotoBusy(true);
+    try {
+      await api('DELETE', '/devices/me/photo');
+      setEmoji('');
+      await saveProfile({ emoji: '' });
+    } catch (e) { setPhotoError(errorText(e)); }
+    setPhotoBusy(false);
+  };
   const dirty = name.trim() !== profile.name || tint !== profile.color || emoji !== profile.emoji;
 
   const save = async () => {
@@ -114,6 +125,11 @@ export default function Profile() {
           <View style={{ flex: 1 }}><Button label={t('photo.choose')} icon="image" kind="secondary" size="sm" busy={photoBusy} onPress={() => pickPhoto(false)} /></View>
           <View style={{ flex: 1 }}><Button label={t('photo.take')} icon="camera" kind="secondary" size="sm" disabled={photoBusy} onPress={() => pickPhoto(true)} /></View>
         </Row>
+        {photoUrl(profile.emoji) ? (
+          <View style={{ alignItems: 'flex-start', marginBottom: space(3) }}>
+            <Button label={t('photo.remove')} icon="trash-2" kind="ghost" size="sm" disabled={photoBusy} onPress={removePhoto} />
+          </View>
+        ) : null}
         {photoError ? <Txt v="small" color={color.bad} style={{ marginBottom: space(2) }}>{photoError}</Txt> : null}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space(2) }}>
           {photoUrl(profile.emoji) ? (
