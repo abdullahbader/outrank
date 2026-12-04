@@ -581,7 +581,6 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
           const isZipped = zipped.has(id);
           const pickable = picking && (zipping ? zipTargets.includes(id) : !isZipped);
           const tappable = pickable || (!picking && !!onRemove);
-          const next = !big && id === r.nextPlayerId && !r.open && !r.finished;
           return (
             <Animated.View key={id} style={{ position: 'absolute', bottom: 0, left: pos.get(id)!, width: w, alignItems: 'center', zIndex: big ? 2 : 1 }}>
               {big ? (
@@ -598,7 +597,6 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
                   </Svg>
                 </View>
               ) : null}
-              {next ? <View style={styles.nextTag}><Txt v="small" color={color.accentDeep} style={{ fontSize: 10, lineHeight: 13, fontWeight: '800' }}>{t('game.nextShort')}</Txt></View> : null}
               <View style={big ? { marginTop: (STRIP_H - 34 - RING) / 2 - 2 + (RING - AV_BIG) / 2 } : null}>
                 <Seat view={view} id={id} size={big ? AV_BIG : avSmall} w={w} status={states.get(id) ?? 'waiting'} current={big}
                   zipped={isZipped} pickable={pickable} picked={false} onPress={tappable ? () => onSeat(id) : undefined} />
@@ -641,8 +639,7 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
       ) : null}
       {status ? <View style={[styles.statusCard, view.me?.isMyTurn ? { backgroundColor: color.tint, borderColor: color.accent } : null]}>{status}</View> : null}
       <Row gap={3} style={{ justifyContent: 'center', flexWrap: 'wrap', marginTop: space(2) }}>
-        {r.nextPlayerId && !r.open ? <Txt v="small" dim style={{ fontWeight: '600' }}>{t('game.next', { name: p.name(r.nextPlayerId) })}</Txt> : null}
-        <Txt v="small" dim style={{ fontWeight: '600' }}>· {t('game.lap', { n: r.lap })}</Txt>
+        <Txt v="small" dim style={{ fontWeight: '600' }}>{t('game.lap', { n: r.lap })}</Txt>
         {[...zipped].map((id) => <Txt key={id} v="small" color={color.zip} style={{ fontWeight: '600' }}>· {t('game.zippedNote', { name: p.name(id) })}</Txt>)}
       </Row>
       {host && onRemove && !picking ? <Txt v="small" faint center style={{ fontSize: 11, marginTop: 2 }}>{t('remove.seatHint')}</Txt> : null}
@@ -1075,6 +1072,7 @@ export function AnswerFeed({ view, run }: { view: LiveView; run: (a: ActionInput
   const L = useLocalized();
   const p = people(view);
   const [undo, setUndo] = useState<string | null>(null);
+  const [open, setOpen] = useState(false); // the moves list starts folded so it does not crowd the screen
   const r = view.round!;
   const list = [...r.attempts].reverse();
   const latestValid = [...r.attempts].reverse().find((a) => !a.voided)?.id;
@@ -1082,7 +1080,13 @@ export function AnswerFeed({ view, run }: { view: LiveView; run: (a: ActionInput
   const target = list.find((a) => a.id === undo);
   return (
     <View>
-      {list.map((a) => {
+      <Pressable onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }}
+        style={({ pressed }) => [styles.feedToggle, { opacity: pressed ? 0.7 : 1 }]}>
+        <Feather name="format-list-bulleted" size={18} color={color.textDim} />
+        <Txt v="small" style={{ flex: 1, fontWeight: '700' }}>{t('feed.toggle', { n: list.length })}</Txt>
+        <Feather name={open ? 'chevron-up' : 'chevron-down'} size={20} color={color.textDim} />
+      </Pressable>
+      {open ? list.map((a) => {
         const tone = a.voided ? color.textFaint : a.outcome === 'correct' ? (a.cancelledByStreak ? color.bad : a.points < 0 ? color.bad : color.good) : color.bad;
         const label = a.outcome === 'correct'
           ? t('feed.correct', { name: p.name(a.playerId), rank: a.rank ?? '?', answer: a.text ? L(a.text) : '' })
@@ -1113,7 +1117,7 @@ export function AnswerFeed({ view, run }: { view: LiveView; run: (a: ActionInput
             ) : null}
           </Row>
         );
-      })}
+      }) : null}
       <Modal visible={!!target} transparent animationType="fade" onRequestClose={() => setUndo(null)}>
         <DirectionRoot>
           <Pressable style={styles.backdrop} onPress={() => setUndo(null)}>
@@ -1200,8 +1204,8 @@ const styles = StyleSheet.create({
   catTag: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 28, paddingHorizontal: 10, borderRadius: radius.pill, backgroundColor: color.text },
   ladderRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: space(3.5), paddingTop: space(3), borderTopWidth: 1.5, borderStyle: 'dashed', borderColor: color.line },
   halo: { position: 'absolute', backgroundColor: color.accent },
+  feedToggle: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 46, paddingHorizontal: 14, marginBottom: space(2), borderRadius: 14, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
   removeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 12, borderRadius: 14, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
-  nextTag: { position: 'absolute', top: -19, paddingHorizontal: 6, height: 16, borderRadius: radius.pill, backgroundColor: color.tint, borderWidth: 1, borderColor: color.accent, justifyContent: 'center', zIndex: 3 },
   statusCard: { alignSelf: 'stretch', marginTop: space(3), paddingVertical: space(3), paddingHorizontal: space(4), borderRadius: radius.lg, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
   namePill: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 22, maxWidth: 72, paddingHorizontal: 8, borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line, marginTop: 6 },
   power: { width: 50, height: 48, borderRadius: 16, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },

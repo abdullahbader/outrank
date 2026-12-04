@@ -231,8 +231,7 @@
     "streakGives": "Streak gives one more answer now",
     "useStreakMore": "Use Streak · another answer",
     "addedToScore": "Added to their points",
-    "zippedNote": "{{name}} is zipped this question",
-    "nextShort": "next"
+    "zippedNote": "{{name}} is zipped this question"
   },
   "cards": {
     "wild": "Wild",
@@ -310,7 +309,8 @@
     "comboTag": "11+12 combo",
     "openTag": "Open",
     "passedCost": "{{name}} passed again: −1",
-    "zipped": "{{name}} zipped {{target}} for this question"
+    "zipped": "{{name}} zipped {{target}} for this question",
+    "toggle": "All moves this question ({{n}})"
   },
   "results": {
     "title": "The full ranking",

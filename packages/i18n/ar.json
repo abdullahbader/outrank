@@ -231,8 +231,7 @@
     "streakGives": "ستريك يمنح إجابة إضافية الآن",
     "useStreakMore": "استخدم ستريك · إجابة أخرى",
     "addedToScore": "أُضيفت إلى النقاط",
-    "zippedNote": "{{name}} مُسكَت في هذا السؤال",
-    "nextShort": "التالي"
+    "zippedNote": "{{name}} مُسكَت في هذا السؤال"
   },
   "cards": {
     "wild": "وايلد",
@@ -310,7 +309,8 @@
     "comboTag": "كومبو 11+12",
     "openTag": "مفتوح",
     "passedCost": "{{name}} مرّر مرة ثانية: −1",
-    "zipped": "{{name}} سكّر على {{target}} لهذا السؤال"
+    "zipped": "{{name}} سكّر على {{target}} لهذا السؤال",
+    "toggle": "كل الحركات في هذا السؤال ({{n}})"
   },
   "results": {
     "title": "الترتيب الكامل",
