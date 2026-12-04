@@ -17,7 +17,7 @@ import { TvButton } from './TvButton';
 import { useSpeaking, VoiceButton } from './Voice';
 import { ChatButton, FunButton } from './Social';
 import { has3D, Icon3D, type Icon3DName } from '../icons3d';
-import Svg, { Circle, Line } from 'react-native-svg';
+import Svg, { Circle, Defs, Line, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { people, turnStates } from './helpers';
 
 type Act = (a: ActionInput) => Promise<ActResult>;
@@ -300,6 +300,16 @@ function Seat({ view, id, size, status, current, zipped, pickable, picked, onPre
       ) : null}
     </Pressable>
   );
+}
+
+/** Lighter (amt > 0) or darker (amt < 0) version of a #RRGGBB colour. */
+function shade(hex: string, amt: number): string {
+  const m = /^#?([0-9a-f]{6})/i.exec(hex);
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  const ch = (v: number) => Math.round(amt >= 0 ? v + (255 - v) * amt : v * (1 + amt));
+  const r = ch((n >> 16) & 255), g = ch((n >> 8) & 255), b = ch(n & 255);
+  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
 }
 
 /** A power card tile in the circle: emoji, a count badge, the name under it. Lip in the card colour. */
@@ -724,7 +734,7 @@ function PlayerPanel({ view, run, busy, onZip }: { view: LiveView; run: (a: Acti
   if (!me) return null;
   const turn = view.round?.turn;
   const mine = me.isMyTurn && !!turn;
-  const cardW = Math.min(84, Math.floor((width - space(10) - space(6)) / 3));
+  const cardW = Math.min(104, Math.floor((width - space(10) - space(6)) / 3));
   return (
     <View>
       {view.round?.open && !view.round.finished ? <><Banner tone="info" icon="account-group" text={t('game.openPlayerHint')} /><Gap h={2} /></> : null}
@@ -822,7 +832,7 @@ function HandCard({ title, effect, tint, soft, emoji, badge, state, canUse, onUs
   const reduced = useReducedMotion();
   const used = state === 'used';
   const armed = state === 'armed';
-  const h = Math.round(w * 1.42);
+  const h = Math.round(w * 1.4);
   const [flipped, setFlipped] = useState(false);
   useEffect(() => { if (used) setFlipped(false); }, [used]);
   useEffect(() => {
@@ -853,33 +863,86 @@ function HandCard({ title, effect, tint, soft, emoji, badge, state, canUse, onUs
   };
   const caption = used ? t('cards.used') : armed ? t('cards.armed') : flipped ? (canUse ? t('cards.tapAgain') : t('cards.onlyYourTurn')) : title;
 
+  const dark = shade(tint, -0.35);
+  const light = shade(tint, 0.35);
+  const gid = `hc${title.length}${tint.slice(1)}`; // gradient ids, unique per card colour
+  const nameH = Math.round(h * 0.13);
+  const artH = Math.round(h * 0.4);
   const face = (
-    <View style={[styles.hcFace, { backgroundColor: tint }]}>
-      <View style={styles.hcInner}>
-        <View style={[styles.hcName, { backgroundColor: tint }]}>
-          <Txt numberOfLines={1} color={inkOn(tint)} style={{ flex: 1, fontSize: 11.5, lineHeight: 14, fontWeight: '900' }}>{title}</Txt>
-          <View style={[styles.hcBadge, { borderColor: tint }]}><Txt v="number" color={tint} style={{ fontSize: 9.5, lineHeight: 11 }}>{badge}</Txt></View>
-        </View>
-        <View style={[styles.hcArt, { backgroundColor: soft, borderColor: tint }]}>
-          <Icon3D name={emoji} size={Math.round(w * 0.38)} />
-        </View>
-        <View style={[styles.hcText, { borderColor: soft }]}>
-          <Txt numberOfLines={4} center color={color.text} style={{ fontSize: 9, lineHeight: 11.5 }}>{effect}</Txt>
+    <View style={{ flex: 1 }}>
+      {/* metal frame and parchment */}
+      <Svg width={w} height={h} style={StyleSheet.absoluteFill}>
+        <Defs>
+          <LinearGradient id={`${gid}f`} x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor={light} /><Stop offset="0.5" stopColor={tint} /><Stop offset="1" stopColor={dark} />
+          </LinearGradient>
+          <LinearGradient id={`${gid}g`} x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor="#FFF3C4" /><Stop offset="0.5" stopColor="#E3B54A" /><Stop offset="1" stopColor="#B8862A" />
+          </LinearGradient>
+        </Defs>
+        <Rect x={0.75} y={0.75} width={w - 1.5} height={h - 1.5} rx={10} fill={`url(#${gid}f)`} stroke={`url(#${gid}g)`} strokeWidth={1.5} />
+        <Rect x={4.5} y={4.5} width={w - 9} height={h - 9} rx={6.5} fill="#FFF8E6" stroke={`url(#${gid}g)`} strokeWidth={1.2} />
+      </Svg>
+      {/* art window: glow, light rays and the card's picture */}
+      <View pointerEvents="none" style={{ position: 'absolute', left: 8, right: 8, top: 8 + nameH + 3, height: artH, borderRadius: 4, borderWidth: 1.2, borderColor: dark, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+        <Svg width={w - 16} height={artH} style={StyleSheet.absoluteFill}>
+          <Defs>
+            <RadialGradient id={`${gid}a`} cx="0.5" cy="0.5" r="0.75">
+              <Stop offset="0" stopColor="#FFFFFF" /><Stop offset="0.5" stopColor={soft} /><Stop offset="1" stopColor={tint} stopOpacity={0.6} />
+            </RadialGradient>
+          </Defs>
+          <Rect x={0} y={0} width={w - 16} height={artH} fill={`url(#${gid}a)`} />
+          {Array.from({ length: 12 }, (_, i) => {
+            const cx = (w - 16) / 2, cy = artH / 2, ang = (i / 12) * Math.PI * 2;
+            return <Line key={i} x1={cx} y1={cy} x2={cx + Math.cos(ang) * w} y2={cy + Math.sin(ang) * w} stroke="#FFFFFF" strokeOpacity={0.4} strokeWidth={3} />;
+          })}
+        </Svg>
+        <Icon3D name={emoji} size={Math.round(w * 0.44)} />
+      </View>
+      {/* name bar */}
+      <View style={[styles.hcName, { position: 'absolute', top: 8, left: 8, right: 8, height: nameH, backgroundColor: dark }]}>
+        <Txt numberOfLines={1} color="#FFFFFF" style={{ flex: 1, fontSize: Math.max(10, w * 0.12), lineHeight: nameH, fontWeight: '900' }}>{title}</Txt>
+        <View style={[styles.hcBadge, { borderColor: '#E3B54A' }]}><Txt v="number" color={dark} style={{ fontSize: 9, lineHeight: 11 }}>{badge}</Txt></View>
+      </View>
+      {/* type line and effect text */}
+      <View style={{ position: 'absolute', left: 8, right: 8, top: 8 + nameH + 3 + artH + 3, bottom: 8 }}>
+        <Row style={{ justifyContent: 'space-between', marginBottom: 2 }}>
+          <Txt color={dark} style={{ fontSize: 7.5, lineHeight: 9, fontWeight: '800' }}>{t('cards.powerType')}</Txt>
+          <Txt color="#C8962E" style={{ fontSize: 7.5, lineHeight: 9 }}>★★★</Txt>
+        </Row>
+        <View style={[styles.hcText, { borderColor: shade(tint, 0.2) }]}>
+          <Txt numberOfLines={4} center color={color.text} style={{ fontSize: 8.5, lineHeight: 10.5 }}>{effect}</Txt>
         </View>
       </View>
     </View>
   );
+  const backFill = used ? color.line : tint;
   const back = (
-    <View style={[styles.hcBack, { backgroundColor: used ? color.line : tint }]}>
+    <View style={{ flex: 1 }}>
       <Svg width={w} height={h} style={StyleSheet.absoluteFill}>
-        {Array.from({ length: 22 }, (_, i) => (
-          <Line key={i} x1={i * 11 - h} y1={h} x2={i * 11} y2={0} stroke="#FFFFFF" strokeOpacity={0.15} strokeWidth={4} />
+        <Defs>
+          <LinearGradient id={`${gid}b`} x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor={used ? color.line : shade(backFill, 0.15)} /><Stop offset="1" stopColor={used ? color.textFaint : shade(backFill, -0.45)} />
+          </LinearGradient>
+          <LinearGradient id={`${gid}k`} x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor="#FFF3C4" /><Stop offset="0.5" stopColor="#E3B54A" /><Stop offset="1" stopColor="#B8862A" />
+          </LinearGradient>
+        </Defs>
+        <Rect x={0.75} y={0.75} width={w - 1.5} height={h - 1.5} rx={10} fill={`url(#${gid}b)`} stroke={used ? color.line : `url(#${gid}k)`} strokeWidth={1.5} />
+        {/* diamond lattice */}
+        {Array.from({ length: 16 }, (_, i) => (
+          <Line key={`a${i}`} x1={i * 14 - h} y1={h} x2={i * 14} y2={0} stroke="#FFFFFF" strokeOpacity={0.1} strokeWidth={1.2} />
         ))}
+        {Array.from({ length: 16 }, (_, i) => (
+          <Line key={`b${i}`} x1={i * 14 - h} y1={0} x2={i * 14} y2={h} stroke="#FFFFFF" strokeOpacity={0.1} strokeWidth={1.2} />
+        ))}
+        <Rect x={5} y={5} width={w - 10} height={h - 10} rx={7} fill="none" stroke={used ? '#FFFFFF66' : `url(#${gid}k)`} strokeWidth={1.4} />
+        <Circle cx={w / 2} cy={h / 2 - 6} r={w * 0.3} fill={used ? color.sunk : '#FFF8E6'} stroke={used ? color.line : `url(#${gid}k)`} strokeWidth={3} />
       </Svg>
-      <View style={styles.hcBackFrame} />
-      <View style={[styles.hcSeal, { backgroundColor: used ? color.sunk : '#FFFFFF', borderColor: used ? color.line : soft }]}>
-        <Icon3D name={emoji} size={Math.round(w * 0.3)} style={used ? { opacity: 0.4 } : null} />
+      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: h / 2 - 6 - w * 0.3, height: w * 0.6, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon3D name={emoji} size={Math.round(w * 0.36)} style={used ? { opacity: 0.4 } : null} />
       </View>
+      <Txt center color={used ? color.textFaint : '#FFE9A8'} style={{ position: 'absolute', left: 0, right: 0, bottom: 10, fontSize: 8, lineHeight: 10, letterSpacing: 2, fontWeight: '900' }}>OUTRANK</Txt>
       {used ? (
         <View pointerEvents="none" style={styles.hcUsed}><Feather name="close-thick" size={16} color="#FFFFFF" /></View>
       ) : null}
@@ -1044,15 +1107,9 @@ const styles = StyleSheet.create({
   myScore: { alignItems: 'center', paddingHorizontal: 12, paddingVertical: 4, borderRadius: radius.md, backgroundColor: color.bg + 'AA', marginEnd: 4 },
   badge: { position: 'absolute', bottom: -4, end: -4, width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' },
   hcGlow: { padding: 2, borderRadius: 13, borderWidth: 2 },
-  hcFace: { flex: 1, borderRadius: 10, padding: 3.5 },
-  hcInner: { flex: 1, borderRadius: 7, backgroundColor: '#FFFBF0', overflow: 'hidden', padding: 3, gap: 3 },
   hcName: { flexDirection: 'row', alignItems: 'center', gap: 3, borderRadius: 4, paddingHorizontal: 5, paddingVertical: 2.5 },
   hcBadge: { minWidth: 20, height: 16, paddingHorizontal: 3, borderRadius: 8, backgroundColor: '#FFFFFF', borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  hcArt: { flex: 1.15, borderRadius: 4, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   hcText: { flex: 1, borderRadius: 4, borderWidth: 1, backgroundColor: '#FFFFFF', paddingHorizontal: 3, justifyContent: 'center' },
-  hcBack: { flex: 1, borderRadius: 10, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  hcBackFrame: { position: 'absolute', top: 5, bottom: 5, left: 5, right: 5, borderRadius: 7, borderWidth: 1.5, borderColor: '#FFFFFFAA' },
-  hcSeal: { width: '58%', aspectRatio: 1, borderRadius: 999, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   hcUsed: { position: 'absolute', top: 6, end: 6, width: 24, height: 24, borderRadius: 12, backgroundColor: color.bad, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' },
   bigCircle: { position: 'absolute', borderWidth: 4, alignItems: 'center', justifyContent: 'center', padding: space(3), gap: 2, shadowColor: '#193B2A', shadowOpacity: 0.1, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
   seatCurrent: { padding: 4, backgroundColor: color.accent + '33' },

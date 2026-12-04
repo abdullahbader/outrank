@@ -244,7 +244,8 @@
     "zippedMe": "You're zipped: you sit out the rest of this question.",
     "streakReady": "Streak ready",
     "armedChip": "×{{n}} armed",
-    "tapAgain": "Tap again"
+    "tapAgain": "Tap again",
+    "powerType": "Power card"
   },
   "fun": {
     "title": "Funny sounds",
