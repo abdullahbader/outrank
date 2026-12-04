@@ -24,3 +24,6 @@ export function codeFromScan(data: string): string | null {
   const m = /[?&]code=([A-Za-z0-9]{6})/.exec(data) ?? /^([A-Za-z0-9]{6})$/.exec(data.trim());
   return m ? m[1].toUpperCase() : null;
 }
+
+/** Google Play / App Store build: test tools (test players, practice) never show, whatever the server says. */
+export const STORE_BUILD = process.env.EXPO_PUBLIC_STORE_BUILD === '1';

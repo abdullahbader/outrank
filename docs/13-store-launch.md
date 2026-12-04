@@ -125,7 +125,8 @@ Not applicable → **No**.
 - Only the permissions it needs: internet, camera (QR), microphone (voice chat), audio settings.
   Storage, draw-over-apps, background audio and Face ID are removed.
 - iOS: camera and microphone explanations, and "no special encryption" set for App Store export rules.
-- Test tools (test players) are switched off on the live server.
+- Test tools (test players, practice) never show in the store build (`EXPO_PUBLIC_STORE_BUILD`).
+  Before launch, also remove `DEV_TOOLS` from the Render service so the server refuses them too.
 
 ## 6. App Store (later)
 

@@ -3,6 +3,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Dimensions, Image, Pressable, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { api, type ActiveGame, type Category, type Stats } from '@/api';
+import { STORE_BUILD } from '@/config';
 import { useApp, useLocalized } from '@/app-context';
 import { Icon3D, type Icon3DName } from '@/icons3d';
 import { CategoryCard } from '@/photos';
@@ -44,7 +45,7 @@ export default function Home() {
     loadCategories().then(setCats);
     loadDaily().then(setDaily);
     api<Stats>('GET', '/devices/me/stats').then(setStats).catch(() => {});
-    api<{ devTools: boolean }>('GET', '/health').then((h) => setDevTools(!!h.devTools)).catch(() => {});
+    api<{ devTools: boolean }>('GET', '/health').then((h) => setDevTools(!!h.devTools && !STORE_BUILD)).catch(() => {});
   }, []));
 
   const practise = async () => {

@@ -18,7 +18,8 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://outrank-g6mn.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://outrank-g6mn.onrender.com",
+        "EXPO_PUBLIC_STORE_BUILD": "1"
       }
     }
   }

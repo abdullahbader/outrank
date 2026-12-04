@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, Share, StyleSheet, TextInput, View } from 'react-native';
 import { api, ApiError, type Category } from '../api';
+import { STORE_BUILD } from '../config';
 import { recoveryKey, useApp, useLocalized } from '../app-context';
 import { joinLink } from '../config';
 import { addLocalPlayer, isLocalGame, loadCategories } from '../offline';
@@ -34,7 +35,7 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
     loadCategories().then(setCats);
     if (host && !isLocalGame(view.gameId)) {
       storage.get(recoveryKey(view.gameId)).then(setRecovery);
-      api<{ devTools: boolean }>('GET', '/health').then((h) => setDevTools(!!h.devTools)).catch(() => {});
+      api<{ devTools: boolean }>('GET', '/health').then((h) => setDevTools(!!h.devTools && !STORE_BUILD)).catch(() => {});
     }
   }, [host, view.gameId]);
 
