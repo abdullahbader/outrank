@@ -33,6 +33,7 @@ export default function CreateGame() {
   const [seconds, setSeconds] = useState(30);
   // No internet: only a one-phone game is possible (it runs on this phone).
   const [hostOnly, setHostOnly] = useState(!online);
+  const [isPublic, setIsPublic] = useState(false);
   const [target, setTarget] = useState(100);
   const [custom, setCustom] = useState(false);
   const length = custom ? null : LENGTHS.find((l) => l.target === target && l.seconds === seconds)?.id ?? null;
@@ -72,7 +73,7 @@ export default function CreateGame() {
         router.replace(`/game/${createLocalGame({ categories: picked, answerSeconds: seconds, targetScore: target })}`);
         return;
       }
-      const g = await api<{ gameId: string; code: string; hostRecoveryCode: string }>('POST', '/games', { categories: picked, answerSeconds: seconds, hostOnly, targetScore: target });
+      const g = await api<{ gameId: string; code: string; hostRecoveryCode: string }>('POST', '/games', { categories: picked, answerSeconds: seconds, hostOnly, targetScore: target, isPublic: !hostOnly && isPublic });
       await storage.set(recoveryKey(g.gameId), g.hostRecoveryCode);
       await discardLocalGame();
       router.replace(`/game/${g.gameId}`);
@@ -134,6 +135,27 @@ export default function CreateGame() {
           );
         })}
       </View>
+
+      {/* each phone joins: a private room (code only) or a public one (listed on everyone's Home) */}
+      {!hostOnly ? (
+        <>
+          <Gap h={6} />
+          <SectionTitle title={t('create.room')} />
+          <Row gap={2}>
+            {([false, true] as const).map((pub) => {
+              const on = isPublic === pub;
+              return (
+                <Pressable key={String(pub)} onPress={() => setIsPublic(pub)} accessibilityRole="radio" accessibilityState={{ checked: on }}
+                  style={({ pressed }) => [styles.length, on ? { borderColor: color.accent, backgroundColor: color.tint } : null, { opacity: pressed ? 0.85 : 1 }]}>
+                  <Feather name={pub ? 'globe' : 'lock'} size={28} color={on ? color.accentDeep : color.textDim} />
+                  <Txt style={{ marginTop: 6, fontSize: 15, fontWeight: '700' }}>{pub ? t('create.public') : t('create.private')}</Txt>
+                  <Txt v="small" dim center style={{ fontSize: 11.5, fontWeight: '600' }}>{pub ? t('create.publicHint') : t('create.privateHint')}</Txt>
+                </Pressable>
+              );
+            })}
+          </Row>
+        </>
+      ) : null}
 
       <Gap h={6} />
       <Row style={{ justifyContent: 'space-between', marginBottom: space(3) }}>

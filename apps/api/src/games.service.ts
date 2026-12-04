@@ -45,7 +45,7 @@ export class GamesService implements OnModuleInit {
     for (const g of games) this.scheduleTimer(g.id, g.state as unknown as GameState);
   }
 
-  async create(deviceId: string, categories: string[], answerSeconds = 30, hostOnly = false, targetScore?: number) {
+  async create(deviceId: string, categories: string[], answerSeconds = 30, hostOnly = false, targetScore?: number, isPublic = false) {
     await this.closeOtherGames(deviceId);
     const target = targetScore ?? config.targetScore;
     const t = config.timerTestSeconds;
@@ -69,6 +69,7 @@ export class GamesService implements OnModuleInit {
             categories,
             state: state as unknown as Prisma.InputJsonValue,
             hostRecoveryHash: hashToken(recovery),
+            isPublic: isPublic && !hostOnly,
           },
         });
         return { gameId: game.id, code: game.code, hostRecoveryCode: recovery };
@@ -256,6 +257,41 @@ export class GamesService implements OnModuleInit {
     });
   }
 
+  /**
+   * Public rooms waiting for players, newest first: their host is connected, there is room left,
+   * and something happened in the last 30 minutes (old, forgotten lobbies are not shown).
+   */
+  async publicRooms() {
+    const games = await this.prisma.game.findMany({
+      where: { isPublic: true, status: 'lobby', updatedAt: { gt: new Date(Date.now() - 30 * 60_000) } },
+      orderBy: { updatedAt: 'desc' },
+      take: 40,
+      select: { id: true, code: true, state: true, categories: true, host: { select: { displayName: true, avatarColor: true, avatarEmoji: true } } },
+    });
+    const rooms = await Promise.all(games.map(async (g) => {
+      const s = g.state as unknown as GameState;
+      const { hostOnline } = await this.realtime.presence(g.id);
+      return {
+        gameId: g.id, code: g.code,
+        hostName: g.host.displayName?.trim() || 'Host', hostColor: g.host.avatarColor, hostEmoji: g.host.avatarEmoji,
+        players: s.players.length, maxPlayers: s.config.maxPlayers, categories: g.categories.slice(0, 6), targetScore: s.config.targetScore,
+        hostOnline,
+      };
+    }));
+    return rooms.filter((r) => r.hostOnline && r.players < r.maxPlayers).slice(0, 20).map(({ hostOnline: _h, ...r }) => r);
+  }
+
+  /** The host makes a waiting room public or private. */
+  async setVisibility(gameId: string, deviceId: string, isPublic: boolean) {
+    const g = await this.prisma.game.findUnique({ where: { id: gameId }, select: { hostDeviceId: true, state: true } });
+    if (!g) throw new GameError('GAME_NOT_FOUND', HttpStatus.NOT_FOUND);
+    if (g.hostDeviceId !== deviceId) throw new GameError('NOT_HOST', HttpStatus.FORBIDDEN);
+    if ((g.state as unknown as GameState).config.hostOnly) throw new GameError('INVALID_INPUT');
+    await this.prisma.game.update({ where: { id: gameId }, data: { isPublic } });
+    await this.broadcast(gameId, []);
+    return { isPublic };
+  }
+
   /** Who is this device in this game? */
   async actorFor(gameId: string, deviceId: string): Promise<{ actor: Actor; viewer: Viewer }> {
     const game = await this.prisma.game.findUnique({ where: { id: gameId }, select: { hostDeviceId: true } });
@@ -276,7 +312,8 @@ export class GamesService implements OnModuleInit {
     const ids = [...new Set(s.rounds.map((r) => r.questionId))];
     const questions = await this.content.load(ids);
     const presence = await this.realtime.presence(gameId);
-    return { gameId, code, version, ...buildView(s, questions, viewer), ...presence, practice: this.practice.has(gameId), serverNow: Date.now() };
+    const isPublic = s.phase === 'lobby' ? !!(await this.prisma.game.findUnique({ where: { id: gameId }, select: { isPublic: true } }))?.isPublic : false;
+    return { gameId, code, version, ...buildView(s, questions, viewer), ...presence, isPublic, practice: this.practice.has(gameId), serverNow: Date.now() };
   }
 
   // ───────────── the one door every game action goes through

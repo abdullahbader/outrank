@@ -8,7 +8,7 @@ import { funSound } from './game/sound';
 import { actLocal, isLocalGame, subscribeLocal } from './offline';
 
 /** What the server sends: the engine view for this phone, plus who is online. */
-export type LiveView = GameView & { gameId: string; code: string; version: number; hostOnline: boolean; online: Record<string, boolean>; practice?: boolean; serverNow?: number; clockOffset?: number };
+export type LiveView = GameView & { gameId: string; code: string; version: number; hostOnline: boolean; online: Record<string, boolean>; practice?: boolean; isPublic?: boolean; serverNow?: number; clockOffset?: number };
 
 export interface ChatMessage { id: number; role: 'host' | 'player'; playerId: string | null; name: string; text: string; at: string }
 export interface Reaction { key: number; emoji: string; name: string; playerId: string | null; role: 'host' | 'player' }

@@ -42,7 +42,10 @@ export const createGameBody = z.object({
   /** One-phone game: no one joins with a code; the host adds players by name and runs everything. */
   hostOnly: z.boolean().optional(),
   targetScore: z.number().int().refine((n) => (TARGET_SCORES as readonly number[]).includes(n)).optional(),
+  /** Listed on everyone's Home screen so anyone can join (default: private, code only). */
+  isPublic: z.boolean().optional(),
 });
+export const visibilityBody = z.object({ isPublic: z.boolean() });
 export const joinBody = z.object({ name: z.string().min(1).max(40) });
 export const recoverBody = z.object({ recoveryCode: z.string().min(4).max(20) });
 export const deviceBody = z.object({

@@ -186,6 +186,18 @@ export function Lobby({ view, act, onError }: { view: LiveView; act: (a: ActionI
           <Button label={t('lobby.shareBtn')} icon="share-2" kind="secondary" size="sm"
             onPress={() => Share.share({ message: t('lobby.shareText', { code: view.code, link: joinLink(view.code) }) }).catch(() => {})} />
         </View>
+        {/* public rooms are listed on everyone's Home; the host can switch it here */}
+        <View style={{ borderTopWidth: 1, borderColor: color.lineSoft, padding: space(4), gap: space(2) }}>
+          <Row gap={2}>
+            <Feather name={view.isPublic ? 'globe' : 'lock'} size={18} color={view.isPublic ? color.accentDeep : color.textDim} />
+            <Txt style={{ flex: 1, fontWeight: '700' }}>{view.isPublic ? t('create.public') : t('create.private')}</Txt>
+            {host ? (
+              <Button label={view.isPublic ? t('lobby.makePrivate') : t('lobby.makePublic')} kind="ghost" size="sm" disabled={busy}
+                onPress={() => api('PATCH', `/games/${view.gameId}/visibility`, { isPublic: !view.isPublic }).catch((e) => onError(errorText(e)))} />
+            ) : null}
+          </Row>
+          <Txt v="small" dim>{view.isPublic ? t('create.publicHint') : t('create.privateHint')}</Txt>
+        </View>
       </Card>
       )}
 

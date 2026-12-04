@@ -34,6 +34,11 @@
     "how5": "A question ends when all answers worth points (ranks 1–10) are found, or when the host ends it."
   },
   "create": {
+    "room": "Who can join?",
+    "private": "Private",
+    "public": "Public",
+    "privateHint": "Only people you give the code to",
+    "publicHint": "Listed on everyone's Home — anyone can join",
     "title": "New game",
     "yourName": "Your name (as host)",
     "categories": "Categories",
@@ -109,6 +114,8 @@
     "initials": "My initials"
   },
   "lobby": {
+    "makePublic": "Make public",
+    "makePrivate": "Make private",
     "title": "Lobby",
     "code": "Room code",
     "share": "Players join with this code or by scanning",
@@ -413,6 +420,12 @@
     "profile": "Profile"
   },
   "home2": {
+    "publicTitle": "Public rooms",
+    "roomOf": "{{name}}'s room",
+    "roomPlayers": "{{n}}/{{max}} players",
+    "roomTarget": "first to {{n}}",
+    "joinRoom": "Join",
+    "noRooms": "No public rooms right now. Host one and make it public!",
     "hi": "Hi, {{name}}",
     "welcome": "Welcome",
     "heroTitle": "Ready to rank?",

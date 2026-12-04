@@ -6,7 +6,7 @@ import { ContentService } from './content.service';
 import { GamesService } from './games.service';
 import { PrismaService } from './prisma.service';
 import { VoiceService, voiceEnabled } from './voice.service';
-import { actionSchema, botsBody, createGameBody, deviceBody, joinBody, recoverBody, voiceMuteBody } from './schemas';
+import { actionSchema, botsBody, createGameBody, deviceBody, joinBody, recoverBody, visibilityBody, voiceMuteBody } from './schemas';
 
 function parse<T>(schema: ZodSchema<T>, body: unknown): T {
   const r = schema.safeParse(body ?? {});
@@ -116,6 +116,16 @@ export class HttpController {
     return { ok: true };
   }
 
+  /** Public rooms anyone can join (Home's "Public rooms" list). */
+  @Get('games/public')
+  publicRooms() { return this.games.publicRooms(); }
+
+  @Patch('games/:id/visibility')
+  @UseGuards(DeviceGuard)
+  visibility(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string, @Body() body: unknown) {
+    return this.games.setVisibility(id, dev.id, parse(visibilityBody, body).isPublic);
+  }
+
   // ── content
 
   @Get('categories')
@@ -127,7 +137,7 @@ export class HttpController {
   @UseGuards(DeviceGuard)
   create(@CurrentDevice() dev: AuthedDevice, @Body() body: unknown) {
     const b = parse(createGameBody, body);
-    return this.games.create(dev.id, b.categories ?? [], b.answerSeconds, !!b.hostOnly, b.targetScore);
+    return this.games.create(dev.id, b.categories ?? [], b.answerSeconds, !!b.hostOnly, b.targetScore, !!b.isPublic);
   }
 
   /** One-phone game: the host adds a player by name (that player has no phone of their own). */

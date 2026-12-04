@@ -1,11 +1,13 @@
 import { Icon as Feather } from '@/icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
+
+interface PublicRoom { gameId: string; code: string; hostName: string; hostColor: string | null; hostEmoji: string | null; players: number; maxPlayers: number; categories: string[]; targetScore: number }
 import { Dimensions, Image, Pressable, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { api, type ActiveGame, type Category, type Stats } from '@/api';
 import { STORE_BUILD } from '@/config';
 import { useApp, useLocalized } from '@/app-context';
-import { Icon3D, type Icon3DName } from '@/icons3d';
+import { has3D, Icon3D, type Icon3DName } from '@/icons3d';
 import { CategoryCard } from '@/photos';
 import { dayKey, liveStreak, loadDaily, questionFor, runScore, type DailyStore } from '@/daily';
 import { discardLocalGame, isLocalGame, loadCategories, savedLocalGame } from '@/offline';
@@ -35,6 +37,15 @@ export default function Home() {
   const [devTools, setDevTools] = useState(false);
   const [practising, setPractising] = useState(false);
   const [asking, setAsking] = useState<string | null>(null);
+  const [rooms, setRooms] = useState<PublicRoom[] | null>(null);
+  // Public rooms: refreshed while Home is open.
+  useFocusEffect(useCallback(() => {
+    let live = true;
+    const load = () => api<PublicRoom[]>('GET', '/games/public').then((r) => { if (live) setRooms(r); }).catch(() => {});
+    load();
+    const id = setInterval(load, 15_000);
+    return () => { live = false; clearInterval(id); };
+  }, []));
   const [deleting, setDeleting] = useState(false);
   const cardW = Math.min(Dimensions.get('window').width, 560) - space(10);
 
@@ -179,6 +190,39 @@ export default function Home() {
               <Button label={t('practice.go')} kind="streak" size="sm" busy={practising} onPress={practise} />
             </View>
           ) : null}
+        </>
+      ) : null}
+
+      {/* public rooms anyone can join */}
+      {rooms ? (
+        <>
+          <Gap h={7} />
+          <SectionTitle title={t('home2.publicTitle')} />
+          {rooms.filter((r) => !active.some((g) => g.gameId === r.gameId)).length ? rooms.filter((r) => !active.some((g) => g.gameId === r.gameId)).map((r, i) => (
+            <FadeIn key={r.gameId} index={i}>
+              <View style={styles.gameRow}>
+                <Avatar name={r.hostName} tint={r.hostColor ?? color.accent} emoji={r.hostEmoji} size={44} />
+                <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+                  <Txt numberOfLines={1} style={{ fontSize: 14.5, fontWeight: '700' }}>{t('home2.roomOf', { name: r.hostName })}</Txt>
+                  <Row gap={1.5}>
+                    <Feather name="users" size={13} color={color.textDim} />
+                    <Txt v="small" dim style={{ fontSize: 12, fontWeight: '600' }}>{t('home2.roomPlayers', { n: r.players, max: r.maxPlayers })} · {t('home2.roomTarget', { n: r.targetScore })}</Txt>
+                  </Row>
+                  {r.categories.length ? (
+                    <Row gap={1} style={{ marginTop: 2 }}>
+                      {r.categories.filter((c) => has3D(c)).slice(0, 6).map((c) => <Icon3D key={c} name={c as Icon3DName} size={16} />)}
+                    </Row>
+                  ) : null}
+                </View>
+                <Button label={t('home2.joinRoom')} size="sm" onPress={() => router.push({ pathname: '/join', params: { code: r.code } })} />
+              </View>
+            </FadeIn>
+          )) : (
+            <View style={[styles.gameRow, { justifyContent: 'center' }]}>
+              <Icon3D name="handshake" size={28} />
+              <Txt v="small" dim style={{ flex: 1, fontSize: 13 }}>{t('home2.noRooms')}</Txt>
+            </View>
+          )}
         </>
       ) : null}
 

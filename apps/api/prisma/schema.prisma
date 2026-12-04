@@ -144,6 +144,8 @@ model Game {
   state            Json
   version          Int               @default(1)
   hostRecoveryHash String            @map("host_recovery_hash")
+  /// Public rooms are listed on everyone's Home screen; private ones are joined only with the code.
+  isPublic         Boolean           @default(false) @map("is_public")
   createdAt        DateTime          @default(now()) @map("created_at")
   updatedAt        DateTime          @updatedAt @map("updated_at")
   finishedAt       DateTime?         @map("finished_at")
@@ -155,6 +157,7 @@ model Game {
   messages         GameMessage[]
 
   @@index([code])
+  @@index([isPublic, status])
   @@map("games")
 }
 
