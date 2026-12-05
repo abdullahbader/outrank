@@ -103,7 +103,7 @@ export default function GameScreen() {
   let body;
   if (view.phase === 'lobby') body = <Lobby view={view} act={act} onError={onError} />;
   else if (view.phase === 'question') body = <Play view={view} act={act} onError={onError} categoryName={categoryName} />;
-  else if (view.phase === 'results') body = <Results view={view} act={act} onError={onError} categoryName={categoryName} />;
+  else if (view.phase === 'results') body = <Results view={view} act={act} onError={onError} categoryName={categoryName} categoryNameOf={(id) => L(cats.find((c) => c.id === id)?.name) || id} />;
   else body = <Final view={view} />;
 
   return (

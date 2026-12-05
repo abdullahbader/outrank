@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { DirectionRoot, useApp } from '../app-context';
 import { Icon as Feather } from '../icons';
 import { color, radius, shadow, space } from '../theme';
 import { Avatar, Banner, Button, Card, Row, Txt } from '../ui';
 import type { LiveView } from '../useGame';
-import { joinVoice, leaveVoice, muteOther, toggleMute, useVoice, voiceAvailable, voiceFits } from '../voice';
+import { allowMic, joinVoice, leaveVoice, micNotAllowed, muteOther, toggleMute, useVoice, voiceAvailable, voiceFits } from '../voice';
 import { people } from './helpers';
 
 /** True when this game can have voice and the server has it switched on. */
@@ -55,6 +55,39 @@ export function VoiceButton({ view }: { view: LiveView }) {
   );
 }
 
+/**
+ * In voice but the phone hasn't allowed the microphone: a red button near the bottom of the screen
+ * ("Others can't hear you · Tap to allow the mic"). Tapping it shows the phone's prompt again, or opens
+ * the app's page in Settings when the phone won't ask any more. It can be closed with ×.
+ */
+export function MicPermissionPill({ view, bottom }: { view: LiveView; bottom: number }) {
+  const { t } = useApp();
+  const v = useVoice();
+  const [closed, setClosed] = useState(false);
+  const [noSettings, setNoSettings] = useState(false); // a browser: can't open its settings for you
+  const show = v.status === 'on' && v.gameId === view.gameId && micNotAllowed(v);
+  useEffect(() => { if (!show) { setClosed(false); setNoSettings(false); } }, [show]);
+  if (!show || closed) return null;
+  const sub = noSettings ? t('voice.allowInBrowser') : v.error === 'MIC_BLOCKED' && Platform.OS !== 'web' ? t('voice.allowInSettings') : t('voice.tapToAllow');
+  return (
+    <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, { justifyContent: 'flex-end', alignItems: 'center', paddingBottom: bottom, paddingHorizontal: space(4) }]}>
+      <View style={styles.pill}>
+        <Pressable onPress={() => { allowMic().then((ok) => setNoSettings(!ok)); }} accessibilityRole="button" accessibilityLabel={`${t('voice.notHeard')}. ${sub}`}
+          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1, opacity: pressed ? 0.8 : 1 }]}>
+          <Feather name="microphone-off" size={22} color="#FFFFFF" />
+          <View style={{ flexShrink: 1 }}>
+            <Txt style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 15, lineHeight: 19 }}>{t('voice.notHeard')}</Txt>
+            <Txt style={{ color: '#FFFFFFDD', fontWeight: '600', fontSize: 12.5, lineHeight: 16 }} numberOfLines={2}>{sub}</Txt>
+          </View>
+        </Pressable>
+        <Pressable onPress={() => setClosed(true)} accessibilityRole="button" accessibilityLabel={t('common.close')} hitSlop={10} style={styles.pillX}>
+          <Feather name="x" size={16} color="#FFFFFF" />
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
 /** Lobby card: join voice before the game starts; mute, leave, see who is in. */
 export function VoiceCard({ view }: { view: LiveView }) {
   const fits = useVoiceFits(view);
@@ -69,7 +102,7 @@ function VoicePanel({ view, onClose }: { view: LiveView; onClose?: () => void })
   const host = view.role === 'host';
   const on = v.status === 'on' && v.gameId === view.gameId;
   const name = (id: string) => (id === 'host' ? t('voice.host') : p.name(id));
-  const err = v.error === 'MIC_BLOCKED' ? t('voice.micBlocked') : v.status === 'error' ? (v.error === 'VOICE_OFF' ? t('voice.unavailable') : `${t('voice.failed')} ${errorText(v.error ?? '')}`) : null;
+  const err = micNotAllowed(v) ? t('voice.micBlocked') : v.status === 'error' ? (v.error === 'VOICE_OFF' ? t('voice.unavailable') : `${t('voice.failed')} ${errorText(v.error ?? '')}`) : null;
   return (
     <View style={{ gap: 12 }}>
       <Row gap={2.5} style={{ alignItems: 'flex-start' }}>
@@ -80,6 +113,7 @@ function VoicePanel({ view, onClose }: { view: LiveView; onClose?: () => void })
         </View>
       </Row>
       {err ? <Banner tone="warn" text={err} /> : null}
+      {on && micNotAllowed(v) ? <Button label={t('voice.allowMic')} icon="microphone" onPress={() => { allowMic(); }} /> : null}
       {on ? (
         <>
           <View style={{ gap: 6 }}>
@@ -120,5 +154,7 @@ const styles = StyleSheet.create({
   plate: { width: 44, height: 44, borderRadius: 14, backgroundColor: color.tint, alignItems: 'center', justifyContent: 'center' },
   person: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 10, borderRadius: 14, borderWidth: 1.5, borderColor: color.lineSoft, backgroundColor: color.surface },
   muteOther: { height: 32, paddingHorizontal: 10, borderRadius: 10, backgroundColor: color.badSoft, alignItems: 'center', justifyContent: 'center' },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, maxWidth: 380, paddingStart: 18, paddingEnd: 10, paddingVertical: 8, borderRadius: radius.pill, backgroundColor: color.bad, ...shadow.dock },
+  pillX: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF33' },
   sheet: { backgroundColor: color.bgRaised, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, padding: space(5), paddingBottom: space(8), ...shadow.dock },
 });

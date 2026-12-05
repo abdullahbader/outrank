@@ -14,7 +14,7 @@ import { CountdownPill, timeTint, useSecondsLeft } from './Countdown';
 import { useCountdownSound, useSoundSetting } from './sound';
 import { useTv } from '../tv';
 import { TvButton } from './TvButton';
-import { useSpeaking, VoiceButton } from './Voice';
+import { MicPermissionPill, useSpeaking, VoiceButton } from './Voice';
 import { ChatButton, FunButton } from './Social';
 import { has3D, Icon3D, type Icon3DName } from '../icons3d';
 import Svg, { Circle, Defs, Line, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -75,15 +75,16 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
   return (
     <View style={{ flex: 1, backgroundColor: color.bg }}>
       {myTurn ? <MyTurnBar view={view} top={insets.top} onType={answering && !popup && !view.round?.turn?.typed ? () => setPopup(true) : undefined} /> : null}
-      <ScrollView contentContainerStyle={{ paddingHorizontal: space(5), paddingTop: myTurn ? space(4) : insets.top + space(3), paddingBottom: host ? 260 : space(20) }}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: space(4), paddingTop: myTurn ? space(3) : insets.top + space(2), paddingBottom: host ? 150 : space(12) }}>
         <View style={styles.max}>
-          <QuestionHeader view={view} categoryName={categoryName} onMenu={host ? () => setMenu(true) : undefined} sound={sound} />
+          <QuestionHeader view={view} categoryName={categoryName} onMenu={host ? () => setMenu(true) : undefined} sound={sound} compact />
+          <Gap h={1} />
+          <TurnCircle view={view} run={run} busy={busy} zipping={zipping} setZipping={setZipping} openRank={openRank} setOpenRank={setOpenRank} onRemove={host && !view.practice ? setRemoving : undefined} compact />
           <Gap h={2} />
-          <TurnCircle view={view} run={run} busy={busy} zipping={zipping} setZipping={setZipping} openRank={openRank} setOpenRank={setOpenRank} onRemove={host && !view.practice ? setRemoving : undefined} />
-          <Gap h={3} />
-          {host ? (view.round?.turn?.typed && !view.round.finished ? <TypedCard view={view} run={run} busy={busy} /> : null) : <PlayerPanel view={view} run={run} busy={busy} onZip={() => setZipping(true)} />}
-          <BoardHeader view={view} run={run} busy={busy} />
+          {host ? (view.round?.turn?.typed && !view.round.finished ? <TypedCard view={view} run={run} busy={busy} /> : null) : <PlayerPanel view={view} run={run} busy={busy} onZip={() => setZipping(true)} part="turn" />}
+          <BoardHeader view={view} run={run} busy={busy} compact />
           <Board
+            dense
             view={view}
             onPick={host ? (rank) => (isOpen
               ? setOpenRank(openRank === rank ? null : rank)
@@ -91,11 +92,13 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
             disabled={busy || !view.round?.turn || view.round.turn.awaitingStreakDecision || view.paused}
             selectedRank={isOpen ? openRank : null}
           />
+          {host ? null : <PlayerPanel view={view} run={run} busy={busy} onZip={() => setZipping(true)} part="hand" />}
           <Gap h={5} />
           <AnswerFeed view={view} run={run} />
         </View>
       </ScrollView>
       {host ? <HostDock view={view} run={run} busy={busy} openRank={openRank} bottom={insets.bottom} /> : null}
+      <MicPermissionPill view={view} bottom={host ? insets.bottom + 92 : insets.bottom + space(4)} />
       {host ? <UndoToast view={view} run={run} top={insets.top} /> : null}
       {host ? <HostMenu view={view} open={menu} onClose={() => setMenu(false)} run={run} sound={sound} onRemove={view.practice ? undefined : (id) => { setMenu(false); setRemoving(id); }} /> : null}
       {host ? <RemovePlayerDialog view={view} playerId={removing} busy={busy} onCancel={() => setRemoving(null)} onConfirm={(id) => { setRemoving(null); run({ type: 'remove_player', playerId: id }); }} /> : null}
@@ -192,7 +195,7 @@ function AnswerPopup({ view, act, onError, onHide }: { view: LiveView; act: Act;
   );
 }
 
-export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: LiveView; categoryName: string; onMenu?: () => void; sound?: { on: boolean; toggle: () => void } }) {
+export function QuestionHeader({ view, categoryName, onMenu, sound, compact }: { view: LiveView; categoryName: string; onMenu?: () => void; sound?: { on: boolean; toggle: () => void }; compact?: boolean }) {
   const { t } = useApp();
   const L = useLocalized();
   const p = people(view);
@@ -200,19 +203,23 @@ export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: Li
   const st = catStyle(r.categoryId);
   const me = view.me ? view.leaderboard.find((x) => x.id === view.me!.playerId) : null;
   const [board, setBoard] = useState(false);
+  const [more, setMore] = useState(false); // compact: the ranking basis shows on tap
   const found = r.slots.filter((s) => s.claimedBy).map((s) => s.rank);
+  const basis = r.rankingBasis ? `${L(r.rankingBasis)}${r.asOf ? ` · ${t('game.asOf', { date: r.asOf })}` : ''}` : '';
   return (
     <>
       {/* top bar: where we are, the target, then TV / trophy / sound / menu */}
       <Row style={{ justifyContent: 'space-between', minHeight: 44 }}>
         <Row gap={2} style={{ flexShrink: 1, flexWrap: 'wrap' }}>
           <View style={[styles.chip, r.isTiebreak ? { backgroundColor: color.gold, borderColor: color.gold } : null]}>
-            <Txt v="small" color={r.isTiebreak ? color.goldInk : color.text} style={styles.chipText}>{r.isTiebreak ? t('game.tiebreak') : t('game.question', { n: r.number })}</Txt>
+            <Txt v="small" color={r.isTiebreak ? color.goldInk : color.text} style={styles.chipText}>{r.isTiebreak ? t('game.tiebreak') : t('game.question', { n: r.number })}{compact && !r.isTiebreak ? ` · ${t('game.lap', { n: r.lap })}` : ''}</Txt>
           </View>
-          <View style={[styles.chip, { backgroundColor: color.tint, borderColor: color.tint }]}>
-            <Icon3D name="target" size={18} />
-            <Txt v="small" color={color.accentDeep} style={styles.chipText}>{t('game.firstTo', { n: view.targetScore })}</Txt>
-          </View>
+          {compact ? null : (
+            <View style={[styles.chip, { backgroundColor: color.tint, borderColor: color.tint }]}>
+              <Icon3D name="target" size={18} />
+              <Txt v="small" color={color.accentDeep} style={styles.chipText}>{t('game.firstTo', { n: view.targetScore })}</Txt>
+            </View>
+          )}
           {me ? (
             <View style={[styles.chip, { backgroundColor: color.accent, borderColor: color.accent }]}>
               <Txt v="small" color="#FFFFFF" style={styles.chipText}>{t('common.you')} {ltr(String(me.score))}</Txt>
@@ -229,22 +236,27 @@ export function QuestionHeader({ view, categoryName, onMenu, sound }: { view: Li
           {onMenu ? <IconButton icon="more-vertical" label={t('game.menu')} onPress={onMenu} /> : null}
         </Row>
       </Row>
-      <Gap h={3} />
-      {/* the question */}
-      <Card style={{ padding: space(4) }}>
+      <Gap h={compact ? 2 : 3} />
+      {/* the question, framed in its category's colour so it stands out */}
+      <Card style={[{ padding: compact ? space(3) : space(4), borderWidth: 2, borderColor: st.tint }, shadow.glow(st.tint)]}>
         <Row gap={2} style={{ flexWrap: 'wrap' }}>
-          <View style={styles.catTag}>
-            {has3D(r.categoryId) ? <Icon3D name={r.categoryId as Icon3DName} size={18} /> : <Feather name={st.icon} size={14} color="#FFFFFF" />}
+          <View style={[styles.catTag, { backgroundColor: st.tint }, compact ? { height: 24 } : null]}>
+            {has3D(r.categoryId) ? <Icon3D name={r.categoryId as Icon3DName} size={compact ? 15 : 18} /> : <Feather name={st.icon} size={14} color="#FFFFFF" />}
             <Txt v="small" color="#FFFFFF" style={styles.chipText}>{categoryName}</Txt>
           </View>
-          {view.endgame.triggered && !r.isTiebreak ? <View style={[styles.catTag, { backgroundColor: color.wild }]}><Txt v="small" color="#FFFFFF" style={styles.chipText}>{t('game.finalQuestion')}</Txt></View> : null}
+          {view.endgame.triggered && !r.isTiebreak ? <View style={[styles.catTag, { backgroundColor: color.wild }, compact ? { height: 24 } : null]}><Txt v="small" color="#FFFFFF" style={styles.chipText}>{t('game.finalQuestion')}</Txt></View> : null}
+          {compact && basis ? (
+            <Pressable onPress={() => setMore((m) => !m)} hitSlop={10} accessibilityRole="button" accessibilityLabel={basis} style={{ marginStart: 'auto' }}>
+              <Feather name={more ? 'chevron-up' : 'info'} size={18} color={st.tint} />
+            </Pressable>
+          ) : null}
         </Row>
-        <Txt v="h2" style={{ fontSize: 22, lineHeight: 28, marginTop: space(2.5) }}>{L(r.title)}</Txt>
-        {r.rankingBasis ? <Txt v="small" dim style={{ marginTop: space(1), fontSize: 12, lineHeight: 17 }}>{L(r.rankingBasis)}{r.asOf ? ` · ${t('game.asOf', { date: r.asOf })}` : ''}</Txt> : null}
+        <Txt v="h2" style={compact ? { fontSize: 18, lineHeight: 23, marginTop: space(1.5) } : { fontSize: 22, lineHeight: 28, marginTop: space(2.5) }}>{L(r.title)}</Txt>
+        {basis && (!compact || more) ? <Txt v="small" dim style={{ marginTop: space(1), fontSize: 12, lineHeight: 17 }}>{basis}</Txt> : null}
         {r.isTiebreak ? <Txt v="small" color={color.goldInk} style={{ marginTop: space(1) }}>{t('game.tiebreakPlayers', { names: p.list(r.participants) })}</Txt> : null}
-        <View style={styles.ladderRow}>
+        <View style={[styles.ladderRow, compact ? { marginTop: space(2), paddingTop: space(2) } : null]}>
           <Row gap={2}>
-            <Ladder found={found} height={22} label={t('game.foundOf', { n: found.length })} />
+            <Ladder found={found} height={compact ? 16 : 22} label={t('game.foundOf', { n: found.length })} />
             <Txt v="small" color={color.accentDeep} style={{ fontWeight: '700', fontSize: 12.5 }}>{t('game.foundOf', { n: found.length })}</Txt>
           </Row>
           <Txt v="small" dim style={{ fontWeight: '600', fontSize: 12.5 }}>{t('game.leftN', { n: 12 - found.length })}</Txt>
@@ -317,14 +329,16 @@ function shade(hex: string, amt: number): string {
 
 /** A power card tile in the circle: emoji, a count badge, the name under it. Lip in the card colour. */
 const CARD_W = 48, CARD_H = 66;
+const CARD_W_SM = 40, CARD_H_SM = 54; // host's compact strip
 
 /**
  * A card (Wild, Streak, Zip It) drawn as a playing card. It lies face down; the first tap turns it
  * over, the second tap plays it (it turns back by itself after a few seconds).
  */
-function PowerCard({ emoji, label, tint, soft, badge, onPress, busy, state }: {
-  emoji: Icon3DName; label: string; tint: string; soft: string; badge: string; onPress?: () => void; busy?: boolean; state: 'available' | 'armed' | 'used';
+function PowerCard({ emoji, label, tint, soft, badge, onPress, busy, state, small }: {
+  emoji: Icon3DName; label: string; tint: string; soft: string; badge: string; onPress?: () => void; busy?: boolean; state: 'available' | 'armed' | 'used'; small?: boolean;
 }) {
+  const cw = small ? CARD_W_SM : CARD_W, ch = small ? CARD_H_SM : CARD_H;
   const { t } = useApp();
   const reduced = useReducedMotion();
   const used = state === 'used';
@@ -362,34 +376,34 @@ function PowerCard({ emoji, label, tint, soft, badge, onPress, busy, state }: {
       <View style={[styles.cardFrame, { borderColor: soft }]} />
       <Txt v="number" color={tint} style={[styles.cardIndex, { top: 3, start: 4 }]}>{badge}</Txt>
       <Txt v="number" color={tint} style={[styles.cardIndex, { bottom: 3, end: 4, transform: [{ rotate: '180deg' }] }]}>{badge}</Txt>
-      <Icon3D name={emoji} size={24} />
+      <Icon3D name={emoji} size={small ? 20 : 24} />
     </View>
   );
   const back = (
     <View style={[styles.cardBack, { backgroundColor: used ? color.line : tint }]}>
-      <Svg width={CARD_W} height={CARD_H} style={StyleSheet.absoluteFill}>
+      <Svg width={cw} height={ch} style={StyleSheet.absoluteFill}>
         {Array.from({ length: 14 }, (_, i) => (
-          <Line key={i} x1={i * 9 - CARD_H} y1={CARD_H} x2={i * 9} y2={0} stroke="#FFFFFF" strokeOpacity={0.16} strokeWidth={3} />
+          <Line key={i} x1={i * 9 - ch} y1={ch} x2={i * 9} y2={0} stroke="#FFFFFF" strokeOpacity={0.16} strokeWidth={3} />
         ))}
       </Svg>
       <View style={styles.cardBackFrame} />
-      <View style={[styles.cardBackSeal, { backgroundColor: used ? color.sunk : '#FFFFFF' }]}>
-        <Icon3D name={emoji} size={20} style={used ? { opacity: 0.4 } : null} />
+      <View style={[styles.cardBackSeal, { backgroundColor: used ? color.sunk : '#FFFFFF' }, small ? { width: 24, height: 24, borderRadius: 12 } : null]}>
+        <Icon3D name={emoji} size={small ? 17 : 20} style={used ? { opacity: 0.4 } : null} />
       </View>
     </View>
   );
 
   return (
     <Pressable disabled={!live} onPress={press} accessibilityRole={live ? 'button' : 'text'} accessibilityLabel={label}
-      accessibilityHint={flipped ? t('cards.tapAgain') : undefined} style={{ alignItems: 'center', gap: 5 }}>
+      accessibilityHint={flipped ? t('cards.tapAgain') : undefined} style={{ alignItems: 'center', gap: small ? 3 : 5 }}>
       {({ pressed }) => (
         <>
           <View style={[styles.cardGlow, { borderColor: live || state === 'armed' ? tint : 'transparent' }]}>
-            <Animated.View style={[styles.card, { opacity: used ? 0.5 : 1, transform: [{ scaleX: sx }, { translateY: pressed ? 2 : 0 }, { rotate: flipped ? '-4deg' : '0deg' }] }]}>
+            <Animated.View style={[styles.card, { width: cw, height: ch, opacity: used ? 0.5 : 1, transform: [{ scaleX: sx }, { translateY: pressed ? 2 : 0 }, { rotate: flipped ? '-4deg' : '0deg' }] }]}>
               {shown ? face : back}
             </Animated.View>
           </View>
-          <Txt v="small" color={used ? color.textFaint : tint} numberOfLines={1} style={{ fontSize: 10.5, lineHeight: 13, fontWeight: '800', maxWidth: CARD_W + 22, textAlign: 'center' }}>
+          <Txt v="small" color={used ? color.textFaint : tint} numberOfLines={1} style={{ fontSize: 10.5, lineHeight: 13, fontWeight: '800', maxWidth: cw + 22, textAlign: 'center' }}>
             {flipped ? t('cards.tapAgain') : used ? t('cards.used') : label}
           </Txt>
         </>
@@ -405,10 +419,12 @@ function PowerCard({ emoji, label, tint, soft, badge, onPress, busy, state }: {
  * Taps on the circles pick who to silence (Zip It), who said the answer first (open question, host),
  * or (host, otherwise) open "Remove this player?".
  */
-function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRank, onRemove }: {
+function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRank, onRemove, compact }: {
   view: LiveView; run: (a: ActionInput) => void; busy: boolean;
   zipping: boolean; setZipping: (v: boolean) => void; openRank: number | null; setOpenRank: (rank: number | null) => void;
   onRemove?: (id: string) => void;
+  /** Host: a shorter strip (smaller circles and cards, the countdown in the ring) so the board fits without scrolling. */
+  compact?: boolean;
 }) {
   const { t, rtl } = useApp();
   const L = useLocalized();
@@ -443,11 +459,12 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
   // the player on turn stays in the middle (the ones before and after fade out at the edges).
   const W = Math.min(width - space(10), 460);
   const n = Math.max(seats.length, 1);
-  const BIG = n > 5 ? 92 : 100, RING = 88, AV_BIG = 70;
+  const BIG = compact ? (n > 5 ? 74 : 80) : n > 5 ? 92 : 100, RING = compact ? 66 : 88, AV_BIG = compact ? 50 : 70;
   const fitW = n > 1 ? (W - BIG) / (n - 1) : 0;
   const fits = n === 1 || fitW >= 44;
   const SW = fits ? Math.min(68, fitW) : 58; // width of a small seat
-  const avSmall = Math.max(30, Math.min(44, SW - 14));
+  // While someone is on turn, the others shrink and fade so nobody wonders whose turn it is.
+  const avSmall = Math.max(current ? 26 : 30, Math.min(current ? (compact ? 30 : 36) : compact ? 36 : 44, SW - 14));
   const curIdx = current ? Math.max(0, seats.indexOf(current)) : -1;
   const startOf = (i: number): number => {
     if (fits) {
@@ -496,22 +513,22 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
   };
 
   // ── the three cards of the player on turn, joined to their circle by three lines
-  const CW = CARD_W, CGAP = space(5);
+  const CW = compact ? CARD_W_SM : CARD_W, CGAP = compact ? space(4) : space(5);
   const cardList = cards ? [
     { key: 'wild', tint: color.wild, el: (
-      <PowerCard emoji="joker" label={cards.wild === 'armed' ? t('cards.armed') : t('cards.wild')} tint={color.wild} soft={color.wildSoft} badge={ltr(`×${view.wildMultiplier}`)}
+      <PowerCard small={compact} emoji="joker" label={cards.wild === 'armed' ? t('cards.armed') : t('cards.wild')} tint={color.wild} soft={color.wildSoft} badge={ltr(`×${view.wildMultiplier}`)}
         state={cards.wild} busy={busy} onPress={canWild ? () => run({ type: 'activate_wild', turnSerial: view.turnSerial }) : undefined} />
     ), used: cards.wild === 'used' },
     { key: 'streak', tint: color.streak, el: (
-      <PowerCard emoji="fire" label={turn?.awaitingStreakDecision && canStreak ? t('cards.streakReady') : t('cards.streak')} tint={color.streak} soft={color.streakSoft} badge="1"
+      <PowerCard small={compact} emoji="fire" label={turn?.awaitingStreakDecision && canStreak ? t('cards.streakReady') : t('cards.streak')} tint={color.streak} soft={color.streakSoft} badge="1"
         state={cards.streak === 'used' ? 'used' : canStreak ? 'armed' : 'available'} busy={busy} onPress={canStreak ? () => run({ type: 'activate_streak', turnSerial: view.turnSerial }) : undefined} />
     ), used: cards.streak === 'used' },
     { key: 'zip', tint: color.zip, el: (
-      <PowerCard emoji="zip" label={t('cards.zip')} tint={color.zip} soft={color.zipSoft} badge="1"
+      <PowerCard small={compact} emoji="zip" label={t('cards.zip')} tint={color.zip} soft={color.zipSoft} badge="1"
         state={cards.zip === 'used' ? 'used' : 'available'} busy={busy} onPress={canZip ? () => setZipping(true) : undefined} />
     ), used: cards.zip === 'used' },
   ] : [];
-  const LH = 34; // height of the connector area
+  const LH = compact ? 20 : 34; // height of the connector area
   const fromX = (() => {
     if (curIdx < 0) return W / 2;
     const x = startOf(curIdx) + BIG / 2;
@@ -570,6 +587,9 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
     );
   }
 
+  // Host: the turn card is not needed. The countdown sits on the ring, and the bar at the bottom says the rest.
+  if (compact && turn && !r.open && !(zipping && canZip)) status = null;
+
   const STRIP_H = RING + 34;
   const C = 2 * Math.PI * (RING / 2 - 4);
   return (
@@ -581,6 +601,7 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
           const isZipped = zipped.has(id);
           const pickable = picking && (zipping ? zipTargets.includes(id) : !isZipped);
           const tappable = pickable || (!picking && !!onRemove);
+          const dim = !!current && !big && !pickable;
           return (
             <Animated.View key={id} style={{ position: 'absolute', bottom: 0, left: pos.get(id)!, width: w, alignItems: 'center', zIndex: big ? 2 : 1 }}>
               {big ? (
@@ -595,9 +616,14 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
                         strokeDasharray={`${Math.max(0.01, frac * C)} ${C}`} transform={`rotate(-90 ${RING / 2} ${RING / 2})`} />
                     ) : null}
                   </Svg>
+                  {compact && turn && secs !== null ? (
+                    <View style={[styles.ringTimer, { borderColor: arc }]}>
+                      <Txt v="number" color={turn.awaitingStreakDecision ? color.streak : timeTint(secs)} style={{ fontSize: 13, lineHeight: 16 }}>{ltr(`${secs}`)}</Txt>
+                    </View>
+                  ) : null}
                 </View>
               ) : null}
-              <View style={big ? { marginTop: (STRIP_H - 34 - RING) / 2 - 2 + (RING - AV_BIG) / 2 } : null}>
+              <View style={big ? { marginTop: (STRIP_H - 34 - RING) / 2 - 2 + (RING - AV_BIG) / 2 } : dim ? styles.seatDim : null}>
                 <Seat view={view} id={id} size={big ? AV_BIG : avSmall} w={w} status={states.get(id) ?? 'waiting'} current={big}
                   zipped={isZipped} pickable={pickable} picked={false} onPress={tappable ? () => onSeat(id) : undefined} />
               </View>
@@ -638,22 +664,43 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
         </>
       ) : null}
       {status ? <View style={[styles.statusCard, view.me?.isMyTurn ? { backgroundColor: color.tint, borderColor: color.accent } : null]}>{status}</View> : null}
-      <Row gap={3} style={{ justifyContent: 'center', flexWrap: 'wrap', marginTop: space(2) }}>
-        <Txt v="small" dim style={{ fontWeight: '600' }}>{t('game.lap', { n: r.lap })}</Txt>
-        {[...zipped].map((id) => <Txt key={id} v="small" color={color.zip} style={{ fontWeight: '600' }}>· {t('game.zippedNote', { name: p.name(id) })}</Txt>)}
-      </Row>
-      {host && onRemove && !picking ? <Txt v="small" faint center style={{ fontSize: 11, marginTop: 2 }}>{t('remove.seatHint')}</Txt> : null}
+      {!compact || zipped.size ? (
+        <Row gap={3} style={{ justifyContent: 'center', flexWrap: 'wrap', marginTop: space(2) }}>
+          {compact ? null : <Txt v="small" dim style={{ fontWeight: '600' }}>{t('game.lap', { n: r.lap })}</Txt>}
+          {[...zipped].map((id) => <Txt key={id} v="small" color={color.zip} style={{ fontWeight: '600' }}>{compact ? '' : '· '}{t('game.zippedNote', { name: p.name(id) })}</Txt>)}
+        </Row>
+      ) : null}
+      {host && onRemove && !picking && !compact ? <Txt v="small" faint center style={{ fontSize: 11, marginTop: 2 }}>{t('remove.seatHint')}</Txt> : null}
       {view.me && zipped.has(view.me.playerId) ? <><Gap h={2} /><Banner tone="warn" icon="e:zip" text={t('cards.zippedMe')} /></> : null}
     </View>
   );
 }
 
 /** "Answer board · Tap what the player said", the +20 / trap key, and (host) "already said". */
-function BoardHeader({ view, run, busy }: { view: LiveView; run: (a: ActionInput) => void; busy: boolean }) {
+function BoardHeader({ view, run, busy, compact }: { view: LiveView; run: (a: ActionInput) => void; busy: boolean; compact?: boolean }) {
   const { t } = useApp();
   const host = view.role === 'host';
   const r = view.round!;
   const canClaimed = host && !!r.turn && !r.turn.awaitingStreakDecision && !r.open && !r.finished && r.claimedCount > 0;
+  const claimed = canClaimed ? (
+    <Pressable disabled={busy} onPress={() => run({ type: 'reject', reason: 'already_claimed', turnSerial: view.turnSerial })} accessibilityRole="button" hitSlop={8}
+      style={({ pressed }) => [styles.claimedLink, compact ? { marginTop: 0, height: 28 } : null, { opacity: pressed ? 0.6 : 1 }]}>
+      <Feather name="copy" size={14} color={color.accentDeep} />
+      <Txt v="small" color={color.accentDeep} style={styles.chipText}>{t('game.alreadyClaimed')}</Txt>
+    </Pressable>
+  ) : null;
+  if (compact) {
+    // Host: one short row (no title, no hint) so the board sits right under the players.
+    return (
+      <Row style={{ justifyContent: 'space-between', marginBottom: space(2), minHeight: 28 }}>
+        {claimed ?? <View />}
+        <Row gap={1.5}>
+          <View style={[styles.keyChip, { backgroundColor: color.goldSoft }]}><Icon3D name="glowstar" size={15} /><Txt v="small" color={color.goldInk} style={styles.chipText}>+20</Txt></View>
+          <View style={[styles.keyChip, { backgroundColor: color.badSoft }]}><Icon3D name="trap" size={15} /><Txt v="small" color={color.badInk} style={styles.chipText}>{t('game.trap')}</Txt></View>
+        </Row>
+      </Row>
+    );
+  }
   return (
     <View style={{ marginTop: space(2), marginBottom: space(2.5) }}>
       <Row style={{ justifyContent: 'space-between' }}>
@@ -664,13 +711,7 @@ function BoardHeader({ view, run, busy }: { view: LiveView; run: (a: ActionInput
         </Row>
       </Row>
       {host ? <Txt v="small" dim numberOfLines={2} style={{ fontSize: 12, marginTop: 2 }}>{t('game.boardHint')}</Txt> : null}
-      {canClaimed ? (
-        <Pressable disabled={busy} onPress={() => run({ type: 'reject', reason: 'already_claimed', turnSerial: view.turnSerial })} accessibilityRole="button" hitSlop={8}
-          style={({ pressed }) => [styles.claimedLink, { opacity: pressed ? 0.6 : 1 }]}>
-          <Feather name="copy" size={14} color={color.accentDeep} />
-          <Txt v="small" color={color.accentDeep} style={styles.chipText}>{t('game.alreadyClaimed')}</Txt>
-        </Pressable>
-      ) : null}
+      {claimed}
     </View>
   );
 }
@@ -684,6 +725,8 @@ function HostDock({ view, run, busy, openRank, bottom }: { view: LiveView; run: 
   const p = people(view);
   const r = view.round;
   const turn = r?.turn;
+  const [more, setMore] = useState(false); // the ⋯ button: Open to everyone, End question
+  useEffect(() => { setMore(false); }, [view.turnSerial]);
   if (!r || r.finished || (!turn && !r.open)) return null;
   const one = !!view.hostOnly; // one-phone game: the host plays the cards for whoever is on turn
   let body: React.ReactNode;
@@ -720,13 +763,19 @@ function HostDock({ view, run, busy, openRank, bottom }: { view: LiveView; run: 
     const passedBefore = r.attempts.some((a) => a.playerId === turn!.playerId && a.outcome === 'passed' && !a.voided);
     body = (
       <>
+        {more ? (
+          <Row gap={2.5}>
+            <Button label={t('game.openToAll')} icon="account-group" kind="secondary" size="sm" style={{ flex: 1 }} disabled={busy} onPress={() => run({ type: 'open_floor', turnSerial: view.turnSerial })} />
+            <View style={{ flex: 1 }}><EndQuestion run={run} busy={busy} /></View>
+          </Row>
+        ) : null}
         <Row gap={2.5}>
-          <Button label={t('game.wrong')} icon="x" kind="danger" style={{ flex: 1 }} busy={busy} onPress={() => run({ type: 'reject', reason: 'incorrect', turnSerial: view.turnSerial })} />
+          <Button label={t('game.wrong')} icon="x" kind="danger" style={{ flex: 1.25 }} busy={busy} onPress={() => run({ type: 'reject', reason: 'incorrect', turnSerial: view.turnSerial })} />
           <Button label={passedBefore ? t('game.passCost') : t('game.passFree')} icon="skip-forward" kind="ghost" style={{ flex: 1 }} disabled={busy} onPress={() => run({ type: 'reject', reason: 'pass', turnSerial: view.turnSerial })} />
-        </Row>
-        <Row gap={2.5}>
-          <Button label={t('game.openToAll')} icon="account-group" kind="secondary" size="sm" style={{ flex: 1 }} disabled={busy} onPress={() => run({ type: 'open_floor', turnSerial: view.turnSerial })} />
-          <View style={{ flex: 1 }}><EndQuestion run={run} busy={busy} /></View>
+          <Pressable onPress={() => setMore((m) => !m)} accessibilityRole="button" accessibilityLabel={t('game.moreActions')} accessibilityState={{ expanded: more }}
+            style={({ pressed }) => [styles.moreBtn, more ? { backgroundColor: color.tint, borderColor: color.accent } : null, { opacity: pressed ? 0.7 : 1 }]}>
+            <Feather name={more ? 'x' : 'more-horizontal'} size={22} color={color.text} />
+          </Pressable>
         </Row>
         {!one && view.online[turn!.playerId] === false ? (
           <Button label={`${t('game.skip')} · ${p.name(turn!.playerId)}`} icon="user-x" kind="ghost" size="sm" disabled={busy} onPress={() => run({ type: 'skip_turn', turnSerial: view.turnSerial })} />
@@ -735,7 +784,7 @@ function HostDock({ view, run, busy, openRank, bottom }: { view: LiveView; run: 
     );
   }
   return (
-    <View style={[styles.dock, { paddingBottom: bottom + space(4) }]}>
+    <View style={[styles.dock, { paddingTop: space(3), paddingBottom: bottom + space(3) }]}>
       <View style={[styles.max, { gap: space(2.5) }]}>{body}</View>
     </View>
   );
@@ -823,18 +872,44 @@ function TypedCard({ view, run, busy }: { view: LiveView; run: (a: ActionInput) 
   );
 }
 
-function PlayerPanel({ view, run, busy, onZip }: { view: LiveView; run: (a: ActionInput) => void; busy: boolean; onZip: () => void }) {
+/** A player's own phone. `turn`: the open-question note and "Your turn" box (above the board). `hand`: their three cards (under it). */
+function PlayerPanel({ view, run, busy, onZip, part }: { view: LiveView; run: (a: ActionInput) => void; busy: boolean; onZip: () => void; part: 'turn' | 'hand' }) {
   const { t } = useApp();
   const { width } = useWindowDimensions();
   const me = view.me;
   if (!me) return null;
   const turn = view.round?.turn;
   const mine = me.isMyTurn && !!turn;
-  const cardW = Math.min(104, Math.floor((width - space(10) - space(6)) / 3));
+  const cardW = Math.min(104, Math.floor((width - space(8) - space(6)) / 3));
+  if (part === 'hand') {
+    return (
+      <View style={{ marginTop: space(4) }}>
+        <Txt v="label" faint style={{ marginBottom: space(2) }}>{t('cards.yourCards')}</Txt>
+        <Row style={{ justifyContent: 'center', gap: space(3) }}>
+          <HandCard
+            title={t('cards.wild')} effect={t('cards.wildEffect', { n: view.wildMultiplier })} tint={color.wild} soft={color.wildSoft} emoji="joker"
+            badge={ltr(`×${view.wildMultiplier}`)} state={me.wild} w={cardW}
+            canUse={me.canActivateWild} busy={busy} onUse={() => run({ type: 'activate_wild', turnSerial: view.turnSerial })}
+          />
+          <HandCard
+            title={t('cards.streak')} effect={t('cards.streakEffect')} tint={color.streak} soft={color.streakSoft} emoji="fire"
+            badge="1" state={me.streak} w={cardW}
+            canUse={me.canActivateStreak} busy={busy} onUse={() => run({ type: 'activate_streak', turnSerial: view.turnSerial })}
+          />
+          <HandCard
+            title={t('cards.zip')} effect={t('cards.zipEffect')} tint={color.zip} soft={color.zipSoft} emoji="zip"
+            badge="1" state={me.zip} w={cardW}
+            canUse={me.canZip} busy={busy} onUse={onZip}
+          />
+        </Row>
+      </View>
+    );
+  }
   return (
-    <View>
+    <View style={{ marginBottom: space(2) }}>
       {view.round?.open && !view.round.finished ? <><Banner tone="info" icon="account-group" text={t('game.openPlayerHint')} /><Gap h={2} /></> : null}
-      {mine ? (
+      {/* "Your turn" itself is in the bar pinned at the top; here only the Streak choice needs buttons. */}
+      {mine && turn!.awaitingStreakDecision ? (
         <Pulse active={!turn!.awaitingStreakDecision}>
           <Card glow={color.accent}>
             <Txt v="h2" color={color.accent}>
@@ -853,24 +928,6 @@ function PlayerPanel({ view, run, busy, onZip }: { view: LiveView; run: (a: Acti
         </Pulse>
       ) : null}
       {mine && view.practice && !turn!.awaitingStreakDecision ? <PracticeHost view={view} /> : null}
-      <Gap h={3} />
-      <Row style={{ justifyContent: 'center', gap: space(3) }}>
-        <HandCard
-          title={t('cards.wild')} effect={t('cards.wildEffect', { n: view.wildMultiplier })} tint={color.wild} soft={color.wildSoft} emoji="joker"
-          badge={ltr(`×${view.wildMultiplier}`)} state={me.wild} w={cardW}
-          canUse={me.canActivateWild} busy={busy} onUse={() => run({ type: 'activate_wild', turnSerial: view.turnSerial })}
-        />
-        <HandCard
-          title={t('cards.streak')} effect={t('cards.streakEffect')} tint={color.streak} soft={color.streakSoft} emoji="fire"
-          badge="1" state={me.streak} w={cardW}
-          canUse={me.canActivateStreak} busy={busy} onUse={() => run({ type: 'activate_streak', turnSerial: view.turnSerial })}
-        />
-        <HandCard
-          title={t('cards.zip')} effect={t('cards.zipEffect')} tint={color.zip} soft={color.zipSoft} emoji="zip"
-          badge="1" state={me.zip} w={cardW}
-          canUse={me.canZip} busy={busy} onUse={onZip}
-        />
-      </Row>
     </View>
   );
 }
@@ -1207,6 +1264,9 @@ const styles = StyleSheet.create({
   feedToggle: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 46, paddingHorizontal: 14, marginBottom: space(2), borderRadius: 14, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
   removeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 12, borderRadius: 14, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
   statusCard: { alignSelf: 'stretch', marginTop: space(3), paddingVertical: space(3), paddingHorizontal: space(4), borderRadius: radius.lg, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
+  moreBtn: { width: 54, height: 52, borderRadius: radius.btn, borderWidth: 1.5, borderColor: color.line, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
+  seatDim: { opacity: 0.4, filter: 'blur(0.6px)' },
+  ringTimer: { position: 'absolute', top: -6, right: -12, minWidth: 30, height: 22, paddingHorizontal: 6, borderRadius: radius.pill, borderWidth: 2, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
   namePill: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 22, maxWidth: 72, paddingHorizontal: 8, borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line, marginTop: 6 },
   power: { width: 50, height: 48, borderRadius: 16, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   card: { width: CARD_W, height: CARD_H, borderRadius: 9, ...shadow.card },

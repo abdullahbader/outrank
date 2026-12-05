@@ -169,6 +169,21 @@ function attemptsFor(round: Round, q: QuestionContent | undefined, s: GameState,
     });
 }
 
+const CHOICES_PER_CATEGORY = 8;
+function nextChoices(s: GameState, questions: Record<string, QuestionContent>) {
+  const per = new Map<string, number>();
+  const out: { id: string; categoryId: string; title: Localized }[] = [];
+  for (const id of s.queue) {
+    const q = questions[id];
+    if (!q) continue;
+    const n = per.get(q.categoryId) ?? 0;
+    if (n >= CHOICES_PER_CATEGORY) continue;
+    per.set(q.categoryId, n + 1);
+    out.push({ id, categoryId: q.categoryId, title: q.title });
+  }
+  return out;
+}
+
 export function buildView(s: GameState, questions: Record<string, QuestionContent>, viewer: Viewer) {
   const round = currentRound(s);
   const q = round ? questions[round.questionId] : undefined;
@@ -220,6 +235,9 @@ export function buildView(s: GameState, questions: Record<string, QuestionConten
     round: roundView,
     endgame: { triggered: s.endgame.triggered },
     nextStep: s.nextStep,
+    /** Host, between questions: what could come next, a few per category (in the order they would come). */
+    nextChoices: viewer.role === 'host' && s.phase === 'results' && s.nextStep === 'next_question' ? nextChoices(s, questions) : [],
+    choosingNext: !!s.choosingNext,
     tiedPlayerIds: s.tiedPlayerIds,
     nextStarter: s.phase === 'results' ? (s.nextStep === 'tiebreak' ? s.rotation.find((id) => s.tiedPlayerIds.includes(id)) ?? null : s.rotation[0] ?? null) : null,
     cardLog: s.cardLog.map((c) => ({ playerId: c.playerId, card: c.card, roundIndex: c.roundIndex, at: c.at })),

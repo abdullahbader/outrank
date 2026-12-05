@@ -9,3 +9,21 @@ export function playRemoteAudio(track: { attach: () => unknown; detach: () => un
   document.body.appendChild(el);
   return () => { track.detach(); el.remove(); };
 }
+
+// Microphone permission in the browser: asking is getUserMedia; a blocked mic can only be allowed from
+// the browser's address bar, which a page cannot open.
+export type MicPermission = 'granted' | 'ask' | 'blocked';
+export async function checkMic(): Promise<MicPermission> {
+  try {
+    const s = await navigator.permissions?.query({ name: 'microphone' as PermissionName });
+    return s?.state === 'granted' ? 'granted' : s?.state === 'denied' ? 'blocked' : 'ask';
+  } catch { return 'ask'; }
+}
+export async function askMic(): Promise<MicPermission> {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+    s.getTracks().forEach((t) => t.stop());
+    return 'granted';
+  } catch { return 'blocked'; }
+}
+export const openMicSettings = (): boolean => false;

@@ -310,7 +310,9 @@ export class GamesService implements OnModuleInit {
 
   private async render(gameId: string, code: string, version: number, s: GameState, viewer: Viewer, _recovery?: string) {
     const ids = [...new Set(s.rounds.map((r) => r.questionId))];
-    const questions = await this.content.load(ids);
+    // The host, between questions, also sees the questions still to come (to choose the next one).
+    if (viewer.role === 'host' && s.phase === 'results') ids.push(...s.queue);
+    const questions = await this.content.load([...new Set(ids)]);
     const presence = await this.realtime.presence(gameId);
     const isPublic = s.phase === 'lobby' ? !!(await this.prisma.game.findUnique({ where: { id: gameId }, select: { isPublic: true } }))?.isPublic : false;
     return { gameId, code, version, ...buildView(s, questions, viewer), ...presence, isPublic, practice: this.practice.has(gameId), serverNow: Date.now() };

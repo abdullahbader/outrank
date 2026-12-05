@@ -1,10 +1,11 @@
 // Voice chat for games where everyone plays on their own phone (also from different places).
 // LiveKit carries the audio. Our server hands out a ticket per game; nothing is recorded.
 import { useSyncExternalStore } from 'react';
+import { AppState } from 'react-native';
 import { Room, RoomEvent, Track, type Participant, type RemoteTrack } from 'livekit-client';
 import { api } from './api';
 import { isLocalGame } from './offline';
-import { playRemoteAudio, prepareVoice, startVoiceAudio, stopVoiceAudio } from './voice-setup';
+import { askMic, checkMic, openMicSettings, playRemoteAudio, prepareVoice, startVoiceAudio, stopVoiceAudio } from './voice-setup';
 
 export type VoiceStatus = 'off' | 'joining' | 'on' | 'error';
 export interface VoiceState {
@@ -78,18 +79,52 @@ export async function joinVoice(gameId: string) {
       .on(RoomEvent.Disconnected, () => { if (room === r) { cleanup(); set({ ...empty }); } });
     await r.connect(t.url, t.token);
     set({ status: 'on', me: t.identity });
-    try {
-      await r.localParticipant.setMicrophoneEnabled(true);
-    } catch {
-      // No microphone permission: still hear everyone, just muted.
-      set({ error: 'MIC_BLOCKED' });
-    }
+    await enableMic(r); // without the microphone you still hear everyone, just muted
     refresh();
   } catch (e) {
     cleanup();
     set({ ...empty, gameId, status: 'error', error: (e as { code?: string })?.code ?? 'VOICE_FAILED' });
   }
 }
+
+/** Ask for the microphone (the phone's own prompt) and switch it on. Errors: MIC_DENIED (said no,
+ * can ask again) or MIC_BLOCKED (only Settings can allow it now). */
+async function enableMic(r: Room): Promise<boolean> {
+  const perm = await askMic().catch(() => 'ask' as const);
+  if (perm !== 'granted') { set({ error: perm === 'blocked' ? 'MIC_BLOCKED' : 'MIC_DENIED' }); return false; }
+  try {
+    await r.localParticipant.setMicrophoneEnabled(true);
+    set({ error: null });
+    return true;
+  } catch {
+    set({ error: 'MIC_BLOCKED' });
+    return false;
+  }
+}
+
+export const micNotAllowed = (s: VoiceState) => s.error === 'MIC_BLOCKED' || s.error === 'MIC_DENIED';
+
+/**
+ * The "Allow microphone" button: asks again when the phone still lets us; otherwise opens this app's
+ * page in Settings. Coming back to the app switches the microphone on by itself (see below).
+ * Returns false when nothing could be opened (a browser: allow it from the address bar).
+ */
+export async function allowMic(): Promise<boolean> {
+  if (!room) return false;
+  const r = room;
+  const perm = await checkMic().catch(() => 'ask' as const);
+  if (perm === 'blocked') return openMicSettings();
+  await enableMic(r);
+  refresh();
+  return true;
+}
+
+// Back from Settings with the microphone allowed: switch it on without another tap.
+AppState.addEventListener?.('change', (s) => {
+  if (s !== 'active' || !room || !micNotAllowed(state)) return;
+  const r = room;
+  checkMic().then((p) => { if (p === 'granted' && room === r) enableMic(r).then(refresh); }).catch(() => {});
+});
 
 function cleanup() {
   detach.forEach((d) => d());
@@ -108,6 +143,7 @@ export async function leaveVoice() {
 
 export async function toggleMute() {
   if (!room) return;
+  if (micNotAllowed(state) && !room.localParticipant.isMicrophoneEnabled) { await allowMic(); return; }
   const on = room.localParticipant.isMicrophoneEnabled;
   try {
     await room.localParticipant.setMicrophoneEnabled(!on);

@@ -117,6 +117,8 @@ export interface GameState {
   createdAt: number;
   /** The running countdown (server time). Frozen while paused (deadline null, remainingMs kept). */
   timer?: GameTimer | null;
+  /** The host is choosing the next question: the results countdown waits. */
+  choosingNext?: boolean;
 }
 
 export type TimerKind = 'answer' | 'streak' | 'next';
@@ -144,7 +146,10 @@ export type Action =
   | { type: 'end_question' }
   | { type: 'submit_answer'; text: string; turnSerial: number }
   | { type: 'timeout'; turnSerial: number }
-  | { type: 'next_question' }
+  /** Host: start the next question. `questionId` picks one of the questions still to come (it jumps the line). */
+  | { type: 'next_question'; questionId?: string }
+  /** Host: the "choose the next question" list is open (true) or closed. While it is open the results countdown waits. */
+  | { type: 'choose_next'; open: boolean }
   | { type: 'pause' }
   | { type: 'resume' }
   | { type: 'end_game' };
@@ -153,7 +158,7 @@ export type ErrorCode =
   | 'NOT_HOST' | 'NOT_PLAYER' | 'NOT_YOUR_TURN' | 'WRONG_PHASE' | 'PAUSED' | 'STALE_TURN'
   | 'ALREADY_CLAIMED' | 'INVALID_RANK' | 'CARD_USED' | 'CARD_NOT_ALLOWED_NOW'
   | 'NAME_TAKEN' | 'NAME_INVALID' | 'GAME_FULL' | 'ALREADY_JOINED' | 'NOT_ENOUGH_PLAYERS'
-  | 'NOT_ENOUGH_QUESTIONS' | 'NO_CATEGORIES' | 'UNKNOWN_PLAYER' | 'UNKNOWN_ATTEMPT'
+  | 'NOT_ENOUGH_QUESTIONS' | 'NO_CATEGORIES' | 'UNKNOWN_PLAYER' | 'UNKNOWN_QUESTION' | 'UNKNOWN_ATTEMPT'
   | 'CANNOT_REPLAY' | 'ANSWER_INVALID' | 'TOO_EARLY' | 'NO_TIMER' | 'NOTHING_CLAIMED' | 'ALREADY_VOIDED' | 'NOT_CURRENT_QUESTION' | 'GAME_FINISHED' | 'NOT_PAUSED' | 'UNKNOWN_ACTION'
   | 'BAD_ORDER' | 'LAST_PLAYER' | 'ALREADY_ZIPPED' | 'PLAYER_ZIPPED' | 'NOT_OPEN';
 

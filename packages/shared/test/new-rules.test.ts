@@ -109,6 +109,7 @@ test('random starter: everyone starts once per cycle, never twice in a row, turn
     assert.equal(parts[0], starterFor(seats, 42, q));
     const i = seats.indexOf(parts[0]);
     assert.deepEqual(parts, [...seats.slice(i), ...seats.slice(0, i)], 'seating order from the starter');
+    g.answer(1); // a played question (one nobody answers keeps the same starter)
     g.endQ();
     g.next();
   }

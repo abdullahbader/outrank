@@ -1,15 +1,17 @@
-import { VoiceButton } from './Voice';
+import { MicPermissionPill, VoiceButton } from './Voice';
 import { ChatButton } from './Social';
 import { useRouter } from 'expo-router';
 import { api, ApiError } from '../api';
 import { recoveryKey } from '../app-context';
 import { isLocalGame, rematchLocal } from '../offline';
 import { storage } from '../storage';
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Icon as Feather } from '../icons';
+import { has3D, type Icon3DName } from '../icons3d';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp, useLocalized } from '../app-context';
-import { color, shadow, space } from '../theme';
+import { catStyle, color, radius, shadow, space } from '../theme';
 import { Avatar, Banner, Button, Card, Confetti, FadeIn, Gap, IconButton, ltr, Pop, Row, Txt } from '../ui';
 import type { ActResult, ActionInput, LiveView } from '../useGame';
 import { Board } from './Board';
@@ -23,14 +25,23 @@ import { AnswerFeed, QuestionHeader } from './Play';
 type Act = (a: ActionInput) => Promise<ActResult>;
 
 /** End of a question: the full ranking, points per player, who starts next (brief §10H). */
-export function Results({ view, act, onError, categoryName }: { view: LiveView; act: Act; onError: (c: string) => void; categoryName: string }) {
+export function Results({ view, act, onError, categoryName, categoryNameOf }: { view: LiveView; act: Act; onError: (c: string) => void; categoryName: string; categoryNameOf?: (id: string) => string }) {
   const { t } = useApp();
   const L = useLocalized();
   const insets = useSafeAreaInsets();
   const p = people(view);
   const host = view.role === 'host';
   const [busy, setBusy] = useState(false);
+  const [picking, setPicking] = useState(false); // host: the "choose from the list" page is open
   const r = view.round!;
+  const canPick = host && view.nextStep === 'next_question' && !!view.nextChoices?.length;
+  const [peek, setPeek] = useState(false); // host tapped the blurred question to look at it
+  useEffect(() => { setPicking(false); setPeek(false); }, [view.round?.index]);
+  // Host, deciding how the next question is chosen: the finished question fades into the background.
+  const blurred = canPick && !peek;
+  const hold = (open: boolean) => { act({ type: 'choose_next', open }).then((x) => { if (!x.ok) onError(x.error); }); };
+  const openList = () => { setPicking(true); if (!view.choosingNext) hold(true); };
+  const closeList = () => { setPicking(false); if (view.choosingNext) hold(false); };
 
   const deltas = view.players.map((pl) => {
     const mine = r.attempts.filter((a) => a.playerId === pl.id && !a.voided);
@@ -38,9 +49,9 @@ export function Results({ view, act, onError, categoryName }: { view: LiveView; 
     return { id: pl.id, played: mine.length > 0, pts, cards: mine.filter((a) => a.usedWild || a.usedStreak) };
   }).filter((d) => d.played).sort((a, b) => b.pts - a.pts);
 
-  const next = async () => {
+  const next = async (questionId?: string) => {
     setBusy(true);
-    const res = await act({ type: 'next_question' });
+    const res = await act(questionId ? { type: 'next_question', questionId } : { type: 'next_question' });
     setBusy(false);
     if (!res.ok) onError(res.error);
   };
@@ -49,7 +60,8 @@ export function Results({ view, act, onError, categoryName }: { view: LiveView; 
 
   return (
     <View style={{ flex: 1, backgroundColor: color.bg }}>
-      <ScrollView contentContainerStyle={{ padding: space(4), paddingTop: insets.top + space(3), paddingBottom: space(20) }}>
+      <View style={{ flex: 1 }}>
+      <ScrollView style={blurred ? styles2.blurred : null} scrollEnabled={!blurred} contentContainerStyle={{ padding: space(4), paddingTop: insets.top + space(3), paddingBottom: space(20) }}>
         <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center' }}>
           <QuestionHeader view={view} categoryName={categoryName} />
           <Gap h={4} />
@@ -85,6 +97,15 @@ export function Results({ view, act, onError, categoryName }: { view: LiveView; 
           <LeaderTable view={view} />
         </View>
       </ScrollView>
+      {blurred ? (
+        <Pressable onPress={() => setPeek(true)} accessibilityRole="button" accessibilityLabel={t('results.seeResults')} style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
+          <View style={styles2.peekPill}>
+            <Feather name="eye" size={16} color={color.text} />
+            <Txt style={{ fontWeight: '700', fontSize: 14 }}>{t('results.seeResults')}</Txt>
+          </View>
+        </Pressable>
+      ) : null}
+      </View>
       <View style={{ paddingHorizontal: space(4), paddingTop: space(3), paddingBottom: insets.bottom + space(3), backgroundColor: color.bgRaised, borderTopWidth: 1, borderTopColor: color.line }}>
         {view.timer?.kind === 'next' ? (
           <Row gap={2} style={{ justifyContent: 'center', marginBottom: space(2) }}>
@@ -92,14 +113,101 @@ export function Results({ view, act, onError, categoryName }: { view: LiveView; 
             <CountdownPill view={view} kind="next" />
           </Row>
         ) : null}
-        {host
-          ? <Button label={label} icon={view.nextStep === 'finished' ? 'award' : 'arrow-right'} size="lg" kind={view.nextStep === 'finished' ? 'gold' : 'primary'} busy={busy} disabled={view.paused} onPress={next} />
+        {canPick ? (
+          <>
+          <Txt v="h2" center style={{ fontSize: 18, lineHeight: 24, marginBottom: space(2.5) }}>{t('results.whatNext')}</Txt>
+          <Row gap={2}>
+            <Button label={t('results.randomNext')} icon="shuffle" size="lg" style={{ flex: 1 }} busy={busy} disabled={view.paused} onPress={() => next()} />
+            <Button label={t('results.pickFromList')} icon="list" size="lg" kind="secondary" style={{ flex: 1 }} disabled={busy || view.paused} onPress={openList} />
+          </Row>
+          </>
+        ) : host
+          ? <Button label={label} icon={view.nextStep === 'finished' ? 'award' : 'arrow-right'} size="lg" kind={view.nextStep === 'finished' ? 'gold' : 'primary'} busy={busy} disabled={view.paused} onPress={() => next()} />
           : <Txt center dim>{t('results.waitHost')}</Txt>}
       </View>
+      <MicPermissionPill view={view} bottom={insets.bottom + (canPick ? 150 : 110)} />
+      {picking && canPick ? (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: color.bg }]}>
+          <Row gap={3} style={{ paddingHorizontal: space(4), paddingTop: insets.top + space(3), paddingBottom: space(3), borderBottomWidth: 1, borderBottomColor: color.line, backgroundColor: color.bgRaised }}>
+            <IconButton icon="x" label={t('common.back')} onPress={closeList} />
+            <View style={{ flex: 1 }}>
+              <Txt v="h2" style={{ fontSize: 18, lineHeight: 23 }}>{t('results.chooseNext')}</Txt>
+              {view.choosingNext ? <Txt v="small" dim style={{ fontSize: 12 }}>{t('results.countdownStopped')}</Txt> : null}
+            </View>
+          </Row>
+          <ScrollView contentContainerStyle={{ padding: space(4), paddingBottom: insets.bottom + space(8) }}>
+            <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center' }}>
+              <NextPicker view={view} busy={busy || view.paused} onPick={(id) => next(id)} onMore={() => { if (!view.choosingNext) hold(true); }} categoryNameOf={categoryNameOf ?? ((id) => id)} />
+            </View>
+          </ScrollView>
+        </View>
+      ) : null}
       <Reveal view={view} />
     </View>
   );
 }
+
+/**
+ * Host, between questions, on its own page ("Choose from list"): one suggestion per category chosen for
+ * the game. Tap one to start it. "More questions" brings the next suggestion of each category.
+ */
+function NextPicker({ view, busy, onPick, onMore, categoryNameOf }: {
+  view: LiveView; busy: boolean; onPick: (id: string) => void; onMore: () => void; categoryNameOf: (id: string) => string;
+}) {
+  const { t } = useApp();
+  const L = useLocalized();
+  const [page, setPage] = useState(0);
+  // Categories in the order their next question comes; each with its list of suggestions.
+  const groups = useMemo(() => {
+    const m = new Map<string, typeof view.nextChoices>();
+    for (const c of view.nextChoices ?? []) { if (!m.has(c.categoryId)) m.set(c.categoryId, []); m.get(c.categoryId)!.push(c); }
+    return [...m.entries()];
+  }, [view.nextChoices]);
+  const longest = Math.max(1, ...groups.map(([, list]) => list.length));
+  const shown = groups.map(([cat, list]) => ({ cat, q: list[page % list.length] }));
+  const upNext = view.nextChoices?.[0]?.id;
+  useEffect(() => { setPage(0); }, [view.round?.index]);
+  const more = () => {
+    setPage((n) => (n + 1) % longest);
+    onMore();
+  };
+  return (
+    <View>
+      <View style={{ gap: space(2) }}>
+        {shown.map(({ cat, q }) => {
+          const st = catStyle(cat);
+          const isNext = q.id === upNext && !view.choosingNext;
+          return (
+            <Pressable key={cat} disabled={busy} onPress={() => onPick(q.id)} accessibilityRole="button" accessibilityLabel={`${categoryNameOf(cat)}: ${L(q.title)}`}
+              style={({ pressed }) => [styles2.choice, { borderColor: isNext ? st.tint : color.lineSoft, borderStartColor: st.tint }, { opacity: pressed ? 0.75 : 1, transform: [{ scale: pressed ? 0.99 : 1 }] }]}>
+              <View style={[styles2.choiceIcon, { backgroundColor: st.tint }]}>
+                {has3D(cat) ? <Icon3D name={cat as Icon3DName} size={18} /> : <Feather name={st.icon} size={15} color="#FFFFFF" />}
+              </View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Row gap={1.5}>
+                  <Txt v="small" color={st.tint} style={{ fontSize: 11.5, fontWeight: '800' }} numberOfLines={1}>{categoryNameOf(cat)}</Txt>
+                  {isNext ? <View style={[styles2.upNext, { backgroundColor: st.tint }]}><Txt v="small" color="#FFFFFF" style={{ fontSize: 10, lineHeight: 13, fontWeight: '800' }}>{t('results.upNext')}</Txt></View> : null}
+                </Row>
+                <Txt style={{ fontSize: 14.5, lineHeight: 19, fontWeight: '700' }} numberOfLines={2}>{L(q.title)}</Txt>
+              </View>
+              <Feather name="play" size={18} color={st.tint} />
+            </Pressable>
+          );
+        })}
+      </View>
+      <Gap h={2.5} />
+      <Button label={t('results.moreQuestions')} icon="refresh-cw" kind="ghost" size="sm" disabled={busy} onPress={more} />
+    </View>
+  );
+}
+
+const styles2 = StyleSheet.create({
+  blurred: { opacity: 0.3, filter: 'blur(4px)' },
+  peekPill: { flexDirection: 'row', alignItems: 'center', gap: space(2), paddingHorizontal: space(4), paddingVertical: space(2.5), borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, ...shadow.card },
+  choice: { flexDirection: 'row', alignItems: 'center', gap: space(2.5), paddingVertical: space(2.5), paddingHorizontal: space(3), borderRadius: radius.md, borderWidth: 1.5, borderStartWidth: 5, backgroundColor: color.surface },
+  choiceIcon: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  upNext: { paddingHorizontal: 6, paddingVertical: 1, borderRadius: radius.pill },
+});
 
 /** Final Results (brief §10I, design 2.0): crown, the winner, a podium, the ranking, Play again. */
 export function Final({ view }: { view: LiveView }) {

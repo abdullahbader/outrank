@@ -131,6 +131,7 @@ function wantedTimer(s: GameState): { kind: 'answer' | 'streak' | 'next'; second
   if (!s.config.answerSeconds) return null; // the host chose no timers
   const round = currentRound(s);
   if (s.phase === 'results') {
+    if (s.choosingNext) return null; // the host is picking the next question
     const hidden = round ? 12 - Object.keys(round.claimed).length : 0;
     return { kind: 'next', seconds: s.config.nextSeconds + revealMs(hidden) / 1000 };
   }
@@ -299,10 +300,16 @@ function startRound(s: GameState, isTiebreak: boolean, participants: string[], n
   s.rounds.push(round);
   s.phase = 'question';
   s.nextStep = null;
+  s.choosingNext = false;
   s.tiedPlayerIds = [];
   s.turnSerial += 1;
   events.push({ type: 'question_started', roundIndex: round.index, questionId, isTiebreak, participants: round.participants });
   events.push({ type: 'turn_started', roundIndex: round.index, playerId: participants[0], attemptNo: 1 });
+}
+
+/** Someone gave an answer (right or wrong) in this question. Passes, skips and time-outs don't count. */
+function answeredIn(s: GameState, roundIndex: number): boolean {
+  return s.attempts.some((a) => a.roundIndex === roundIndex && !a.voided && (a.outcome === 'correct' || a.outcome === 'incorrect' || a.outcome === 'already_claimed'));
 }
 
 function finishRound(s: GameState, events: GameEvent[]): void {
@@ -310,7 +317,10 @@ function finishRound(s: GameState, events: GameEvent[]): void {
   round.finished = true;
   round.turn = null;
   s.turnSerial += 1;
-  s.rotation = orderFor(s, s.rounds.length, rotate(round.rotationBefore));
+  // A question nobody answered (the host ended or changed it) does not use up the starter's turn:
+  // the same player starts the next one. Only questions with answers move the order on.
+  const played = s.rounds.filter((r) => answeredIn(s, r.index)).length;
+  s.rotation = answeredIn(s, round.index) ? orderFor(s, played, rotate(round.rotationBefore)) : round.rotationBefore.filter((id) => s.players.some((p) => p.id === id));
   s.phase = 'results';
   const d = decide(s);
   s.nextStep = d.nextStep;
@@ -780,10 +790,23 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
       return null;
     }
 
+    case 'choose_next': {
+      if (!isHost(actor)) return 'NOT_HOST';
+      if (s.phase !== 'results') return 'WRONG_PHASE';
+      s.choosingNext = !!action.open;
+      return null;
+    }
+
     case 'next_question': {
       if (!isHost(actor)) return 'NOT_HOST';
       if (s.phase !== 'results') return 'WRONG_PHASE';
       const d = decide(s);
+      if (action.questionId && d.nextStep === 'next_question') {
+        const at = s.queue.indexOf(action.questionId);
+        if (at < 0) return 'UNKNOWN_QUESTION';
+        s.queue.splice(at, 1);
+        s.queue.unshift(action.questionId);
+      }
       if (d.nextStep === 'finished') {
         s.phase = 'finished';
         s.outcome = { winnerIds: d.winnerIds, reason: d.reason ?? 'winner' };

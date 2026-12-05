@@ -17,14 +17,14 @@ const pts = (n: number) => ltr(n > 0 ? `+${n}` : `${n}`);
  * and the finder's avatar on the tile when found; #10 gold wash, #11–12 red wash; gold outline for the
  * suggested match.
  */
-export function Board({ view, onPick, disabled, selectedRank }: { view: LiveView; onPick?: (rank: number) => void; disabled?: boolean; selectedRank?: number | null }) {
+export function Board({ view, onPick, disabled, selectedRank, dense }: { view: LiveView; onPick?: (rank: number) => void; disabled?: boolean; selectedRank?: number | null; /** host: shorter rows so the board fits under the players */ dense?: boolean }) {
   const { t } = useApp();
   const L = useLocalized();
   const p = people(view);
   const round = view.round!;
   const host = view.role === 'host';
   const column = (slots: typeof round.slots) => (
-    <View style={{ flex: 1, minWidth: 0, gap: 6 }}>
+    <View style={{ flex: 1, minWidth: 0, gap: dense ? 5 : 6 }}>
       {slots.map((s) => {
         const claimed = !!s.claimedBy;
         const tappable = host && !claimed && !!onPick && !disabled && !round.finished;
@@ -44,6 +44,7 @@ export function Board({ view, onPick, disabled, selectedRank }: { view: LiveView
             accessibilityLabel={`#${s.rank} ${text ?? t('game.hidden')} ${pts(s.points)}`}
             style={({ pressed }) => [
               styles.slot,
+              dense ? styles.slotDense : null,
               claimed
                 ? { backgroundColor: special ? pal.soft : color.tint, borderColor: special ? pal.line : color.surface2 }
                 : special ? { backgroundColor: pal.wash, borderColor: pal.line } : null,
@@ -53,35 +54,35 @@ export function Board({ view, onPick, disabled, selectedRank }: { view: LiveView
             ]}
           >
             <View>
-              <View style={[styles.rank, solidTile
+              <View style={[styles.rank, dense ? styles.rankDense : null, solidTile
                 ? { backgroundColor: pal.base, borderBottomWidth: 3, borderBottomColor: pal.deep }
                 : { backgroundColor: color.tint, borderWidth: 1.5, borderColor: color.surface2 }]}>
-                <Txt v="number" color={solidTile ? pal.ink : color.accentDeep} style={{ fontSize: 14, lineHeight: 17 }}>{s.rank}</Txt>
+                <Txt v="number" color={solidTile ? pal.ink : color.accentDeep} style={{ fontSize: dense ? 12.5 : 14, lineHeight: dense ? 15 : 17 }}>{s.rank}</Txt>
               </View>
               {claimed ? (
                 <View style={styles.finder}>
-                  <Avatar name={p.name(s.claimedBy)} tint={p.tint(s.claimedBy!)} emoji={p.emoji(s.claimedBy)} size={18} />
+                  <Avatar name={p.name(s.claimedBy)} tint={p.tint(s.claimedBy!)} emoji={p.emoji(s.claimedBy)} size={dense ? 16 : 18} />
                 </View>
               ) : null}
             </View>
             <View style={{ flex: 1, minWidth: 0 }}>
               {text ? (
                 <Pop trigger={s.claimedBy}>
-                  <Txt v="small" color={claimed || host ? color.text : color.textDim} style={[{ fontSize: 13, lineHeight: 17, fontWeight: claimed ? '700' : '600' }, !claimed && round.finished && !host ? { opacity: 0.7 } : null]}>{text}</Txt>
+                  <Txt v="small" color={claimed || host ? color.text : color.textDim} style={[{ fontSize: dense ? 12.5 : 13, lineHeight: dense ? 15 : 17, fontWeight: claimed ? '700' : '600' }, !claimed && round.finished && !host ? { opacity: 0.7 } : null]}>{text}</Txt>
                 </Pop>
               ) : (
                 <Feather name="lock" size={14} color={color.textFaint} />
               )}
-              {s.valueNote && (claimed || host || round.finished) ? <Txt v="small" dim style={{ fontSize: 11, lineHeight: 14 }}>{ltr(s.valueNote)}</Txt> : null}
+              {s.valueNote && (claimed || host || round.finished) ? <Txt v="small" dim numberOfLines={dense ? 1 : undefined} style={{ fontSize: dense ? 10.5 : 11, lineHeight: dense ? 13 : 14 }}>{ltr(s.valueNote)}</Txt> : null}
             </View>
-            <Txt v="number" color={pal.points} style={{ fontSize: 13, lineHeight: 16 }}>{pts(s.points)}</Txt>
+            <Txt v="number" color={pal.points} style={{ fontSize: dense ? 12 : 13, lineHeight: 16 }}>{pts(s.points)}</Txt>
           </Pressable>
         );
       })}
     </View>
   );
   return (
-    <View style={{ flexDirection: 'row', gap: 8 }}>
+    <View style={{ flexDirection: 'row', gap: dense ? 6 : 8 }}>
       {column(round.slots.slice(0, 6))}
       {column(round.slots.slice(6))}
     </View>
@@ -90,6 +91,8 @@ export function Board({ view, onPick, disabled, selectedRank }: { view: LiveView
 
 const styles = StyleSheet.create({
   slot: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 50, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 14, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
+  slotDense: { minHeight: 40, gap: 6, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 11 },
+  rankDense: { width: 25, height: 25, borderRadius: 7 },
   rank: { width: 30, height: 30, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   finder: { position: 'absolute', bottom: -5, end: -6, borderRadius: 12, borderWidth: 2, borderColor: color.surface },
 });
