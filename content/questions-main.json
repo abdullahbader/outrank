@@ -62796,6 +62796,2968 @@
       ],
       "lastVerified": "2026-12-02",
       "status": "active"
+    },
+    {
+      "id": "sport-most-career-goals",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 players with the most official goals in football history",
+        "ar": "أكثر 12 لاعبًا تسجيلًا للأهداف في تاريخ كرة القدم"
+      },
+      "rankingBasis": {
+        "en": "Official career goals for clubs and national teams, as counted by IFFHS (as of December 2026).",
+        "ar": "الأهداف الرسمية في المسيرة مع الأندية والمنتخبات حسب إحصاء الاتحاد الدولي لتاريخ وإحصاءات كرة القدم (IFFHS) حتى ديسمبر 2026."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Cristiano Ronaldo is closing in on 1,000 official goals, ahead of Messi. Counts for older players such as Pelé and Bican differ between sources.",
+        "ar": "يقترب كريستيانو رونالدو من 1000 هدف رسمي متقدمًا على ميسي. وتختلف أرقام لاعبي الماضي مثل بيليه وبيكان بين المصادر."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of men%27s footballers with 500 or more goals",
+          "url": "https://en.wikipedia.org/wiki/List_of_men%27s_footballers_with_500_or_more_goals"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Cristiano Ronaldo",
+          "كريستيانو رونالدو",
+          [
+            "Ronaldo",
+            "CR7",
+            "Cristiano",
+            "رونالدو",
+            "كريستيانو"
+          ],
+          "988"
+        ],
+        [
+          "Lionel Messi",
+          "ليونيل ميسي",
+          [
+            "Messi",
+            "Leo Messi",
+            "ميسي",
+            "ليو ميسي"
+          ],
+          "937"
+        ],
+        [
+          "Pelé",
+          "بيليه",
+          [
+            "Pele",
+            "بيلي"
+          ],
+          "762"
+        ],
+        [
+          "Romário",
+          "روماريو",
+          [
+            "Romario"
+          ],
+          "756"
+        ],
+        [
+          "Ferenc Puskás",
+          "فيرينتس بوشكاش",
+          [
+            "Puskas",
+            "بوشكاش",
+            "بوشكاس"
+          ],
+          "725"
+        ],
+        [
+          "Josef Bican",
+          "يوزف بيكان",
+          [
+            "Bican",
+            "بيكان"
+          ],
+          "722"
+        ],
+        [
+          "Robert Lewandowski",
+          "روبرت ليفاندوفسكي",
+          [
+            "Lewandowski",
+            "ليفاندوفسكي",
+            "ليفا"
+          ],
+          "711"
+        ],
+        [
+          "Jimmy Jones",
+          "جيمي جونز",
+          [
+            "Jones",
+            "جونز"
+          ],
+          "639"
+        ],
+        [
+          "Gerd Müller",
+          "غيرد مولر",
+          [
+            "Gerd Muller",
+            "Muller",
+            "مولر",
+            "جيرد مولر"
+          ],
+          "634"
+        ],
+        [
+          "Joe Bambrick",
+          "جو بامبريك",
+          [
+            "Bambrick",
+            "بامبريك"
+          ],
+          "626"
+        ],
+        [
+          "Abe Lenstra",
+          "آبي لينسترا",
+          [
+            "Lenstra",
+            "لينسترا"
+          ],
+          "624"
+        ],
+        [
+          "Luis Suárez",
+          "لويس سواريز",
+          [
+            "Suarez",
+            "سواريز"
+          ],
+          "617"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-most-international-goals",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 players with the most goals for their national team",
+        "ar": "أكثر 12 لاعبًا تسجيلًا للأهداف مع منتخبهم الوطني"
+      },
+      "rankingBasis": {
+        "en": "Goals in official men's international matches (as of November 2026).",
+        "ar": "الأهداف في المباريات الدولية الرسمية للرجال (حتى نوفمبر 2026)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Cristiano Ronaldo passed Ali Daei's long-standing record of 109 in 2021 and keeps adding to it.",
+        "ar": "تجاوز كريستيانو رونالدو رقم علي دائي الصامد (109 أهداف) عام 2021 وما زال يضيف إليه."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of men%27s footballers with 50 or more international goals",
+          "url": "https://en.wikipedia.org/wiki/List_of_men%27s_footballers_with_50_or_more_international_goals"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Cristiano Ronaldo",
+          "كريستيانو رونالدو",
+          [
+            "Ronaldo",
+            "CR7",
+            "Cristiano",
+            "رونالدو",
+            "كريستيانو"
+          ],
+          "146 — Portugal"
+        ],
+        [
+          "Lionel Messi",
+          "ليونيل ميسي",
+          [
+            "Messi",
+            "Leo Messi",
+            "ميسي",
+            "ليو ميسي"
+          ],
+          "126 — Argentina"
+        ],
+        [
+          "Ali Daei",
+          "علي دائي",
+          [
+            "Daei",
+            "دائي",
+            "علي دايي"
+          ],
+          "108 — Iran"
+        ],
+        [
+          "Sunil Chhetri",
+          "سونيل تشيتري",
+          [
+            "Chhetri",
+            "تشيتري"
+          ],
+          "95 — India"
+        ],
+        [
+          "Romelu Lukaku",
+          "روميلو لوكاكو",
+          [
+            "Lukaku",
+            "لوكاكو"
+          ],
+          "94 — Belgium"
+        ],
+        [
+          "Harry Kane",
+          "هاري كين",
+          [
+            "Kane",
+            "كين"
+          ],
+          "93 — England"
+        ],
+        [
+          "Robert Lewandowski",
+          "روبرت ليفاندوفسكي",
+          [
+            "Lewandowski",
+            "ليفاندوفسكي",
+            "ليفا"
+          ],
+          "92 — Poland"
+        ],
+        [
+          "Mokhtar Dahari",
+          "مختار دهاري",
+          [
+            "Dahari",
+            "دهاري"
+          ],
+          "89 — Malaysia"
+        ],
+        [
+          "Ali Mabkhout",
+          "علي مبخوت",
+          [
+            "Mabkhout",
+            "مبخوت"
+          ],
+          "85 — UAE"
+        ],
+        [
+          "Ferenc Puskás",
+          "فيرينتس بوشكاش",
+          [
+            "Puskas",
+            "بوشكاش",
+            "بوشكاس"
+          ],
+          "84 — Hungary"
+        ],
+        [
+          "Neymar",
+          "نيمار",
+          [
+            "Neymar Jr",
+            "نيمار جونيور"
+          ],
+          "80 — Brazil"
+        ],
+        [
+          "Godfrey Chitalu",
+          "غودفري تشيتالو",
+          [
+            "Chitalu",
+            "تشيتالو"
+          ],
+          "79 — Zambia"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-most-international-caps",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 players with the most international matches",
+        "ar": "أكثر 12 لاعبًا مشاركةً في المباريات الدولية"
+      },
+      "rankingBasis": {
+        "en": "Official men's international appearances (caps), as of November 2026.",
+        "ar": "عدد المباريات الدولية الرسمية للرجال حتى نوفمبر 2026."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Four Arab players are in the top 12: Kuwait's Bader Al-Mutawa, Qatar's Hassan Al-Haydos, Oman's Ahmed Kano and Egypt's Ahmed Hassan.",
+        "ar": "يضم الترتيب أربعة لاعبين عرب: الكويتي بدر المطوع، والقطري حسن الهيدوس، والعُماني أحمد كانو، والمصري أحمد حسن."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of men%27s footballers with 100 or more international caps",
+          "url": "https://en.wikipedia.org/wiki/List_of_men%27s_footballers_with_100_or_more_international_caps"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Cristiano Ronaldo",
+          "كريستيانو رونالدو",
+          [
+            "Ronaldo",
+            "CR7",
+            "Cristiano",
+            "رونالدو",
+            "كريستيانو"
+          ],
+          "234 — Portugal"
+        ],
+        [
+          "Lionel Messi",
+          "ليونيل ميسي",
+          [
+            "Messi",
+            "Leo Messi",
+            "ميسي",
+            "ليو ميسي"
+          ],
+          "208 — Argentina"
+        ],
+        [
+          "Luka Modrić",
+          "لوكا مودريتش",
+          [
+            "Modric",
+            "مودريتش"
+          ],
+          "Croatia"
+        ],
+        [
+          "Bader Al-Mutawa",
+          "بدر المطوع",
+          [
+            "Al-Mutawa",
+            "المطوع"
+          ],
+          "202 — Kuwait"
+        ],
+        [
+          "Soh Chin Ann",
+          "سوه تشين آن",
+          [
+            "Soh Chin Aun"
+          ],
+          "195 — Malaysia"
+        ],
+        [
+          "Hassan Al-Haydos",
+          "حسن الهيدوس",
+          [
+            "Al-Haydos",
+            "الهيدوس"
+          ],
+          "194 — Qatar"
+        ],
+        [
+          "Ahmed Kano",
+          "أحمد كانو",
+          [
+            "Kano",
+            "كانو"
+          ],
+          "193 — Oman"
+        ],
+        [
+          "Ahmed Hassan",
+          "أحمد حسن",
+          [
+            "العميد"
+          ],
+          "184 — Egypt"
+        ],
+        [
+          "Andrés Guardado",
+          "أندريس غواردادو",
+          [
+            "Guardado",
+            "غواردادو"
+          ],
+          "182 — Mexico"
+        ],
+        [
+          "Maynor Figueroa",
+          "ماينور فيغيروا",
+          [
+            "Figueroa",
+            "فيغيروا"
+          ],
+          "181 — Honduras"
+        ],
+        [
+          "Sergio Ramos",
+          "سيرخيو راموس",
+          [
+            "Ramos",
+            "راموس"
+          ],
+          "180 — Spain"
+        ],
+        [
+          "Claudio Suárez",
+          "كلاوديو سواريز",
+          [
+            "Claudio Suarez"
+          ],
+          "179 — Mexico"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-most-world-cup-matches",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 players with the most World Cup matches",
+        "ar": "أكثر 12 لاعبًا مشاركةً في مباريات كأس العالم"
+      },
+      "rankingBasis": {
+        "en": "Matches played at FIFA World Cup finals tournaments, up to and including 2026. Six players are tied on 21 matches for 9th place; the four best known are listed.",
+        "ar": "عدد المباريات في نهائيات كأس العالم حتى نسخة 2026. يتساوى ستة لاعبين بـ21 مباراة في المركز التاسع، وذُكر أشهر أربعة منهم."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Messi and Cristiano Ronaldo are the only players to play at six World Cups; Messi reached 34 matches with Argentina's run to the 2026 final.",
+        "ar": "ميسي وكريستيانو رونالدو هما الوحيدان اللذان لعبا ست نسخ من كأس العالم، ووصل ميسي إلى 34 مباراة بعد بلوغ الأرجنتين نهائي 2026."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of players who have appeared in the most FIFA World Cups",
+          "url": "https://en.wikipedia.org/wiki/List_of_players_who_have_appeared_in_the_most_FIFA_World_Cups"
+        },
+        {
+          "label": "Wikipedia — FIFA World Cup records and statistics",
+          "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Lionel Messi",
+          "ليونيل ميسي",
+          [
+            "Messi",
+            "Leo Messi",
+            "ميسي",
+            "ليو ميسي"
+          ],
+          "34"
+        ],
+        [
+          "Cristiano Ronaldo",
+          "كريستيانو رونالدو",
+          [
+            "Ronaldo",
+            "CR7",
+            "Cristiano",
+            "رونالدو",
+            "كريستيانو"
+          ],
+          "27"
+        ],
+        [
+          "Lothar Matthäus",
+          "لوثار ماتيوس",
+          [
+            "Matthaus",
+            "ماتيوس"
+          ],
+          "25"
+        ],
+        [
+          "Miroslav Klose",
+          "ميروسلاف كلوزه",
+          [
+            "Klose",
+            "كلوزه",
+            "كلوزة",
+            "كلوسه"
+          ],
+          "24"
+        ],
+        [
+          "Paolo Maldini",
+          "باولو مالديني",
+          [
+            "Maldini",
+            "مالديني"
+          ],
+          "23"
+        ],
+        [
+          "Luka Modrić",
+          "لوكا مودريتش",
+          [
+            "Modric",
+            "مودريتش"
+          ],
+          "23"
+        ],
+        [
+          "Manuel Neuer",
+          "مانويل نوير",
+          [
+            "Neuer",
+            "نوير"
+          ],
+          "23"
+        ],
+        [
+          "Kylian Mbappé",
+          "كيليان مبابي",
+          [
+            "Mbappe",
+            "مبابي"
+          ],
+          "22"
+        ],
+        [
+          "Diego Maradona",
+          "دييغو مارادونا",
+          [
+            "Maradona",
+            "مارادونا"
+          ],
+          "21"
+        ],
+        [
+          "Uwe Seeler",
+          "أوفه زيلر",
+          [
+            "Seeler",
+            "زيلر"
+          ],
+          "21"
+        ],
+        [
+          "Thibaut Courtois",
+          "تيبو كورتوا",
+          [
+            "Courtois",
+            "كورتوا"
+          ],
+          "21"
+        ],
+        [
+          "Nicolás Otamendi",
+          "نيكولاس أوتاميندي",
+          [
+            "Otamendi",
+            "أوتاميندي"
+          ],
+          "21 — also Perišić and Żmuda"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-world-cup-top-scorers",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 top goalscorers in World Cup history",
+        "ar": "أكثر 12 لاعبًا تسجيلًا للأهداف في تاريخ كأس العالم"
+      },
+      "rankingBasis": {
+        "en": "Goals at FIFA World Cup finals tournaments, up to and including 2026. Six players share 12th place on 10 goals; Batistuta is listed.",
+        "ar": "الأهداف في نهائيات كأس العالم حتى نسخة 2026. يتشارك ستة لاعبين المركز 12 بعشرة أهداف، وذُكر باتيستوتا."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Mbappé won the 2026 Golden Boot with 10 goals and became the all-time leader with 22, one ahead of Messi.",
+        "ar": "فاز مبابي بالحذاء الذهبي في 2026 بعشرة أهداف، وأصبح الهداف التاريخي للبطولة بـ22 هدفًا متقدمًا على ميسي بهدف."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — FIFA World Cup top goalscorers",
+          "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Kylian Mbappé",
+          "كيليان مبابي",
+          [
+            "Mbappe",
+            "مبابي"
+          ],
+          "22"
+        ],
+        [
+          "Lionel Messi",
+          "ليونيل ميسي",
+          [
+            "Messi",
+            "Leo Messi",
+            "ميسي",
+            "ليو ميسي"
+          ],
+          "21"
+        ],
+        [
+          "Miroslav Klose",
+          "ميروسلاف كلوزه",
+          [
+            "Klose",
+            "كلوزه",
+            "كلوزة",
+            "كلوسه"
+          ],
+          "16"
+        ],
+        [
+          "Ronaldo (Brazil)",
+          "رونالدو البرازيلي",
+          [
+            "Ronaldo",
+            "Ronaldo Nazario",
+            "R9",
+            "رونالدو",
+            "رونالدو نازاريو",
+            "الظاهرة"
+          ],
+          "15"
+        ],
+        [
+          "Gerd Müller",
+          "غيرد مولر",
+          [
+            "Gerd Muller",
+            "Muller",
+            "مولر",
+            "جيرد مولر"
+          ],
+          "14"
+        ],
+        [
+          "Harry Kane",
+          "هاري كين",
+          [
+            "Kane",
+            "كين"
+          ],
+          "14"
+        ],
+        [
+          "Just Fontaine",
+          "جوست فونتين",
+          [
+            "Fontaine",
+            "فونتين"
+          ],
+          "13 — all in 1958"
+        ],
+        [
+          "Pelé",
+          "بيليه",
+          [
+            "Pele",
+            "بيلي"
+          ],
+          "12"
+        ],
+        [
+          "Sándor Kocsis",
+          "شاندور كوتشيش",
+          [
+            "Kocsis",
+            "كوتشيش"
+          ],
+          "11"
+        ],
+        [
+          "Jürgen Klinsmann",
+          "يورغن كلينسمان",
+          [
+            "Klinsmann",
+            "كلينسمان"
+          ],
+          "11"
+        ],
+        [
+          "Cristiano Ronaldo",
+          "كريستيانو رونالدو",
+          [
+            "CR7",
+            "Cristiano",
+            "كريستيانو",
+            "كريستيانو رونالدو البرتغالي"
+          ],
+          "11"
+        ],
+        [
+          "Gabriel Batistuta",
+          "غابرييل باتيستوتا",
+          [
+            "Batistuta",
+            "باتيستوتا",
+            "باتي"
+          ],
+          "10 — tied with Lineker, T. Müller, Rahn, Cubillas, Lato"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-most-world-cup-appearances-nations",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 national teams with the most World Cup appearances",
+        "ar": "أكثر 12 منتخبًا مشاركةً في كأس العالم"
+      },
+      "rankingBasis": {
+        "en": "Number of FIFA World Cup finals tournaments played, 1930–2026 (Germany includes West Germany). Sweden, Serbia and Switzerland share 11th place with 13; Sweden and Switzerland are listed.",
+        "ar": "عدد نسخ كأس العالم التي شارك فيها المنتخب من 1930 إلى 2026 (ألمانيا تشمل ألمانيا الغربية). تتساوى السويد وصربيا وسويسرا بـ13 مشاركة، وذُكرت السويد وسويسرا."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Brazil is the only team to play at every World Cup.",
+        "ar": "البرازيل هي المنتخب الوحيد الذي شارك في كل نسخ كأس العالم."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — National team appearances in the FIFA World Cup",
+          "url": "https://en.wikipedia.org/wiki/National_team_appearances_in_the_FIFA_World_Cup"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Brazil",
+          "البرازيل",
+          [],
+          "23"
+        ],
+        [
+          "Germany",
+          "ألمانيا",
+          [
+            "West Germany",
+            "ألمانيا الغربية"
+          ],
+          "21"
+        ],
+        [
+          "Argentina",
+          "الأرجنتين",
+          [],
+          "19"
+        ],
+        [
+          "Italy",
+          "إيطاليا",
+          [],
+          "18"
+        ],
+        [
+          "Mexico",
+          "المكسيك",
+          [],
+          "18"
+        ],
+        [
+          "Spain",
+          "إسبانيا",
+          [],
+          "17"
+        ],
+        [
+          "England",
+          "إنجلترا",
+          [],
+          "17"
+        ],
+        [
+          "France",
+          "فرنسا",
+          [],
+          "17"
+        ],
+        [
+          "Belgium",
+          "بلجيكا",
+          [],
+          "15"
+        ],
+        [
+          "Uruguay",
+          "الأوروغواي",
+          [
+            "أوروغواي"
+          ],
+          "15"
+        ],
+        [
+          "Sweden",
+          "السويد",
+          [],
+          "13"
+        ],
+        [
+          "Switzerland",
+          "سويسرا",
+          [],
+          "13 — Serbia also has 13"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-ucl-top-scorers",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 top goalscorers in Champions League history",
+        "ar": "أكثر 12 لاعبًا تسجيلًا للأهداف في دوري أبطال أوروبا"
+      },
+      "rankingBasis": {
+        "en": "Goals in the European Cup / UEFA Champions League proper, qualifying rounds excluded (as of November 2026).",
+        "ar": "الأهداف في كأس أوروبا للأندية البطلة / دوري أبطال أوروبا دون الأدوار التمهيدية (حتى نوفمبر 2026)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Ronaldo and Messi are far ahead of everyone; Mbappé, Haaland and Kane are the active players climbing fastest.",
+        "ar": "يبتعد رونالدو وميسي بفارق كبير، ويصعد مبابي وهالاند وكين بسرعة بين اللاعبين الحاليين."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of UEFA Champions League top scorers",
+          "url": "https://en.wikipedia.org/wiki/List_of_UEFA_Champions_League_top_scorers"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Cristiano Ronaldo",
+          "كريستيانو رونالدو",
+          [
+            "Ronaldo",
+            "CR7",
+            "Cristiano",
+            "رونالدو",
+            "كريستيانو"
+          ],
+          "140"
+        ],
+        [
+          "Lionel Messi",
+          "ليونيل ميسي",
+          [
+            "Messi",
+            "Leo Messi",
+            "ميسي",
+            "ليو ميسي"
+          ],
+          "129"
+        ],
+        [
+          "Robert Lewandowski",
+          "روبرت ليفاندوفسكي",
+          [
+            "Lewandowski",
+            "ليفاندوفسكي",
+            "ليفا"
+          ],
+          "109"
+        ],
+        [
+          "Karim Benzema",
+          "كريم بنزيما",
+          [
+            "Benzema",
+            "بنزيما"
+          ],
+          "90"
+        ],
+        [
+          "Kylian Mbappé",
+          "كيليان مبابي",
+          [
+            "Mbappe",
+            "مبابي"
+          ],
+          "76"
+        ],
+        [
+          "Raúl",
+          "راؤول",
+          [
+            "Raul",
+            "Raul Gonzalez",
+            "راؤول غونزاليس",
+            "راوول"
+          ],
+          "71"
+        ],
+        [
+          "Erling Haaland",
+          "إرلينغ هالاند",
+          [
+            "Haaland",
+            "هالاند"
+          ],
+          "62"
+        ],
+        [
+          "Harry Kane",
+          "هاري كين",
+          [
+            "Kane",
+            "كين"
+          ],
+          "58"
+        ],
+        [
+          "Thomas Müller",
+          "توماس مولر",
+          [
+            "Thomas Muller",
+            "توماس مولير"
+          ],
+          "57"
+        ],
+        [
+          "Ruud van Nistelrooy",
+          "رود فان نيستلروي",
+          [
+            "Van Nistelrooy",
+            "فان نيستلروي"
+          ],
+          "56"
+        ],
+        [
+          "Mohamed Salah",
+          "محمد صلاح",
+          [
+            "Salah",
+            "Mo Salah",
+            "صلاح",
+            "مو صلاح"
+          ],
+          "50"
+        ],
+        [
+          "Thierry Henry",
+          "تييري هنري",
+          [
+            "Henry",
+            "هنري",
+            "تيري هنري"
+          ],
+          "50"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-european-golden-shoe",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 players with the most European Golden Shoe wins",
+        "ar": "أكثر 12 لاعبًا فوزًا بالحذاء الذهبي الأوروبي"
+      },
+      "rankingBasis": {
+        "en": "Number of European Golden Shoe awards (top scorer across Europe's leagues), up to the 2025–26 award won by Harry Kane. Players on 2 wins are listed by their first win.",
+        "ar": "عدد مرات الفوز بالحذاء الذهبي الأوروبي (هداف الدوريات الأوروبية) حتى جائزة موسم 2025–26 التي فاز بها هاري كين. رُتّب أصحاب الفوزين حسب أول فوز."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Messi has won it six times, a record; Kane's 2026 win was his second with Bayern.",
+        "ar": "فاز به ميسي ست مرات وهو رقم قياسي، وكان فوز كين في 2026 الثاني له مع بايرن."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — European Golden Shoe",
+          "url": "https://en.wikipedia.org/wiki/European_Golden_Shoe"
+        }
+      ],
+      "verification": "unverified",
+      "answers": [
+        [
+          "Lionel Messi",
+          "ليونيل ميسي",
+          [
+            "Messi",
+            "Leo Messi",
+            "ميسي",
+            "ليو ميسي"
+          ],
+          "6"
+        ],
+        [
+          "Cristiano Ronaldo",
+          "كريستيانو رونالدو",
+          [
+            "Ronaldo",
+            "CR7",
+            "Cristiano",
+            "رونالدو",
+            "كريستيانو"
+          ],
+          "4"
+        ],
+        [
+          "Eusébio",
+          "أوزيبيو",
+          [
+            "Eusebio"
+          ],
+          "2"
+        ],
+        [
+          "Gerd Müller",
+          "غيرد مولر",
+          [
+            "Gerd Muller",
+            "Muller",
+            "مولر",
+            "جيرد مولر"
+          ],
+          "2"
+        ],
+        [
+          "Dudu Georgescu",
+          "دودو جورجيسكو",
+          [
+            "Georgescu",
+            "جورجيسكو"
+          ],
+          "2"
+        ],
+        [
+          "Fernando Gomes",
+          "فرناندو غوميز",
+          [
+            "Gomes"
+          ],
+          "2"
+        ],
+        [
+          "Mário Jardel",
+          "ماريو جارديل",
+          [
+            "Jardel",
+            "جارديل"
+          ],
+          "2"
+        ],
+        [
+          "Thierry Henry",
+          "تييري هنري",
+          [
+            "Henry",
+            "هنري",
+            "تيري هنري"
+          ],
+          "2"
+        ],
+        [
+          "Diego Forlán",
+          "دييغو فورلان",
+          [
+            "Forlan",
+            "فورلان"
+          ],
+          "2"
+        ],
+        [
+          "Luis Suárez",
+          "لويس سواريز",
+          [
+            "Suarez",
+            "سواريز"
+          ],
+          "2"
+        ],
+        [
+          "Robert Lewandowski",
+          "روبرت ليفاندوفسكي",
+          [
+            "Lewandowski",
+            "ليفاندوفسكي",
+            "ليفا"
+          ],
+          "2"
+        ],
+        [
+          "Harry Kane",
+          "هاري كين",
+          [
+            "Kane",
+            "كين"
+          ],
+          "2"
+        ]
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sport-goalscoring-goalkeepers",
+      "category": "sports",
+      "difficulty": 3,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 goalkeepers with the most goals in their careers",
+        "ar": "أكثر 12 حارس مرمى تسجيلًا للأهداف في مسيرتهم"
+      },
+      "rankingBasis": {
+        "en": "Career goals scored by goalkeepers, mostly from penalties and free kicks.",
+        "ar": "الأهداف التي سجلها حراس المرمى في مسيرتهم، ومعظمها من ركلات جزاء وركلات حرة."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "São Paulo legend Rogério Ceni scored more than 100 goals, almost all from set pieces.",
+        "ar": "سجّل أسطورة ساو باولو روجيريو سيني أكثر من 100 هدف، جميعها تقريبًا من الكرات الثابتة."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of goalscoring goalkeepers",
+          "url": "https://en.wikipedia.org/wiki/List_of_goalscoring_goalkeepers"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Rogério Ceni",
+          "روجيريو سيني",
+          [
+            "Ceni",
+            "سيني",
+            "Rogerio Ceni"
+          ],
+          "131 — Brazil"
+        ],
+        [
+          "José Luis Chilavert",
+          "خوسيه لويس تشيلافيرت",
+          [
+            "Chilavert",
+            "تشيلافيرت"
+          ],
+          "67 — Paraguay"
+        ],
+        [
+          "Jorge Campos",
+          "خورخي كامبوس",
+          [
+            "Campos",
+            "كامبوس"
+          ],
+          "46 — Mexico"
+        ],
+        [
+          "Johnny Vegas Fernández",
+          "جوني فيغاس فرنانديز",
+          [
+            "Johnny Vegas"
+          ],
+          "45 — Peru"
+        ],
+        [
+          "René Higuita",
+          "رينيه هيغيتا",
+          [
+            "Higuita",
+            "هيغيتا",
+            "هيجيتا"
+          ],
+          "43 — Colombia"
+        ],
+        [
+          "Dimitar Ivankov",
+          "ديميتار إيفانكوف",
+          [
+            "Ivankov",
+            "إيفانكوف"
+          ],
+          "42 — Bulgaria"
+        ],
+        [
+          "Fábio Rampi",
+          "فابيو رامبي",
+          [
+            "Rampi"
+          ],
+          "41 — Brazil"
+        ],
+        [
+          "Márcio",
+          "ماركيو",
+          [
+            "Marcio"
+          ],
+          "40 — Brazil"
+        ],
+        [
+          "Fernando Patterson",
+          "فرناندو باترسون",
+          [
+            "Patterson"
+          ],
+          "35 — Costa Rica"
+        ],
+        [
+          "Hans-Jörg Butt",
+          "هانز يورغ بوت",
+          [
+            "Butt",
+            "بوت"
+          ],
+          "33 — Germany"
+        ],
+        [
+          "Misael Alfaro",
+          "ميسائيل ألفارو",
+          [
+            "Alfaro"
+          ],
+          "31 — El Salvador"
+        ],
+        [
+          "Dragan Pantelić",
+          "دراغان بانتيليتش",
+          [
+            "Pantelic"
+          ],
+          "29 — Yugoslavia"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-club-world-cup-winners",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 clubs that have won the FIFA Club World Cup",
+        "ar": "أكثر 12 ناديًا فوزًا بكأس العالم للأندية"
+      },
+      "rankingBasis": {
+        "en": "FIFA Club World Cup titles (2000–2025, including the new 32-team 2025 edition). Exactly 12 clubs have won it; clubs on one title are listed by year won. The old Intercontinental Cup is not counted.",
+        "ar": "ألقاب كأس العالم للأندية من FIFA (2000–2025، ومنها نسخة 2025 الموسعة بـ32 فريقًا). فاز بها 12 ناديًا بالضبط، ورُتّب أصحاب اللقب الواحد حسب سنة الفوز. لا تُحتسب كأس الإنتركونتيننتال القديمة."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Real Madrid have five titles; Chelsea won the first 32-team edition in 2025 by beating PSG 3–0.",
+        "ar": "يملك ريال مدريد خمسة ألقاب، وفاز تشيلسي بأول نسخة بـ32 فريقًا في 2025 بعد فوزه على باريس سان جيرمان 3–0."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — FIFA Club World Cup",
+          "url": "https://en.wikipedia.org/wiki/FIFA_Club_World_Cup"
+        }
+      ],
+      "verification": "unverified",
+      "answers": [
+        [
+          "Real Madrid",
+          "ريال مدريد",
+          [
+            "Madrid",
+            "الريال"
+          ],
+          "5"
+        ],
+        [
+          "Barcelona",
+          "برشلونة",
+          [
+            "Barca",
+            "برسا"
+          ],
+          "3"
+        ],
+        [
+          "Corinthians",
+          "كورينثيانز",
+          [],
+          "2"
+        ],
+        [
+          "Bayern Munich",
+          "بايرن ميونخ",
+          [
+            "Bayern",
+            "بايرن"
+          ],
+          "2"
+        ],
+        [
+          "Chelsea",
+          "تشيلسي",
+          [],
+          "2"
+        ],
+        [
+          "São Paulo",
+          "ساو باولو",
+          [
+            "Sao Paulo"
+          ],
+          "1 (2005)"
+        ],
+        [
+          "Internacional",
+          "إنترناسيونال",
+          [
+            "Inter de Porto Alegre"
+          ],
+          "1 (2006)"
+        ],
+        [
+          "AC Milan",
+          "ميلان",
+          [
+            "Milan",
+            "إيه سي ميلان"
+          ],
+          "1 (2007)"
+        ],
+        [
+          "Manchester United",
+          "مانشستر يونايتد",
+          [
+            "Man United",
+            "Man Utd",
+            "اليونايتد"
+          ],
+          "1 (2008)"
+        ],
+        [
+          "Inter Milan",
+          "إنتر ميلان",
+          [
+            "Inter",
+            "الإنتر",
+            "إنتر"
+          ],
+          "1 (2010)"
+        ],
+        [
+          "Liverpool",
+          "ليفربول",
+          [],
+          "1 (2019)"
+        ],
+        [
+          "Manchester City",
+          "مانشستر سيتي",
+          [
+            "Man City",
+            "السيتي"
+          ],
+          "1 (2023)"
+        ]
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sport-uefa-super-cup-winners",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 clubs with the most UEFA Super Cup titles",
+        "ar": "أكثر 12 ناديًا فوزًا بكأس السوبر الأوروبي"
+      },
+      "rankingBasis": {
+        "en": "UEFA Super Cup titles up to the 2026 edition. Clubs on the same number are listed by their first title.",
+        "ar": "ألقاب كأس السوبر الأوروبي حتى نسخة 2026. رُتّبت الأندية المتساوية حسب أول لقب."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Real Madrid hold the record with six; PSG won it in 2025 and again in 2026.",
+        "ar": "يحمل ريال مدريد الرقم القياسي بستة ألقاب، وفاز به باريس سان جيرمان في 2025 ثم 2026."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — UEFA Super Cup",
+          "url": "https://en.wikipedia.org/wiki/UEFA_Super_Cup"
+        }
+      ],
+      "verification": "unverified",
+      "answers": [
+        [
+          "Real Madrid",
+          "ريال مدريد",
+          [
+            "Madrid",
+            "الريال"
+          ],
+          "6"
+        ],
+        [
+          "AC Milan",
+          "ميلان",
+          [
+            "Milan"
+          ],
+          "5"
+        ],
+        [
+          "Barcelona",
+          "برشلونة",
+          [
+            "Barca"
+          ],
+          "5"
+        ],
+        [
+          "Liverpool",
+          "ليفربول",
+          [],
+          "4"
+        ],
+        [
+          "Atlético Madrid",
+          "أتلتيكو مدريد",
+          [
+            "Atletico",
+            "أتلتيكو"
+          ],
+          "3"
+        ],
+        [
+          "Ajax",
+          "أياكس",
+          [],
+          "2"
+        ],
+        [
+          "Anderlecht",
+          "أندرلخت",
+          [],
+          "2"
+        ],
+        [
+          "Juventus",
+          "يوفنتوس",
+          [
+            "Juve",
+            "اليوفي"
+          ],
+          "2"
+        ],
+        [
+          "Valencia",
+          "فالنسيا",
+          [],
+          "2"
+        ],
+        [
+          "Chelsea",
+          "تشيلسي",
+          [],
+          "2"
+        ],
+        [
+          "Bayern Munich",
+          "بايرن ميونخ",
+          [
+            "Bayern",
+            "بايرن"
+          ],
+          "2"
+        ],
+        [
+          "Paris Saint-Germain",
+          "باريس سان جيرمان",
+          [
+            "PSG",
+            "باريس"
+          ],
+          "2"
+        ]
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sport-most-expensive-transfers",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 most expensive transfers in football history",
+        "ar": "أغلى 12 صفقة انتقال في تاريخ كرة القدم"
+      },
+      "rankingBasis": {
+        "en": "Transfer fees in euros as reported (as of September 2026). Answer with the player's name.",
+        "ar": "قيمة الانتقال باليورو كما أُعلنت (حتى سبتمبر 2026). الإجابة باسم اللاعب."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Neymar's €222m move to PSG in 2017 is still the record; six of the top 12 happened in 2025 or 2026.",
+        "ar": "ما زال انتقال نيمار إلى باريس سان جيرمان بـ222 مليون يورو عام 2017 هو الأغلى، وست من أغلى 12 صفقة تمت في 2025 أو 2026."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of most expensive association football transfers",
+          "url": "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Neymar",
+          "نيمار",
+          [
+            "Neymar Jr",
+            "نيمار جونيور"
+          ],
+          "Barcelona → PSG, 2017, €222m"
+        ],
+        [
+          "Kylian Mbappé",
+          "كيليان مبابي",
+          [
+            "Mbappe",
+            "مبابي"
+          ],
+          "Monaco → PSG, 2017, €180m"
+        ],
+        [
+          "Enzo Fernández (to Man City)",
+          "إنزو فرنانديز (إلى مانشستر سيتي)",
+          [
+            "Enzo to City",
+            "إنزو للسيتي"
+          ],
+          "Chelsea → Man City, 2026, €145.8m"
+        ],
+        [
+          "Alexander Isak",
+          "ألكسندر إيزاك",
+          [
+            "Isak",
+            "إيزاك"
+          ],
+          "Newcastle → Liverpool, 2025, €144.5m"
+        ],
+        [
+          "Morgan Rogers",
+          "مورغان روجرز",
+          [
+            "Rogers",
+            "روجرز"
+          ],
+          "Aston Villa → Chelsea, 2026, €137.3m"
+        ],
+        [
+          "Elliot Anderson",
+          "إليوت أندرسون",
+          [
+            "Anderson",
+            "أندرسون"
+          ],
+          "Nottingham Forest → Man City, 2026, €135.5m"
+        ],
+        [
+          "João Félix",
+          "جواو فيليكس",
+          [
+            "Joao Felix",
+            "Felix",
+            "فيليكس"
+          ],
+          "Benfica → Atlético, 2019, €126m"
+        ],
+        [
+          "Yan Diomande",
+          "يان ديوماندي",
+          [
+            "Diomande",
+            "ديوماندي"
+          ],
+          "RB Leipzig → Real Madrid, 2026, €125m"
+        ],
+        [
+          "Bradley Barcola",
+          "برادلي باركولا",
+          [
+            "Barcola",
+            "باركولا"
+          ],
+          "PSG → Liverpool, 2026, €125m"
+        ],
+        [
+          "Enzo Fernández (to Chelsea)",
+          "إنزو فرنانديز (إلى تشيلسي)",
+          [
+            "Enzo Fernandez",
+            "Enzo",
+            "إنزو فرنانديز",
+            "إنزو"
+          ],
+          "Benfica → Chelsea, 2023, €121m"
+        ],
+        [
+          "Antoine Griezmann",
+          "أنطوان غريزمان",
+          [
+            "Griezmann",
+            "غريزمان",
+            "جريزمان"
+          ],
+          "Atlético → Barcelona, 2019, €120m"
+        ],
+        [
+          "Philippe Coutinho",
+          "فيليبي كوتينيو",
+          [
+            "Coutinho",
+            "كوتينيو"
+          ],
+          "Liverpool → Barcelona, 2018, €118.4m"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-premier-league-top-scorers",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 top scorers in Premier League history",
+        "ar": "أكثر 12 لاعبًا تسجيلًا للأهداف في الدوري الإنجليزي عبر التاريخ"
+      },
+      "rankingBasis": {
+        "en": "Premier League goals since 1992 (as of December 2026).",
+        "ar": "أهداف الدوري الإنجليزي الممتاز منذ 1992 (حتى ديسمبر 2026)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Alan Shearer's 260 has stood since 2006; Mohamed Salah is the highest-placed active player in England.",
+        "ar": "صمد رقم آلان شيرر (260 هدفًا) منذ 2006، ومحمد صلاح هو أعلى لاعب حالي في الترتيب داخل إنجلترا."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of footballers with 100 or more Premier League goals",
+          "url": "https://en.wikipedia.org/wiki/List_of_footballers_with_100_or_more_Premier_League_goals"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Alan Shearer",
+          "آلان شيرر",
+          [
+            "Shearer",
+            "شيرر"
+          ],
+          "260"
+        ],
+        [
+          "Harry Kane",
+          "هاري كين",
+          [
+            "Kane",
+            "كين"
+          ],
+          "213"
+        ],
+        [
+          "Wayne Rooney",
+          "واين روني",
+          [
+            "Rooney",
+            "روني"
+          ],
+          "208"
+        ],
+        [
+          "Mohamed Salah",
+          "محمد صلاح",
+          [
+            "Salah",
+            "Mo Salah",
+            "صلاح",
+            "مو صلاح"
+          ],
+          "193"
+        ],
+        [
+          "Andy Cole",
+          "آندي كول",
+          [
+            "Cole"
+          ],
+          "187"
+        ],
+        [
+          "Sergio Agüero",
+          "سيرخيو أغويرو",
+          [
+            "Aguero",
+            "أغويرو",
+            "أجويرو"
+          ],
+          "184"
+        ],
+        [
+          "Frank Lampard",
+          "فرانك لامبارد",
+          [
+            "Lampard",
+            "لامبارد"
+          ],
+          "177"
+        ],
+        [
+          "Thierry Henry",
+          "تييري هنري",
+          [
+            "Henry",
+            "هنري",
+            "تيري هنري"
+          ],
+          "175"
+        ],
+        [
+          "Robbie Fowler",
+          "روبي فاولر",
+          [
+            "Fowler",
+            "فاولر"
+          ],
+          "163"
+        ],
+        [
+          "Jermain Defoe",
+          "جيرمين ديفو",
+          [
+            "Defoe",
+            "ديفو"
+          ],
+          "162"
+        ],
+        [
+          "Michael Owen",
+          "مايكل أوين",
+          [
+            "Owen",
+            "أوين"
+          ],
+          "150"
+        ],
+        [
+          "Les Ferdinand",
+          "ليس فرديناند",
+          [
+            "Ferdinand"
+          ],
+          "149"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-la-liga-top-scorers",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 top scorers in La Liga history",
+        "ar": "أكثر 12 لاعبًا تسجيلًا للأهداف في الدوري الإسباني عبر التاريخ"
+      },
+      "rankingBasis": {
+        "en": "La Liga goals (as of December 2026).",
+        "ar": "أهداف الدوري الإسباني (حتى ديسمبر 2026)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Messi's 474 La Liga goals put him far ahead of everyone; Cristiano Ronaldo is second with 311.",
+        "ar": "سجّل ميسي 474 هدفًا في الليغا، وهو رقم يبتعد به كثيرًا عن كل من بعده."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of La Liga top scorers",
+          "url": "https://en.wikipedia.org/wiki/List_of_La_Liga_top_scorers"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Lionel Messi",
+          "ليونيل ميسي",
+          [
+            "Messi",
+            "Leo Messi",
+            "ميسي",
+            "ليو ميسي"
+          ],
+          "474"
+        ],
+        [
+          "Cristiano Ronaldo",
+          "كريستيانو رونالدو",
+          [
+            "Ronaldo",
+            "CR7",
+            "Cristiano",
+            "رونالدو",
+            "كريستيانو"
+          ],
+          "311"
+        ],
+        [
+          "Telmo Zarra",
+          "تيلمو زارا",
+          [
+            "Zarra",
+            "زارا"
+          ],
+          "251"
+        ],
+        [
+          "Karim Benzema",
+          "كريم بنزيما",
+          [
+            "Benzema",
+            "بنزيما"
+          ],
+          "238"
+        ],
+        [
+          "Hugo Sánchez",
+          "هوغو سانشيز",
+          [
+            "Hugo Sanchez",
+            "هوغو"
+          ],
+          "234"
+        ],
+        [
+          "Raúl",
+          "راؤول",
+          [
+            "Raul",
+            "Raul Gonzalez",
+            "راؤول غونزاليس",
+            "راوول"
+          ],
+          "228"
+        ],
+        [
+          "Alfredo Di Stéfano",
+          "ألفريدو دي ستيفانو",
+          [
+            "Di Stefano",
+            "دي ستيفانو"
+          ],
+          "227"
+        ],
+        [
+          "César Rodríguez",
+          "سيزار رودريغيز",
+          [
+            "César",
+            "Cesar",
+            "سيزار"
+          ],
+          "221"
+        ],
+        [
+          "Quini",
+          "كيني",
+          [
+            "كويني"
+          ],
+          "219"
+        ],
+        [
+          "Pahiño",
+          "باهينيو",
+          [
+            "Pahino"
+          ],
+          "212"
+        ],
+        [
+          "Antoine Griezmann",
+          "أنطوان غريزمان",
+          [
+            "Griezmann",
+            "غريزمان",
+            "جريزمان"
+          ],
+          "205"
+        ],
+        [
+          "Mundo",
+          "موندو",
+          [
+            "Edmundo Suárez",
+            "Edmundo Suarez"
+          ],
+          "195"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-serie-a-top-scorers",
+      "category": "sports",
+      "difficulty": 3,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 top scorers in Serie A history",
+        "ar": "أكثر 12 لاعبًا تسجيلًا للأهداف في الدوري الإيطالي عبر التاريخ"
+      },
+      "rankingBasis": {
+        "en": "Serie A goals (as of August 2026). Signori, Del Piero and Gilardino are tied on 188.",
+        "ar": "أهداف الدوري الإيطالي (حتى أغسطس 2026). يتساوى سينيوري وديل بييرو وجيلاردينو بـ188 هدفًا."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Silvio Piola's 274 goals from 1929–1954 is still the record; Totti is second with 250, all for Roma.",
+        "ar": "ما زال رقم سيلفيو بيولا (274 هدفًا بين 1929 و1954) قياسيًا، ويليه توتي بـ250 هدفًا كلها مع روما."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of Serie A players with 100 or more goals",
+          "url": "https://en.wikipedia.org/wiki/List_of_Serie_A_players_with_100_or_more_goals"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Silvio Piola",
+          "سيلفيو بيولا",
+          [
+            "Piola",
+            "بيولا"
+          ],
+          "274"
+        ],
+        [
+          "Francesco Totti",
+          "فرانشيسكو توتي",
+          [
+            "Totti",
+            "توتي"
+          ],
+          "250"
+        ],
+        [
+          "Gunnar Nordahl",
+          "غونار نوردال",
+          [
+            "Nordahl",
+            "نوردال"
+          ],
+          "225"
+        ],
+        [
+          "Giuseppe Meazza",
+          "جوزيبي مياتسا",
+          [
+            "Meazza",
+            "مياتسا",
+            "مياتزا"
+          ],
+          "216"
+        ],
+        [
+          "José Altafini",
+          "جوزيه ألتافيني",
+          [
+            "Altafini",
+            "ألتافيني"
+          ],
+          "216"
+        ],
+        [
+          "Antonio Di Natale",
+          "أنطونيو دي ناتالي",
+          [
+            "Di Natale",
+            "دي ناتالي"
+          ],
+          "209"
+        ],
+        [
+          "Roberto Baggio",
+          "روبرتو باجيو",
+          [
+            "Baggio",
+            "باجيو"
+          ],
+          "205"
+        ],
+        [
+          "Ciro Immobile",
+          "تشيرو إيموبيلي",
+          [
+            "Immobile",
+            "إيموبيلي"
+          ],
+          "201"
+        ],
+        [
+          "Kurt Hamrin",
+          "كورت هامرين",
+          [
+            "Hamrin",
+            "هامرين"
+          ],
+          "190"
+        ],
+        [
+          "Giuseppe Signori",
+          "جوزيبي سينيوري",
+          [
+            "Signori",
+            "سينيوري"
+          ],
+          "188"
+        ],
+        [
+          "Alessandro Del Piero",
+          "أليساندرو ديل بييرو",
+          [
+            "Del Piero",
+            "ديل بييرو"
+          ],
+          "188"
+        ],
+        [
+          "Alberto Gilardino",
+          "ألبرتو جيلاردينو",
+          [
+            "Gilardino",
+            "جيلاردينو"
+          ],
+          "188"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-bundesliga-top-scorers",
+      "category": "sports",
+      "difficulty": 3,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 top scorers in Bundesliga history",
+        "ar": "أكثر 12 لاعبًا تسجيلًا للأهداف في الدوري الألماني عبر التاريخ"
+      },
+      "rankingBasis": {
+        "en": "Bundesliga goals (as of December 2026). Dieter Müller and Klaus Allofs are tied on 177.",
+        "ar": "أهداف الدوري الألماني (حتى ديسمبر 2026). يتساوى ديتر مولر وكلاوس ألوفس بـ177 هدفًا."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Gerd Müller's 365 goals for Bayern is still the record; Lewandowski is second with 312.",
+        "ar": "ما زال رقم غيرد مولر (365 هدفًا مع بايرن) قياسيًا، ويليه ليفاندوفسكي بـ312 هدفًا."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of Bundesliga top scorers",
+          "url": "https://en.wikipedia.org/wiki/List_of_Bundesliga_top_scorers"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Gerd Müller",
+          "غيرد مولر",
+          [
+            "Gerd Muller",
+            "Muller",
+            "مولر",
+            "جيرد مولر"
+          ],
+          "365"
+        ],
+        [
+          "Robert Lewandowski",
+          "روبرت ليفاندوفسكي",
+          [
+            "Lewandowski",
+            "ليفاندوفسكي",
+            "ليفا"
+          ],
+          "312"
+        ],
+        [
+          "Klaus Fischer",
+          "كلاوس فيشر",
+          [
+            "Fischer",
+            "فيشر"
+          ],
+          "268"
+        ],
+        [
+          "Jupp Heynckes",
+          "يوب هاينكس",
+          [
+            "Heynckes",
+            "هاينكس"
+          ],
+          "220"
+        ],
+        [
+          "Manfred Burgsmüller",
+          "مانفريد بورغسمولر",
+          [
+            "Burgsmuller"
+          ],
+          "213"
+        ],
+        [
+          "Claudio Pizarro",
+          "كلاوديو بيزارو",
+          [
+            "Pizarro",
+            "بيزارو"
+          ],
+          "197"
+        ],
+        [
+          "Ulf Kirsten",
+          "أولف كيرستن",
+          [
+            "Kirsten",
+            "كيرستن"
+          ],
+          "181"
+        ],
+        [
+          "Stefan Kuntz",
+          "شتيفان كونتس",
+          [
+            "Kuntz",
+            "كونتس"
+          ],
+          "179"
+        ],
+        [
+          "Dieter Müller",
+          "ديتر مولر",
+          [
+            "Dieter Muller"
+          ],
+          "177"
+        ],
+        [
+          "Klaus Allofs",
+          "كلاوس ألوفس",
+          [
+            "Allofs",
+            "ألوفس"
+          ],
+          "177"
+        ],
+        [
+          "Mario Gómez",
+          "ماريو غوميز",
+          [
+            "Mario Gomez",
+            "غوميز"
+          ],
+          "170"
+        ],
+        [
+          "Hannes Löhr",
+          "هانيس لوهر",
+          [
+            "Lohr",
+            "Löhr"
+          ],
+          "166"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-ligue-1-top-scorers",
+      "category": "sports",
+      "difficulty": 3,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 top scorers in Ligue 1 history",
+        "ar": "أكثر 12 لاعبًا تسجيلًا للأهداف في الدوري الفرنسي عبر التاريخ"
+      },
+      "rankingBasis": {
+        "en": "Ligue 1 goals (as of August 2026). Carlos Bianchi and Gunnar Andersson are tied on 179.",
+        "ar": "أهداف الدوري الفرنسي (حتى أغسطس 2026). يتساوى كارلوس بيانكي وغونار أندرسون بـ179 هدفًا."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Argentine striker Delio Onnis holds the record with 299; Mbappé is the highest modern player with 191.",
+        "ar": "يحمل المهاجم الأرجنتيني ديليو أونيس الرقم القياسي بـ299 هدفًا، ومبابي هو الأعلى بين لاعبي العصر الحديث بـ191 هدفًا."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — List of Ligue 1 top scorers",
+          "url": "https://en.wikipedia.org/wiki/List_of_Ligue_1_top_scorers"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Delio Onnis",
+          "ديليو أونيس",
+          [
+            "Onnis",
+            "أونيس"
+          ],
+          "299"
+        ],
+        [
+          "Bernard Lacombe",
+          "برنار لاكومب",
+          [
+            "Lacombe",
+            "لاكومب"
+          ],
+          "255"
+        ],
+        [
+          "Hervé Revelli",
+          "إيرفيه ريفيلي",
+          [
+            "Revelli",
+            "ريفيلي"
+          ],
+          "216"
+        ],
+        [
+          "Roger Courtois",
+          "روجيه كورتوا",
+          [
+            "Roger Courtois"
+          ],
+          "210"
+        ],
+        [
+          "Thadée Cisowski",
+          "تاديه سيسوفسكي",
+          [
+            "Cisowski"
+          ],
+          "206"
+        ],
+        [
+          "Roger Piantoni",
+          "روجيه بيانتوني",
+          [
+            "Piantoni"
+          ],
+          "203"
+        ],
+        [
+          "Kylian Mbappé",
+          "كيليان مبابي",
+          [
+            "Mbappe",
+            "مبابي"
+          ],
+          "191"
+        ],
+        [
+          "Joseph Ujlaki",
+          "جوزيف أويلاكي",
+          [
+            "Ujlaki"
+          ],
+          "190"
+        ],
+        [
+          "Fleury Di Nallo",
+          "فلوري دي نالو",
+          [
+            "Di Nallo"
+          ],
+          "187"
+        ],
+        [
+          "Carlos Bianchi",
+          "كارلوس بيانكي",
+          [
+            "Bianchi",
+            "بيانكي"
+          ],
+          "179"
+        ],
+        [
+          "Gunnar Andersson",
+          "غونار أندرسون",
+          [
+            "Andersson"
+          ],
+          "179"
+        ],
+        [
+          "Hassan Akesbi",
+          "حسن أقصبي",
+          [
+            "Akesbi",
+            "أقصبي"
+          ],
+          "173 — Morocco"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-la-liga-most-goals-season",
+      "category": "sports",
+      "difficulty": 3,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 team seasons with the most goals in La Liga",
+        "ar": "أكثر 12 ناديًا تسجيلًا للأهداف في موسم واحد من الدوري الإسباني"
+      },
+      "rankingBasis": {
+        "en": "Goals scored by a team in one La Liga season. Each answer is a club and a season (e.g. Real Madrid 2011–12).",
+        "ar": "عدد الأهداف التي سجلها فريق في موسم واحد من الدوري الإسباني. كل إجابة نادٍ وموسم (مثل ريال مدريد 2011–12)."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Real Madrid's 121 goals in 2011–12 under Mourinho is the record; every season in the top 12 belongs to Real Madrid or Barcelona.",
+        "ar": "أهداف ريال مدريد الـ121 في موسم 2011–12 مع مورينيو هي الرقم القياسي، وكل المواسم في القائمة لريال مدريد أو برشلونة."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — La Liga records and statistics",
+          "url": "https://en.wikipedia.org/wiki/La_Liga_records_and_statistics"
+        }
+      ],
+      "verification": "verified",
+      "answers": [
+        [
+          "Real Madrid 2011–12",
+          "ريال مدريد 2011–12",
+          [
+            "Real Madrid 2011-12",
+            "ريال مدريد 2011-12",
+            "ريال مدريد موسم 2011–12",
+            "Real Madrid 2011/12"
+          ],
+          "121 goals"
+        ],
+        [
+          "Real Madrid 2014–15",
+          "ريال مدريد 2014–15",
+          [
+            "Real Madrid 2014-15",
+            "ريال مدريد 2014-15",
+            "ريال مدريد موسم 2014–15",
+            "Real Madrid 2014/15"
+          ],
+          "118 goals"
+        ],
+        [
+          "Barcelona 2016–17",
+          "برشلونة 2016–17",
+          [
+            "Barcelona 2016-17",
+            "برشلونة 2016-17",
+            "برشلونة موسم 2016–17",
+            "Barcelona 2016/17"
+          ],
+          "116 goals"
+        ],
+        [
+          "Barcelona 2012–13",
+          "برشلونة 2012–13",
+          [
+            "Barcelona 2012-13",
+            "برشلونة 2012-13",
+            "برشلونة موسم 2012–13",
+            "Barcelona 2012/13"
+          ],
+          "115 goals"
+        ],
+        [
+          "Barcelona 2011–12",
+          "برشلونة 2011–12",
+          [
+            "Barcelona 2011-12",
+            "برشلونة 2011-12",
+            "برشلونة موسم 2011–12",
+            "Barcelona 2011/12"
+          ],
+          "114 goals"
+        ],
+        [
+          "Barcelona 2015–16",
+          "برشلونة 2015–16",
+          [
+            "Barcelona 2015-16",
+            "برشلونة 2015-16",
+            "برشلونة موسم 2015–16",
+            "Barcelona 2015/16"
+          ],
+          "112 goals"
+        ],
+        [
+          "Barcelona 2014–15",
+          "برشلونة 2014–15",
+          [
+            "Barcelona 2014-15",
+            "برشلونة 2014-15",
+            "برشلونة موسم 2014–15",
+            "Barcelona 2014/15"
+          ],
+          "110 goals"
+        ],
+        [
+          "Real Madrid 2015–16",
+          "ريال مدريد 2015–16",
+          [
+            "Real Madrid 2015-16",
+            "ريال مدريد 2015-16",
+            "ريال مدريد موسم 2015–16",
+            "Real Madrid 2015/16"
+          ],
+          "110 goals"
+        ],
+        [
+          "Real Madrid 1989–90",
+          "ريال مدريد 1989–90",
+          [
+            "Real Madrid 1989-90",
+            "ريال مدريد 1989-90",
+            "ريال مدريد موسم 1989–90",
+            "Real Madrid 1989/90"
+          ],
+          "107 goals"
+        ],
+        [
+          "Real Madrid 2016–17",
+          "ريال مدريد 2016–17",
+          [
+            "Real Madrid 2016-17",
+            "ريال مدريد 2016-17",
+            "ريال مدريد موسم 2016–17",
+            "Real Madrid 2016/17"
+          ],
+          "106 goals"
+        ],
+        [
+          "Barcelona 2008–09",
+          "برشلونة 2008–09",
+          [
+            "Barcelona 2008-09",
+            "برشلونة 2008-09",
+            "برشلونة موسم 2008–09",
+            "Barcelona 2008/09"
+          ],
+          "105 goals"
+        ],
+        [
+          "Real Madrid 2013–14",
+          "ريال مدريد 2013–14",
+          [
+            "Real Madrid 2013-14",
+            "ريال مدريد 2013-14",
+            "ريال مدريد موسم 2013–14",
+            "Real Madrid 2013/14"
+          ],
+          "104 goals"
+        ]
+      ],
+      "lastVerified": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "sport-oldest-football-clubs",
+      "category": "sports",
+      "difficulty": 3,
+      "basis": "sourced",
+      "title": {
+        "en": "The 12 oldest football clubs still active",
+        "ar": "أقدم 12 نادي كرة قدم لا يزال نشطًا"
+      },
+      "rankingBasis": {
+        "en": "Founding year of association football clubs that still play today, oldest first. Early dates are debated between sources; Sheffield FC is generally recognised as the oldest club.",
+        "ar": "سنة تأسيس أندية كرة القدم التي ما زالت تلعب اليوم، من الأقدم. تختلف المصادر في بعض التواريخ القديمة، ويُعترف عمومًا بنادي شيفيلد بأنه الأقدم."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Sheffield FC (1857) is recognised by FIFA as the oldest club; Notts County (1862) is the oldest professional club.",
+        "ar": "يعترف الفيفا بنادي شيفيلد (1857) بأنه أقدم نادٍ، ونوتس كاونتي (1862) هو أقدم نادٍ محترف."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — Oldest football clubs",
+          "url": "https://en.wikipedia.org/wiki/Oldest_football_clubs"
+        },
+        {
+          "label": "Wikipedia — Sheffield F.C.",
+          "url": "https://en.wikipedia.org/wiki/Sheffield_F.C."
+        }
+      ],
+      "verification": "unverified",
+      "answers": [
+        [
+          "Cambridge University AFC",
+          "نادي جامعة كامبريدج",
+          [
+            "Cambridge University",
+            "جامعة كامبريدج",
+            "كامبريدج"
+          ],
+          "1856 (disputed)"
+        ],
+        [
+          "Sheffield FC",
+          "نادي شيفيلد",
+          [
+            "Sheffield",
+            "شيفيلد",
+            "شيفيلد إف سي"
+          ],
+          "1857"
+        ],
+        [
+          "Cray Wanderers",
+          "كراي وندررز",
+          [
+            "كراي"
+          ],
+          "1860"
+        ],
+        [
+          "Hallam FC",
+          "هالام",
+          [
+            "Hallam",
+            "نادي هالام"
+          ],
+          "1860"
+        ],
+        [
+          "Notts County",
+          "نوتس كاونتي",
+          [
+            "نوتس"
+          ],
+          "1862 — oldest professional club"
+        ],
+        [
+          "Civil Service FC",
+          "سيفيل سيرفيس",
+          [
+            "Civil Service"
+          ],
+          "1863"
+        ],
+        [
+          "Stoke City",
+          "ستوك سيتي",
+          [
+            "Stoke",
+            "ستوك"
+          ],
+          "1863 (club's claimed date)"
+        ],
+        [
+          "Brigg Town",
+          "بريغ تاون",
+          [
+            "Brigg"
+          ],
+          "1864"
+        ],
+        [
+          "Wrexham",
+          "ريكسهام",
+          [
+            "Wrexham AFC",
+            "رِكسهام"
+          ],
+          "1864"
+        ],
+        [
+          "Nottingham Forest",
+          "نوتنغهام فورست",
+          [
+            "Forest",
+            "فورست",
+            "نوتينغهام فورست"
+          ],
+          "1865"
+        ],
+        [
+          "Queen's Park",
+          "كوينز بارك",
+          [
+            "Queens Park"
+          ],
+          "1867 — oldest in Scotland"
+        ],
+        [
+          "Sheffield Wednesday",
+          "شيفيلد وينزداي",
+          [
+            "Wednesday",
+            "وينزداي"
+          ],
+          "1867"
+        ]
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sport-famous-refereeing-errors",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 most famous matches decided by refereeing mistakes",
+        "ar": "أشهر 12 مباراة شهدت أخطاء تحكيمية مؤثرة"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers: matches whose result is widely remembered for a refereeing mistake. No official ranking exists.",
+        "ar": "إجابات متوقعة: مباريات يتذكرها الجمهور بسبب خطأ تحكيمي أثّر في نتيجتها. لا يوجد ترتيب رسمي."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "Maradona's 'Hand of God' goal in 1986 and Lampard's disallowed goal in 2010 are the two most cited; the second pushed FIFA to adopt goal-line technology.",
+        "ar": "هدف مارادونا بـ«يد الله» عام 1986 وهدف لامبارد غير المحتسب عام 2010 هما الأكثر ذكرًا، والثاني دفع الفيفا لاعتماد تقنية خط المرمى."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — Argentina v England (1986 FIFA World Cup)",
+          "url": "https://en.wikipedia.org/wiki/Argentina_v_England_(1986_FIFA_World_Cup)"
+        },
+        {
+          "label": "Wikipedia — Goal-line technology",
+          "url": "https://en.wikipedia.org/wiki/Goal-line_technology"
+        }
+      ],
+      "verification": "unverified",
+      "answers": [
+        [
+          "Argentina v England 1986 (Hand of God)",
+          "الأرجنتين وإنجلترا 1986 (يد الله)",
+          [
+            "Hand of God",
+            "يد الله",
+            "هدف مارادونا باليد",
+            "Argentina England 1986",
+            "الأرجنتين إنجلترا 1986"
+          ],
+          "Maradona's handball goal"
+        ],
+        [
+          "Germany v England 2010 (Lampard's goal)",
+          "ألمانيا وإنجلترا 2010 (هدف لامبارد)",
+          [
+            "Lampard ghost goal",
+            "هدف لامبارد",
+            "Germany England 2010",
+            "ألمانيا إنجلترا 2010"
+          ],
+          "Ball crossed the line, not given"
+        ],
+        [
+          "France v Ireland 2009 (Henry handball)",
+          "فرنسا وأيرلندا 2009 (لمسة يد هنري)",
+          [
+            "Henry handball",
+            "يد هنري",
+            "فرنسا أيرلندا 2009",
+            "France Ireland 2009"
+          ],
+          "Sent France to the 2010 World Cup"
+        ],
+        [
+          "South Korea v Italy 2002",
+          "كوريا الجنوبية وإيطاليا 2002",
+          [
+            "Korea Italy 2002",
+            "كوريا إيطاليا 2002",
+            "Byron Moreno",
+            "بايرون مورينو"
+          ],
+          "Totti sent off, golden goal disallowed"
+        ],
+        [
+          "South Korea v Spain 2002",
+          "كوريا الجنوبية وإسبانيا 2002",
+          [
+            "Korea Spain 2002",
+            "كوريا إسبانيا 2002"
+          ],
+          "Two Spanish goals ruled out"
+        ],
+        [
+          "Chelsea v Barcelona 2009",
+          "تشيلسي وبرشلونة 2009",
+          [
+            "Chelsea Barcelona 2009",
+            "تشيلسي برشلونة 2009",
+            "Ovrebo",
+            "أوفريبو"
+          ],
+          "Several penalty appeals refused"
+        ],
+        [
+          "England v West Germany 1966 final",
+          "إنجلترا وألمانيا الغربية نهائي 1966",
+          [
+            "1966 final",
+            "نهائي 1966",
+            "Hurst ghost goal",
+            "هدف هيرست"
+          ],
+          "Hurst's goal off the crossbar"
+        ],
+        [
+          "Croatia v Australia 2006 (three yellow cards)",
+          "كرواتيا وأستراليا 2006 (ثلاث بطاقات صفراء)",
+          [
+            "Croatia Australia 2006",
+            "كرواتيا أستراليا 2006",
+            "Graham Poll",
+            "غراهام بول"
+          ],
+          "Šimunić shown three yellows"
+        ],
+        [
+          "Netherlands v Spain 2010 final",
+          "هولندا وإسبانيا نهائي 2010",
+          [
+            "2010 final",
+            "نهائي 2010",
+            "De Jong kick",
+            "ركلة دي يونغ"
+          ],
+          "De Jong's chest kick stayed a yellow"
+        ],
+        [
+          "Manchester United v Tottenham 2005 (Mendes goal)",
+          "مانشستر يونايتد وتوتنهام 2005 (هدف منديز)",
+          [
+            "Pedro Mendes",
+            "بيدرو منديز",
+            "يونايتد توتنهام 2005"
+          ],
+          "Ball a yard over the line, not given"
+        ],
+        [
+          "Portugal v England Euro 2004",
+          "البرتغال وإنجلترا يورو 2004",
+          [
+            "Portugal England 2004",
+            "البرتغال إنجلترا 2004",
+            "Sol Campbell goal",
+            "هدف سول كامبل"
+          ],
+          "Campbell's late header ruled out"
+        ],
+        [
+          "Brazil v Sweden 1978",
+          "البرازيل والسويد 1978",
+          [
+            "Brazil Sweden 1978",
+            "البرازيل السويد 1978",
+            "Zico goal",
+            "هدف زيكو"
+          ],
+          "Full time blown as Zico headed in"
+        ]
+      ],
+      "status": "active"
+    },
+    {
+      "id": "sport-football-law-changes",
+      "category": "sports",
+      "difficulty": 2,
+      "basis": "expected",
+      "title": {
+        "en": "The 12 law changes that most changed how football is played",
+        "ar": "أكثر 12 تغييرًا على قوانين كرة القدم أثّر في طريقة اللعب"
+      },
+      "rankingBasis": {
+        "en": "Expected popular answers: the best-known changes to the Laws of the Game and competition rules. No official ranking exists.",
+        "ar": "إجابات متوقعة: أشهر التعديلات على قوانين اللعبة وأنظمة المسابقات. لا يوجد ترتيب رسمي."
+      },
+      "asOf": "2026",
+      "explanation": {
+        "en": "The 1992 back-pass rule, which stopped goalkeepers handling deliberate passes from teammates, is often called the biggest change of the modern game.",
+        "ar": "يُعدّ قانون الكرة المرجعة (1992) الذي منع الحارس من مسك التمريرة المتعمدة من زميله أكبر تغيير في كرة القدم الحديثة."
+      },
+      "sources": [
+        {
+          "label": "Wikipedia — History of the Laws of the Game (association football)",
+          "url": "https://en.wikipedia.org/wiki/History_of_the_Laws_of_the_Game_(association_football)"
+        }
+      ],
+      "verification": "unverified",
+      "answers": [
+        [
+          "Back-pass rule",
+          "قانون الكرة المرجعة للحارس",
+          [
+            "Backpass rule",
+            "الكرة المرجعة",
+            "منع الحارس من مسك الكرة المرجعة"
+          ],
+          "1992"
+        ],
+        [
+          "VAR (video assistant referee)",
+          "تقنية الفيديو المساعد (VAR)",
+          [
+            "VAR",
+            "Video referee",
+            "الفار",
+            "حكم الفيديو"
+          ],
+          "World Cup 2018"
+        ],
+        [
+          "Offside rule changes",
+          "تعديلات قانون التسلل",
+          [
+            "Offside",
+            "التسلل",
+            "قانون التسلل"
+          ],
+          "1925, 1990, 2005"
+        ],
+        [
+          "Yellow and red cards",
+          "البطاقات الصفراء والحمراء",
+          [
+            "Cards",
+            "البطاقات",
+            "الكروت"
+          ],
+          "1970"
+        ],
+        [
+          "Substitutions",
+          "التبديلات",
+          [
+            "Substitutes",
+            "التبديل",
+            "البدلاء"
+          ],
+          "Allowed from 1958–70, five since 2020"
+        ],
+        [
+          "Three points for a win",
+          "ثلاث نقاط للفوز",
+          [
+            "3 points for a win",
+            "3 نقاط للفوز"
+          ],
+          "England 1981, FIFA 1995"
+        ],
+        [
+          "Penalty shootouts",
+          "ركلات الترجيح",
+          [
+            "Shootout",
+            "الترجيح",
+            "ضربات الترجيح"
+          ],
+          "Replaced coin tosses in 1970"
+        ],
+        [
+          "Goal-line technology",
+          "تقنية خط المرمى",
+          [
+            "GLT",
+            "Hawk-Eye",
+            "تقنية الهدف"
+          ],
+          "2012"
+        ],
+        [
+          "Penalty kick introduced",
+          "إدخال ركلة الجزاء",
+          [
+            "Penalty kick",
+            "ركلة الجزاء",
+            "البلنتي"
+          ],
+          "1891"
+        ],
+        [
+          "Tackle from behind banned",
+          "منع التدخل من الخلف",
+          [
+            "Tackle from behind",
+            "التدخل من الخلف"
+          ],
+          "1998"
+        ],
+        [
+          "Away goals rule abolished",
+          "إلغاء قاعدة الهدف خارج الأرض",
+          [
+            "Away goals",
+            "الهدف خارج الأرض",
+            "الأهداف خارج الأرض"
+          ],
+          "UEFA 2021"
+        ],
+        [
+          "Golden goal",
+          "الهدف الذهبي",
+          [
+            "Golden goal rule",
+            "الهدف الذهبي في الوقت الإضافي"
+          ],
+          "Used 1993–2004, then dropped"
+        ]
+      ],
+      "status": "active"
     }
   ]
 }
