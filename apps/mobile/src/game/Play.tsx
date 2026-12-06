@@ -20,6 +20,9 @@ import { has3D, Icon3D, type Icon3DName } from '../icons3d';
 import Svg, { Circle, Defs, Line, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { people, turnStates } from './helpers';
 import { RemovePlayerDialog } from './RemovePlayer';
+import { useRouter } from 'expo-router';
+import { isLocalGame } from '../offline';
+import { leaveVoice } from '../voice';
 
 type Act = (a: ActionInput) => Promise<ActResult>;
 
@@ -34,6 +37,7 @@ export const buzz = (kind: 'turn' | 'good' | 'bad') => {
 /** The main gameplay screen (brief §10E). Same information for everyone; controls by role. */
 export function Play({ view, act, onError, categoryName }: { view: LiveView; act: Act; onError: (c: string) => void; categoryName: string }) {
   const insets = useSafeAreaInsets();
+  const { t } = useApp();
   const host = view.role === 'host';
   const [menu, setMenu] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -48,6 +52,36 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
   const tv = useTv();
   // With the TV on, the TV ticks for the room; the host's phone stays quiet.
   useCountdownSound(view, sound.on && !(view.role === 'host' && tv.code));
+
+  // Hand hosting to a player; then sit in their seat (stay) or leave the game.
+  const router = useRouter();
+  const canHandOver = host && !view.practice && !view.hostOnly && !isLocalGame(view.gameId) && view.players.length > 0;
+  const handOver = async (playerId: string, stay: boolean) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await api('POST', `/games/${view.gameId}/host/hand-over`, { playerId, stay });
+      setMenu(false);
+      leaveVoice(); // the voice room knows this phone as the host: join again from the new seat
+      if (!stay) router.replace('/');
+    } catch (e) {
+      onError((e as { code?: string }).code ?? 'NETWORK');
+    } finally {
+      setBusy(false);
+    }
+  };
+  // A player who has just been made the host: say so for a few seconds.
+  const wasRole = useRef(view.role);
+  const [promoted, setPromoted] = useState(false);
+  useEffect(() => {
+    if (wasRole.current === 'player' && view.role === 'host') {
+      setPromoted(true);
+      const id = setTimeout(() => setPromoted(false), 6000);
+      wasRole.current = view.role;
+      return () => clearTimeout(id);
+    }
+    wasRole.current = view.role;
+  }, [view.role]);
 
   const run = async (a: ActionInput) => {
     if (busy) return;
@@ -77,6 +111,7 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
       {myTurn ? <MyTurnBar view={view} top={insets.top} onType={answering && !popup && !view.round?.turn?.typed ? () => setPopup(true) : undefined} /> : null}
       <ScrollView contentContainerStyle={{ paddingHorizontal: space(4), paddingTop: myTurn ? space(3) : insets.top + space(2), paddingBottom: host ? 150 : space(12) }}>
         <View style={styles.max}>
+          {promoted ? <><Banner tone="good" icon="crown" text={`${t('handover.youAreHost')} — ${t('handover.youAreHostSub')}`} /><Gap h={2} /></> : null}
           <QuestionHeader view={view} categoryName={categoryName} onMenu={host ? () => setMenu(true) : undefined} sound={sound} compact />
           <Gap h={1} />
           <TurnCircle view={view} run={run} busy={busy} zipping={zipping} setZipping={setZipping} openRank={openRank} setOpenRank={setOpenRank} onRemove={host && !view.practice ? setRemoving : undefined} compact />
@@ -100,7 +135,7 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
       {host ? <HostDock view={view} run={run} busy={busy} openRank={openRank} bottom={insets.bottom} /> : null}
       <MicPermissionPill view={view} bottom={host ? insets.bottom + 92 : insets.bottom + space(4)} />
       {host ? <UndoToast view={view} run={run} top={insets.top} /> : null}
-      {host ? <HostMenu view={view} open={menu} onClose={() => setMenu(false)} run={run} sound={sound} onRemove={view.practice ? undefined : (id) => { setMenu(false); setRemoving(id); }} /> : null}
+      {host ? <HostMenu view={view} open={menu} onClose={() => setMenu(false)} run={run} sound={sound} onRemove={view.practice ? undefined : (id) => { setMenu(false); setRemoving(id); }} onHandOver={canHandOver ? handOver : undefined} busy={busy} /> : null}
       {host ? <RemovePlayerDialog view={view} playerId={removing} busy={busy} onCancel={() => setRemoving(null)} onConfirm={(id) => { setRemoving(null); run({ type: 'remove_player', playerId: id }); }} /> : null}
       {popup && answering ? <AnswerPopup view={view} act={act} onError={onError} onHide={() => setPopup(false)} /> : null}
     </View>
@@ -1195,18 +1230,58 @@ export function AnswerFeed({ view, run }: { view: LiveView; run: (a: ActionInput
   );
 }
 
-function HostMenu({ view, open, onClose, run, sound, onRemove }: { view: LiveView; open: boolean; onClose: () => void; run: (a: ActionInput) => void; sound?: { on: boolean; toggle: () => void }; onRemove?: (id: string) => void }) {
+function HostMenu({ view, open, onClose, run, sound, onRemove, onHandOver, busy }: {
+  view: LiveView; open: boolean; onClose: () => void; run: (a: ActionInput) => void; sound?: { on: boolean; toggle: () => void }; onRemove?: (id: string) => void;
+  /** Hand hosting to a player, then sit in their seat (stay) or leave. */
+  onHandOver?: (playerId: string, stay: boolean) => void; busy?: boolean;
+}) {
   const { t } = useApp();
   const p = people(view);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [pickRemove, setPickRemove] = useState(false);
-  useEffect(() => { if (!open) setPickRemove(false); }, [open]);
+  // Hand over hosting: 'pick' = choose the new host; a player id = choose stay or leave.
+  const [hand, setHand] = useState<string | null>(null);
+  useEffect(() => { if (!open) { setPickRemove(false); setHand(null); } }, [open]);
+  const scoreOf = (id: string) => view.leaderboard.find((x) => x.id === id)?.score ?? 0;
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
       <DirectionRoot>
         <Pressable style={styles.backdrop} onPress={() => { setConfirmEnd(false); onClose(); }}>
           <Pressable style={styles.dialog} onPress={() => {}}>
-            {pickRemove && onRemove ? (
+            {hand === 'pick' && onHandOver ? (
+              <>
+                <Txt v="h2">{t('handover.pickTitle')}</Txt>
+                <Txt v="small" dim style={{ marginTop: 2 }}>{t('handover.pickHint')}</Txt>
+                <Gap h={3} />
+                <ScrollView style={{ maxHeight: 360 }} contentContainerStyle={{ gap: 6 }}>
+                  {view.players.map((pl) => (
+                    <Pressable key={pl.id} onPress={() => setHand(pl.id)} accessibilityRole="button" accessibilityLabel={pl.name}
+                      style={({ pressed }) => [styles.removeRow, { opacity: pressed ? 0.7 : 1 }]}>
+                      <Avatar name={pl.name} tint={p.tint(pl.id)} emoji={p.emoji(pl.id)} size={34} />
+                      <Txt numberOfLines={1} style={{ flex: 1, fontWeight: '700' }}>{pl.name}</Txt>
+                      <Feather name="crown" size={20} color={color.gold} />
+                    </Pressable>
+                  ))}
+                </ScrollView>
+                <Gap h={3} />
+                <Button label={t('common.back')} kind="ghost" onPress={() => setHand(null)} />
+              </>
+            ) : hand && onHandOver ? (
+              <>
+                <Row gap={3}>
+                  <Avatar name={p.name(hand)} tint={p.tint(hand)} emoji={p.emoji(hand)} size={44} />
+                  <Txt v="h2" style={{ flex: 1 }}>{t('handover.whatNow', { name: p.name(hand) })}</Txt>
+                </Row>
+                <Gap h={4} />
+                <Button label={t('handover.stay', { name: p.name(hand) })} icon="account-switch" busy={busy} onPress={() => onHandOver(hand, true)} />
+                <Txt v="small" dim center style={{ marginTop: 4 }}>{t('handover.stayHint', { n: scoreOf(hand) })}</Txt>
+                <Gap h={3} />
+                <Button label={t('handover.leave')} icon="logout" kind="secondary" disabled={busy || (view.phase !== 'lobby' && view.players.length <= 1)} onPress={() => onHandOver(hand, false)} />
+                <Txt v="small" dim center style={{ marginTop: 4 }}>{t('handover.leaveHint', { name: p.name(hand) })}</Txt>
+                <Gap h={3} />
+                <Button label={t('common.back')} kind="ghost" disabled={busy} onPress={() => setHand('pick')} />
+              </>
+            ) : pickRemove && onRemove ? (
               <>
                 <Txt v="h2">{t('remove.menu')}</Txt>
                 <Txt v="small" dim style={{ marginTop: 2 }}>{t('remove.menuHint')}</Txt>
@@ -1235,6 +1310,7 @@ function HostMenu({ view, open, onClose, run, sound, onRemove }: { view: LiveVie
             {view.round?.turn && !view.round.turn.awaitingStreakDecision ? (
               <><Button label={t('game.skip')} icon="user-x" kind="secondary" onPress={() => { run({ type: 'skip_turn', turnSerial: view.turnSerial }); onClose(); }} /><Gap h={2} /></>
             ) : null}
+            {onHandOver ? <><Button label={t('handover.menu')} icon="crown" kind="secondary" onPress={() => setHand('pick')} /><Gap h={2} /></> : null}
             {onRemove && view.players.length > 1 ? <><Button label={t('remove.menu')} icon="account-minus" kind="secondary" onPress={() => setPickRemove(true)} /><Gap h={2} /></> : null}
             {confirmEnd ? (
               <>

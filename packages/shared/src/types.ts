@@ -130,6 +130,10 @@ export type Action =
   | { type: 'join'; playerId: string; name: string; color?: string; emoji?: string }
   | { type: 'leave' }
   | { type: 'remove_player'; playerId: string }
+  /** The host hands hosting to a player (sent by the server, which also moves the phones). `stay`: the
+   *  old host takes over that player's seat (points, cards, turn) under their own name; otherwise the
+   *  seat leaves the game like a removed player. */
+  | { type: 'hand_over'; playerId: string; stay: boolean; name?: string; color?: string; emoji?: string }
   | { type: 'reorder_players'; playerIds: string[] }
   | { type: 'set_categories'; categories: string[] }
   | { type: 'start'; questionIds: string[]; seed?: number }
@@ -160,7 +164,7 @@ export type ErrorCode =
   | 'NAME_TAKEN' | 'NAME_INVALID' | 'GAME_FULL' | 'ALREADY_JOINED' | 'NOT_ENOUGH_PLAYERS'
   | 'NOT_ENOUGH_QUESTIONS' | 'NO_CATEGORIES' | 'UNKNOWN_PLAYER' | 'UNKNOWN_QUESTION' | 'UNKNOWN_ATTEMPT'
   | 'CANNOT_REPLAY' | 'ANSWER_INVALID' | 'TOO_EARLY' | 'NO_TIMER' | 'NOTHING_CLAIMED' | 'ALREADY_VOIDED' | 'NOT_CURRENT_QUESTION' | 'GAME_FINISHED' | 'NOT_PAUSED' | 'UNKNOWN_ACTION'
-  | 'BAD_ORDER' | 'LAST_PLAYER' | 'ALREADY_ZIPPED' | 'PLAYER_ZIPPED' | 'NOT_OPEN';
+  | 'BAD_ORDER' | 'LAST_PLAYER' | 'HOST_ONLY_GAME' | 'ALREADY_ZIPPED' | 'PLAYER_ZIPPED' | 'NOT_OPEN';
 
 export interface GameEvent {
   type: string;

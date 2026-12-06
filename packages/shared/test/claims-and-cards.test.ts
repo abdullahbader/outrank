@@ -44,7 +44,7 @@ test('edge 12: two near-simultaneous claims — only one is applied', () => {
 
 // ── Wild
 
-test('edge 7: Wild multiplies by five (rank 5 → 25, rank 10 → 100)', () => {
+test('edge 7: Wild multiplies by five (rank 5 → 25; rank 10 counts as 10 → 50)', () => {
   const g = newGame(['A', 'B', 'C']);
   g.wild('A');
   assert.equal(g.card('A').wild, 'armed');
@@ -53,7 +53,7 @@ test('edge 7: Wild multiplies by five (rank 5 → 25, rank 10 → 100)', () => {
   assert.equal(g.card('A').wild, 'used');
   g.wild('B');
   g.answer(10);
-  assert.equal(g.score('B'), 100);
+  assert.equal(g.score('B'), 50);
 });
 
 test('edge 8: Wild on a negative answer → rank 11 = −55', () => {

@@ -6,7 +6,7 @@ import { ContentService } from './content.service';
 import { GamesService } from './games.service';
 import { PrismaService } from './prisma.service';
 import { VoiceService, voiceEnabled } from './voice.service';
-import { actionSchema, botsBody, createGameBody, deviceBody, joinBody, recoverBody, visibilityBody, voiceMuteBody } from './schemas';
+import { actionSchema, botsBody, createGameBody, deviceBody, handOverBody, joinBody, recoverBody, visibilityBody, voiceMuteBody } from './schemas';
 
 function parse<T>(schema: ZodSchema<T>, body: unknown): T {
   const r = schema.safeParse(body ?? {});
@@ -171,6 +171,15 @@ export class HttpController {
   @HttpCode(200)
   recover(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string, @Body() body: unknown) {
     return this.games.recoverHost(id, dev.id, parse(recoverBody, body).recoveryCode);
+  }
+
+  /** The host hands hosting to a player; then either takes that player's seat or leaves. */
+  @Post('games/:id/host/hand-over')
+  @UseGuards(DeviceGuard)
+  @HttpCode(200)
+  handOver(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string, @Body() body: unknown) {
+    const b = parse(handOverBody, body);
+    return this.games.handOver(id, dev.id, b.playerId, b.stay);
   }
 
   @Get('games/:id/state')

@@ -237,7 +237,7 @@
   "cards": {
     "yourCards": "Your cards",
     "wild": "Wild",
-    "wildEffect": "×{{n}} points on your next answer — negative too",
+    "wildEffect": "×{{n}} points on your next answer (rank 10 counts as 10) — negative too",
     "streak": "Streak",
     "streakEffect": "One more answer after a correct one",
     "available": "Ready",
@@ -400,6 +400,7 @@
     "HOST_ONLY_GAME": "This game is run on the host's phone only. No need to join.",
     "NOT_HOST_ONLY": "Players join this game with their own phones",
     "LAST_PLAYER": "You cannot remove the last player. End the game instead.",
+    "UNKNOWN_PLAYER": "That player is no longer in the game.",
     "UNKNOWN_QUESTION": "That question is no longer available. Pick another one.",
     "BAD_ORDER": "That order does not match the players.",
     "ALREADY_ZIPPED": "This player has already been silenced once this game.",
@@ -475,7 +476,7 @@
     "s3t": "Score big",
     "s3b": "Ranks 1–9 give 1–9 points, rank 10 gives 20. Ranks 11 and 12 cost you 11 and 12.",
     "s4t": "Two cards each",
-    "s4b": "Wild multiplies one answer (×5 at 100 points, less for lower targets) — negative too. Streak gives you one more answer after a correct one. Zip It silences one player for the rest of a question.",
+    "s4b": "Wild multiplies one answer (×5 at 100 points, less for lower targets) — negative too. With Wild, rank 10 counts as 10, so ×5 gives 50. Streak gives you one more answer after a correct one. Zip It silences one player for the rest of a question.",
     "s5t": "First to 100",
     "s5b": "Reach 100 and the game ends after that question. Highest score wins; ties play a tie-breaker."
   },
@@ -645,6 +646,18 @@
     "unavailable": "Voice is not available right now.",
     "failed": "Could not join voice.",
     "privacy": "Voice goes live to the players in this game only. Nothing is recorded."
+  },
+  "handover": {
+    "menu": "Hand over hosting",
+    "pickTitle": "Who will be the new host?",
+    "pickHint": "They stop playing and run the game from their phone.",
+    "whatNow": "{{name}} will be the host. And you?",
+    "stay": "Keep playing in {{name}}'s seat",
+    "stayHint": "You get their points ({{n}}) and cards, and play from the next question (you've seen this one's answers).",
+    "leave": "Leave the game",
+    "leaveHint": "{{name}}'s points leave the scoreboard.",
+    "youAreHost": "You're the host now",
+    "youAreHostSub": "run the game and judge the answers from this phone."
   },
   "legal": {
     "title": "Privacy and data",

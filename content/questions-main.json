@@ -1155,7 +1155,7 @@
     },
     {
       "id": "health-drowning-deaths",
-      "category": "health",
+      "category": "science",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -1593,7 +1593,7 @@
     },
     {
       "id": "food-jordan-restaurant-branches",
-      "category": "food",
+      "category": "society",
       "difficulty": 2,
       "basis": "expected",
       "title": {
@@ -1732,7 +1732,7 @@
     },
     {
       "id": "health-reasons-insomnia",
-      "category": "health",
+      "category": "science",
       "difficulty": 1,
       "basis": "expected",
       "title": {
@@ -1936,7 +1936,7 @@
     },
     {
       "id": "cars-most-common-failing-parts",
-      "category": "general",
+      "category": "society",
       "difficulty": 2,
       "basis": "expected",
       "title": {
@@ -2119,7 +2119,7 @@
     },
     {
       "id": "travel-jordan-most-visited-places",
-      "category": "travel",
+      "category": "geography",
       "difficulty": 1,
       "basis": "expected",
       "title": {
@@ -3121,7 +3121,7 @@
     },
     {
       "id": "language-most-letters",
-      "category": "general",
+      "category": "society",
       "difficulty": 3,
       "basis": "sourced",
       "title": {
@@ -6124,7 +6124,7 @@
     },
     {
       "id": "health-daily-stress-sources",
-      "category": "health",
+      "category": "science",
       "difficulty": 1,
       "basis": "expected",
       "title": {
@@ -6464,7 +6464,7 @@
     },
     {
       "id": "tech-most-common-passwords",
-      "category": "technology",
+      "category": "science",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -6581,7 +6581,7 @@
     },
     {
       "id": "tech-most-visited-websites",
-      "category": "technology",
+      "category": "science",
       "difficulty": 1,
       "basis": "sourced",
       "title": {
@@ -6741,7 +6741,7 @@
     },
     {
       "id": "entertainment-netflix-most-watched-series",
-      "category": "entertainment",
+      "category": "sports",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -6894,7 +6894,7 @@
     },
     {
       "id": "work-jobs-replaced-by-ai",
-      "category": "technology",
+      "category": "science",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -7541,7 +7541,7 @@
     },
     {
       "id": "entertainment-arabic-dubbed-cartoons",
-      "category": "entertainment",
+      "category": "sports",
       "difficulty": 1,
       "basis": "expected",
       "title": {
@@ -7694,7 +7694,7 @@
     },
     {
       "id": "entertainment-ramadan-series",
-      "category": "entertainment",
+      "category": "sports",
       "difficulty": 2,
       "basis": "expected",
       "title": {
@@ -7838,7 +7838,7 @@
     },
     {
       "id": "travel-busiest-airports",
-      "category": "travel",
+      "category": "geography",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -8000,7 +8000,7 @@
     },
     {
       "id": "entertainment-spotify-most-streamed-artists",
-      "category": "entertainment",
+      "category": "sports",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -14518,7 +14518,7 @@
     },
     {
       "id": "food-religious-occasion-foods",
-      "category": "food",
+      "category": "society",
       "difficulty": 1,
       "basis": "expected",
       "title": {
@@ -18287,7 +18287,7 @@
     },
     {
       "id": "food-date-producing-countries",
-      "category": "food",
+      "category": "society",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -18403,7 +18403,7 @@
     },
     {
       "id": "travel-halal-tourism-destinations",
-      "category": "travel",
+      "category": "geography",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -18644,7 +18644,7 @@
     },
     {
       "id": "tech-popular-islamic-apps",
-      "category": "technology",
+      "category": "science",
       "difficulty": 2,
       "basis": "expected",
       "title": {
@@ -21703,7 +21703,7 @@
     },
     {
       "id": "language-english-science-words-from-arabic",
-      "category": "general",
+      "category": "society",
       "difficulty": 2,
       "basis": "expected",
       "title": {
@@ -33184,7 +33184,7 @@
     },
     {
       "id": "food-fish-arabs-eat-most",
-      "category": "food",
+      "category": "society",
       "difficulty": 1,
       "basis": "expected",
       "title": {
@@ -37430,7 +37430,7 @@
     },
     {
       "id": "tech-most-time-online-by-country",
-      "category": "technology",
+      "category": "science",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -38800,7 +38800,7 @@
     },
     {
       "id": "tech-highest-internet-use-share",
-      "category": "technology",
+      "category": "science",
       "difficulty": 2,
       "basis": "expected",
       "title": {
@@ -39244,7 +39244,7 @@
     },
     {
       "id": "tech-most-nuclear-reactors",
-      "category": "technology",
+      "category": "science",
       "difficulty": 1,
       "basis": "sourced",
       "title": {
@@ -39836,7 +39836,7 @@
     },
     {
       "id": "food-most-coffee-per-capita",
-      "category": "food",
+      "category": "society",
       "difficulty": 1,
       "basis": "sourced",
       "title": {
@@ -39942,7 +39942,7 @@
     },
     {
       "id": "food-top-cocoa-producers",
-      "category": "food",
+      "category": "society",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -40059,7 +40059,7 @@
     },
     {
       "id": "food-most-sheep-per-person",
-      "category": "food",
+      "category": "society",
       "difficulty": 2,
       "basis": "expected",
       "title": {
@@ -40169,7 +40169,7 @@
     },
     {
       "id": "food-most-cattle-per-person",
-      "category": "food",
+      "category": "society",
       "difficulty": 2,
       "basis": "expected",
       "title": {
@@ -40279,7 +40279,7 @@
     },
     {
       "id": "food-most-ice-cream-per-capita",
-      "category": "food",
+      "category": "society",
       "difficulty": 1,
       "basis": "expected",
       "title": {
@@ -40762,7 +40762,7 @@
     },
     {
       "id": "travel-most-visited-countries",
-      "category": "travel",
+      "category": "geography",
       "difficulty": 1,
       "basis": "sourced",
       "title": {
@@ -40993,7 +40993,7 @@
     },
     {
       "id": "tech-fastest-internet-countries",
-      "category": "technology",
+      "category": "science",
       "difficulty": 2,
       "basis": "sourced",
       "title": {
@@ -59714,7 +59714,7 @@
     },
     {
       "id": "travel-reasons-choose-destination",
-      "category": "travel",
+      "category": "geography",
       "difficulty": 1,
       "basis": "expected",
       "title": {

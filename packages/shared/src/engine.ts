@@ -5,7 +5,7 @@ import type {
   Action, Actor, ApplyResult, Attempt, AttemptOutcome, ErrorCode, FinishReason, GameConfig,
   GameEvent, GameState, NextStep, Player, Round, Turn,
 } from './types.ts';
-import { basePoints, isValidRank, rotate } from './scoring.ts';
+import { basePoints, isValidRank, rotate, wildBasePoints } from './scoring.ts';
 
 export const DEFAULT_CONFIG: GameConfig = {
   targetScore: 100,
@@ -355,6 +355,17 @@ function removeMidGame(s: GameState, gone: Player, events: GameEvent[]): void {
   s.rotation = s.rotation.filter((x) => x !== id);
   s.tiedPlayerIds = s.tiedPlayerIds.filter((x) => x !== id);
   events.push({ type: 'player_removed', playerId: id });
+  leaveRound(s, id, events);
+  if (s.phase === 'results') {
+    // The tie-break / winner decision may change without them.
+    const d = decide(s);
+    s.nextStep = d.nextStep;
+    s.tiedPlayerIds = d.tied;
+  }
+}
+
+/** Takes a player out of the question being played (no more turns in it); the turns go on round the others. */
+function leaveRound(s: GameState, id: string, events: GameEvent[]): void {
   const round = currentRound(s);
   if (round && !round.finished && round.participants.includes(id)) {
     const oldLen = round.participants.length;
@@ -377,12 +388,6 @@ function removeMidGame(s: GameState, gone: Player, events: GameEvent[]): void {
       round.turnIndex = lap * newLen + (cur > at ? cur - 1 : cur);
     }
   }
-  if (s.phase === 'results') {
-    // The tie-break / winner decision may change without them.
-    const d = decide(s);
-    s.nextStep = d.nextStep;
-    s.tiedPlayerIds = d.tied;
-  }
 }
 
 /** Records an answer for whoever's turn it is, or (open question) for the player the host named. */
@@ -394,7 +399,7 @@ function record(s: GameState, round: Round, outcome: AttemptOutcome, rank: numbe
   const multiplier = correct && wildArmed ? s.config.wildMultiplier : 1;
   // Passing is free once per question; every further pass in the same question costs a point.
   const extraPass = outcome === 'passed' && s.attempts.some((x) => x.roundIndex === round.index && x.playerId === p.id && x.outcome === 'passed' && !x.voided);
-  const base = correct && rank !== null ? basePoints(rank) : extraPass ? EXTRA_PASS_POINTS : 0;
+  const base = correct && rank !== null ? (multiplier > 1 ? wildBasePoints(rank) : basePoints(rank)) : extraPass ? EXTRA_PASS_POINTS : 0;
   const attempt: Attempt = {
     id: nextId(s, 'att'),
     roundIndex: round.index,
@@ -513,6 +518,34 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
       }
       if (s.players.length <= 1) return 'LAST_PLAYER';
       removeMidGame(s, gone, events);
+      return null;
+    }
+    case 'hand_over': {
+      if (!isHost(actor)) return 'NOT_HOST';
+      if (s.config.hostOnly) return 'HOST_ONLY_GAME';
+      const seat = player(s, action.playerId);
+      if (!seat) return 'UNKNOWN_PLAYER';
+      const newHostName = seat.name;
+      if (action.stay) {
+        // The old host sits down in the new host's seat: same points, cards and place in the turns.
+        let name = (action.name ?? '').trim().replace(/\s+/g, ' ').slice(0, MAX_NAME_LENGTH) || newHostName;
+        const taken = (n: string) => s.players.some((p) => p.id !== seat.id && p.name.toLowerCase() === n.toLowerCase());
+        for (let k = 2; taken(name); k++) name = `${name.slice(0, MAX_NAME_LENGTH - 3)} ${k}`;
+        seat.name = name;
+        const color = typeof action.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(action.color) ? action.color : undefined;
+        const emoji = typeof action.emoji === 'string' && action.emoji.length > 0 && (action.emoji.length <= 16 || /^photo:[0-9a-f-]{36}$/.test(action.emoji)) ? action.emoji : undefined;
+        if (color) seat.color = color; else delete seat.color;
+        if (emoji) seat.emoji = emoji; else delete seat.emoji;
+        // The old host has seen this question's answers: they sit it out and play from the next one.
+        leaveRound(s, seat.id, events);
+      } else if (s.phase === 'lobby') {
+        s.players = s.players.filter((p) => p.id !== seat.id);
+        events.push({ type: 'player_removed', playerId: seat.id });
+      } else {
+        if (s.players.length <= 1) return 'LAST_PLAYER';
+        removeMidGame(s, seat, events);
+      }
+      events.push({ type: 'host_changed', newHostName, stay: action.stay, playerId: seat.id });
       return null;
     }
     case 'reorder_players': {

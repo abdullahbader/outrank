@@ -49,6 +49,7 @@ export const createGameBody = z.object({
 export const visibilityBody = z.object({ isPublic: z.boolean() });
 export const joinBody = z.object({ name: z.string().min(1).max(40) });
 export const recoverBody = z.object({ recoveryCode: z.string().min(4).max(20) });
+export const handOverBody = z.object({ playerId: z.string().min(1).max(40), stay: z.boolean() });
 export const deviceBody = z.object({
   displayName: z.string().trim().min(1).max(20).optional(),
   avatarColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),

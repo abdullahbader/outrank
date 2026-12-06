@@ -279,7 +279,7 @@
     },
     {
       "id": "tec-android-dessert-names",
-      "category": "technology", "difficulty": 2,
+      "category": "science", "difficulty": 2,
       "title": { "en": "Android's dessert code names, in release order", "ar": "أسماء الحلويات لإصدارات أندرويد بترتيب الإطلاق" },
       "rankingBasis": { "en": "Public dessert names from Android 1.5 to Android 7 (1.0 and 1.1 had no public name).", "ar": "أسماء الحلويات المعلنة من أندرويد 1.5 إلى أندرويد 7 (لم يكن لـ1.0 و1.1 اسم معلن)." },
       "sources": [{ "label": "Android — Platform history", "url": "https://www.android.com/history/" }],
@@ -301,7 +301,7 @@
     },
     {
       "id": "tec-apple-products",
-      "category": "technology", "difficulty": 2,
+      "category": "science", "difficulty": 2,
       "title": { "en": "Apple product lines, in order of first release", "ar": "خطوط منتجات أبل بترتيب أول إطلاق" },
       "rankingBasis": { "en": "Year the first model of each product line went on sale.", "ar": "سنة طرح أول طراز من كل خط منتجات للبيع." },
       "sources": [{ "label": "Apple Newsroom archive", "url": "https://www.apple.com/newsroom/" }],
@@ -323,7 +323,7 @@
     },
     {
       "id": "tec-moonwalkers",
-      "category": "technology", "difficulty": 3,
+      "category": "science", "difficulty": 3,
       "title": { "en": "The 12 people who walked on the Moon, in order", "ar": "الأشخاص الـ12 الذين مشوا على القمر بالترتيب" },
       "rankingBasis": { "en": "Order of first stepping onto the lunar surface, Apollo 11 to Apollo 17 (1969–1972).", "ar": "ترتيب النزول على سطح القمر من أبولو 11 إلى أبولو 17 (1969–1972)." },
       "sources": [{ "label": "NASA — Apollo missions", "url": "https://www.nasa.gov/the-apollo-program/" }],
@@ -345,7 +345,7 @@
     },
     {
       "id": "ent-first-bond-films",
-      "category": "entertainment", "difficulty": 2,
+      "category": "sports", "difficulty": 2,
       "title": { "en": "The first 12 James Bond films, in order", "ar": "أول 12 فيلماً من سلسلة جيمس بوند بالترتيب" },
       "rankingBasis": { "en": "Official Eon Productions series by release date (excludes the 1967 Casino Royale spoof and 1983's Never Say Never Again).", "ar": "السلسلة الرسمية لشركة إيون حسب تاريخ العرض (لا تشمل كازينو رويال الساخر 1967 ولا «لا تقل أبداً مرة أخرى» 1983)." },
       "sources": [{ "label": "007.com — The films", "url": "https://www.007.com/the-films/" }],
@@ -367,7 +367,7 @@
     },
     {
       "id": "ent-first-pixar-films",
-      "category": "entertainment", "difficulty": 2,
+      "category": "sports", "difficulty": 2,
       "title": { "en": "The first 12 Pixar feature films, in order", "ar": "أول 12 فيلماً طويلاً من إنتاج بيكسار بالترتيب" },
       "rankingBasis": { "en": "Pixar Animation Studios feature films by US release date.", "ar": "أفلام بيكسار الطويلة حسب تاريخ العرض في الولايات المتحدة." },
       "sources": [{ "label": "Pixar — Feature films", "url": "https://www.pixar.com/feature-films-launch" }],
@@ -389,7 +389,7 @@
     },
     {
       "id": "ent-beatles-uk-albums",
-      "category": "entertainment", "difficulty": 3,
+      "category": "sports", "difficulty": 3,
       "title": { "en": "The Beatles' UK studio albums, in order", "ar": "ألبومات فرقة البيتلز الاستوديو في بريطانيا بالترتيب" },
       "rankingBasis": { "en": "The 12 original UK studio albums by release date (1963–1970).", "ar": "الألبومات الاستوديو البريطانية الأصلية الـ12 حسب تاريخ الإصدار (1963–1970)." },
       "sources": [{ "label": "The Beatles — Official discography", "url": "https://www.thebeatles.com/discography" }],
@@ -411,7 +411,7 @@
     },
     {
       "id": "foo-most-produced-crops",
-      "category": "food", "difficulty": 3,
+      "category": "society", "difficulty": 3,
       "title": { "en": "The world's 12 most produced crops by weight", "ar": "أكثر 12 محصولاً إنتاجاً في العالم من حيث الوزن" },
       "rankingBasis": { "en": "FAOSTAT world production in 2022, primary crops by tonnes. Aggregated groups like \"other vegetables\" are not counted.", "ar": "إنتاج العالم وفق قاعدة فاوستات لعام 2022، المحاصيل الأولية بالأطنان. لا تُحتسب المجموعات المجمّعة مثل «خضروات أخرى»." },
       "asOf": "2022",
@@ -435,7 +435,7 @@
     },
     {
       "id": "foo-calories-per-100g",
-      "category": "food", "difficulty": 2,
+      "category": "society", "difficulty": 2,
       "title": { "en": "Rank these 12 foods from most to fewest calories per 100 g", "ar": "رتّب هذه الأطعمة الـ12 من الأعلى إلى الأقل سعرات حرارية لكل 100 غرام" },
       "rankingBasis": { "en": "USDA FoodData Central (SR Legacy) energy values per 100 g. Name the foods from the set: olive oil, butter, almonds, cheddar, white sugar, white bread, roast chicken breast, boiled egg, cooked white rice, banana, apple, cucumber.", "ar": "قيم الطاقة لكل 100 غرام من قاعدة بيانات وزارة الزراعة الأمريكية. الأطعمة: زيت الزيتون، الزبدة، اللوز، جبنة الشيدر، السكر الأبيض، الخبز الأبيض، صدر الدجاج المشوي، البيض المسلوق، الأرز الأبيض المطبوخ، الموز، التفاح، الخيار." },
       "sources": [{ "label": "USDA FoodData Central", "url": "https://fdc.nal.usda.gov/" }],
@@ -457,7 +457,7 @@
     },
     {
       "id": "foo-vitamin-c",
-      "category": "food", "difficulty": 3,
+      "category": "society", "difficulty": 3,
       "title": { "en": "Rank these 12 fruits and vegetables by vitamin C per 100 g", "ar": "رتّب هذه الفواكه والخضروات الـ12 حسب فيتامين سي لكل 100 غرام" },
       "rankingBasis": { "en": "USDA FoodData Central (SR Legacy), raw. The set: guava, blackcurrant, red bell pepper, kiwi, broccoli, Brussels sprouts, papaya, strawberry, orange, pineapple, mango, spinach.", "ar": "قاعدة بيانات وزارة الزراعة الأمريكية، نيّئة. المجموعة: الجوافة، الكشمش الأسود، الفلفل الأحمر الحلو، الكيوي، البروكلي، كرنب بروكسل، البابايا، الفراولة، البرتقال، الأناناس، المانجو، السبانخ." },
       "explanation": { "en": "Kiwi, broccoli and Brussels sprouts are close; values vary by variety.", "ar": "الكيوي والبروكلي وكرنب بروكسل متقاربة، وتختلف القيم حسب الصنف." },
@@ -616,7 +616,7 @@
     },
     {
       "id": "gen-hijri-months",
-      "category": "general", "difficulty": 1,
+      "category": "society", "difficulty": 1,
       "title": { "en": "The months of the Islamic (Hijri) calendar, in order", "ar": "أشهر التقويم الهجري بالترتيب" },
       "rankingBasis": { "en": "Calendar order.", "ar": "ترتيب التقويم." },
       "sources": [{ "label": "Encyclopaedia Britannica — Islamic calendar", "url": "https://www.britannica.com/science/Islamic-calendar" }],
@@ -638,7 +638,7 @@
     },
     {
       "id": "gen-chinese-zodiac",
-      "category": "general", "difficulty": 2,
+      "category": "society", "difficulty": 2,
       "title": { "en": "The 12 animals of the Chinese zodiac, in order", "ar": "حيوانات الأبراج الصينية الـ12 بالترتيب" },
       "rankingBasis": { "en": "Traditional cycle order, starting with the Rat.", "ar": "ترتيب الدورة التقليدية بدءاً بالفأر." },
       "sources": [{ "label": "Encyclopaedia Britannica — Chinese zodiac", "url": "https://www.britannica.com/topic/Chinese-zodiac" }],
@@ -660,7 +660,7 @@
     },
     {
       "id": "gen-western-zodiac",
-      "category": "general", "difficulty": 1,
+      "category": "society", "difficulty": 1,
       "title": { "en": "The 12 signs of the zodiac, in order", "ar": "الأبراج الفلكية الـ12 بالترتيب" },
       "rankingBasis": { "en": "Traditional order starting with Aries (spring equinox).", "ar": "الترتيب التقليدي بدءاً ببرج الحمل (الاعتدال الربيعي)." },
       "sources": [{ "label": "Encyclopaedia Britannica — Zodiac", "url": "https://www.britannica.com/topic/zodiac" }],

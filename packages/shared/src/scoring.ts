@@ -15,6 +15,14 @@ export function basePoints(rank: number): number {
   return POINTS[rank];
 }
 
+/**
+ * Points of an answer made with the Wild card, before the multiplier: the rank itself. Rank 10 counts
+ * 10 here, not its usual 20 (owner, 2026-12-06: Wild on rank 10 at ×5 is 50, not 100).
+ */
+export function wildBasePoints(rank: number): number {
+  return rank === 10 ? 10 : basePoints(rank);
+}
+
 export function pointsFor(rank: number, multiplier: number): number {
   return basePoints(rank) * multiplier;
 }

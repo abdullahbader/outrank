@@ -75,3 +75,50 @@ test('the starters of played questions are not disturbed by skipped ones', () =>
   }
   assert.deepEqual(got, starters);
 });
+
+test('Wild on rank 10 counts the rank (10), not the usual 20: ×5 gives 50', () => {
+  const g = newGame(['A', 'B'], { wildMultiplier: 5 });
+  g.wild('A'); g.answer(10);
+  assert.equal(g.score('A'), 50);
+  g.answer(9); // B, no Wild
+  g.endQ(); g.next();
+  const first = g.turnPlayer!;
+  g.answer(10); // no Wild: still 20
+  assert.equal(g.score(first), first === 'A' ? 70 : 29);
+});
+
+test('hand over hosting: the old host takes the new host\'s seat (points, cards, turn)', () => {
+  const g = newGame(['A', 'B', 'C']);
+  g.answer(5); // A +5
+  g.do(HOST, { type: 'hand_over', playerId: 'A', stay: true, name: 'Host' });
+  const seat = g.state.players.find((p) => p.id === 'A')!;
+  assert.equal(seat.name, 'Host');
+  assert.equal(g.score('A'), 5, 'the points stay with the seat');
+  assert.equal(g.state.players.length, 3);
+  assert.ok(g.events.some((e) => e.type === 'host_changed' && e.newHostName === 'A'));
+  // The old host saw the answers: no more turns in this question...
+  assert.ok(!g.round.participants.includes('A'));
+  for (let i = 0; i < 4; i++) { assert.notEqual(g.turnPlayer, 'A'); g.answer(null); }
+  // ...and back in the turns from the next question.
+  g.endQ(); g.next();
+  assert.ok(g.round.participants.includes('A'));
+});
+
+test('hand over hosting and leave: the new host\'s seat leaves the game', () => {
+  const g = newGame(['A', 'B', 'C']);
+  const turn = g.turnPlayer!;
+  g.do(HOST, { type: 'hand_over', playerId: turn, stay: false });
+  assert.ok(!g.state.players.some((p) => p.id === turn));
+  assert.notEqual(g.turnPlayer, turn, 'the turn moved on');
+  assert.ok(g.state.departed?.some((d) => d.id === turn));
+});
+
+test('hand over: a taken name gets a number; one-phone games and the last player are refused', () => {
+  const g = newGame(['A', 'B']);
+  g.do(HOST, { type: 'hand_over', playerId: 'A', stay: true, name: 'b' });
+  assert.equal(g.state.players.find((p) => p.id === 'A')!.name, 'b 2');
+  const solo = newGame(['A', 'B']);
+  solo.do(HOST, { type: 'remove_player', playerId: 'B' });
+  solo.fail(HOST, { type: 'hand_over', playerId: 'A', stay: false }, 'LAST_PLAYER');
+  solo.fail(P('A'), { type: 'hand_over', playerId: 'A', stay: true }, 'NOT_HOST');
+});

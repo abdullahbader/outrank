@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { HOST, newGame } from './helpers.ts';
 
-test('edge 13: reaching 100 mid-question → event, the question carries on, then the game ends', () => {
-  const g = newGame(['A', 'B', 'C']);
-  g.wild('A'); g.answer(10); // A = 100
+test('edge 13: reaching the target mid-question → event, the question carries on, then the game ends', () => {
+  const g = newGame(['A', 'B', 'C'], { targetScore: 50 });
+  g.wild('A'); g.answer(10); // A = 50 (Wild ×5 on rank 10 = 10 × 5)
   assert.ok(g.events.some((e) => e.type === 'target_reached'));
   assert.equal(g.state.endgame.triggered, true);
   assert.equal(g.state.phase, 'question', 'the question continues');

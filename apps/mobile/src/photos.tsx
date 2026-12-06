@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { Image, ImageBackground, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Icon } from './icons';
@@ -17,6 +17,8 @@ const PHOTOS: Record<string, number> = {
   business: require('../assets/photos/business.jpg'),
   nature: require('../assets/photos/nature.jpg'),
   general: require('../assets/photos/general.jpg'),
+  society: require('../assets/photos/society.jpg'),
+  religion: require('../assets/photos/religion.jpg'),
 };
 
 export const hasPhoto = (category: string) => category in PHOTOS;
@@ -49,15 +51,16 @@ export function CategoryCard({ category, name, count, width, height, selected, c
   const st = catStyle(category);
   const src = PHOTOS[category];
   const r = compact ? 18 : 22;
-  const id = `cf${category}`;
+  const id = `cf${category}${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
     <View style={[{ width, height, borderRadius: r, overflow: 'hidden', backgroundColor: st.tint }, selected ? { borderWidth: 3, borderColor: '#1E7A4C' } : null]}>
-      {src ? <Image source={src} resizeMode="cover" style={StyleSheet.absoluteFill} /> : null}
+      {src ? <Image source={src} resizeMode="cover" style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]} /> : null}
       <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1 1">
         <Defs>
           <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0.3" stopColor="#081C12" stopOpacity={0} />
-            <Stop offset="1" stopColor="#081C12" stopOpacity={selected || !compact ? 0.86 : 0.7} />
+            <Stop offset="0.2" stopColor="#081C12" stopOpacity={0} />
+            <Stop offset="0.6" stopColor="#081C12" stopOpacity={0.55} />
+            <Stop offset="1" stopColor="#081C12" stopOpacity={0.9} />
           </LinearGradient>
         </Defs>
         <Rect x="0" y="0" width="1" height="1" fill={`url(#${id})`} />

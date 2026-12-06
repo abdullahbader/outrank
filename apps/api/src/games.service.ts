@@ -188,6 +188,41 @@ export class GamesService implements OnModuleInit {
     return created;
   }
 
+  /**
+   * The host hands hosting to a player. That player's phone becomes the host (their seat leaves the
+   * scoreboard). `stay`: the old host's phone takes over that seat (points, cards, turn) under the
+   * old host's name; otherwise the old host simply leaves. The old recovery code stops working.
+   */
+  async handOver(gameId: string, deviceId: string, playerId: string, stay: boolean) {
+    const game = await this.prisma.game.findUnique({ where: { id: gameId } });
+    if (!game || game.status === 'finished' || game.status === 'abandoned') throw new GameError('GAME_NOT_FOUND', HttpStatus.NOT_FOUND);
+    if (game.hostDeviceId !== deviceId) throw new GameError('NOT_HOST', HttpStatus.FORBIDDEN);
+    const part = await this.prisma.gameParticipant.findFirst({ where: { gameId, playerId, removedAt: null } });
+    if (!part || part.isBot || part.deviceId === deviceId) throw new GameError('UNKNOWN_PLAYER');
+    const me = await this.prisma.device.findUnique({ where: { id: deviceId }, select: { displayName: true, avatarColor: true, avatarEmoji: true } });
+    const action = {
+      type: 'hand_over' as const, playerId, stay,
+      name: me?.displayName ?? undefined, color: me?.avatarColor ?? undefined, emoji: me?.avatarEmoji ?? undefined,
+    };
+    const r = await this.runAction(gameId, { role: 'host' }, action, null, async (tx, state) => {
+      await tx.game.update({ where: { id: gameId }, data: { hostDeviceId: part.deviceId, hostRecoveryHash: hashToken(randomBytes(9).toString('hex')) } });
+      if (stay) {
+        const seat = state.players.find((p) => p.id === playerId);
+        await tx.gameParticipant.update({ where: { gameId_playerId: { gameId, playerId } }, data: { deviceId, displayName: seat?.name ?? part.displayName } });
+      } else {
+        await tx.gameParticipant.update({ where: { gameId_playerId: { gameId, playerId } }, data: { removedAt: new Date() } });
+      }
+      // The two phones' live connections swap roles, so the next update shows each its new screen.
+      for (const { socket, id } of await this.realtime.socketsIn(gameId)) {
+        if (id.deviceId === part.deviceId) socket.data.ident = { ...id, role: 'host', playerId: null };
+        else if (id.deviceId === deviceId) socket.data.ident = { ...id, role: 'player', playerId: stay ? playerId : null };
+      }
+    });
+    if (!r.ok) throw new GameError(r.error);
+    this.realtime.clearHostTimer(gameId);
+    return { ok: true, stay };
+  }
+
   async recoverHost(gameId: string, deviceId: string, code: string) {
     const game = await this.prisma.game.findUnique({ where: { id: gameId } });
     if (!game || game.status === 'finished' || game.status === 'abandoned') throw new GameError('GAME_NOT_FOUND', HttpStatus.NOT_FOUND);
