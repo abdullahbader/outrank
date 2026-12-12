@@ -1,12 +1,13 @@
 import { Icon as Feather } from '../icons';
 import * as Haptics from 'expo-haptics';
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { Animated, Easing, Modal, Platform, Pressable, ScrollView, Share, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DirectionRoot, useApp, useLocalized } from '../app-context';
 import { catStyle, color, inkOn, lipOf, radius, rankColor as rankColorOf, shadow, space } from '../theme';
-import { api } from '../api';
-import { Avatar, Banner, Button, Card, Gap, IconButton, Ladder, ltr, Pulse, Row, Txt, useReducedMotion, CountUp } from '../ui';
+import { api, ApiError } from '../api';
+import { joinLink } from '../config';
+import { Avatar, Banner, Button, Card, Gap, IconButton, Ladder, ltr, Pulse, QR, Row, Txt, useReducedMotion, CountUp } from '../ui';
 import type { ActResult, ActionInput, LiveView } from '../useGame';
 import { Board } from './Board';
 import { LeaderModal } from './Leaderboard';
@@ -21,7 +22,8 @@ import Svg, { Circle, Defs, Line, LinearGradient, Path, RadialGradient, Rect, St
 import { people, turnStates } from './helpers';
 import { RemovePlayerDialog } from './RemovePlayer';
 import { useRouter } from 'expo-router';
-import { isLocalGame } from '../offline';
+import { addLocalPlayer, isLocalGame } from '../offline';
+import { storage } from '../storage';
 import { leaveVoice } from '../voice';
 
 type Act = (a: ActionInput) => Promise<ActResult>;
@@ -115,6 +117,7 @@ export function Play({ view, act, onError, categoryName }: { view: LiveView; act
           <QuestionHeader view={view} categoryName={categoryName} onMenu={host ? () => setMenu(true) : undefined} sound={sound} compact />
           <Gap h={1} />
           <TurnCircle view={view} run={run} busy={busy} zipping={zipping} setZipping={setZipping} openRank={openRank} setOpenRank={setOpenRank} onRemove={host && !view.practice ? setRemoving : undefined} compact />
+          {host && view.hostOnly ? <CardTip /> : null}
           <Gap h={2} />
           {host ? (view.round?.turn?.typed && !view.round.finished ? <TypedCard view={view} run={run} busy={busy} /> : null) : <PlayerPanel view={view} run={run} busy={busy} onZip={() => setZipping(true)} part="turn" />}
           <BoardHeader view={view} run={run} busy={busy} compact />
@@ -231,7 +234,7 @@ function AnswerPopup({ view, act, onError, onHide }: { view: LiveView; act: Act;
 }
 
 export function QuestionHeader({ view, categoryName, onMenu, sound, compact }: { view: LiveView; categoryName: string; onMenu?: () => void; sound?: { on: boolean; toggle: () => void }; compact?: boolean }) {
-  const { t } = useApp();
+  const { t, locale, setLocale } = useApp();
   const L = useLocalized();
   const p = people(view);
   const r = view.round!;
@@ -268,6 +271,8 @@ export function QuestionHeader({ view, categoryName, onMenu, sound, compact }: {
           <ChatButton />
           <IconButton icon="e:trophy" label={t('game.leaderboard')} onPress={() => setBoard(true)} />
           {sound && !onMenu ? <IconButton icon={sound.on ? 'volume-high' : 'volume-off'} label={sound.on ? t('game.soundOff') : t('game.soundOn')} onPress={sound.toggle} tint={sound.on ? color.text : color.textFaint} /> : null}
+          {/* Players have no menu: the language switch sits here (the host's is in the menu). */}
+          {!onMenu ? <IconButton icon="translate" label={t('common.language')} onPress={() => setLocale(locale === 'ar' ? 'en' : 'ar')} /> : null}
           {onMenu ? <IconButton icon="more-vertical" label={t('game.menu')} onPress={onMenu} /> : null}
         </Row>
       </Row>
@@ -339,9 +344,12 @@ function Seat({ view, id, size, w = 72, status, current, zipped, pickable, picke
         ) : null}
         {view.online[id] === false && !view.hostOnly ? <View style={[styles.badge, { backgroundColor: color.textFaint, top: -2, bottom: undefined }]}><Feather name="wifi-off" size={10} color="#FFFFFF" /></View> : null}
       </View>
-      <View style={[styles.namePill, { maxWidth: Math.max(w - 2, 44) }, w < 56 ? { paddingHorizontal: 5, gap: 3 } : null, current ? { backgroundColor: color.accent, borderColor: color.accent } : null]}>
-        <Txt v="small" numberOfLines={1} color={current ? '#FFFFFF' : color.text} style={{ fontSize: 11.5, lineHeight: 14, fontWeight: '700', flexShrink: 1 }}>{p.name(id)}</Txt>
-        <CountUp value={score} style={{ fontSize: 11.5, lineHeight: 14, color: current ? '#FFFFFF' : score < 0 ? color.bad : color.textDim }} />
+      {/* Name on its own line (the score sits under it), sized down for long names so the whole
+          name shows instead of "Abd…". */}
+      <View style={[styles.namePill, { width: Math.max(w - 2, 44) }, current ? { backgroundColor: color.accent, borderColor: color.accent } : null]}>
+        <Txt v="small" numberOfLines={1} color={current ? '#FFFFFF' : color.text}
+          style={{ fontSize: nameSize(p.name(id), Math.max(w - 2, 44) - 8), lineHeight: 13, fontWeight: '700', textAlign: 'center' }}>{p.name(id)}</Txt>
+        <CountUp value={score} style={{ fontSize: 10, lineHeight: 11, fontWeight: '700', color: current ? '#FFFFFF' : score < 0 ? color.bad : color.textDim }} />
       </View>
       {delta ? (
         <Animated.View pointerEvents="none" style={[styles.deltaFloat, { opacity: o, transform: [{ translateY: y }] }]}>
@@ -350,6 +358,12 @@ function Seat({ view, id, size, w = 72, status, current, zipped, pickable, picke
       ) : null}
     </Pressable>
   );
+}
+
+/** Font size that lets a name fit the width under a circle: 12 for short names, down to 9 for long ones. */
+function nameSize(name: string, width: number): number {
+  const chars = Math.max(1, [...name].length);
+  return Math.max(9, Math.min(12, Math.floor((width / (chars * 0.6)) * 2) / 2));
 }
 
 /** Lighter (amt > 0) or darker (amt < 0) version of a #RRGGBB colour. */
@@ -465,7 +479,7 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
   const L = useLocalized();
   const p = people(view);
   const reduced = useReducedMotion();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const r = view.round!;
   const host = view.role === 'host';
   const one = !!view.hostOnly;
@@ -699,6 +713,42 @@ function TurnCircle({ view, run, busy, zipping, setZipping, openRank, setOpenRan
         </>
       ) : null}
       {status ? <View style={[styles.statusCard, view.me?.isMyTurn ? { backgroundColor: color.tint, borderColor: color.accent } : null]}>{status}</View> : null}
+      {zipping && canZip ? (
+        // Zip It: a page of its own over the whole screen, so the host sees only this choice,
+        // with every player who can be silenced (no scrolling along the row).
+        <Modal visible transparent animationType="fade" onRequestClose={() => setZipping(false)}>
+          <DirectionRoot>
+            <View style={styles.zipPage}>
+              <View style={{ width: '100%', maxWidth: 560, alignItems: 'center' }}>
+                <Icon3D name="zip" size={64} />
+                <Gap h={3} />
+                <Txt v="hero" center style={{ fontSize: 30, lineHeight: 38 }}>{t('cards.zipWho')}</Txt>
+                <Gap h={1} />
+                <Txt v="small" dim center>{t('cards.zipEffect')}</Txt>
+                <Gap h={5} />
+                <ScrollView style={{ flexGrow: 0, maxHeight: height * 0.6, width: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={[styles.pickGrid, { rowGap: space(4), columnGap: space(2), paddingVertical: space(2) }]}>
+                  {zipTargets.map((id) => (
+                    <Seat key={id} view={view} id={id} size={60} w={88} status="waiting" current={false}
+                      zipped={false} pickable picked={false} onPress={() => onSeat(id)} />
+                  ))}
+                </ScrollView>
+                <Gap h={5} />
+                <Button label={t('common.cancel')} icon="x" kind="secondary" onPress={() => setZipping(false)} />
+              </View>
+            </View>
+          </DirectionRoot>
+        </Modal>
+      ) : null}
+      {picking && !zipping && !fits ? (
+        // Too many players for one row (the strip only shows those near the player on turn): while
+        // choosing who said an open answer first, everyone who can be chosen is laid out here.
+        <View style={[styles.pickGrid, { width: W }]}>
+          {seats.filter((id) => !zipped.has(id)).map((id) => (
+            <Seat key={id} view={view} id={id} size={42} w={70} status={states.get(id) ?? 'waiting'} current={false}
+              zipped={zipped.has(id)} pickable picked={false} onPress={() => onSeat(id)} />
+          ))}
+        </View>
+      ) : null}
       {!compact || zipped.size ? (
         <Row gap={3} style={{ justifyContent: 'center', flexWrap: 'wrap', marginTop: space(2) }}>
           {compact ? null : <Txt v="small" dim style={{ fontWeight: '600' }}>{t('game.lap', { n: r.lap })}</Txt>}
@@ -907,6 +957,24 @@ function TypedCard({ view, run, busy }: { view: LiveView; run: (a: ActionInput) 
   );
 }
 
+/** The first game on this phone: a one-time tip on how the cards work (closed with ✕, never shown again). */
+function CardTip() {
+  const { t } = useApp();
+  const [show, setShow] = useState(false);
+  useEffect(() => { storage.get('outrank.cardTipSeen').then((v) => setShow(!v)); }, []);
+  if (!show) return null;
+  const close = () => { setShow(false); storage.set('outrank.cardTipSeen', '1'); };
+  return (
+    <View style={styles.tip}>
+      <Icon3D name="joker" size={26} />
+      <Txt v="small" style={{ flex: 1, fontWeight: '600', lineHeight: 19 }}>{t('intro.cardTip')}</Txt>
+      <Pressable onPress={close} accessibilityRole="button" accessibilityLabel={t('common.close')} hitSlop={10}>
+        <Feather name="x" size={18} color={color.textDim} />
+      </Pressable>
+    </View>
+  );
+}
+
 /** A player's own phone. `turn`: the open-question note and "Your turn" box (above the board). `hand`: their three cards (under it). */
 function PlayerPanel({ view, run, busy, onZip, part }: { view: LiveView; run: (a: ActionInput) => void; busy: boolean; onZip: () => void; part: 'turn' | 'hand' }) {
   const { t } = useApp();
@@ -919,6 +987,7 @@ function PlayerPanel({ view, run, busy, onZip, part }: { view: LiveView; run: (a
   if (part === 'hand') {
     return (
       <View style={{ marginTop: space(4) }}>
+        <CardTip />
         <Txt v="label" faint style={{ marginBottom: space(2) }}>{t('cards.yourCards')}</Txt>
         <Row style={{ justifyContent: 'center', gap: space(3) }}>
           <HandCard
@@ -1235,20 +1304,72 @@ function HostMenu({ view, open, onClose, run, sound, onRemove, onHandOver, busy 
   /** Hand hosting to a player, then sit in their seat (stay) or leave. */
   onHandOver?: (playerId: string, stay: boolean) => void; busy?: boolean;
 }) {
-  const { t } = useApp();
+  const { t, locale, setLocale, errorText } = useApp();
   const p = people(view);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [pickRemove, setPickRemove] = useState(false);
+  // Add a player during the game: phones join with the code; in a one-phone game the host types the name.
+  const [adding, setAdding] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [addBusy, setAddBusy] = useState(false);
+  const [addMsg, setAddMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const full = view.players.length >= 16;
+  const addOne = async () => {
+    const name = newName.trim();
+    if (!name || addBusy) return;
+    setAddBusy(true);
+    setAddMsg(null);
+    try {
+      if (isLocalGame(view.gameId)) {
+        const r = addLocalPlayer(view.gameId, name);
+        if (!r.ok) throw new ApiError(r.error, 400);
+      } else {
+        await api('POST', `/games/${view.gameId}/players`, { name });
+      }
+      setNewName('');
+      setAddMsg({ ok: true, text: t('addLate.added', { name }) });
+    } catch (e) {
+      setAddMsg({ ok: false, text: errorText(e) });
+    }
+    setAddBusy(false);
+  };
   // Hand over hosting: 'pick' = choose the new host; a player id = choose stay or leave.
   const [hand, setHand] = useState<string | null>(null);
-  useEffect(() => { if (!open) { setPickRemove(false); setHand(null); } }, [open]);
+  useEffect(() => { if (!open) { setPickRemove(false); setHand(null); setAdding(false); setAddMsg(null); setNewName(''); } }, [open]);
   const scoreOf = (id: string) => view.leaderboard.find((x) => x.id === id)?.score ?? 0;
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
       <DirectionRoot>
         <Pressable style={styles.backdrop} onPress={() => { setConfirmEnd(false); onClose(); }}>
           <Pressable style={styles.dialog} onPress={() => {}}>
-            {hand === 'pick' && onHandOver ? (
+            {adding ? (
+              <>
+                <Txt v="h2">{t('addLate.title')}</Txt>
+                <Txt v="small" dim style={{ marginTop: 2 }}>{view.hostOnly ? t('addLate.hintOne') : t('addLate.hintPhones')}</Txt>
+                <Gap h={3} />
+                {full ? <Banner tone="warn" text={t('errors.GAME_FULL')} /> : view.hostOnly ? (
+                  <Row gap={2}>
+                    <TextInput value={newName} onChangeText={(s) => { setNewName(s.slice(0, 20)); setAddMsg(null); }} placeholder={t('lobby.namePlaceholder')} placeholderTextColor={color.textFaint}
+                      onSubmitEditing={addOne} returnKeyType="done" blurOnSubmit={false} accessibilityLabel={t('lobby.namePlaceholder')} style={styles.addInput} />
+                    <Button label={t('lobby.add')} icon="plus" busy={addBusy} disabled={!newName.trim()} onPress={addOne} />
+                  </Row>
+                ) : (
+                  <View style={{ alignItems: 'center' }}>
+                    <QR value={joinLink(view.code)} size={150} />
+                    <Gap h={2} />
+                    <Txt v="small" dim>{t('lobby.code')}</Txt>
+                    <Txt v="hero" style={{ fontSize: 34, lineHeight: 40, letterSpacing: 6, writingDirection: 'ltr' }}>{view.code}</Txt>
+                    <Gap h={2} />
+                    <Button label={t('lobby.shareBtn')} icon="share-2" kind="secondary"
+                      onPress={() => Share.share({ message: t('lobby.shareText', { code: view.code, link: joinLink(view.code) }) }).catch(() => {})} />
+                  </View>
+                )}
+                {addMsg ? <Txt v="small" color={addMsg.ok ? color.accent : color.bad} style={{ marginTop: 6, fontWeight: '700' }}>{addMsg.text}</Txt> : null}
+                <Txt v="small" faint style={{ marginTop: 8 }}>{t('addLate.when')}</Txt>
+                <Gap h={3} />
+                <Button label={t('common.back')} kind="ghost" onPress={() => { setAdding(false); setAddMsg(null); }} />
+              </>
+            ) : hand === 'pick' && onHandOver ? (
               <>
                 <Txt v="h2">{t('handover.pickTitle')}</Txt>
                 <Txt v="small" dim style={{ marginTop: 2 }}>{t('handover.pickHint')}</Txt>
@@ -1310,6 +1431,9 @@ function HostMenu({ view, open, onClose, run, sound, onRemove, onHandOver, busy 
             {view.round?.turn && !view.round.turn.awaitingStreakDecision ? (
               <><Button label={t('game.skip')} icon="user-x" kind="secondary" onPress={() => { run({ type: 'skip_turn', turnSerial: view.turnSerial }); onClose(); }} /><Gap h={2} /></>
             ) : null}
+            {view.practice ? null : <><Button label={t('addLate.menu')} icon="account-plus" kind="secondary" onPress={() => setAdding(true)} /><Gap h={2} /></>}
+            <Button label={t('common.language')} icon="translate" kind="secondary" onPress={() => setLocale(locale === 'ar' ? 'en' : 'ar')} />
+            <Gap h={2} />
             {onHandOver ? <><Button label={t('handover.menu')} icon="crown" kind="secondary" onPress={() => setHand('pick')} /><Gap h={2} /></> : null}
             {onRemove && view.players.length > 1 ? <><Button label={t('remove.menu')} icon="account-minus" kind="secondary" onPress={() => setPickRemove(true)} /><Gap h={2} /></> : null}
             {confirmEnd ? (
@@ -1330,6 +1454,10 @@ function HostMenu({ view, open, onClose, run, sound, onRemove, onHandOver, busy 
 }
 
 const styles = StyleSheet.create({
+  tip: { flexDirection: 'row', alignItems: 'center', gap: space(2.5), padding: space(3), marginBottom: space(3), borderRadius: radius.md, borderWidth: 1.5, borderColor: color.wild + '55', backgroundColor: color.wildSoft },
+  zipPage: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 50, backgroundColor: color.bg, alignItems: 'center', justifyContent: 'center', padding: space(5) },
+  pickGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', rowGap: space(2), marginTop: space(2) },
+  addInput: { flex: 1, height: 48, borderRadius: radius.md, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, color: color.text, paddingHorizontal: space(3), fontSize: 16 },
   talk: { position: 'absolute', top: -4, left: -4, width: 20, height: 20, borderRadius: 10, backgroundColor: color.secondary, borderWidth: 2, borderColor: color.surface, alignItems: 'center', justifyContent: 'center' },
   max: { width: '100%', maxWidth: 640, alignSelf: 'center' },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 32, paddingHorizontal: 10, borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line },
@@ -1341,9 +1469,9 @@ const styles = StyleSheet.create({
   removeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 12, borderRadius: 14, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
   statusCard: { alignSelf: 'stretch', marginTop: space(3), paddingVertical: space(3), paddingHorizontal: space(4), borderRadius: radius.lg, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.lineSoft },
   moreBtn: { width: 54, height: 52, borderRadius: radius.btn, borderWidth: 1.5, borderColor: color.line, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
-  seatDim: { opacity: 0.4, filter: 'blur(0.6px)' },
+  seatDim: { opacity: 0.65 }, // still readable: the host needs every name
   ringTimer: { position: 'absolute', top: -6, right: -12, minWidth: 30, height: 22, paddingHorizontal: 6, borderRadius: radius.pill, borderWidth: 2, backgroundColor: color.surface, alignItems: 'center', justifyContent: 'center' },
-  namePill: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 22, maxWidth: 72, paddingHorizontal: 8, borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line, marginTop: 6 },
+  namePill: { alignItems: 'center', justifyContent: 'center', height: 28, paddingHorizontal: 3, borderRadius: 9, backgroundColor: color.surface, borderWidth: 1.5, borderColor: color.line, marginTop: 4 },
   power: { width: 50, height: 48, borderRadius: 16, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   card: { width: CARD_W, height: CARD_H, borderRadius: 9, ...shadow.card },
   cardGlow: { padding: 1.5, borderRadius: 11, borderWidth: 2 },

@@ -43,7 +43,7 @@ test('the host sees the questions still to come, players do not', () => {
   g.endQ();
   const host = buildView(g.state, content(), { role: 'host' });
   assert.equal(host.nextChoices[0].id, qid(2), 'in the order they would come');
-  assert.ok(host.nextChoices.length > 0 && host.nextChoices.length <= 8);
+  assert.equal(host.nextChoices.length, g.state.queue.length, 'every question still to come (no per-category limit)');
   const player = buildView(g.state, content(), { role: 'player', playerId: 'A' });
   assert.deepEqual(player.nextChoices, []);
 });

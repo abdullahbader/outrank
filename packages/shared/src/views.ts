@@ -169,17 +169,12 @@ function attemptsFor(round: Round, q: QuestionContent | undefined, s: GameState,
     });
 }
 
-const CHOICES_PER_CATEGORY = 8;
+/** Every question still to come, in the order they would come (the host may pick any of them). */
 function nextChoices(s: GameState, questions: Record<string, QuestionContent>) {
-  const per = new Map<string, number>();
   const out: { id: string; categoryId: string; title: Localized }[] = [];
   for (const id of s.queue) {
     const q = questions[id];
-    if (!q) continue;
-    const n = per.get(q.categoryId) ?? 0;
-    if (n >= CHOICES_PER_CATEGORY) continue;
-    per.set(q.categoryId, n + 1);
-    out.push({ id, categoryId: q.categoryId, title: q.title });
+    if (q) out.push({ id, categoryId: q.categoryId, title: q.title });
   }
   return out;
 }

@@ -11,7 +11,6 @@ import type { LiveView } from '../useGame';
 import { people } from './helpers';
 import { sfx, stopSfx, useSoundSetting } from './sound';
 import { suspenseUntil } from './Suspense';
-import { isTvOn } from '../tv';
 
 const native = Platform.OS !== 'web';
 /** Each question's reveal plays once per phone, even if the screen is opened again. */
@@ -35,7 +34,7 @@ export function Reveal({ view, big = false, loud: loudProp }: { view: LiveView; 
   const [open, setOpen] = useState(() => hidden.length > 0 && !played.has(key));
   const [flipped, setFlipped] = useState(0);
   // One screen makes the noise: the host's phone, or the TV when it is on.
-  const loud = loudProp ?? (view.role === 'host' && !isTvOn());
+  const loud = loudProp ?? (view.role === 'host');
   const k = big ? 1.5 : 1;
   const { height: screenH } = useWindowDimensions();
   // 12 rows must fit under the header and the drumroll strip, even on a small phone

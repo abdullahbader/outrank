@@ -26,8 +26,14 @@ export class DeviceGuard implements CanActivate {
     const device = await this.prisma.device.findUnique({ where: { tokenHash: hashToken(token) } });
     if (!device) throw new UnauthorizedException({ error: 'UNKNOWN_DEVICE' });
     req.device = { id: device.id, displayName: device.displayName } satisfies AuthedDevice;
-    // last-seen is informative only; do not block the request on it
-    this.prisma.device.update({ where: { id: device.id }, data: { lastSeenAt: new Date() } }).catch(() => {});
+    // Last seen, app version and system feed the owner's stats page. Informative only: never block
+    // the request on it, and write at most every 5 minutes per phone (not on every request).
+    const head = (k: string) => { const v = req.headers[k]; return typeof v === 'string' && v ? v.slice(0, 20) : null; };
+    const appVersion = head('x-app-version') ?? device.appVersion;
+    const platform = head('x-app-platform') ?? device.platform;
+    if (Date.now() - device.lastSeenAt.getTime() > 5 * 60_000 || appVersion !== device.appVersion || platform !== device.platform) {
+      this.prisma.device.update({ where: { id: device.id }, data: { lastSeenAt: new Date(), appVersion, platform } }).catch(() => {});
+    }
     return true;
   }
 }

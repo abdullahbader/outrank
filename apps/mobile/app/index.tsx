@@ -9,6 +9,7 @@ import { STORE_BUILD } from '@/config';
 import { useApp, useLocalized } from '@/app-context';
 import { has3D, Icon3D, type Icon3DName } from '@/icons3d';
 import { CategoryCard } from '@/photos';
+import { Intro } from '@/Intro';
 import { dayKey, liveStreak, loadDaily, questionFor, runScore, type DailyStore } from '@/daily';
 import { discardLocalGame, isLocalGame, loadCategories, savedLocalGame } from '@/offline';
 import { color, lipOf, radius, space } from '@/theme';
@@ -295,6 +296,7 @@ export default function Home() {
         ))}
       </Row>
       <Txt v="small" dim center style={{ marginTop: space(7), fontSize: 12 }}>{t('home3.footer')}</Txt>
+      <Intro />
     </Screen>
   );
 }

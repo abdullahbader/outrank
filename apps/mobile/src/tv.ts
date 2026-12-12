@@ -3,26 +3,17 @@
 // found yet, aliases, the suggested match. Works for online and one-phone games alike.
 import type { GameEvent } from '@outrank/shared';
 import { useEffect, useState } from 'react';
-import { Platform } from 'react-native';
 import { io, type Socket } from 'socket.io-client';
-import { api, getApiToken } from './api';
+import { getApiToken } from './api';
 import { API_URL } from './config';
 import type { LiveView } from './useGame';
 
-/** The web version's address, as the server reports it (Render fills it in). */
-let webUrl: string | null = null;
-export async function loadWebUrl() {
-  try { webUrl = (await api<{ webUrl?: string | null }>('GET', '/app-config')).webUrl ?? null; } catch {}
-  return webUrl;
-}
-
-/** Address of the TV page. */
+/** Address of the TV page: the game server serves it (a light page that any TV browser opens). */
 export function tvLink(): string {
-  const set = webUrl ?? process.env.EXPO_PUBLIC_WEB_URL;
-  if (set) return `${set.replace(/\/$/, '')}/tv`;
-  if (Platform.OS === 'web' && typeof window !== 'undefined') return `${window.location.origin}/tv`;
-  return `${API_URL.replace(/:\d+$/, '')}:8091/tv`; // development: the computer running the web app
+  return `${API_URL.replace(/\/$/, '')}/tv`;
 }
+/** The same, short enough to read out and type with a TV remote. */
+export const tvLinkShort = () => tvLink().replace(/^https?:\/\//, '');
 
 /** The host's view with everything private taken out. */
 export function tvViewOf(view: LiveView): LiveView {
@@ -66,10 +57,10 @@ function connect(): Socket {
   return socket;
 }
 
-function open(code?: string | null): Promise<string | null> {
+function open(code?: string | null, pair = false): Promise<string | null> {
   const s = connect();
   return new Promise((resolve) => {
-    s.timeout(8000).emit('tv:open', { code }, (err: unknown, res: { ok: boolean; code?: string; error?: string }) => {
+    s.timeout(8000).emit('tv:open', { code, pair }, (err: unknown, res: { ok: boolean; code?: string; error?: string }) => {
       if (err || !res?.ok || !res.code) { set({ busy: false, error: err ? 'OFFLINE' : res?.error ?? 'ERROR' }); resolve(null); return; }
       set({ code: res.code, busy: false, error: null });
       resolve(res.code);
@@ -77,16 +68,22 @@ function open(code?: string | null): Promise<string | null> {
   });
 }
 
-export async function startTv(view: LiveView) {
+/** Connect to the TV showing this code (the TV page shows it big). */
+export async function pairTv(code: string, view: LiveView): Promise<boolean> {
+  const c = code.trim().toUpperCase();
+  if (state.code && state.code !== c) stopTv();
   set({ busy: true, error: null });
-  const code = await open(state.code);
-  if (code) pushTv(view, []);
+  const ok = await open(c, true);
+  if (ok) pushTv(view, []);
+  return !!ok;
 }
 
 export function stopTv() {
-  set({ code: null, watching: 0 });
-  socket?.disconnect();
+  const s = socket, code = state.code;
+  set({ code: null, watching: 0, busy: false, error: null });
   socket = null;
+  if (s && code) s.timeout(3000).emit('tv:close', { code }, () => s.disconnect());
+  else s?.disconnect();
 }
 
 /** Send the newest picture (and what just happened, for the TV's animations and sounds). */

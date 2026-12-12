@@ -64,9 +64,11 @@ export function useGame(gameId: string | undefined) {
     if (!gameId || local) return;
     const socket = io(API_URL, { auth: { token: getApiToken() }, transports: ['websocket'], reconnectionDelay: 500, reconnectionDelayMax: 4000 });
     socketRef.current = socket;
-    const subscribe = () => {
+    const subscribe = (fromResume = false) => {
       socket.timeout(8000).emit('game:subscribe', { gameId }, (err: unknown, res: { ok: boolean; view?: LiveView; error?: string }) => {
-        if (err) return;
+        // Back from the background on a connection that only looks alive (the phone slept): no
+        // answer means it is dead, so start a fresh one now instead of waiting a minute for it to time out.
+        if (err) { if (fromResume) { socket.disconnect(); socket.connect(); } return; }
         if (res?.ok && res.view) {
           setError(null);
           accept(res.view);
@@ -97,7 +99,11 @@ export function useGame(gameId: string | undefined) {
       setReactions((list) => [...list.slice(-12), { key, emoji, name: r.name, playerId: r.playerId, role: r.role }]);
       setTimeout(() => setReactions((list) => list.filter((x) => x.key !== key)), 3200);
     });
-    const sub = AppState.addEventListener('change', (s) => { if (s === 'active' && socket.connected) subscribe(); });
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s !== 'active') return;
+      if (socket.connected) subscribe(true);
+      else socket.connect(); // reconnect straight away, not after the next retry delay
+    });
     return () => { sub.remove(); socket.disconnect(); socketRef.current = null; };
   }, [gameId, local, accept]);
 

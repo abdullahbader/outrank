@@ -1,5 +1,5 @@
 # Render blueprint: the Outrank game server (free plan) for testing with friends.
-# The database is on Neon; paste its connection string as DATABASE_URL when Render asks.
+# The database is a Render PostgreSQL (outreank-db, Frankfurt, same project); DATABASE_URL is its Internal Database URL.
 services:
   - type: web
     name: outrank-api

@@ -85,6 +85,9 @@ model Device {
   locale       String?
   createdAt    DateTime          @default(now()) @map("created_at")
   lastSeenAt   DateTime          @default(now()) @map("last_seen_at")
+  /// The app version and system (android / ios / web) this phone last used, for the owner's stats page.
+  appVersion   String?           @map("app_version")
+  platform     String?
   /// Set when the player signed in with an email account (optional; guests have none).
   accountId    String?           @map("account_id")
   account      Account?          @relation(fields: [accountId], references: [id], onDelete: SetNull)

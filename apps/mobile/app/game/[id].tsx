@@ -63,7 +63,7 @@ export default function GameScreen() {
     const m = readMoments(lastEvents.events, view);
     // Sounds play on the host's phone and on the phone of the player concerned (not every phone in
     // the room). With the TV on, the TV is the room's speaker and the host's phone stays quiet.
-    playMoments(m, (playerId) => isSoundOn() && ((view.role === 'host' && !isTvOn()) || (!!playerId && view.me?.playerId === playerId)));
+    playMoments(m, (playerId) => isSoundOn() && ((view.role === 'host') || (!!playerId && view.me?.playerId === playerId)));
     // Wild or Streak played: the super-power burst on every phone (host included).
     if (m.burst) {
       burstKey.current += 1;
@@ -111,7 +111,7 @@ export default function GameScreen() {
       {body}
       {isLocalGame(id) ? null : <Social view={view} chat={chat} onError={onError} lift={view.phase === 'question' ? 0 : -4} />}
       {view.paused && view.phase !== 'finished' ? <PausedOverlay view={view} onResume={() => act({ type: 'resume' }).then((r) => { if (!r.ok) onError(r.error); })} /> : null}
-      {!connected ? <Offline text={t('common.offline')} /> : null}
+      <Connection connected={connected} />
       {toast ? <Toast key={toast.id} text={toast.text} tone={toast.tone} onDone={() => setToast(null)} /> : null}
       {burst ? <PowerUp key={burst.key} burst={burst} onDone={() => setBurst(null)} /> : null}
       <Cast view={view} events={lastEvents} />
@@ -199,12 +199,37 @@ function PausedOverlay({ view, onResume }: { view: LiveView; onResume: () => voi
   );
 }
 
-function Offline({ text }: { text: string }) {
+/**
+ * Connection to the game lost: after a moment (short blips stay silent) a clear bar at the top says
+ * the app is reconnecting and that the seat and points are kept; when it is back, "Back in the game"
+ * shows for two seconds.
+ */
+function Connection({ connected }: { connected: boolean }) {
+  const { t } = useApp();
   const insets = useSafeAreaInsets();
+  const [state, setState] = useState<'ok' | 'lost' | 'back'>('ok');
+  const shown = useRef(false);
+  useEffect(() => {
+    if (!connected) {
+      const id = setTimeout(() => { shown.current = true; setState('lost'); }, 1500);
+      return () => clearTimeout(id);
+    }
+    if (!shown.current) return;
+    shown.current = false;
+    setState('back');
+    const id = setTimeout(() => setState('ok'), 2000);
+    return () => clearTimeout(id);
+  }, [connected]);
+  if (state === 'ok') return null;
+  const lost = state === 'lost';
+  const bg = lost ? color.warn : color.good;
   return (
-    <View pointerEvents="none" style={[styles.offline, { bottom: insets.bottom + 90 }]}>
-      <Feather name="wifi-off" size={16} color={inkOn(color.warn)} />
-      <Txt v="small" color={inkOn(color.warn)}>{text}</Txt>
+    <View pointerEvents="none" style={[styles.offline, { top: insets.top + 8, backgroundColor: bg }]} accessibilityLiveRegion="polite">
+      <Feather name={lost ? 'wifi-off' : 'check'} size={18} color={inkOn(bg)} />
+      <View style={{ flexShrink: 1 }}>
+        <Txt v="small" color={inkOn(bg)} style={{ fontWeight: '800' }}>{lost ? t('connection.lost') : t('connection.back')}</Txt>
+        {lost ? <Txt v="small" color={inkOn(bg)} style={{ fontSize: 12 }}>{t('connection.kept')}</Txt> : null}
+      </View>
     </View>
   );
 }
@@ -213,5 +238,5 @@ const styles = StyleSheet.create({
   toast: { position: 'absolute', left: space(4), right: space(4), maxWidth: 560, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: space(3), padding: space(3.5), borderRadius: radius.lg, backgroundColor: color.bgRaised, borderWidth: 1.5, shadowColor: '#193B2A', shadowOpacity: 0.18, shadowRadius: 20, elevation: 8 },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#F5FAF6EE', alignItems: 'center', justifyContent: 'center', padding: space(6) },
   pauseCard: { width: '100%', maxWidth: 380, alignItems: 'center', padding: space(6), borderRadius: radius.xl, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
-  offline: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, height: 36, borderRadius: radius.pill, backgroundColor: color.warn },
+  offline: { position: 'absolute', alignSelf: 'center', zIndex: 60, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 10, maxWidth: 420, borderRadius: radius.lg, backgroundColor: color.warn },
 });

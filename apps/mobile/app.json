@@ -3,7 +3,7 @@
     "name": "Outrank",
     "slug": "outrank",
     "scheme": "outrank",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F5FAF6",
@@ -29,7 +29,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#F5FAF6"
       },
-      "versionCode": 14,
+      "versionCode": 15,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -61,7 +61,7 @@
           "recordAudioAndroid": false
         }
       ],
-      ["expo-image-picker", { "photosPermission": "Your photos are used only if you choose a profile picture.", "cameraPermission": "The camera is used to scan a game's QR code, or to take your profile photo if you choose to.", "microphonePermission": false }],
+      ["expo-image-picker", { "photosPermission": "Your photos are used only if you choose a profile picture.", "cameraPermission": "The camera is used to scan a game's QR code, or to take your profile photo if you choose to.", "microphonePermission": "The microphone is used only when you join a game's voice chat, so the other players can hear you." }],
       "expo-status-bar",
       [
         "expo-splash-screen",

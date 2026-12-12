@@ -6,7 +6,7 @@ import { recoveryKey } from '../app-context';
 import { isLocalGame, rematchLocal } from '../offline';
 import { storage } from '../storage';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { Icon as Feather } from '../icons';
 import { has3D, type Icon3DName } from '../icons3d';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -148,44 +148,57 @@ export function Results({ view, act, onError, categoryName, categoryNameOf }: { 
 }
 
 /**
- * Host, between questions, on its own page ("Choose from list"): one suggestion per category chosen for
- * the game. Tap one to start it. "More questions" brings the next suggestion of each category.
+ * Host, between questions, on its own page ("Choose from list"): every question still to come in the
+ * game's categories. Chips at the top filter by category; tap a question to start it.
  */
 function NextPicker({ view, busy, onPick, onMore, categoryNameOf }: {
   view: LiveView; busy: boolean; onPick: (id: string) => void; onMore: () => void; categoryNameOf: (id: string) => string;
 }) {
   const { t } = useApp();
   const L = useLocalized();
-  const [page, setPage] = useState(0);
-  // Categories in the order their next question comes; each with its list of suggestions.
-  const groups = useMemo(() => {
-    const m = new Map<string, typeof view.nextChoices>();
-    for (const c of view.nextChoices ?? []) { if (!m.has(c.categoryId)) m.set(c.categoryId, []); m.get(c.categoryId)!.push(c); }
+  const [cat, setCat] = useState<string | null>(null); // null = all categories
+  const all = view.nextChoices ?? [];
+  // Categories in the order their next question comes, with how many questions each has left.
+  const cats = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const c of all) m.set(c.categoryId, (m.get(c.categoryId) ?? 0) + 1);
     return [...m.entries()];
-  }, [view.nextChoices]);
-  const longest = Math.max(1, ...groups.map(([, list]) => list.length));
-  const shown = groups.map(([cat, list]) => ({ cat, q: list[page % list.length] }));
-  const upNext = view.nextChoices?.[0]?.id;
-  useEffect(() => { setPage(0); }, [view.round?.index]);
-  const more = () => {
-    setPage((n) => (n + 1) % longest);
-    onMore();
+  }, [all]);
+  const list = cat ? all.filter((c) => c.categoryId === cat) : all;
+  const upNext = all[0]?.id;
+  useEffect(() => { setCat(null); }, [view.round?.index]);
+  const choose = (c: string | null) => { setCat(c); onMore(); };
+  const chip = (id: string | null, label: string, n: number) => {
+    const on = cat === id;
+    const tint = id ? catStyle(id).tint : color.accent;
+    return (
+      <Pressable key={id ?? 'all'} onPress={() => choose(id)} accessibilityRole="button" accessibilityState={{ selected: on }}
+        style={[styles2.chip, { borderColor: on ? tint : color.line, backgroundColor: on ? tint : color.surface }]}>
+        <Txt v="small" color={on ? '#FFFFFF' : color.text} style={{ fontSize: 12.5, fontWeight: '700' }} numberOfLines={1}>{label}</Txt>
+        <Txt v="small" color={on ? '#FFFFFF' : color.textDim} style={{ fontSize: 11.5, fontWeight: '700' }}>{ltr(String(n))}</Txt>
+      </Pressable>
+    );
   };
   return (
     <View>
+      <View style={styles2.chips}>
+        {chip(null, t('results.allCategories'), all.length)}
+        {cats.map(([id, n]) => chip(id, categoryNameOf(id), n))}
+      </View>
+      <Gap h={3} />
       <View style={{ gap: space(2) }}>
-        {shown.map(({ cat, q }) => {
-          const st = catStyle(cat);
+        {list.map((q) => {
+          const st = catStyle(q.categoryId);
           const isNext = q.id === upNext && !view.choosingNext;
           return (
-            <Pressable key={cat} disabled={busy} onPress={() => onPick(q.id)} accessibilityRole="button" accessibilityLabel={`${categoryNameOf(cat)}: ${L(q.title)}`}
+            <Pressable key={q.id} disabled={busy} onPress={() => onPick(q.id)} accessibilityRole="button" accessibilityLabel={`${categoryNameOf(q.categoryId)}: ${L(q.title)}`}
               style={({ pressed }) => [styles2.choice, { borderColor: isNext ? st.tint : color.lineSoft, borderStartColor: st.tint }, { opacity: pressed ? 0.75 : 1, transform: [{ scale: pressed ? 0.99 : 1 }] }]}>
               <View style={[styles2.choiceIcon, { backgroundColor: st.tint }]}>
-                {has3D(cat) ? <Icon3D name={cat as Icon3DName} size={18} /> : <Feather name={st.icon} size={15} color="#FFFFFF" />}
+                {has3D(q.categoryId) ? <Icon3D name={q.categoryId as Icon3DName} size={18} /> : <Feather name={st.icon} size={15} color="#FFFFFF" />}
               </View>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Row gap={1.5}>
-                  <Txt v="small" color={st.tint} style={{ fontSize: 11.5, fontWeight: '800' }} numberOfLines={1}>{categoryNameOf(cat)}</Txt>
+                  <Txt v="small" color={st.tint} style={{ fontSize: 11.5, fontWeight: '800' }} numberOfLines={1}>{categoryNameOf(q.categoryId)}</Txt>
                   {isNext ? <View style={[styles2.upNext, { backgroundColor: st.tint }]}><Txt v="small" color="#FFFFFF" style={{ fontSize: 10, lineHeight: 13, fontWeight: '800' }}>{t('results.upNext')}</Txt></View> : null}
                 </Row>
                 <Txt style={{ fontSize: 14.5, lineHeight: 19, fontWeight: '700' }} numberOfLines={2}>{L(q.title)}</Txt>
@@ -195,13 +208,13 @@ function NextPicker({ view, busy, onPick, onMore, categoryNameOf }: {
           );
         })}
       </View>
-      <Gap h={2.5} />
-      <Button label={t('results.moreQuestions')} icon="refresh-cw" kind="ghost" size="sm" disabled={busy} onPress={more} />
     </View>
   );
 }
 
 const styles2 = StyleSheet.create({
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space(1.5) },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: space(3), height: 34, borderRadius: radius.pill, borderWidth: 1.5 },
   blurred: { opacity: 0.3, filter: 'blur(4px)' },
   peekPill: { flexDirection: 'row', alignItems: 'center', gap: space(2), paddingHorizontal: space(4), paddingVertical: space(2.5), borderRadius: radius.pill, backgroundColor: color.surface, borderWidth: 1, borderColor: color.line, ...shadow.card },
   choice: { flexDirection: 'row', alignItems: 'center', gap: space(2.5), paddingVertical: space(2.5), paddingHorizontal: space(3), borderRadius: radius.md, borderWidth: 1.5, borderStartWidth: 5, backgroundColor: color.surface },
@@ -216,16 +229,19 @@ export function Final({ view }: { view: LiveView }) {
   const insets = useSafeAreaInsets();
   const p = people(view);
   const [again, setAgain] = useState<{ busy: boolean; error: string | null }>({ busy: false, error: null });
-  /** Quick rematch: same players and settings, straight into the first question. */
-  const rematch = async () => {
+  /**
+   * Rematch with the same settings and players. `start`: straight into the first question; otherwise
+   * the new game opens in the lobby so the host can add or remove players first.
+   */
+  const rematch = async (start = true) => {
     if (isLocalGame(view.gameId)) {
-      const r = rematchLocal(view.gameId);
+      const r = rematchLocal(view.gameId, start);
       if (r.ok) router.replace(`/game/${r.gameId}`); else setAgain({ busy: false, error: errorText(r.error) });
       return;
     }
     setAgain({ busy: true, error: null });
     try {
-      const g = await api<{ gameId: string; hostRecoveryCode: string }>('POST', `/games/${view.gameId}/rematch`);
+      const g = await api<{ gameId: string; hostRecoveryCode: string }>('POST', `/games/${view.gameId}/rematch`, { start });
       if (g.hostRecoveryCode) await storage.set(recoveryKey(g.gameId), g.hostRecoveryCode);
       router.replace(`/game/${g.gameId}`);
     } catch (e) {
@@ -237,6 +253,21 @@ export function Final({ view }: { view: LiveView }) {
   const winners = s.players.filter((x) => x.won);
   const host = view.role === 'host';
   const title = winners.length > 1 ? t('final.sharedWins', { names: winners.map((w) => w.name).join(' · ') }) : winners.length ? t('final.wins', { name: winners[0].name }) : t('final.title');
+  // "Share result": the final table as a message for WhatsApp etc., with a link to get the game.
+  const share = () => {
+    const medal = (n: number) => (n === 1 ? '🥇' : n === 2 ? '🥈' : n === 3 ? '🥉' : `${n}.`);
+    const mine = s.players.find((x) => x.id === view.me?.playerId);
+    const lines = [
+      `🏆 Outrank · ${title}`,
+      '',
+      ...s.players.map((x) => `${medal(x.position)} ${x.name} · ${x.score}`),
+      '',
+      mine ? t('share.mine', { n: mine.position, score: mine.score }) : t('share.ours'),
+      t('share.get'),
+      'https://play.google.com/store/apps/details?id=com.outrank.app',
+    ];
+    Share.share({ message: lines.join('\n') }).catch(() => {});
+  };
   return (
     <View style={{ flex: 1, backgroundColor: color.bg }}>
       {winners.length ? <Confetti /> : null}
@@ -244,7 +275,7 @@ export function Final({ view }: { view: LiveView }) {
         <View style={{ width: '100%', maxWidth: 560, alignSelf: 'center' }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <IconButton icon="home" label={t('final.home')} onPress={() => router.replace('/')} />
-            <Row gap={2}><ChatButton /><VoiceButton view={view} /></Row>
+            <Row gap={2}><IconButton icon="share-2" label={t('share.button')} onPress={share} /><ChatButton /><VoiceButton view={view} /></Row>
           </Row>
           <View style={{ alignItems: 'center', marginTop: space(1) }}>
             <Pop trigger={title}><Icon3D name="crown" size={72} /></Pop>
@@ -269,14 +300,17 @@ export function Final({ view }: { view: LiveView }) {
           </View>
           <Txt v="small" dim center style={{ marginTop: space(4) }}>{t('final.questions', { n: s.questionsPlayed })}</Txt>
           {s.reason && s.reason !== 'winner' ? <Txt v="small" faint center>{t(`final.reason_${s.reason}`)}</Txt> : null}
+          <Gap h={3} />
+          <Button label={t('share.button')} icon="share-2" kind="secondary" onPress={share} />
         </View>
       </ScrollView>
       <View style={[styles.dock, { paddingBottom: insets.bottom + space(4) }]}>
         <View style={{ width: '100%', maxWidth: 560, alignSelf: 'center', gap: space(3) }}>
           {host ? (
             <>
-              <Button label={t('final.playAgain')} icon="e:popper" size="lg" kind="gold" busy={again.busy} onPress={rematch} />
+              <Button label={t('final.playAgain')} icon="e:popper" size="lg" kind="gold" busy={again.busy} onPress={() => rematch(true)} />
               <Txt v="small" dim center style={{ marginTop: -space(1) }}>{t('final.playAgainHint')}</Txt>
+              <Button label={t('final.changePlayers')} icon="account-multiple-plus" kind="secondary" disabled={again.busy} onPress={() => rematch(false)} />
               {again.error ? <Banner tone="bad" text={again.error} /> : null}
               <Row gap={2.5}>
                 <Button label={t('final.newGame')} icon="plus" kind="ghost" style={{ flex: 1 }} onPress={() => router.replace('/create')} />

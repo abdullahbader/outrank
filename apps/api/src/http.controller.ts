@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, UseGuards, Headers } from '@nestjs/common';
 import type { ZodSchema } from 'zod';
 import { CurrentDevice, DeviceGuard, GameError, hashToken, newToken, type AuthedDevice } from './auth';
 import { config } from './config';
@@ -32,8 +32,10 @@ export class HttpController {
     const host = process.env.WEB_HOST;
     return {
       support: { whatsapp: process.env.SUPPORT_WHATSAPP || null, email: process.env.SUPPORT_EMAIL || null },
-      // The web version (TV page). Render fills WEB_HOST in from the static site.
+      // The web version. Render fills WEB_HOST in from the static site when there is one.
       webUrl: host ? (host.startsWith('http') ? host : `https://${host}`) : null,
+      // The TV page lives on this server (see tv.controller.ts).
+      tvPath: '/tv',
       // Voice chat (LiveKit) is available when the server has its keys.
       voice: voiceEnabled(),
     };
@@ -42,10 +44,13 @@ export class HttpController {
   // ── devices (guest identity)
 
   @Post('devices')
-  async createDevice(@Body() body: unknown) {
+  async createDevice(@Body() body: unknown, @Headers('x-app-version') ver?: string, @Headers('x-app-platform') os?: string) {
     const b = parse(deviceBody, body);
     const token = newToken();
-    const d = await this.prisma.device.create({ data: { tokenHash: hashToken(token), displayName: b.displayName, avatarColor: b.avatarColor, avatarEmoji: b.avatarEmoji, locale: b.locale } });
+    const d = await this.prisma.device.create({ data: {
+      tokenHash: hashToken(token), displayName: b.displayName, avatarColor: b.avatarColor, avatarEmoji: b.avatarEmoji, locale: b.locale,
+      appVersion: ver?.slice(0, 20) || null, platform: os?.slice(0, 20) || null,
+    } });
     return { deviceId: d.id, token };
   }
 
@@ -162,8 +167,10 @@ export class HttpController {
   @Post('games/:id/rematch')
   @UseGuards(DeviceGuard)
   @HttpCode(200)
-  rematch(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string) {
-    return this.games.rematch(id, dev.id);
+  rematch(@CurrentDevice() dev: AuthedDevice, @Param('id') id: string, @Body() body: unknown) {
+    // { start: false }: the new game waits in the lobby so the host can add or remove players first.
+    const start = !(body && typeof body === 'object' && (body as { start?: unknown }).start === false);
+    return this.games.rematch(id, dev.id, start);
   }
 
   @Post('games/:id/host/recover')

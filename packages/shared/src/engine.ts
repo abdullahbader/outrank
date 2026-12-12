@@ -321,6 +321,8 @@ function finishRound(s: GameState, events: GameEvent[]): void {
   // the same player starts the next one. Only questions with answers move the order on.
   const played = s.rounds.filter((r) => answeredIn(s, r.index)).length;
   s.rotation = answeredIn(s, round.index) ? orderFor(s, played, rotate(round.rotationBefore)) : round.rotationBefore.filter((id) => s.players.some((p) => p.id === id));
+  // Players who joined during this question take their seat at the end of the table.
+  for (const pl of s.players) if (!s.rotation.includes(pl.id)) s.rotation.push(pl.id);
   s.phase = 'results';
   const d = decide(s);
   s.nextStep = d.nextStep;
@@ -487,7 +489,8 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
     case 'join': {
       const hostAdds = isHost(actor) && !!s.config.hostOnly; // one-phone game: the host adds players by name
       if (!(hostAdds || actor.role === 'system' || (actor.role === 'player' && actor.playerId === action.playerId))) return 'NOT_PLAYER';
-      if (s.phase !== 'lobby') return 'WRONG_PHASE';
+      // Late arrivals may join a game already being played: they sit at the end of the table and
+      // play from the next question (the question being played keeps its players).
       const name = (action.name ?? '').trim().replace(/\s+/g, ' ');
       if (!name || name.length > MAX_NAME_LENGTH) return 'NAME_INVALID';
       if (player(s, action.playerId)) return 'ALREADY_JOINED';
@@ -496,6 +499,7 @@ function handle(s: GameState, actor: Actor, action: Action, now: number, events:
       const color = typeof action.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(action.color) ? action.color : undefined;
       const emoji = typeof action.emoji === 'string' && action.emoji.length > 0 && (action.emoji.length <= 16 || /^photo:[0-9a-f-]{36}$/.test(action.emoji)) ? action.emoji : undefined;
       s.players.push({ id: action.playerId, name, ...(color ? { color } : {}), ...(emoji ? { emoji } : {}), score: 0, wild: 'available', streak: 'available', zip: 'available' });
+      if (s.phase !== 'lobby') s.rotation.push(action.playerId);
       events.push({ type: 'player_joined', playerId: action.playerId, name });
       return null;
     }

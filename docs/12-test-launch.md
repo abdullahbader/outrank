@@ -1,11 +1,15 @@
-# 12 — Test launch: server on Render + Neon, APK for friends
+# 12 — Test launch: server and database on Render, APK for friends
 
 Goal: friends anywhere can install an APK and play, with the game server on the internet.
 
 | Piece | Where | Cost |
 |---|---|---|
-| Game server (API + live updates) | Render web service `outrank-game` (https://outrank-g6mn.onrender.com), Ohio, free plan | Free (sleeps after 15 min idle; first player waits ~1 min) |
-| Database | Neon PostgreSQL, AWS US East 2 (Ohio) | Free |
+| Game server (API + live updates) | Render web service `outrank` (https://outrank-g6mn.onrender.com), Frankfurt, paid 0.5 CPU / 512 MB plan (always on) | $7 / month |
+| Database | Render PostgreSQL `outreank-db`, Frankfurt, same project | Free until it expires on 2027-01-10 — upgrade to a paid plan before then |
+
+Until 2026-12-11 the database was on Neon (AWS US East 2). Neon's free plan blocked it after 5 GB
+of monthly data transfer, so it was replaced by a fresh Render database (questions re-imported;
+player stats and game history were reset).
 | App | APK built by Expo (EAS), profile `preview` | Free plan |
 
 ## Files

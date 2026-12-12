@@ -335,7 +335,8 @@
     "gameOver": "Game over!",
     "waitHost": "Waiting for the host",
     "nextIn": "Next question in",
-    "finalIn": "Final results in"
+    "finalIn": "Final results in",
+    "allCategories": "All"
   },
   "final": {
     "title": "Final results",
@@ -356,7 +357,8 @@
     "waitRematch": "The host can start a rematch. You'll move to it automatically.",
     "wins": "{{name}} wins!",
     "sharedWins": "{{names}} win!",
-    "over": "Game over · first to {{n}}"
+    "over": "Game over · first to {{n}}",
+    "changePlayers": "Play again, change players first"
   },
   "errors": {
     "NOT_HOST": "Only the host can do that",
@@ -475,7 +477,7 @@
     "s2b": "Say an answer on your turn. The host taps it. Turns go round until every positive answer is found.",
     "s3t": "Score big",
     "s3b": "Ranks 1–9 give 1–9 points, rank 10 gives 20. Ranks 11 and 12 cost you 11 and 12.",
-    "s4t": "Two cards each",
+    "s4t": "Three cards each",
     "s4b": "Wild multiplies one answer (×5 at 100 points, less for lower targets) — negative too. With Wild, rank 10 counts as 10, so ×5 gives 50. Streak gives you one more answer after a correct one. Zip It silences one player for the rest of a question.",
     "s5t": "First to 100",
     "s5b": "Reach 100 and the game ends after that question. Highest score wins; ties play a tie-breaker."
@@ -598,19 +600,25 @@
     "code": "TV code",
     "connected": "TV connected",
     "waiting": "Waiting for the TV to connect…",
-    "private": "Answers nobody has found yet stay on your phone only. While the TV is on, it plays the sounds and your phone stays quiet.",
+    "private": "The TV shows the question, the answers found and the scores. Answers nobody has found yet stay on your phone only.",
     "stop": "Stop showing on TV",
     "pageTitle": "Outrank on TV",
     "pageHint": "Type the TV code from the host's phone.",
     "waitingPhone": "Connected. Waiting for the host's phone…",
-    "connect": "Show the game",
+    "connect": "Connect to the TV",
     "notFound": "That TV code doesn't exist. Check the host's phone.",
     "target": "first to {{n}}",
     "getReady": "Get ready!",
     "joinWith": "Join on your phone with the code",
     "waitingStart": "Waiting for the host to start…",
     "seconds": "seconds",
-    "ranking": "Ranking"
+    "ranking": "Ranking",
+    "step1": "On the TV's browser, open",
+    "step1Hint": "Only the first time: then keep it open or bookmark it. The TV shows a 4-letter code.",
+    "step2": "Type the code shown on the TV",
+    "wrongCode": "No TV is showing that code. Check the letters on the TV.",
+    "shareLink": "Share the address",
+    "cable": "Or connect the phone to the TV with a cable or AirPlay: the TV shows the game picture by itself."
   },
   "home3": {
     "brand": "Outrank",
@@ -645,7 +653,8 @@
     "micBlocked": "The microphone is blocked. Allow it in your phone settings to talk; you can still listen.",
     "unavailable": "Voice is not available right now.",
     "failed": "Could not join voice.",
-    "privacy": "Voice goes live to the players in this game only. Nothing is recorded."
+    "privacy": "Voice goes live to the players in this game only. Nothing is recorded.",
+    "openSettings": "Open settings to allow the mic"
   },
   "handover": {
     "menu": "Hand over hosting",
@@ -676,5 +685,31 @@
     "menu": "Remove a player",
     "menuHint": "Tap the player who had to leave.",
     "seatHint": "Host: tap a player to remove them"
+  },
+  "addLate": {
+    "menu": "Add a player",
+    "title": "Add a player",
+    "hintPhones": "New players join from their own phone: scan this code or type it on the Join screen.",
+    "hintOne": "Type the new player's name.",
+    "added": "{{name}} joined",
+    "when": "New players start with 0 points and play from the next question."
+  },
+  "intro": {
+    "title": "How to play",
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Let's play",
+    "cardTip": "Your cards: tap a card to see what it does, then tap it again to use it. Each card works once per game."
+  },
+  "connection": {
+    "lost": "Reconnecting…",
+    "back": "Back in the game",
+    "kept": "Your seat and points are kept."
+  },
+  "share": {
+    "button": "Share result",
+    "mine": "I came #{{n}} with {{score}} points. Can you beat me?",
+    "ours": "Our game night result!",
+    "get": "Play Outrank:"
   }
 }

@@ -19,6 +19,8 @@ const randomCode = (n: number) => Array.from({ length: n }, () => CODE_ALPHABET[
 export type ActionResult = { ok: true; version: number } | { ok: false; error: string };
 
 type Tx = Prisma.TransactionClient;
+/** The columns a broadcast needs (state as stored, or as just written). */
+type GameRow = { id: string; code: string; version: number; state: unknown; hostDeviceId: string; isPublic: boolean };
 
 @Injectable()
 export class GamesService implements OnModuleInit {
@@ -152,7 +154,7 @@ export class GamesService implements OnModuleInit {
     if (game.hostDeviceId !== deviceId) throw new GameError('NOT_HOST', HttpStatus.FORBIDDEN);
     const s = game.state as unknown as GameState;
     if (!s.config.hostOnly) throw new GameError('NOT_HOST_ONLY');
-    if (s.phase !== 'lobby') throw new GameError('WRONG_PHASE');
+    if (s.phase === 'finished') throw new GameError('GAME_FINISHED');
     const clean = name.trim().replace(/\s+/g, ' ');
     if (s.players.some((p) => p.name.toLowerCase() === clean.toLowerCase())) throw new GameError('NAME_TAKEN');
     if (!clean || clean.length > 20) throw new GameError('NAME_INVALID');
@@ -166,7 +168,7 @@ export class GamesService implements OnModuleInit {
    * seating order and the same settings, started straight away. Every phone still on the old game
    * is told to move to the new one.
    */
-  async rematch(gameId: string, deviceId: string) {
+  async rematch(gameId: string, deviceId: string, start = true) {
     const old = await this.prisma.game.findUnique({ where: { id: gameId } });
     if (!old) throw new GameError('GAME_NOT_FOUND', HttpStatus.NOT_FOUND);
     if (old.hostDeviceId !== deviceId) throw new GameError('NOT_HOST', HttpStatus.FORBIDDEN);
@@ -181,8 +183,10 @@ export class GamesService implements OnModuleInit {
       const part = byPlayer.get(pl.id);
       if (part) await this.join(created.gameId, part.deviceId, pl.name, part.isBot, part.isBot ? pl.color : undefined);
     }
-    const r = await this.runAction(created.gameId, { role: 'host' }, { type: 'start', questionIds: [] }, null);
-    if (!r.ok) throw new GameError(r.error);
+    if (start) {
+      const r = await this.runAction(created.gameId, { role: 'host' }, { type: 'start', questionIds: [] }, null);
+      if (!r.ok) throw new GameError(r.error);
+    }
     this.rematches.set(gameId, created.gameId);
     for (const { socket } of await this.realtime.socketsIn(gameId)) socket.emit('game:moved', { gameId: created.gameId });
     return created;
@@ -340,16 +344,18 @@ export class GamesService implements OnModuleInit {
   async view(gameId: string, viewer: Viewer) {
     const game = await this.prisma.game.findUnique({ where: { id: gameId } });
     if (!game) throw new GameError('GAME_NOT_FOUND', HttpStatus.NOT_FOUND);
-    return this.render(game.id, game.code, game.version, game.state as unknown as GameState, viewer, game.hostRecoveryHash);
+    return this.render(game.id, game.code, game.version, game.state as unknown as GameState, viewer, game.isPublic);
   }
 
-  private async render(gameId: string, code: string, version: number, s: GameState, viewer: Viewer, _recovery?: string) {
+  private async render(gameId: string, code: string, version: number, s: GameState, viewer: Viewer, isPublicRow?: boolean) {
     const ids = [...new Set(s.rounds.map((r) => r.questionId))];
     // The host, between questions, also sees the questions still to come (to choose the next one).
     if (viewer.role === 'host' && s.phase === 'results') ids.push(...s.queue);
     const questions = await this.content.load([...new Set(ids)]);
     const presence = await this.realtime.presence(gameId);
-    const isPublic = s.phase === 'lobby' ? !!(await this.prisma.game.findUnique({ where: { id: gameId }, select: { isPublic: true } }))?.isPublic : false;
+    const isPublic = s.phase === 'lobby'
+      ? isPublicRow ?? !!(await this.prisma.game.findUnique({ where: { id: gameId }, select: { isPublic: true } }))?.isPublic
+      : false;
     return { gameId, code, version, ...buildView(s, questions, viewer), ...presence, isPublic, practice: this.practice.has(gameId), serverNow: Date.now() };
   }
 
@@ -363,8 +369,8 @@ export class GamesService implements OnModuleInit {
     extra?: (tx: Tx, state: GameState) => Promise<void>,
   ): Promise<ActionResult> {
     const outcome = await this.prisma.$transaction(async (tx) => {
-      const rows = await tx.$queryRaw<{ state: GameState; version: number; status: string }[]>`
-        SELECT state, version, status FROM games WHERE id = ${gameId} FOR UPDATE`;
+      const rows = await tx.$queryRaw<{ state: GameState; version: number; status: string; code: string; host_device_id: string; is_public: boolean }[]>`
+        SELECT state, version, status, code, host_device_id, is_public FROM games WHERE id = ${gameId} FOR UPDATE`;
       if (!rows.length) return { result: { ok: false, error: 'GAME_NOT_FOUND' } as ActionResult, events: [] as GameEvent[] };
       const row = rows[0];
 
@@ -384,6 +390,7 @@ export class GamesService implements OnModuleInit {
       const r = apply(row.state, actor, act, Date.now());
       let result: ActionResult;
       let events: GameEvent[] = [];
+      let saved: GameRow | undefined;
       if (!r.ok) {
         result = { ok: false, error: r.error };
       } else {
@@ -414,15 +421,18 @@ export class GamesService implements OnModuleInit {
         if (status === 'finished' && row.status !== 'finished') await this.writeResults(tx, gameId, r.state);
         result = { ok: true, version };
         events = r.events;
+        // What was just written, so the broadcast does not read the whole game back. When `extra`
+        // ran it may have changed other columns (hand-over changes the host), so read it then.
+        if (!extra) saved = { id: gameId, code: row.code, version, state: r.state, hostDeviceId: row.host_device_id, isPublic: row.is_public };
       }
       if (clientActionId) {
         await tx.gameAction.create({ data: { gameId, clientActionId, result: result as unknown as Prisma.InputJsonValue } });
       }
-      return { result, events };
+      return { result, events, saved };
     });
 
     if (outcome.result.ok && !('duplicate' in outcome && outcome.duplicate)) {
-      await this.broadcast(gameId, outcome.events);
+      await this.broadcast(gameId, outcome.events, 'saved' in outcome ? outcome.saved : undefined);
       if (this.practice.has(gameId)) this.autopilot(gameId);
     }
     return outcome.result;
@@ -453,14 +463,15 @@ export class GamesService implements OnModuleInit {
   private async playedBefore(tx: Tx, gameId: string): Promise<Record<string, number>> {
     const game = await tx.game.findUnique({ where: { id: gameId }, select: { hostDeviceId: true } });
     if (!game) return {};
-    const earlier = await tx.game.findMany({
-      where: { hostDeviceId: game.hostDeviceId, id: { not: gameId } },
-      orderBy: { createdAt: 'desc' }, take: 60, select: { state: true, createdAt: true },
-    });
+    // Only the ids of the played questions are read, not each earlier game's whole state.
+    const earlier = await tx.$queryRaw<{ ids: string[] | null; created_at: Date }[]>`
+      SELECT jsonb_path_query_array(state, '$.rounds[*].questionId') AS ids, created_at
+      FROM games WHERE host_device_id = ${game.hostDeviceId} AND id <> ${gameId}
+      ORDER BY created_at DESC LIMIT 60`;
     const out: Record<string, number> = {};
     for (const g of earlier) {
-      const at = g.createdAt.getTime();
-      for (const r of (g.state as unknown as GameState).rounds ?? []) out[r.questionId] = Math.max(out[r.questionId] ?? 0, at);
+      const at = new Date(g.created_at).getTime();
+      for (const id of g.ids ?? []) out[id] = Math.max(out[id] ?? 0, at);
     }
     return out;
   }
@@ -490,19 +501,21 @@ export class GamesService implements OnModuleInit {
 
   // ───────────── live updates
 
-  async broadcast(gameId: string, events: GameEvent[]) {
-    const game = await this.prisma.game.findUnique({ where: { id: gameId } });
+  async broadcast(gameId: string, events: GameEvent[], saved?: GameRow) {
+    const game = saved ?? await this.prisma.game.findUnique({
+      where: { id: gameId }, select: { id: true, code: true, version: true, state: true, hostDeviceId: true, isPublic: true },
+    });
     if (!game) return;
     const s = game.state as unknown as GameState;
     this.scheduleTimer(gameId, s);
     const sockets = await this.realtime.socketsIn(gameId);
-    const hostView = await this.render(game.id, game.code, game.version, s, { role: 'host' });
+    const hostView = await this.render(game.id, game.code, game.version, s, { role: 'host' }, game.isPublic);
     for (const { socket, id } of sockets) {
       const isHost = id.role === 'host' && id.deviceId === game.hostDeviceId;
       const view = isHost
         ? hostView
         : id.playerId
-          ? await this.render(game.id, game.code, game.version, s, { role: 'player', playerId: id.playerId })
+          ? await this.render(game.id, game.code, game.version, s, { role: 'player', playerId: id.playerId }, game.isPublic)
           : null;
       if (view) socket.emit('game:state', { version: game.version, view, events });
     }
@@ -518,8 +531,13 @@ export class GamesService implements OnModuleInit {
     if (!deadline || s.phase === 'finished') return;
     const serial = s.turnSerial;
     const wait = Math.max(0, deadline - Date.now()) + 50;
-    this.alarms.set(gameId, setTimeout(() => {
+    this.alarms.set(gameId, setTimeout(async () => {
       this.alarms.delete(gameId);
+      // Nobody is connected (everyone left, or a practice game whose player closed the app): stop the
+      // clock instead of timing out turn after turn forever. Each timeout rewrites the whole game, so an
+      // abandoned game used to grow without end. The next connection broadcasts, which re-arms this
+      // timer, and the game carries on from here.
+      if (!(await this.realtime.socketsIn(gameId)).length) return;
       this.runAction(gameId, { role: 'system' }, { type: 'timeout', turnSerial: serial }, null).catch((e) => this.log.warn(`timer: ${String(e)}`));
     }, wait));
   }

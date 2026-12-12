@@ -1,7 +1,7 @@
 import { isRtl, translate, type AppLocale } from '@outrank/i18n';
 import { getLocales } from 'expo-localization';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { I18nManager, Platform, View } from 'react-native';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AppState as RNAppState, I18nManager, Platform, View } from 'react-native';
 import { api, ApiError, setApiToken } from './api';
 import { storage } from './storage';
 import { avatarColors } from './theme';
@@ -43,9 +43,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [online, setOnline] = useState(true);
   const [profile, setProfile] = useState<Profile>({ deviceId: null, name: '', color: avatarColors[0], emoji: '' });
   const [attempt, setAttempt] = useState(0);
+  const starting = useRef(false);
 
   useEffect(() => {
     (async () => {
+      starting.current = true;
       const stored = (await storage.get(K.locale)) as AppLocale | null;
       const device: AppLocale = getLocales()[0]?.languageCode === 'en' ? 'en' : 'ar';
       const l = stored === 'en' || stored === 'ar' ? stored : device;
@@ -87,8 +89,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await storage.set(K.color, colorStored);
       setProfile({ deviceId, name, color: colorStored, emoji: emojiStored });
       setReady(true);
+      starting.current = false;
     })();
   }, [attempt]);
+
+  // Could not reach the server when the app opened (no signal yet, a slow network, or the server was
+  // busy): this used to stay "No internet" until the Retry button was pressed, even after the phone was
+  // back online. Now the app keeps trying quietly every few seconds, and again whenever it comes back
+  // to the front, so it goes back online by itself.
+  useEffect(() => {
+    if (!ready || online) return;
+    const again = () => { if (!starting.current) setAttempt((n) => n + 1); };
+    const timer = setInterval(again, 6_000);
+    const sub = RNAppState.addEventListener('change', (s) => { if (s === 'active') again(); });
+    return () => { clearInterval(timer); sub.remove(); };
+  }, [ready, online]);
 
   const t = useCallback((key: string, vars?: Record<string, string | number>) => translate(locale, key, vars), [locale]);
 

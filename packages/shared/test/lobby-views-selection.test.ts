@@ -38,8 +38,25 @@ test('start: needs players, categories and enough questions; list then fixed', (
   g.fail(P('a'), { type: 'start', questionIds: ids }, 'NOT_HOST');
   g.do(HOST, { type: 'start', questionIds: ids });
   assert.equal(g.state.phase, 'question');
-  g.fail(P('c'), { type: 'join', playerId: 'c', name: 'C' }, 'WRONG_PHASE');
   g.fail(HOST, { type: 'remove_player', playerId: 'zz' }, 'UNKNOWN_PLAYER'); // mid-game removal: see remove-midgame.test.ts
+});
+
+test('late arrival: joins a game being played, waits for the next question, then takes turns', () => {
+  const g = newGame(['A', 'B']);
+  assert.equal(g.state.phase, 'question');
+  g.fail(P('C'), { type: 'join', playerId: 'C', name: 'a' }, 'NAME_TAKEN');
+  g.do(P('C'), { type: 'join', playerId: 'C', name: 'Late' });
+  assert.ok(!g.state.rounds[0].participants.includes('C'), 'the question being played keeps its players');
+  g.endQ();
+  assert.ok(g.state.rotation.includes('C'), 'seated for the next question');
+  g.do(HOST, { type: 'next_question' });
+  assert.ok(g.state.rounds[1].participants.includes('C'));
+  // Joining between questions works too.
+  g.do(P('D'), { type: 'join', playerId: 'D', name: 'Later' });
+  g.endQ();
+  g.do(HOST, { type: 'next_question' });
+  assert.deepEqual([...g.state.rounds[2].participants].sort(), ['A', 'B', 'C', 'D']);
+  assert.equal(g.state.players.find((p) => p.id === 'D')!.score, 0);
 });
 
 // ── views: hidden answers

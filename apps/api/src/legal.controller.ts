@@ -5,7 +5,7 @@ import { Controller, Get, Header } from '@nestjs/common';
  * here and so do the Google Play and App Store listings (both stores require a public link).
  * The contact address comes from SUPPORT_EMAIL.
  */
-const UPDATED = '2026-12-04';
+const UPDATED = '2026-12-11';
 
 function page(title: string, ar: string, en: string): string {
   const email = process.env.SUPPORT_EMAIL;
@@ -58,7 +58,7 @@ const PRIVACY_AR = `
 <li><b>الكاميرا:</b> تُستخدم فقط لمسح رمز QR للانضمام إلى لعبة. تُعالج الصورة على جوالك ولا تُرفع.</li>
 </ul>
 <h2>أين تُحفظ البيانات ومن يعالجها</h2>
-<p>تعمل اللعبة على خوادم Render، وتُحفظ البيانات في قاعدة بيانات Neon، وتمر المحادثة الصوتية عبر LiveKit، وتُرسَل رسائل رمز الدخول عبر Resend. قد تكون هذه الخوادم خارج بلدك. تنتقل البيانات مشفرة (HTTPS).</p>
+<p>تعمل اللعبة على خوادم Render، وتُحفظ البيانات في قاعدة بيانات على Render، وتمر المحادثة الصوتية عبر LiveKit، وتُرسَل رسائل رمز الدخول عبر Resend. قد تكون هذه الخوادم خارج بلدك. تنتقل البيانات مشفرة (HTTPS).</p>
 <h2>مدة الحفظ والحذف</h2>
 <p>نحتفظ بسجلات الألعاب لعرض النتائج والإحصاءات. يمكنك حذف بياناتك في أي وقت من التطبيق: <b>الملف الشخصي ← حذف بياناتي</b>. يحذف ذلك اسمك وصورتك وإحصاءاتك ورسائلك وحسابك (البريد والجنس ورقم الجوال)، ويستبدل اسمك بكلمة «لاعب» في الألعاب السابقة. حذف التطبيق من جوالك يزيل البيانات المحفوظة عليه.</p>
 <h2>الأطفال</h2>
@@ -86,7 +86,7 @@ const PRIVACY_EN = `
 <li><b>Camera:</b> used only to scan a game's QR code. The picture is read on your phone and never uploaded.</li>
 </ul>
 <h2>Where data is kept and who handles it</h2>
-<p>The game runs on Render servers, data is kept in a Neon database, voice chat goes through LiveKit, and sign-in emails are sent through Resend. These servers may be outside your country. Data travels encrypted (HTTPS).</p>
+<p>The game runs on Render servers, data is kept in a Render database, voice chat goes through LiveKit, and sign-in emails are sent through Resend. These servers may be outside your country. Data travels encrypted (HTTPS).</p>
 <h2>How long we keep it, and deleting it</h2>
 <p>We keep game records to show results and stats. You can delete your data at any time in the app: <b>Profile → Delete my data</b>. This removes your name, picture, stats, chat messages and account (email, gender, phone), and replaces your name with "Player" in past games. Removing the app deletes what it saved on your phone.</p>
 <h2>Children</h2>

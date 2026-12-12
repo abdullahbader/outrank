@@ -21,7 +21,7 @@ if (typeof globalThis.structuredClone !== 'function') {
 const PREFIX = 'local-';
 const SAVE_KEY = 'outrank.localGame';
 const PLAYED_KEY = 'outrank.playedQuestions';
-const QUESTIONS_PER_GAME = 60;
+const QUESTIONS_PER_GAME = 1000; // every ready question in the chosen categories
 const MIN_QUESTIONS = 15;
 const MAX_PLAYERS = 16;
 const COLORS = ['#3F8F65', '#75AFC5', '#E8C66A', '#D4876F', '#8E7CC3', '#5E9E8F', '#C8614F', '#6F8FB8', '#B5A04A', '#A0789A'];
@@ -222,12 +222,13 @@ export function addLocalPlayer(id: string, name: string) {
 }
 
 /** Quick rematch: same players in the same seats, same settings, straight into the first question. */
-export function rematchLocal(id: string): { ok: true; gameId: string } | { ok: false; error: string } {
+export function rematchLocal(id: string, start = true): { ok: true; gameId: string } | { ok: false; error: string } {
   if (!game || game.id !== id) return { ok: false, error: 'GAME_NOT_FOUND' };
   const old = game.state;
   const { seed: _seed, ...config } = old.config;
   const g = open(newId(PREFIX), createGame({ now: Date.now(), categories: old.categories, config }), 1);
   for (const p of old.players) run(g, { role: 'system' }, { type: 'join', playerId: newId('p_'), name: p.name, color: p.color, emoji: p.emoji });
+  if (!start) return { ok: true, gameId: g.id }; // lobby first: the host changes the players, then starts
   const r = run(g, { role: 'host' }, { type: 'start', questionIds: [] });
   return r.ok ? { ok: true, gameId: g.id } : r;
 }

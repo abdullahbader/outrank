@@ -113,7 +113,7 @@ function VoicePanel({ view, onClose }: { view: LiveView; onClose?: () => void })
         </View>
       </Row>
       {err ? <Banner tone="warn" text={err} /> : null}
-      {on && micNotAllowed(v) ? <Button label={t('voice.allowMic')} icon="microphone" onPress={() => { allowMic(); }} /> : null}
+      {on && micNotAllowed(v) ? <Button label={v.error === 'MIC_BLOCKED' && Platform.OS !== 'web' ? t('voice.openSettings') : t('voice.allowMic')} icon="microphone" onPress={() => { allowMic(); }} /> : null}
       {on ? (
         <>
           <View style={{ gap: 6 }}>

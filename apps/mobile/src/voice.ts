@@ -57,6 +57,8 @@ export async function joinVoice(gameId: string) {
   set({ ...empty, gameId, status: 'joining' });
   try {
     prepareVoice();
+    // Ask for the microphone first, so the phone's prompt shows the moment you tap "Join".
+    const perm = await askMic().catch(() => 'ask' as const);
     const t = await api<{ url: string; token: string; identity: string }>('POST', `/games/${gameId}/voice`);
     await startVoiceAudio();
     const r = new Room({ adaptiveStream: false, dynacast: false });
@@ -79,7 +81,8 @@ export async function joinVoice(gameId: string) {
       .on(RoomEvent.Disconnected, () => { if (room === r) { cleanup(); set({ ...empty }); } });
     await r.connect(t.url, t.token);
     set({ status: 'on', me: t.identity });
-    await enableMic(r); // without the microphone you still hear everyone, just muted
+    if (perm === 'granted') await enableMic(r); // without the microphone you still hear everyone, just muted
+    else set({ error: perm === 'blocked' ? 'MIC_BLOCKED' : 'MIC_DENIED' });
     refresh();
   } catch (e) {
     cleanup();
